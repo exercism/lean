@@ -54,12 +54,12 @@ for exercise_dir in exercises/{practice,concept}/*; do
         if [[ "${current_vendor_hash}" != "${vendor_hash}" ]]; then
             echo "Updating ${vendor_dir}"
             rm -rf "${vendor_dir}"
-            cp -r templates/vendor "${vendor_dir}"
+            cp -R templates/vendor "${vendor_dir}"
             num_updated=$((num_updated + 1))
         fi
     else
         echo "Adding ${vendor_dir}"
-        cp -r templates/vendor "${vendor_dir}"
+        cp -R templates/vendor "${vendor_dir}"
         num_updated=$((num_updated + 1))
     fi
 

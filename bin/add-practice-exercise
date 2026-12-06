@@ -84,7 +84,7 @@ sed -e "s#%{kebab_slug}#${slug}#g" templates/lakefile.toml | sed -e "s#%{pascal_
 files=$(jq -r --arg dir "${exercise_dir}" '.files | to_entries | map({key: .key, value: (.value | map("'"'"'" + $dir + "/" + . + "'"'"'") | join(" and "))}) | from_entries' "${exercise_dir}/.meta/config.json")
 
 cp templates/lean-toolchain "exercises/practice/${slug}/lean-toolchain"
-cp -r templates/vendor "exercises/practice/${slug}/vendor"
+cp -R templates/vendor "exercises/practice/${slug}/vendor"
 
 cat << NEXT_STEPS
 

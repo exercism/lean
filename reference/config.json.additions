@@ -73,3 +73,118 @@
   ],
   "status": "beta"
 }
+
+// ---- conditionals / parking-garage ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "3708b7e2-aa69-4872-a3e8-0b77fbf1e088",
+  "slug": "conditionals",
+  "name": "Conditionals"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "parking-garage",
+  "name": "Parking Garage",
+  "uuid": "a4fb6521-e804-4347-a510-291ca05a4764",
+  "concepts": [
+    "conditionals"
+  ],
+  "prerequisites": [
+    "booleans"
+  ],
+  "status": "beta"
+}
+
+// ---- chars / cipher-wheel ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "7d74772b-9549-4b59-bbd9-77b60e24f7d5",
+  "slug": "chars",
+  "name": "Characters"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "cipher-wheel",
+  "name": "Cipher Wheel",
+  "uuid": "b8f34221-21b1-412c-84a1-8a65ac6b47f5",
+  "concepts": [
+    "chars"
+  ],
+  "prerequisites": [
+    "conditionals"
+  ],
+  "status": "beta"
+}
+
+// ---- strings / badge-maker ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "38aaf2b5-97bf-43d6-8a83-6d6489a98aa7",
+  "slug": "strings",
+  "name": "Strings"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "badge-maker",
+  "name": "Badge Maker",
+  "uuid": "c62a8cbe-0830-40a6-b5f6-e8d816bb24a0",
+  "concepts": [
+    "strings"
+  ],
+  "prerequisites": [
+    "chars"
+  ],
+  "status": "beta"
+}
+
+// ---- local-definitions / pizza-party ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "a591ddf5-956a-4d70-a135-adead743c7f8",
+  "slug": "local-definitions",
+  "name": "Local Definitions"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pizza-party",
+  "name": "Pizza Party",
+  "uuid": "00a2d4fe-a72f-453d-a58e-e0e19dc60e51",
+  "concepts": [
+    "local-definitions"
+  ],
+  "prerequisites": [
+    "conditionals"
+  ],
+  "status": "beta"
+}
+
+// ---- floats / road-trip ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "8580d03c-809c-46fd-aabe-1e9329c7f27f",
+  "slug": "floats",
+  "name": "Floating-Point Numbers"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "road-trip",
+  "name": "Road Trip",
+  "uuid": "168d97fd-110f-4a42-a66a-e2e8d9955181",
+  "concepts": [
+    "floats"
+  ],
+  "prerequisites": [
+    "local-definitions"
+  ],
+  "status": "beta"
+}

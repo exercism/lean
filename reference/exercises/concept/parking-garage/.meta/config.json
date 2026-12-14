@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ParkingGarage.lean"
+    ],
+    "test": [
+      "ParkingGarageTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn comparisons and if expressions by charging for parking."
+}

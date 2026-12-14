@@ -1,0 +1,19 @@
+name = "pizza-party"
+version = "0.1.0"
+defaultTargets = ["PizzaPartyTest"]
+testDriver = "PizzaPartyTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "PizzaParty"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "PizzaPartyTest"
+root = "PizzaPartyTest"

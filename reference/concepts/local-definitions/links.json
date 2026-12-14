@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Definitions/Definitions/",
+    "description": "The Lean Language Reference: Definitions"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/",
+    "description": "The Lean Language Reference: Terms, including local definitions"
+  }
+]

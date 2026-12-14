@@ -1,3 +1,8 @@
+import Generator.RoadTripGenerator
+import Generator.PizzaPartyGenerator
+import Generator.BadgeMakerGenerator
+import Generator.CipherWheelGenerator
+import Generator.ParkingGarageGenerator
 import Generator.MountainHikeGenerator
 import Generator.FruitStandGenerator
 import Generator.DotDslGenerator
@@ -113,6 +118,11 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("RoadTrip", (RoadTripGenerator.genIntro, RoadTripGenerator.genTestCase, RoadTripGenerator.genEnd)),
+    ("PizzaParty", (PizzaPartyGenerator.genIntro, PizzaPartyGenerator.genTestCase, PizzaPartyGenerator.genEnd)),
+    ("BadgeMaker", (BadgeMakerGenerator.genIntro, BadgeMakerGenerator.genTestCase, BadgeMakerGenerator.genEnd)),
+    ("CipherWheel", (CipherWheelGenerator.genIntro, CipherWheelGenerator.genTestCase, CipherWheelGenerator.genEnd)),
+    ("ParkingGarage", (ParkingGarageGenerator.genIntro, ParkingGarageGenerator.genTestCase, ParkingGarageGenerator.genEnd)),
     ("GameNight", (GameNightGenerator.genIntro, GameNightGenerator.genTestCase, GameNightGenerator.genEnd)),
     ("MountainHike", (MountainHikeGenerator.genIntro, MountainHikeGenerator.genTestCase, MountainHikeGenerator.genEnd)),
     ("FruitStand", (FruitStandGenerator.genIntro, FruitStandGenerator.genTestCase, FruitStandGenerator.genEnd)),

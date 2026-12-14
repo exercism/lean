@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CipherWheel.lean"
+    ],
+    "test": [
+      "CipherWheelTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about characters by building a letter-shifting cipher wheel."
+}

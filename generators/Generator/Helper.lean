@@ -100,4 +100,59 @@ def serializeObjectAsList
       |> String.intercalate separator
     s!"[\n{indent}  {joined}\n{indent}]"
 
+/-- Renders a JSON value from a concept exercise's `extra.json` as a Lean expression.
+Objects of the form `{"lean": "<expression>"}` are inserted verbatim, in parentheses.
+Negative numbers get parentheses, so they can be passed as arguments.
+Arrays become list literals, and every other value keeps its JSON form. -/
+partial def toLeanExpr (json : Json) : String :=
+  match json with
+  | .arr elems => "[" ++ ", ".intercalate (elems.toList.map toLeanExpr) ++ "]"
+  | .obj kvs =>
+    match kvs.get? "lean" with
+    | some (.str expr) => s!"({expr})"
+    | _ => json.compress
+  | .num n => if n < 0 then s!"({json.compress})" else json.compress
+  | _ => json.compress
+
+/-- Renders the call of a concept exercise's test case.
+`argOrder` lists, for each property, the keys of `input` in the order of the function's parameters. -/
+def conceptCall (exercise : String) (case : Std.TreeMap.Raw String Json) (argOrder : String → List String) : String :=
+  let property := getFunName (case.get! "property")
+  let input := case.getD "input" (Json.mkObj [])
+  let args := argOrder property |>.map (fun key => toLeanExpr (getOk (input.getObjVal? key)))
+  match args with
+  | [] => s!"{exercise}.{property}"
+  | _ => s!"({exercise}.{property} {" ".intercalate args})"
+
+/-- Renders the optional `taskId` argument of a test case. -/
+def taskArg (case : Std.TreeMap.Raw String Json) : String :=
+  match case.get? "task" with
+  | some task => s!" (taskId := some {task})"
+  | none => ""
+
+/-- Renders a test case that compares the result of a call with the expected value. -/
+def conceptTestCase (exercise : String) (case : Std.TreeMap.Raw String Json) (argOrder : String → List String) : String :=
+  let description := (case.get! "description").compress
+  let expected := toLeanExpr (case.get! "expected")
+  s!"
+  |>.addTest {description} (do
+      return assertEqual {expected} {conceptCall exercise case argOrder}){taskArg case}"
+
+/-- Renders the start of a concept exercise's test file. -/
+def conceptIntro (exercise : String) : String := s!"import LeanTest
+import {exercise}
+
+open LeanTest
+
+def {exercise.decapitalize}Tests : TestSuite :=
+  (TestSuite.empty \"{exercise}\")"
+
+/-- Renders the end of a concept exercise's test file. -/
+def conceptEnd (exercise : String) : String :=
+  s!"
+
+def main : IO UInt32 := do
+  runTestSuitesWithExitCode [{exercise.decapitalize}Tests]
+"
+
 end Helper

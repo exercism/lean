@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Namespaces-and-Sections/",
+    "description": "The Lean Language Reference: Namespaces and Sections"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Identifiers/",
+    "description": "The Lean Language Reference: Identifiers, including dot notation"
+  }
+]

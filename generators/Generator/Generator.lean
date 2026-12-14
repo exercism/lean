@@ -1,3 +1,9 @@
+import Generator.CollatzExplorerGenerator
+import Generator.PedometerGenerator
+import Generator.FreightTrainGenerator
+import Generator.GroceryListGenerator
+import Generator.DungeonDelverGenerator
+import Generator.RobotVacuumGenerator
 import Generator.GardenPlotsGenerator
 import Generator.CharacterSheetGenerator
 import Generator.TrafficLightsGenerator
@@ -126,6 +132,12 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("CollatzExplorer", (CollatzExplorerGenerator.genIntro, CollatzExplorerGenerator.genTestCase, CollatzExplorerGenerator.genEnd)),
+    ("Pedometer", (PedometerGenerator.genIntro, PedometerGenerator.genTestCase, PedometerGenerator.genEnd)),
+    ("FreightTrain", (FreightTrainGenerator.genIntro, FreightTrainGenerator.genTestCase, FreightTrainGenerator.genEnd)),
+    ("GroceryList", (GroceryListGenerator.genIntro, GroceryListGenerator.genTestCase, GroceryListGenerator.genEnd)),
+    ("DungeonDelver", (DungeonDelverGenerator.genIntro, DungeonDelverGenerator.genTestCase, DungeonDelverGenerator.genEnd)),
+    ("RobotVacuum", (RobotVacuumGenerator.genIntro, RobotVacuumGenerator.genTestCase, RobotVacuumGenerator.genEnd)),
     ("GardenPlots", (GardenPlotsGenerator.genIntro, GardenPlotsGenerator.genTestCase, GardenPlotsGenerator.genEnd)),
     ("CharacterSheet", (CharacterSheetGenerator.genIntro, CharacterSheetGenerator.genTestCase, CharacterSheetGenerator.genEnd)),
     ("TrafficLights", (TrafficLightsGenerator.genIntro, TrafficLightsGenerator.genTestCase, TrafficLightsGenerator.genEnd)),

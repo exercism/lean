@@ -1,0 +1,121 @@
+[
+  {
+    "property": "treasureIn",
+    "description": "room 1 has 50 gold",
+    "input": { "room": 1 },
+    "expected": {"lean": "some 50"},
+    "task": 1
+  },
+  {
+    "property": "treasureIn",
+    "description": "room 3 has 120 gold",
+    "input": { "room": 3 },
+    "expected": {"lean": "some 120"},
+    "task": 1
+  },
+  {
+    "property": "treasureIn",
+    "description": "room 7 has 5 gold",
+    "input": { "room": 7 },
+    "expected": {"lean": "some 5"},
+    "task": 1
+  },
+  {
+    "property": "treasureIn",
+    "description": "room 4 is empty",
+    "input": { "room": 4 },
+    "expected": {"lean": "none"},
+    "task": 1
+  },
+  {
+    "property": "treasureIn",
+    "description": "room 0 is empty",
+    "input": { "room": 0 },
+    "expected": {"lean": "none"},
+    "task": 1
+  },
+  {
+    "property": "goldOrZero",
+    "description": "a room with gold",
+    "input": { "room": 1 },
+    "expected": 50,
+    "task": 2
+  },
+  {
+    "property": "goldOrZero",
+    "description": "an empty room",
+    "input": { "room": 2 },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "withCharm",
+    "description": "the charm doubles the gold",
+    "input": { "room": 7 },
+    "expected": {"lean": "some 10"},
+    "task": 3
+  },
+  {
+    "property": "withCharm",
+    "description": "the charm doubles a big pile",
+    "input": { "room": 3 },
+    "expected": {"lean": "some 240"},
+    "task": 3
+  },
+  {
+    "property": "withCharm",
+    "description": "the charm finds nothing in an empty room",
+    "input": { "room": 2 },
+    "expected": {"lean": "none"},
+    "task": 3
+  },
+  {
+    "property": "treasureBehind",
+    "description": "a key in a room with gold",
+    "input": { "door": 1 },
+    "expected": {"lean": "some 120"},
+    "task": 4
+  },
+  {
+    "property": "treasureBehind",
+    "description": "a key in an empty room",
+    "input": { "door": 2 },
+    "expected": {"lean": "none"},
+    "task": 4
+  },
+  {
+    "property": "treasureBehind",
+    "description": "another key in a room with gold",
+    "input": { "door": 3 },
+    "expected": {"lean": "some 5"},
+    "task": 4
+  },
+  {
+    "property": "treasureBehind",
+    "description": "a door without a known key",
+    "input": { "door": 9 },
+    "expected": {"lean": "none"},
+    "task": 4
+  },
+  {
+    "property": "firstTreasure",
+    "description": "the first room is empty",
+    "input": { "a": 4, "b": 7 },
+    "expected": {"lean": "some 5"},
+    "task": 5
+  },
+  {
+    "property": "firstTreasure",
+    "description": "the first room has gold",
+    "input": { "a": 1, "b": 7 },
+    "expected": {"lean": "some 50"},
+    "task": 5
+  },
+  {
+    "property": "firstTreasure",
+    "description": "both rooms are empty",
+    "input": { "a": 2, "b": 4 },
+    "expected": {"lean": "none"},
+    "task": 5
+  }
+]

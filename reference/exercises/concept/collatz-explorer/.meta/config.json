@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CollatzExplorer.lean"
+    ],
+    "test": [
+      "CollatzExplorerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about termination by exploring sequences of numbers."
+}

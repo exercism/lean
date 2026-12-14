@@ -374,3 +374,144 @@
   ],
   "status": "beta"
 }
+
+// ---- namespaces / robot-vacuum ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "82a6f049-8970-4be9-8736-743224dc13aa",
+  "slug": "namespaces",
+  "name": "Namespaces and Dot Notation"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "robot-vacuum",
+  "name": "Robot Vacuum",
+  "uuid": "977fb419-bca0-41c9-a327-adfa368e2874",
+  "concepts": [
+    "namespaces"
+  ],
+  "prerequisites": [
+    "inductive-types",
+    "function-composition"
+  ],
+  "status": "beta"
+}
+
+// ---- option / dungeon-delver ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "3fbdd283-8786-4861-ad20-c0432f6a3a17",
+  "slug": "option",
+  "name": "Option"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "dungeon-delver",
+  "name": "Dungeon Delver",
+  "uuid": "a157af9b-1ce7-402d-9bf7-84ae176535b4",
+  "concepts": [
+    "option"
+  ],
+  "prerequisites": [
+    "inductive-types",
+    "higher-order-functions"
+  ],
+  "status": "beta"
+}
+
+// ---- lists / grocery-list ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "224bc65f-748e-44d2-bbed-1e4849241c66",
+  "slug": "lists",
+  "name": "Lists"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "grocery-list",
+  "name": "Grocery List",
+  "uuid": "81647cbc-65f7-47a3-9698-77b55b0a90f8",
+  "concepts": [
+    "lists"
+  ],
+  "prerequisites": [
+    "option"
+  ],
+  "status": "beta"
+}
+
+// ---- recursion / freight-train ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "2e5d0259-fd14-4c76-a6c4-fb3f6ce1101e",
+  "slug": "recursion",
+  "name": "Recursion"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "freight-train",
+  "name": "Freight Train",
+  "uuid": "8133f3c9-f574-4c69-b18a-57567f3546ce",
+  "concepts": [
+    "recursion"
+  ],
+  "prerequisites": [
+    "lists"
+  ],
+  "status": "beta"
+}
+
+// ---- tail-recursion / pedometer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "de1acf65-c8f7-4e17-890b-104e4e0176c1",
+  "slug": "tail-recursion",
+  "name": "Tail Recursion"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pedometer",
+  "name": "Pedometer",
+  "uuid": "57e6b5ca-085e-4f24-9c53-c9917bab843a",
+  "concepts": [
+    "tail-recursion"
+  ],
+  "prerequisites": [
+    "recursion",
+    "local-definitions"
+  ],
+  "status": "beta"
+}
+
+// ---- termination / collatz-explorer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "be99a869-049d-4374-887e-9ac27140427c",
+  "slug": "termination",
+  "name": "Termination"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "collatz-explorer",
+  "name": "Collatz Explorer",
+  "uuid": "9499a651-b64e-42f2-80ad-b2c17f529768",
+  "concepts": [
+    "termination"
+  ],
+  "prerequisites": [
+    "recursion"
+  ],
+  "status": "beta"
+}

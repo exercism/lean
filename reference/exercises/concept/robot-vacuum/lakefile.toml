@@ -1,0 +1,19 @@
+name = "robot-vacuum"
+version = "0.1.0"
+defaultTargets = ["RobotVacuumTest"]
+testDriver = "RobotVacuumTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RobotVacuum"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RobotVacuumTest"
+root = "RobotVacuumTest"

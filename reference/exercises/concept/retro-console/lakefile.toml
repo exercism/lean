@@ -1,0 +1,19 @@
+name = "retro-console"
+version = "0.1.0"
+defaultTargets = ["RetroConsoleTest"]
+testDriver = "RetroConsoleTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RetroConsole"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RetroConsoleTest"
+root = "RetroConsoleTest"

@@ -967,3 +967,49 @@
   ],
   "status": "beta"
 }
+
+// ---- fixed-width-integers / retro-console ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "eeab3454-af86-4d43-9400-13f589be27a8",
+  "slug": "fixed-width-integers",
+  "name": "Fixed-Width Integers"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "retro-console",
+  "name": "Retro Console",
+  "uuid": "68de3eab-4be0-424b-a7dc-7f66daab6c00",
+  "concepts": [
+    "fixed-width-integers"
+  ],
+  "prerequisites": [
+    "conditionals"
+  ],
+  "status": "beta"
+}
+
+// ---- bitwise-operations / pixel-palette ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "d72dd1ed-f8b0-4b93-912f-72a48e566c96",
+  "slug": "bitwise-operations",
+  "name": "Bitwise Operations"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pixel-palette",
+  "name": "Pixel Palette",
+  "uuid": "c7629fb6-90b8-4263-9f9f-7217e8ec2a5a",
+  "concepts": [
+    "bitwise-operations"
+  ],
+  "prerequisites": [
+    "fixed-width-integers"
+  ],
+  "status": "beta"
+}

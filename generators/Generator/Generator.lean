@@ -1,3 +1,5 @@
+import Generator.PixelPaletteGenerator
+import Generator.RetroConsoleGenerator
 import Generator.RobotFactoryGenerator
 import Generator.TicketMachineGenerator
 import Generator.FlightRecorderGenerator
@@ -151,6 +153,8 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("PixelPalette", (PixelPaletteGenerator.genIntro, PixelPaletteGenerator.genTestCase, PixelPaletteGenerator.genEnd)),
+    ("RetroConsole", (RetroConsoleGenerator.genIntro, RetroConsoleGenerator.genTestCase, RetroConsoleGenerator.genEnd)),
     ("RobotFactory", (RobotFactoryGenerator.genIntro, RobotFactoryGenerator.genTestCase, RobotFactoryGenerator.genEnd)),
     ("TicketMachine", (TicketMachineGenerator.genIntro, TicketMachineGenerator.genTestCase, TicketMachineGenerator.genEnd)),
     ("FlightRecorder", (FlightRecorderGenerator.genIntro, FlightRecorderGenerator.genTestCase, FlightRecorderGenerator.genEnd)),

@@ -1,3 +1,11 @@
+import Generator.GardenPlotsGenerator
+import Generator.CharacterSheetGenerator
+import Generator.TrafficLightsGenerator
+import Generator.StarChartGenerator
+import Generator.VendingMachineGenerator
+import Generator.AssemblyLineGenerator
+import Generator.PotionBrewerGenerator
+import Generator.CoffeeOrderGenerator
 import Generator.RoadTripGenerator
 import Generator.PizzaPartyGenerator
 import Generator.BadgeMakerGenerator
@@ -118,6 +126,14 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("GardenPlots", (GardenPlotsGenerator.genIntro, GardenPlotsGenerator.genTestCase, GardenPlotsGenerator.genEnd)),
+    ("CharacterSheet", (CharacterSheetGenerator.genIntro, CharacterSheetGenerator.genTestCase, CharacterSheetGenerator.genEnd)),
+    ("TrafficLights", (TrafficLightsGenerator.genIntro, TrafficLightsGenerator.genTestCase, TrafficLightsGenerator.genEnd)),
+    ("StarChart", (StarChartGenerator.genIntro, StarChartGenerator.genTestCase, StarChartGenerator.genEnd)),
+    ("VendingMachine", (VendingMachineGenerator.genIntro, VendingMachineGenerator.genTestCase, VendingMachineGenerator.genEnd)),
+    ("AssemblyLine", (AssemblyLineGenerator.genIntro, AssemblyLineGenerator.genTestCase, AssemblyLineGenerator.genEnd)),
+    ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
+    ("CoffeeOrder", (CoffeeOrderGenerator.genIntro, CoffeeOrderGenerator.genTestCase, CoffeeOrderGenerator.genEnd)),
     ("RoadTrip", (RoadTripGenerator.genIntro, RoadTripGenerator.genTestCase, RoadTripGenerator.genEnd)),
     ("PizzaParty", (PizzaPartyGenerator.genIntro, PizzaPartyGenerator.genTestCase, PizzaPartyGenerator.genEnd)),
     ("BadgeMaker", (BadgeMakerGenerator.genIntro, BadgeMakerGenerator.genTestCase, BadgeMakerGenerator.genEnd)),

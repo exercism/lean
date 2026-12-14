@@ -188,3 +188,189 @@
   ],
   "status": "beta"
 }
+
+// ---- function-arguments / coffee-order ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "d9828b0e-c3a6-421d-bb04-0a9c04698c80",
+  "slug": "function-arguments",
+  "name": "Default and Named Arguments"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "coffee-order",
+  "name": "Coffee Order",
+  "uuid": "00e0b172-36ed-4f19-8b7d-4b66c285b709",
+  "concepts": [
+    "function-arguments"
+  ],
+  "prerequisites": [
+    "local-definitions"
+  ],
+  "status": "beta"
+}
+
+// ---- higher-order-functions / potion-brewer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "23bd0da7-d724-49ad-b3bf-e9be33785c90",
+  "slug": "higher-order-functions",
+  "name": "Higher-Order Functions"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "potion-brewer",
+  "name": "Potion Brewer",
+  "uuid": "ef9502dd-2a2e-4c4a-bdac-12bd0ce1b4e0",
+  "concepts": [
+    "higher-order-functions"
+  ],
+  "prerequisites": [
+    "function-arguments"
+  ],
+  "status": "beta"
+}
+
+// ---- function-composition / assembly-line ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "77369337-fab6-4672-8cf2-9d71de1cadce",
+  "slug": "function-composition",
+  "name": "Pipelines and Composition"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "assembly-line",
+  "name": "Assembly Line",
+  "uuid": "8b6af25e-f347-4f9e-8fb4-5ff6fdebbdc2",
+  "concepts": [
+    "function-composition"
+  ],
+  "prerequisites": [
+    "higher-order-functions"
+  ],
+  "status": "beta"
+}
+
+// ---- pattern-matching / vending-machine ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "8de41a2e-e88a-48a3-b76a-d321c02ca8e0",
+  "slug": "pattern-matching",
+  "name": "Pattern Matching"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "vending-machine",
+  "name": "Vending Machine",
+  "uuid": "1ac7b558-3b2f-4edc-b370-96bef43e1edc",
+  "concepts": [
+    "pattern-matching"
+  ],
+  "prerequisites": [
+    "strings",
+    "local-definitions"
+  ],
+  "status": "beta"
+}
+
+// ---- tuples / star-chart ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "19c08ecc-98db-41ae-8ac0-5067f76c1e4f",
+  "slug": "tuples",
+  "name": "Tuples"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "star-chart",
+  "name": "Star Chart",
+  "uuid": "1e78264e-133d-4a6d-881a-7c617ccfe84b",
+  "concepts": [
+    "tuples"
+  ],
+  "prerequisites": [
+    "pattern-matching"
+  ],
+  "status": "beta"
+}
+
+// ---- enumerations / traffic-lights ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "08357374-a92c-478b-ade8-1171a347bdef",
+  "slug": "enumerations",
+  "name": "Enumerations"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "traffic-lights",
+  "name": "Traffic Lights",
+  "uuid": "ae0260e2-0d6b-425c-91ac-b702163aac0d",
+  "concepts": [
+    "enumerations"
+  ],
+  "prerequisites": [
+    "pattern-matching"
+  ],
+  "status": "beta"
+}
+
+// ---- structures / character-sheet ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "1b3fe4b6-ae97-42ea-9f4c-73d1621584af",
+  "slug": "structures",
+  "name": "Structures"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "character-sheet",
+  "name": "Character Sheet",
+  "uuid": "dd4b5d13-f633-4a53-9a8a-40aecfbe0521",
+  "concepts": [
+    "structures"
+  ],
+  "prerequisites": [
+    "tuples",
+    "enumerations"
+  ],
+  "status": "beta"
+}
+
+// ---- inductive-types / garden-plots ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "271ed412-3d18-4123-9b40-81f651e40913",
+  "slug": "inductive-types",
+  "name": "Inductive Types"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "garden-plots",
+  "name": "Garden Plots",
+  "uuid": "b459186a-c18c-4197-ab69-c3271b7e73d6",
+  "concepts": [
+    "inductive-types"
+  ],
+  "prerequisites": [
+    "structures"
+  ],
+  "status": "beta"
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "property": "next",
+    "description": "green changes to yellow",
+    "input": { "light": {"lean": "TrafficLights.Light.green"} },
+    "expected": {"lean": "TrafficLights.Light.yellow"},
+    "task": 2
+  },
+  {
+    "property": "next",
+    "description": "yellow changes to red",
+    "input": { "light": {"lean": "TrafficLights.Light.yellow"} },
+    "expected": {"lean": "TrafficLights.Light.red"},
+    "task": 2
+  },
+  {
+    "property": "next",
+    "description": "red changes to green",
+    "input": { "light": {"lean": "TrafficLights.Light.red"} },
+    "expected": {"lean": "TrafficLights.Light.green"},
+    "task": 2
+  },
+  {
+    "property": "canGo",
+    "description": "a car on green",
+    "input": { "light": {"lean": "TrafficLights.Light.green"}, "isEmergency": false },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "canGo",
+    "description": "a car on yellow",
+    "input": { "light": {"lean": "TrafficLights.Light.yellow"}, "isEmergency": false },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "canGo",
+    "description": "a car on red",
+    "input": { "light": {"lean": "TrafficLights.Light.red"}, "isEmergency": false },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "canGo",
+    "description": "an ambulance on red",
+    "input": { "light": {"lean": "TrafficLights.Light.red"}, "isEmergency": true },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "canGo",
+    "description": "an ambulance on green",
+    "input": { "light": {"lean": "TrafficLights.Light.green"}, "isEmergency": true },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "duration",
+    "description": "red normally",
+    "input": { "light": {"lean": "TrafficLights.Light.red"}, "isRushHour": false },
+    "expected": 30,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "red in rush hour",
+    "input": { "light": {"lean": "TrafficLights.Light.red"}, "isRushHour": true },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "yellow normally",
+    "input": { "light": {"lean": "TrafficLights.Light.yellow"}, "isRushHour": false },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "yellow in rush hour",
+    "input": { "light": {"lean": "TrafficLights.Light.yellow"}, "isRushHour": true },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "green normally",
+    "input": { "light": {"lean": "TrafficLights.Light.green"}, "isRushHour": false },
+    "expected": 45,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "green in rush hour",
+    "input": { "light": {"lean": "TrafficLights.Light.green"}, "isRushHour": true },
+    "expected": 60,
+    "task": 4
+  },
+  {
+    "property": "cycleTime",
+    "description": "a normal cycle",
+    "input": { "isRushHour": false },
+    "expected": 80,
+    "task": 5
+  },
+  {
+    "property": "cycleTime",
+    "description": "a rush hour cycle",
+    "input": { "isRushHour": true },
+    "expected": 85,
+    "task": 5
+  }
+]

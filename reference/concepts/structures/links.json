@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Structures-and-Constructors/",
+    "description": "The Lean Language Reference: Structures and Constructors"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/",
+    "description": "The Lean Language Reference: Inductive Types, including structure declarations"
+  }
+]

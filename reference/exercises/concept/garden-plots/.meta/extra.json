@@ -1,0 +1,100 @@
+[
+  {
+    "property": "area",
+    "description": "the area of a rectangle",
+    "input": { "plot": {"lean": "GardenPlots.Plot.rectangle 2 5"} },
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of a square",
+    "input": { "plot": {"lean": "GardenPlots.Plot.square 3"} },
+    "expected": 9,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of an L-shape",
+    "input": { "plot": {"lean": "GardenPlots.Plot.lShape 4 1"} },
+    "expected": 15,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of a thin L-shape",
+    "input": { "plot": {"lean": "GardenPlots.Plot.lShape 5 4"} },
+    "expected": 9,
+    "task": 2
+  },
+  {
+    "property": "fenceLength",
+    "description": "the fence of a rectangle",
+    "input": { "plot": {"lean": "GardenPlots.Plot.rectangle 2 5"} },
+    "expected": 14,
+    "task": 3
+  },
+  {
+    "property": "fenceLength",
+    "description": "the fence of a square",
+    "input": { "plot": {"lean": "GardenPlots.Plot.square 3"} },
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "fenceLength",
+    "description": "the fence of an L-shape",
+    "input": { "plot": {"lean": "GardenPlots.Plot.lShape 4 1"} },
+    "expected": 16,
+    "task": 3
+  },
+  {
+    "property": "resize",
+    "description": "resizing a rectangle",
+    "input": { "plot": {"lean": "GardenPlots.Plot.rectangle 2 5"}, "factor": 2 },
+    "expected": {"lean": "GardenPlots.Plot.rectangle 4 10"},
+    "task": 4
+  },
+  {
+    "property": "resize",
+    "description": "resizing a square",
+    "input": { "plot": {"lean": "GardenPlots.Plot.square 3"}, "factor": 2 },
+    "expected": {"lean": "GardenPlots.Plot.square 6"},
+    "task": 4
+  },
+  {
+    "property": "resize",
+    "description": "resizing an L-shape",
+    "input": { "plot": {"lean": "GardenPlots.Plot.lShape 4 1"}, "factor": 3 },
+    "expected": {"lean": "GardenPlots.Plot.lShape 12 3"},
+    "task": 4
+  },
+  {
+    "property": "resize",
+    "description": "a factor of 1 keeps the plot",
+    "input": { "plot": {"lean": "GardenPlots.Plot.rectangle 7 3"}, "factor": 1 },
+    "expected": {"lean": "GardenPlots.Plot.rectangle 7 3"},
+    "task": 4
+  },
+  {
+    "property": "largerPlot",
+    "description": "the second plot is larger",
+    "input": { "a": {"lean": "GardenPlots.Plot.square 3"}, "b": {"lean": "GardenPlots.Plot.rectangle 2 5"} },
+    "expected": {"lean": "GardenPlots.Plot.rectangle 2 5"},
+    "task": 5
+  },
+  {
+    "property": "largerPlot",
+    "description": "equal areas give the first plot",
+    "input": { "a": {"lean": "GardenPlots.Plot.square 4"}, "b": {"lean": "GardenPlots.Plot.rectangle 2 8"} },
+    "expected": {"lean": "GardenPlots.Plot.square 4"},
+    "task": 5
+  },
+  {
+    "property": "largerPlot",
+    "description": "the first plot is larger",
+    "input": { "a": {"lean": "GardenPlots.Plot.lShape 6 2"}, "b": {"lean": "GardenPlots.Plot.square 5"} },
+    "expected": {"lean": "GardenPlots.Plot.lShape 6 2"},
+    "task": 5
+  }
+]

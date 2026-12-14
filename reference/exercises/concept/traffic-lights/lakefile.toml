@@ -1,0 +1,19 @@
+name = "traffic-lights"
+version = "0.1.0"
+defaultTargets = ["TrafficLightsTest"]
+testDriver = "TrafficLightsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "TrafficLights"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "TrafficLightsTest"
+root = "TrafficLightsTest"

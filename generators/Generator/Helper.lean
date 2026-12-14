@@ -101,7 +101,8 @@ def serializeObjectAsList
     s!"[\n{indent}  {joined}\n{indent}]"
 
 /-- Renders a JSON value from a concept exercise's `extra.json` as a Lean expression.
-Objects of the form `{"lean": "<expression>"}` are inserted verbatim, in parentheses.
+Objects of the form `{"lean": "<expression>"}` are inserted in parentheses,
+and objects of the form `{"raw": "<code>"}` are inserted as they are (for example a named argument).
 Negative numbers get parentheses, so they can be passed as arguments.
 Arrays become list literals, and every other value keeps its JSON form. -/
 partial def toLeanExpr (json : Json) : String :=
@@ -110,16 +111,20 @@ partial def toLeanExpr (json : Json) : String :=
   | .obj kvs =>
     match kvs.get? "lean" with
     | some (.str expr) => s!"({expr})"
-    | _ => json.compress
+    | _ =>
+      match kvs.get? "raw" with
+      | some (.str code) => code
+      | _ => json.compress
   | .num n => if n < 0 then s!"({json.compress})" else json.compress
   | _ => json.compress
 
 /-- Renders the call of a concept exercise's test case.
-`argOrder` lists, for each property, the keys of `input` in the order of the function's parameters. -/
+`argOrder` lists, for each property, the keys of `input` in the order of the function's parameters.
+Keys missing from `input` are left out, so that a test can rely on default arguments. -/
 def conceptCall (exercise : String) (case : Std.TreeMap.Raw String Json) (argOrder : String → List String) : String :=
   let property := getFunName (case.get! "property")
   let input := case.getD "input" (Json.mkObj [])
-  let args := argOrder property |>.map (fun key => toLeanExpr (getOk (input.getObjVal? key)))
+  let args := argOrder property |>.filterMap (fun key => (input.getObjVal? key).toOption.map toLeanExpr)
   match args with
   | [] => s!"{exercise}.{property}"
   | _ => s!"({exercise}.{property} {" ".intercalate args})"

@@ -1,0 +1,33 @@
+namespace StarChart
+
+/- Returns the position after moving.
+   Arguments:
+   1. `point`: the starting position
+   2. `dx`: the horizontal step
+   3. `dy`: the vertical step
+-/
+def moveBy (point : Int × Int) (dx dy : Int) : Int × Int :=
+  sorry -- replace `sorry` with your implementation
+
+/- Returns the squared distance between two positions.
+   Arguments:
+   1. `a`: the first position
+   2. `b`: the second position
+-/
+def distanceSquared (a b : Int × Int) : Int :=
+  sorry -- replace `sorry` with your implementation
+
+/- Returns "origin", "x-axis", "y-axis" or "none", depending on where `point` is. -/
+def axisName (point : Int × Int) : String :=
+  sorry -- replace `sorry` with your implementation
+
+/- Returns the name and the squared distance of the star closer to `here`.
+   Arguments:
+   1. `here`: your position
+   2. `a`: the first star, as a name and a position
+   3. `b`: the second star, as a name and a position
+-/
+def closerStar (here : Int × Int) (a b : String × Int × Int) : String × Int :=
+  sorry -- replace `sorry` with your implementation
+
+end StarChart

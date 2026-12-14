@@ -896,3 +896,74 @@
   ],
   "status": "beta"
 }
+
+// ---- monads / flight-recorder ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "64d39bb7-dcfa-4312-aff1-e4cad2e0844e",
+  "slug": "monads",
+  "name": "Monads"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "flight-recorder",
+  "name": "Flight Recorder",
+  "uuid": "9f067d76-b275-4717-b189-77a6ab87e7bc",
+  "concepts": [
+    "monads"
+  ],
+  "prerequisites": [
+    "do-notation",
+    "type-classes"
+  ],
+  "status": "beta"
+}
+
+// ---- state / ticket-machine ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "3b05e6f3-1a6b-4941-b3d8-87cd56c12ce5",
+  "slug": "state",
+  "name": "State"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "ticket-machine",
+  "name": "Ticket Machine",
+  "uuid": "c83fac1a-bf1c-4b17-b8fc-d711366e6036",
+  "concepts": [
+    "state"
+  ],
+  "prerequisites": [
+    "monads"
+  ],
+  "status": "beta"
+}
+
+// ---- monad-transformers / robot-factory ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "e5b1062f-5d4a-4dc6-a04b-c9b426abeb2e",
+  "slug": "monad-transformers",
+  "name": "Monad Transformers"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "robot-factory",
+  "name": "Robot Factory",
+  "uuid": "25add9ba-8539-44cd-89da-af1e27ad1421",
+  "concepts": [
+    "monad-transformers"
+  ],
+  "prerequisites": [
+    "state",
+    "io-errors"
+  ],
+  "status": "beta"
+}

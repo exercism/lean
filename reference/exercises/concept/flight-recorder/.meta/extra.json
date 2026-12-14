@@ -1,0 +1,103 @@
+[
+  {
+    "property": "Logged.pure",
+    "description": "a number",
+    "input": { "x": {"lean": "(7 : Nat)"} },
+    "expected": {"lean": "({ value := 7, log := [] } : FlightRecorder.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.pure",
+    "description": "a string",
+    "input": { "x": "hello" },
+    "expected": {"lean": "({ value := \"hello\", log := [] } : FlightRecorder.Logged String)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "the logs are joined in order",
+    "input": { "m": {"lean": "({ value := 3, log := [\"start\"] } : FlightRecorder.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => ({ value := n * 2, log := [\"doubled\"] } : FlightRecorder.Logged Nat)"} },
+    "expected": {"lean": "({ value := 6, log := [\"start\", \"doubled\"] } : FlightRecorder.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "the type of the value can change",
+    "input": { "m": {"lean": "({ value := 42, log := [\"a\", \"b\"] } : FlightRecorder.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => ({ value := toString n, log := [\"shown\", \"again\"] } : FlightRecorder.Logged String)"} },
+    "expected": {"lean": "({ value := \"42\", log := [\"a\", \"b\", \"shown\", \"again\"] } : FlightRecorder.Logged String)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "empty logs",
+    "input": { "m": {"lean": "({ value := 1, log := [] } : FlightRecorder.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => (FlightRecorder.Logged.pure (n + 1) : FlightRecorder.Logged Nat)"} },
+    "expected": {"lean": "({ value := 2, log := [] } : FlightRecorder.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "do",
+    "description": "pure in a do block",
+    "input": {},
+    "call": "(do let x ← (pure 2 : FlightRecorder.Logged Nat); return x + 1 : FlightRecorder.Logged Nat)",
+    "expected": {"lean": "({ value := 3, log := [] } : FlightRecorder.Logged Nat)"},
+    "task": 2
+  },
+  {
+    "property": "do",
+    "description": "bind in a do block",
+    "input": {},
+    "call": "(do let x ← ({ value := 5, log := [\"five\"] } : FlightRecorder.Logged Nat); let y ← ({ value := x * 3, log := [\"tripled\"] } : FlightRecorder.Logged Nat); return y + 1 : FlightRecorder.Logged Nat)",
+    "expected": {"lean": "({ value := 16, log := [\"five\", \"tripled\"] } : FlightRecorder.Logged Nat)"},
+    "task": 2
+  },
+  {
+    "property": "logStep",
+    "description": "a step",
+    "input": { "message": "engines on" },
+    "expected": {"lean": "({ value := (), log := [\"engines on\"] } : FlightRecorder.Logged Unit)"},
+    "task": 3
+  },
+  {
+    "property": "logStep",
+    "description": "another step",
+    "input": { "message": "doors closed" },
+    "expected": {"lean": "({ value := (), log := [\"doors closed\"] } : FlightRecorder.Logged Unit)"},
+    "task": 3
+  },
+  {
+    "property": "do",
+    "description": "steps in a do block",
+    "input": {},
+    "call": "(do FlightRecorder.logStep \"a\"; FlightRecorder.logStep \"b\"; return 1 : FlightRecorder.Logged Nat)",
+    "expected": {"lean": "({ value := 1, log := [\"a\", \"b\"] } : FlightRecorder.Logged Nat)"},
+    "task": 3
+  },
+  {
+    "property": "flightCheck",
+    "description": "ready",
+    "input": { "fuel": 1200, "passengers": 48, "seats": 50 },
+    "expected": {"lean": "({ value := true, log := [\"fuel: 1200\", \"passengers: 48/50\", \"ready\"] } : FlightRecorder.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "flightCheck",
+    "description": "not enough fuel",
+    "input": { "fuel": 800, "passengers": 48, "seats": 50 },
+    "expected": {"lean": "({ value := false, log := [\"fuel: 800\", \"passengers: 48/50\", \"not ready\"] } : FlightRecorder.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "flightCheck",
+    "description": "too many passengers",
+    "input": { "fuel": 5000, "passengers": 51, "seats": 50 },
+    "expected": {"lean": "({ value := false, log := [\"fuel: 5000\", \"passengers: 51/50\", \"not ready\"] } : FlightRecorder.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "flightCheck",
+    "description": "exactly enough",
+    "input": { "fuel": 1000, "passengers": 50, "seats": 50 },
+    "expected": {"lean": "({ value := true, log := [\"fuel: 1000\", \"passengers: 50/50\", \"ready\"] } : FlightRecorder.Logged Bool)"},
+    "task": 4
+  }
+]

@@ -1,3 +1,6 @@
+import Generator.RobotFactoryGenerator
+import Generator.TicketMachineGenerator
+import Generator.FlightRecorderGenerator
 import Generator.VaultDoorGenerator
 import Generator.QuizMasterGenerator
 import Generator.SignupFormGenerator
@@ -148,6 +151,9 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("RobotFactory", (RobotFactoryGenerator.genIntro, RobotFactoryGenerator.genTestCase, RobotFactoryGenerator.genEnd)),
+    ("TicketMachine", (TicketMachineGenerator.genIntro, TicketMachineGenerator.genTestCase, TicketMachineGenerator.genEnd)),
+    ("FlightRecorder", (FlightRecorderGenerator.genIntro, FlightRecorderGenerator.genTestCase, FlightRecorderGenerator.genEnd)),
     ("VaultDoor", (VaultDoorGenerator.genIntro, VaultDoorGenerator.genTestCase, VaultDoorGenerator.genEnd)),
     ("QuizMaster", (QuizMasterGenerator.genIntro, QuizMasterGenerator.genTestCase, QuizMasterGenerator.genEnd)),
     ("SignupForm", (SignupFormGenerator.genIntro, SignupFormGenerator.genTestCase, SignupFormGenerator.genEnd)),

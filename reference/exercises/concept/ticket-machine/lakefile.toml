@@ -1,0 +1,19 @@
+name = "ticket-machine"
+version = "0.1.0"
+defaultTargets = ["TicketMachineTest"]
+testDriver = "TicketMachineTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "TicketMachine"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "TicketMachineTest"
+root = "TicketMachineTest"

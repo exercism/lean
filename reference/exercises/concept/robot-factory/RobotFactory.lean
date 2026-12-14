@@ -1,0 +1,38 @@
+namespace RobotFactory
+
+inductive Part where
+  | head
+  | arm
+  | wheel
+  deriving Repr
+
+structure Stock where
+  heads : Nat
+  arms : Nat
+  wheels : Nat
+  deriving Repr, BEq
+
+inductive Model where
+  | scout
+  | lifter
+  deriving Repr
+
+abbrev Factory := ExceptT String (StateM Stock)
+
+/- Removes one `part` from the stock, or fails if there is none left. -/
+def takePart (part : Part) : Factory Unit :=
+  sorry -- replace `sorry` with your implementation
+
+/- Takes the parts of `model` from the stock, and returns a message. -/
+def buildRobot (model : Model) : Factory String :=
+  sorry -- replace `sorry` with your implementation
+
+/- Builds the robots in order, and returns how many were built, with the stock left.
+   Arguments:
+   1. `models`: the models to build
+   2. `stock`: the stock at the start
+-/
+def buildAll (models : List Model) (stock : Stock) : Except String Nat × Stock :=
+  sorry -- replace `sorry` with your implementation
+
+end RobotFactory

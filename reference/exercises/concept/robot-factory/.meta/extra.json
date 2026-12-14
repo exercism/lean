@@ -1,0 +1,118 @@
+[
+  {
+    "property": "takePart",
+    "description": "an arm",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .arm).run.run ({ heads := 1, arms := 2, wheels := 0 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.ok () : Except String Unit), ({ heads := 1, arms := 1, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "takePart",
+    "description": "no wheels left",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .wheel).run.run ({ heads := 1, arms := 2, wheels := 0 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of wheels\" : Except String Unit), ({ heads := 1, arms := 2, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "takePart",
+    "description": "the last head",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .head).run.run ({ heads := 1, arms := 0, wheels := 0 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.ok () : Except String Unit), ({ heads := 0, arms := 0, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "takePart",
+    "description": "no heads left",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .head).run.run ({ heads := 0, arms := 5, wheels := 5 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of heads\" : Except String Unit), ({ heads := 0, arms := 5, wheels := 5 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "takePart",
+    "description": "no arms left",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .arm).run.run ({ heads := 3, arms := 0, wheels := 5 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of arms\" : Except String Unit), ({ heads := 3, arms := 0, wheels := 5 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "takePart",
+    "description": "a wheel",
+    "input": {},
+    "call": "Id.run ((RobotFactory.takePart .wheel).run.run ({ heads := 0, arms := 0, wheels := 9 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.ok () : Except String Unit), ({ heads := 0, arms := 0, wheels := 8 } : RobotFactory.Stock))"},
+    "task": 1
+  },
+  {
+    "property": "buildRobot",
+    "description": "a scout",
+    "input": {},
+    "call": "Id.run ((RobotFactory.buildRobot .scout).run.run ({ heads := 1, arms := 0, wheels := 3 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.ok \"scout built\" : Except String String), ({ heads := 0, arms := 0, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 2
+  },
+  {
+    "property": "buildRobot",
+    "description": "a lifter",
+    "input": {},
+    "call": "Id.run ((RobotFactory.buildRobot .lifter).run.run ({ heads := 2, arms := 3, wheels := 4 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.ok \"lifter built\" : Except String String), ({ heads := 1, arms := 1, wheels := 2 } : RobotFactory.Stock))"},
+    "task": 2
+  },
+  {
+    "property": "buildRobot",
+    "description": "a lifter without enough arms",
+    "input": {},
+    "call": "Id.run ((RobotFactory.buildRobot .lifter).run.run ({ heads := 1, arms := 1, wheels := 2 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of arms\" : Except String String), ({ heads := 0, arms := 0, wheels := 2 } : RobotFactory.Stock))"},
+    "task": 2
+  },
+  {
+    "property": "buildRobot",
+    "description": "a scout without a head",
+    "input": {},
+    "call": "Id.run ((RobotFactory.buildRobot .scout).run.run ({ heads := 0, arms := 0, wheels := 3 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of heads\" : Except String String), ({ heads := 0, arms := 0, wheels := 3 } : RobotFactory.Stock))"},
+    "task": 2
+  },
+  {
+    "property": "buildRobot",
+    "description": "a scout without enough wheels",
+    "input": {},
+    "call": "Id.run ((RobotFactory.buildRobot .scout).run.run ({ heads := 1, arms := 0, wheels := 2 } : RobotFactory.Stock))",
+    "expected": {"lean": "((Except.error \"out of wheels\" : Except String String), ({ heads := 0, arms := 0, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 2
+  },
+  {
+    "property": "buildAll",
+    "description": "two scouts",
+    "input": { "models": {"lean": "[.scout, .scout] : List RobotFactory.Model"}, "stock": {"lean": "({ heads := 2, arms := 0, wheels := 6 } : RobotFactory.Stock)"} },
+    "expected": {"lean": "((Except.ok 2 : Except String Nat), ({ heads := 0, arms := 0, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 3
+  },
+  {
+    "property": "buildAll",
+    "description": "a lifter runs out of arms",
+    "input": { "models": {"lean": "[.scout, .lifter] : List RobotFactory.Model"}, "stock": {"lean": "({ heads := 2, arms := 1, wheels := 5 } : RobotFactory.Stock)"} },
+    "expected": {"lean": "((Except.error \"out of arms\" : Except String Nat), ({ heads := 0, arms := 0, wheels := 2 } : RobotFactory.Stock))"},
+    "task": 3
+  },
+  {
+    "property": "buildAll",
+    "description": "no orders",
+    "input": { "models": {"lean": "[] : List RobotFactory.Model"}, "stock": {"lean": "({ heads := 1, arms := 1, wheels := 1 } : RobotFactory.Stock)"} },
+    "expected": {"lean": "((Except.ok 0 : Except String Nat), ({ heads := 1, arms := 1, wheels := 1 } : RobotFactory.Stock))"},
+    "task": 3
+  },
+  {
+    "property": "buildAll",
+    "description": "the stock runs out after two robots",
+    "input": { "models": {"lean": "[.lifter, .scout, .scout] : List RobotFactory.Model"}, "stock": {"lean": "({ heads := 3, arms := 2, wheels := 6 } : RobotFactory.Stock)"} },
+    "expected": {"lean": "((Except.error \"out of wheels\" : Except String Nat), ({ heads := 0, arms := 0, wheels := 0 } : RobotFactory.Stock))"},
+    "task": 3
+  }
+]

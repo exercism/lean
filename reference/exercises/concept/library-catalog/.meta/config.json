@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "LibraryCatalog.lean"
+    ],
+    "test": [
+      "LibraryCatalogTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about deriving by keeping the catalogue of a school library."
+}

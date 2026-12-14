@@ -120,8 +120,12 @@ partial def toLeanExpr (json : Json) : String :=
 
 /-- Renders the call of a concept exercise's test case.
 `argOrder` lists, for each property, the keys of `input` in the order of the function's parameters.
-Keys missing from `input` are left out, so that a test can rely on default arguments. -/
+Keys missing from `input` are left out, so that a test can rely on default arguments.
+A case with a `call` string uses that expression instead, for tests of instances or of standard functions. -/
 def conceptCall (exercise : String) (case : Std.TreeMap.Raw String Json) (argOrder : String → List String) : String :=
+  match case.get? "call" with
+  | some (.str call) => s!"({call})"
+  | _ =>
   let property := getFunName (case.get! "property")
   let input := case.getD "input" (Json.mkObj [])
   let args := argOrder property |>.filterMap (fun key => (input.getObjVal? key).toOption.map toLeanExpr)

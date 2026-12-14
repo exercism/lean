@@ -1,3 +1,9 @@
+import Generator.PocketMoneyGenerator
+import Generator.VectorArcadeGenerator
+import Generator.LibraryCatalogGenerator
+import Generator.UniversalRemoteGenerator
+import Generator.OrgChartGenerator
+import Generator.StorageLockerGenerator
 import Generator.RaceResultsGenerator
 import Generator.ScoreBoardGenerator
 import Generator.LogParserGenerator
@@ -138,6 +144,12 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("PocketMoney", (PocketMoneyGenerator.genIntro, PocketMoneyGenerator.genTestCase, PocketMoneyGenerator.genEnd)),
+    ("VectorArcade", (VectorArcadeGenerator.genIntro, VectorArcadeGenerator.genTestCase, VectorArcadeGenerator.genEnd)),
+    ("LibraryCatalog", (LibraryCatalogGenerator.genIntro, LibraryCatalogGenerator.genTestCase, LibraryCatalogGenerator.genEnd)),
+    ("UniversalRemote", (UniversalRemoteGenerator.genIntro, UniversalRemoteGenerator.genTestCase, UniversalRemoteGenerator.genEnd)),
+    ("OrgChart", (OrgChartGenerator.genIntro, OrgChartGenerator.genTestCase, OrgChartGenerator.genEnd)),
+    ("StorageLocker", (StorageLockerGenerator.genIntro, StorageLockerGenerator.genTestCase, StorageLockerGenerator.genEnd)),
     ("RaceResults", (RaceResultsGenerator.genIntro, RaceResultsGenerator.genTestCase, RaceResultsGenerator.genEnd)),
     ("ScoreBoard", (ScoreBoardGenerator.genIntro, ScoreBoardGenerator.genTestCase, ScoreBoardGenerator.genEnd)),
     ("LogParser", (LogParserGenerator.genIntro, LogParserGenerator.genTestCase, LogParserGenerator.genEnd)),

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Function-Types/",
+    "description": "The Lean Language Reference: Function Types"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Definitions/Headers-and-Signatures/",
+    "description": "The Lean Language Reference: Headers and Signatures, including automatic implicit parameters"
+  }
+]

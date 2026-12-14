@@ -659,3 +659,145 @@
   ],
   "status": "beta"
 }
+
+// ---- generics / storage-locker ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "a59bf4ea-4706-4d7d-bbde-d3d58c571cd4",
+  "slug": "generics",
+  "name": "Generics"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "storage-locker",
+  "name": "Storage Locker",
+  "uuid": "58f5bc0f-6156-4083-a09f-e64989dd8ba9",
+  "concepts": [
+    "generics"
+  ],
+  "prerequisites": [
+    "lists",
+    "structures"
+  ],
+  "status": "beta"
+}
+
+// ---- recursive-types / org-chart ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "f29839e7-bf3f-4bfc-bfa1-17aa1bbe6f93",
+  "slug": "recursive-types",
+  "name": "Recursive Types"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "org-chart",
+  "name": "Org Chart",
+  "uuid": "e89f85d6-286b-4e7b-859c-a8578dfd1400",
+  "concepts": [
+    "recursive-types"
+  ],
+  "prerequisites": [
+    "generics",
+    "recursion"
+  ],
+  "status": "beta"
+}
+
+// ---- type-classes / universal-remote ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "8fac9006-6ed6-4825-980a-0578641f0182",
+  "slug": "type-classes",
+  "name": "Type Classes"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "universal-remote",
+  "name": "Universal Remote",
+  "uuid": "452be80a-c81e-4657-a581-995298bba85d",
+  "concepts": [
+    "type-classes"
+  ],
+  "prerequisites": [
+    "generics"
+  ],
+  "status": "beta"
+}
+
+// ---- deriving / library-catalog ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "b781d4d8-be2a-465b-a10f-04863094aec1",
+  "slug": "deriving",
+  "name": "Deriving"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "library-catalog",
+  "name": "Library Catalog",
+  "uuid": "b6ad0c31-3d41-4899-9bcb-2eb72f1a74b1",
+  "concepts": [
+    "deriving"
+  ],
+  "prerequisites": [
+    "type-classes",
+    "hash-maps",
+    "ordering"
+  ],
+  "status": "beta"
+}
+
+// ---- operator-overloading / vector-arcade ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "557c3f10-212f-4a8a-8db3-784483edbecf",
+  "slug": "operator-overloading",
+  "name": "Operator Overloading"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "vector-arcade",
+  "name": "Vector Arcade",
+  "uuid": "77a3788d-96f5-4c81-8942-120b808608b4",
+  "concepts": [
+    "operator-overloading"
+  ],
+  "prerequisites": [
+    "type-classes"
+  ],
+  "status": "beta"
+}
+
+// ---- coercions / pocket-money ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "2513e627-a12f-45a7-9122-921d395b5c2c",
+  "slug": "coercions",
+  "name": "Coercions"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pocket-money",
+  "name": "Pocket Money",
+  "uuid": "d97d921f-8ddf-4caa-877b-0b6216cd6e64",
+  "concepts": [
+    "coercions"
+  ],
+  "prerequisites": [
+    "operator-overloading"
+  ],
+  "status": "beta"
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "property": "compare",
+    "description": "books are ordered by title",
+    "input": {},
+    "call": "compare ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book) { title := \"Emma\", author := \"Jane Austen\", year := 1815 }",
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "compare",
+    "description": "then by author",
+    "input": {},
+    "call": "compare ({ title := \"Poems\", author := \"Walt Whitman\", year := 1900 } : LibraryCatalog.Book) { title := \"Poems\", author := \"Emily Dickinson\", year := 1890 }",
+    "expected": {"lean": "Ordering.gt"},
+    "task": 1
+  },
+  {
+    "property": "compare",
+    "description": "then by year",
+    "input": {},
+    "call": "compare ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book) { title := \"Dune\", author := \"Frank Herbert\", year := 2021 }",
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "==",
+    "description": "equal books",
+    "input": {},
+    "call": "({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book) == { title := \"Dune\", author := \"Frank Herbert\", year := 1965 }",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "==",
+    "description": "books from different years",
+    "input": {},
+    "call": "({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book) == { title := \"Dune\", author := \"Frank Herbert\", year := 2021 }",
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "hash",
+    "description": "equal books have equal hashes",
+    "input": {},
+    "call": "hash ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book) == hash ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book)",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "toString",
+    "description": "a book",
+    "input": {},
+    "call": "toString ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book)",
+    "expected": "Dune by Frank Herbert (1965)",
+    "task": 2
+  },
+  {
+    "property": "toString",
+    "description": "a book in interpolation",
+    "input": {},
+    "call": "s!\"New: {({ title := \"Emma\", author := \"Jane Austen\", year := 1815 } : LibraryCatalog.Book)}\"",
+    "expected": "New: Emma by Jane Austen (1815)",
+    "task": 2
+  },
+  {
+    "property": "catalogue",
+    "description": "two books",
+    "input": { "books": {"lean": "[{ title := \"Emma\", author := \"Jane Austen\", year := 1815 }, { title := \"Dune\", author := \"Frank Herbert\", year := 1965 }] : List LibraryCatalog.Book"} },
+    "expected": ["Dune by Frank Herbert (1965)", "Emma by Jane Austen (1815)"],
+    "task": 3
+  },
+  {
+    "property": "catalogue",
+    "description": "no books",
+    "input": { "books": {"lean": "([] : List LibraryCatalog.Book)"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 3
+  },
+  {
+    "property": "catalogue",
+    "description": "two editions",
+    "input": { "books": {"lean": "[{ title := \"Dune\", author := \"Frank Herbert\", year := 2021 }, { title := \"Poems\", author := \"Emily Dickinson\", year := 1890 }, { title := \"Dune\", author := \"Frank Herbert\", year := 1965 }] : List LibraryCatalog.Book"} },
+    "expected": ["Dune by Frank Herbert (1965)", "Dune by Frank Herbert (2021)", "Poems by Emily Dickinson (1890)"],
+    "task": 3
+  },
+  {
+    "property": "sameBook",
+    "description": "a new edition in other case",
+    "input": { "a": {"lean": "{ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book"}, "b": {"lean": "{ title := \"DUNE\", author := \"frank herbert\", year := 2021 } : LibraryCatalog.Book"} },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "sameBook",
+    "description": "different books",
+    "input": { "a": {"lean": "{ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book"}, "b": {"lean": "{ title := \"Emma\", author := \"Jane Austen\", year := 1815 } : LibraryCatalog.Book"} },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "sameBook",
+    "description": "the same title by another author",
+    "input": { "a": {"lean": "{ title := \"Poems\", author := \"Walt Whitman\", year := 1900 } : LibraryCatalog.Book"}, "b": {"lean": "{ title := \"poems\", author := \"Emily Dickinson\", year := 1900 } : LibraryCatalog.Book"} },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "mostCopies",
+    "description": "two copies of one book",
+    "input": { "books": {"lean": "[{ title := \"Emma\", author := \"Jane Austen\", year := 1815 }, { title := \"Dune\", author := \"Frank Herbert\", year := 1965 }, { title := \"Emma\", author := \"Jane Austen\", year := 1815 }] : List LibraryCatalog.Book"} },
+    "expected": {"lean": "some ({ title := \"Emma\", author := \"Jane Austen\", year := 1815 } : LibraryCatalog.Book)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "no books",
+    "input": { "books": {"lean": "([] : List LibraryCatalog.Book)"} },
+    "expected": {"lean": "(none : Option LibraryCatalog.Book)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "a tie goes to the first book in order",
+    "input": { "books": {"lean": "[{ title := \"Emma\", author := \"Jane Austen\", year := 1815 }, { title := \"Dune\", author := \"Frank Herbert\", year := 1965 }] : List LibraryCatalog.Book"} },
+    "expected": {"lean": "some ({ title := \"Dune\", author := \"Frank Herbert\", year := 1965 } : LibraryCatalog.Book)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "editions are different books",
+    "input": { "books": {"lean": "[{ title := \"Dune\", author := \"Frank Herbert\", year := 1965 }, { title := \"Dune\", author := \"Frank Herbert\", year := 2021 }, { title := \"Poems\", author := \"Emily Dickinson\", year := 1890 }, { title := \"Poems\", author := \"Emily Dickinson\", year := 1890 }] : List LibraryCatalog.Book"} },
+    "expected": {"lean": "some ({ title := \"Poems\", author := \"Emily Dickinson\", year := 1890 } : LibraryCatalog.Book)"},
+    "task": 5
+  }
+]

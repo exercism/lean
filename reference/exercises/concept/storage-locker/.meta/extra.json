@@ -1,0 +1,79 @@
+[
+  {
+    "property": "store",
+    "description": "a second item",
+    "input": { "locker": {"lean": "{ number := 7, items := [\"tent\"] } : StorageLocker.Locker String"}, "item": "bicycle" },
+    "expected": {"lean": "{ number := 7, items := [\"tent\", \"bicycle\"] } : StorageLocker.Locker String"},
+    "task": 1
+  },
+  {
+    "property": "store",
+    "description": "a number in an empty locker",
+    "input": { "locker": {"lean": "{ number := 2, items := [] } : StorageLocker.Locker Nat"}, "item": 40 },
+    "expected": {"lean": "{ number := 2, items := [40] } : StorageLocker.Locker Nat"},
+    "task": 1
+  },
+  {
+    "property": "store",
+    "description": "a third item goes last",
+    "input": { "locker": {"lean": "{ number := 9, items := [true, true] } : StorageLocker.Locker Bool"}, "item": false },
+    "expected": {"lean": "{ number := 9, items := [true, true, false] } : StorageLocker.Locker Bool"},
+    "task": 1
+  },
+  {
+    "property": "swapContents",
+    "description": "two lockers with items",
+    "input": { "a": {"lean": "{ number := 1, items := [\"tent\"] } : StorageLocker.Locker String"}, "b": {"lean": "{ number := 2, items := [\"kayak\", \"oar\"] } : StorageLocker.Locker String"} },
+    "expected": {"lean": "(({ number := 1, items := [\"kayak\", \"oar\"] } : StorageLocker.Locker String), ({ number := 2, items := [\"tent\"] } : StorageLocker.Locker String))"},
+    "task": 2
+  },
+  {
+    "property": "swapContents",
+    "description": "an empty locker",
+    "input": { "a": {"lean": "{ number := 5, items := [] } : StorageLocker.Locker Nat"}, "b": {"lean": "{ number := 6, items := [1, 2] } : StorageLocker.Locker Nat"} },
+    "expected": {"lean": "(({ number := 5, items := [1, 2] } : StorageLocker.Locker Nat), ({ number := 6, items := [] } : StorageLocker.Locker Nat))"},
+    "task": 2
+  },
+  {
+    "property": "mapLocker",
+    "description": "strings to numbers",
+    "input": { "f": {"lean": "String.length"}, "locker": {"lean": "{ number := 3, items := [\"tent\", \"kayak\"] } : StorageLocker.Locker String"} },
+    "expected": {"lean": "{ number := 3, items := [4, 5] } : StorageLocker.Locker Nat"},
+    "task": 3
+  },
+  {
+    "property": "mapLocker",
+    "description": "numbers to numbers",
+    "input": { "f": {"lean": "fun (n : Nat) => n * 2"}, "locker": {"lean": "{ number := 4, items := [1, 2, 3] } : StorageLocker.Locker Nat"} },
+    "expected": {"lean": "{ number := 4, items := [2, 4, 6] } : StorageLocker.Locker Nat"},
+    "task": 3
+  },
+  {
+    "property": "mapLocker",
+    "description": "an empty locker",
+    "input": { "f": {"lean": "fun (n : Nat) => n > 2"}, "locker": {"lean": "{ number := 8, items := [] } : StorageLocker.Locker Nat"} },
+    "expected": {"lean": "{ number := 8, items := [] } : StorageLocker.Locker Bool"},
+    "task": 3
+  },
+  {
+    "property": "takeOut",
+    "description": "the first of two items",
+    "input": { "locker": {"lean": "{ number := 7, items := [\"tent\", \"bicycle\"] } : StorageLocker.Locker String"} },
+    "expected": {"lean": "some (\"tent\", ({ number := 7, items := [\"bicycle\"] } : StorageLocker.Locker String))"},
+    "task": 4
+  },
+  {
+    "property": "takeOut",
+    "description": "an empty locker",
+    "input": { "locker": {"lean": "{ number := 2, items := [] } : StorageLocker.Locker Nat"} },
+    "expected": {"lean": "(none : Option (Nat × StorageLocker.Locker Nat))"},
+    "task": 4
+  },
+  {
+    "property": "takeOut",
+    "description": "the last item",
+    "input": { "locker": {"lean": "{ number := 3, items := [10] } : StorageLocker.Locker Nat"} },
+    "expected": {"lean": "some (10, ({ number := 3, items := [] } : StorageLocker.Locker Nat))"},
+    "task": 4
+  }
+]

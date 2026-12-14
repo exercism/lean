@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "VectorArcade.lean"
+    ],
+    "test": [
+      "VectorArcadeTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about operator overloading by moving sprites around an arcade game."
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Macros/",
+    "description": "The Lean Language Reference: Macros"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Defining-New-Syntax/",
+    "description": "The Lean Language Reference: Defining New Syntax"
+  }
+]

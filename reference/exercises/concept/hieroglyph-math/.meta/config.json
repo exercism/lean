@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "HieroglyphMath.lean"
+    ],
+    "test": [
+      "HieroglyphMathTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about notation by writing ancient Egyptian numbers with their own symbols."
+}

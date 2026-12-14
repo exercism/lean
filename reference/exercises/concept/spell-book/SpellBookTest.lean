@@ -1,0 +1,36 @@
+import LeanTest
+import SpellBook
+
+open LeanTest
+
+def spellBookTests : TestSuite :=
+  (TestSuite.empty "SpellBook")
+  |>.addTest "a short spell" (do
+      return assertEqual "abraabra" (twice! "abra")) (taskId := some 1)
+  |>.addTest "an expression in parentheses" (do
+      return assertEqual "ka-ka-" (twice! ("ka" ++ "-"))) (taskId := some 1)
+  |>.addTest "an empty spell" (do
+      return assertEqual "" (twice! "")) (taskId := some 1)
+  |>.addTest "three spells" (do
+      return assertEqual "fire! ice! wind!" (chant["fire", "ice", "wind"])) (taskId := some 2)
+  |>.addTest "no spells" (do
+      return assertEqual "" (chant[])) (taskId := some 2)
+  |>.addTest "one spell" (do
+      return assertEqual "lumos!" (chant["lumos"])) (taskId := some 2)
+  |>.addTest "spells that are expressions" (do
+      return assertEqual "haha! hop!" (chant[twice! "ha", "ho" ++ "p"])) (taskId := some 2)
+  |>.addTest "three times" (do
+      return assertEqual "hohoho" (repeat! 3 "ho")) (taskId := some 3)
+  |>.addTest "zero times" (do
+      return assertEqual "" (repeat! 0 "ho")) (taskId := some 3)
+  |>.addTest "the most magic" (do
+      return assertEqual "aaaaa" (repeat! 5 "a")) (taskId := some 3)
+  |>.addTest "the condition is false" (do
+      return assertEqual "cast" (lest 1 > 2 then "cast" else "wait")) (taskId := some 4)
+  |>.addTest "the condition is true" (do
+      return assertEqual "wait" (lest 2 > 1 then "cast" else "wait")) (taskId := some 4)
+  |>.addTest "spells that are expressions" (do
+      return assertEqual "gogo" (lest "ab".length == 3 then twice! "go" else chant["stop"])) (taskId := some 4)
+
+def main : IO UInt32 := do
+  runTestSuitesWithExitCode [spellBookTests]

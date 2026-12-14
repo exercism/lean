@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SpellBook.lean"
+    ],
+    "test": [
+      "SpellBookTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about macros by writing the spells of a wizard's book as a tiny language."
+}

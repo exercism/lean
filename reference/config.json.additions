@@ -1107,3 +1107,49 @@
   ],
   "status": "beta"
 }
+
+// ---- notation / hieroglyph-math ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
+  "slug": "notation",
+  "name": "Notation"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "hieroglyph-math",
+  "name": "Hieroglyph Math",
+  "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
+  "concepts": [
+    "notation"
+  ],
+  "prerequisites": [
+    "operator-overloading"
+  ],
+  "status": "beta"
+}
+
+// ---- macros / spell-book ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
+  "slug": "macros",
+  "name": "Macros"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "spell-book",
+  "name": "Spell Book",
+  "uuid": "cef8c36d-06fc-43ad-8f59-d8ae8af5380f",
+  "concepts": [
+    "macros"
+  ],
+  "prerequisites": [
+    "notation"
+  ],
+  "status": "beta"
+}

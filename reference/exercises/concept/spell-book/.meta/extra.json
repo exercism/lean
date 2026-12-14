@@ -1,0 +1,106 @@
+[
+  {
+    "property": "twice!",
+    "description": "a short spell",
+    "input": {},
+    "call": "twice! \"abra\"",
+    "expected": "abraabra",
+    "task": 1
+  },
+  {
+    "property": "twice!",
+    "description": "an expression in parentheses",
+    "input": {},
+    "call": "twice! (\"ka\" ++ \"-\")",
+    "expected": "ka-ka-",
+    "task": 1
+  },
+  {
+    "property": "twice!",
+    "description": "an empty spell",
+    "input": {},
+    "call": "twice! \"\"",
+    "expected": "",
+    "task": 1
+  },
+  {
+    "property": "chant",
+    "description": "three spells",
+    "input": {},
+    "call": "chant[\"fire\", \"ice\", \"wind\"]",
+    "expected": "fire! ice! wind!",
+    "task": 2
+  },
+  {
+    "property": "chant",
+    "description": "no spells",
+    "input": {},
+    "call": "chant[]",
+    "expected": "",
+    "task": 2
+  },
+  {
+    "property": "chant",
+    "description": "one spell",
+    "input": {},
+    "call": "chant[\"lumos\"]",
+    "expected": "lumos!",
+    "task": 2
+  },
+  {
+    "property": "chant",
+    "description": "spells that are expressions",
+    "input": {},
+    "call": "chant[twice! \"ha\", \"ho\" ++ \"p\"]",
+    "expected": "haha! hop!",
+    "task": 2
+  },
+  {
+    "property": "repeat!",
+    "description": "three times",
+    "input": {},
+    "call": "repeat! 3 \"ho\"",
+    "expected": "hohoho",
+    "task": 3
+  },
+  {
+    "property": "repeat!",
+    "description": "zero times",
+    "input": {},
+    "call": "repeat! 0 \"ho\"",
+    "expected": "",
+    "task": 3
+  },
+  {
+    "property": "repeat!",
+    "description": "the most magic",
+    "input": {},
+    "call": "repeat! 5 \"a\"",
+    "expected": "aaaaa",
+    "task": 3
+  },
+  {
+    "property": "lest",
+    "description": "the condition is false",
+    "input": {},
+    "call": "lest 1 > 2 then \"cast\" else \"wait\"",
+    "expected": "cast",
+    "task": 4
+  },
+  {
+    "property": "lest",
+    "description": "the condition is true",
+    "input": {},
+    "call": "lest 2 > 1 then \"cast\" else \"wait\"",
+    "expected": "wait",
+    "task": 4
+  },
+  {
+    "property": "lest",
+    "description": "spells that are expressions",
+    "input": {},
+    "call": "lest \"ab\".length == 3 then twice! \"go\" else chant[\"stop\"]",
+    "expected": "gogo",
+    "task": 4
+  }
+]

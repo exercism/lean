@@ -1,3 +1,5 @@
+import Generator.SpellBookGenerator
+import Generator.HieroglyphMathGenerator
 import Generator.ClubBouncerGenerator
 import Generator.WeeklyPlannerGenerator
 import Generator.EquationEditorGenerator
@@ -157,6 +159,8 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
+    ("HieroglyphMath", (HieroglyphMathGenerator.genIntro, HieroglyphMathGenerator.genTestCase, HieroglyphMathGenerator.genEnd)),
     ("ClubBouncer", (ClubBouncerGenerator.genIntro, ClubBouncerGenerator.genTestCase, ClubBouncerGenerator.genEnd)),
     ("WeeklyPlanner", (WeeklyPlannerGenerator.genIntro, WeeklyPlannerGenerator.genTestCase, WeeklyPlannerGenerator.genEnd)),
     ("EquationEditor", (EquationEditorGenerator.genIntro, EquationEditorGenerator.genTestCase, EquationEditorGenerator.genEnd)),

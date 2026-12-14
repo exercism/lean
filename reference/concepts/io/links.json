@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/IO/",
+    "description": "The Lean Language Reference: IO"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/IO/Console-Output/",
+    "description": "The Lean Language Reference: Console Output"
+  }
+]

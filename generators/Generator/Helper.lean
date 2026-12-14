@@ -156,6 +156,17 @@ open LeanTest
 def {exercise.decapitalize}Tests : TestSuite :=
   (TestSuite.empty \"{exercise}\")"
 
+/-- Renders the start of a concept exercise's test file, with extra declarations before the test suite,
+such as a `BEq` instance that the tests need. -/
+def conceptIntroWith (exercise prelude : String) : String := s!"import LeanTest
+import {exercise}
+
+open LeanTest
+
+{prelude}
+def {exercise.decapitalize}Tests : TestSuite :=
+  (TestSuite.empty \"{exercise}\")"
+
 /-- Renders the end of a concept exercise's test file. -/
 def conceptEnd (exercise : String) : String :=
   s!"

@@ -1,0 +1,149 @@
+[
+  {
+    "property": "checkCode",
+    "description": "the right code",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.checkCode \"1234\" \"1234\")))",
+    "expected": {"lean": "(\"\", (.ok () : Except String Unit))"},
+    "task": 1
+  },
+  {
+    "property": "checkCode",
+    "description": "a wrong code",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.checkCode \"1234\" \"9999\")))",
+    "expected": {"lean": "(\"\", (.error \"wrong code\" : Except String Unit))"},
+    "task": 1
+  },
+  {
+    "property": "checkCode",
+    "description": "a code that is almost right",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.checkCode \"1234\" \"1235\")))",
+    "expected": {"lean": "(\"\", (.error \"wrong code\" : Except String Unit))"},
+    "task": 1
+  },
+  {
+    "property": "openVault",
+    "description": "the right code",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.openVault \"1234\" \"1234\")))",
+    "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},
+    "task": 2
+  },
+  {
+    "property": "openVault",
+    "description": "a wrong code",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.openVault \"1234\" \"9999\")))",
+    "expected": {"lean": "(\"\", (.ok \"access denied: wrong code\" : Except String String))"},
+    "task": 2
+  },
+  {
+    "property": "attempt",
+    "description": "the second code is right",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1111\", \"1234\"])))",
+    "expected": {"lean": "(\"Trying 1111\\nTrying 1234\\nDoor closed\\n\", (.ok true : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "attempt",
+    "description": "three wrong codes",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1\", \"2\", \"3\", \"1234\"])))",
+    "expected": {"lean": "(\"Trying 1\\nTrying 2\\nTrying 3\\nDoor closed\\n\", (.error \"vault locked\" : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "attempt",
+    "description": "the codes run out",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1\", \"2\"])))",
+    "expected": {"lean": "(\"Trying 1\\nTrying 2\\nDoor closed\\n\", (.ok false : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "attempt",
+    "description": "no codes",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [])))",
+    "expected": {"lean": "(\"Door closed\\n\", (.ok false : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "attempt",
+    "description": "the third code is right",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1\", \"2\", \"1234\", \"4\"])))",
+    "expected": {"lean": "(\"Trying 1\\nTrying 2\\nTrying 1234\\nDoor closed\\n\", (.ok true : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "validateCode",
+    "description": "a code with spaces",
+    "input": { "input": " 1234 " },
+    "expected": {"lean": "(Except.ok \"1234\" : Except String String)"},
+    "task": 4
+  },
+  {
+    "property": "validateCode",
+    "description": "a letter",
+    "input": { "input": "12a4" },
+    "expected": {"lean": "(Except.error \"a code has four digits\" : Except String String)"},
+    "task": 4
+  },
+  {
+    "property": "validateCode",
+    "description": "too short",
+    "input": { "input": "123" },
+    "expected": {"lean": "(Except.error \"a code has four digits\" : Except String String)"},
+    "task": 4
+  },
+  {
+    "property": "validateCode",
+    "description": "too long",
+    "input": { "input": "12345" },
+    "expected": {"lean": "(Except.error \"a code has four digits\" : Except String String)"},
+    "task": 4
+  },
+  {
+    "property": "validateCode",
+    "description": "an empty code",
+    "input": { "input": "" },
+    "expected": {"lean": "(Except.error \"a code has four digits\" : Except String String)"},
+    "task": 4
+  },
+  {
+    "property": "enterCode",
+    "description": "the right code",
+    "input": {},
+    "call": "(← runWith \"1234\\n\" (outcome (VaultDoor.enterCode \"1234\")))",
+    "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},
+    "task": 5
+  },
+  {
+    "property": "enterCode",
+    "description": "a wrong code",
+    "input": {},
+    "call": "(← runWith \"9999\\n\" (outcome (VaultDoor.enterCode \"1234\")))",
+    "expected": {"lean": "(\"\", (.ok \"access denied: wrong code\" : Except String String))"},
+    "task": 5
+  },
+  {
+    "property": "enterCode",
+    "description": "an invalid code",
+    "input": {},
+    "call": "(← runWith \"12\\n\" (outcome (VaultDoor.enterCode \"1234\")))",
+    "expected": {"lean": "(\"\", (.error \"a code has four digits\" : Except String String))"},
+    "task": 5
+  },
+  {
+    "property": "enterCode",
+    "description": "a code with spaces",
+    "input": {},
+    "call": "(← runWith \" 1234 \\n\" (outcome (VaultDoor.enterCode \"1234\")))",
+    "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},
+    "task": 5
+  }
+]

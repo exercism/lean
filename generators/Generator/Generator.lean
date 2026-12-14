@@ -1,3 +1,7 @@
+import Generator.VaultDoorGenerator
+import Generator.QuizMasterGenerator
+import Generator.SignupFormGenerator
+import Generator.CashMachineGenerator
 import Generator.PocketMoneyGenerator
 import Generator.VectorArcadeGenerator
 import Generator.LibraryCatalogGenerator
@@ -144,6 +148,10 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("VaultDoor", (VaultDoorGenerator.genIntro, VaultDoorGenerator.genTestCase, VaultDoorGenerator.genEnd)),
+    ("QuizMaster", (QuizMasterGenerator.genIntro, QuizMasterGenerator.genTestCase, QuizMasterGenerator.genEnd)),
+    ("SignupForm", (SignupFormGenerator.genIntro, SignupFormGenerator.genTestCase, SignupFormGenerator.genEnd)),
+    ("CashMachine", (CashMachineGenerator.genIntro, CashMachineGenerator.genTestCase, CashMachineGenerator.genEnd)),
     ("PocketMoney", (PocketMoneyGenerator.genIntro, PocketMoneyGenerator.genTestCase, PocketMoneyGenerator.genEnd)),
     ("VectorArcade", (VectorArcadeGenerator.genIntro, VectorArcadeGenerator.genTestCase, VectorArcadeGenerator.genEnd)),
     ("LibraryCatalog", (LibraryCatalogGenerator.genIntro, LibraryCatalogGenerator.genTestCase, LibraryCatalogGenerator.genEnd)),

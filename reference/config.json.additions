@@ -801,3 +801,98 @@
   ],
   "status": "beta"
 }
+
+// ---- except / cash-machine ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "579ce02c-1db8-4df5-a375-1b1fae6991e1",
+  "slug": "except",
+  "name": "Except"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "cash-machine",
+  "name": "Cash Machine",
+  "uuid": "780f4b3c-fe1e-4079-b915-5c36563a55e4",
+  "concepts": [
+    "except"
+  ],
+  "prerequisites": [
+    "option",
+    "generics"
+  ],
+  "status": "beta"
+}
+
+// ---- do-notation / signup-form ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "eceb5f99-b3de-4481-9ddb-ec761e14c6a8",
+  "slug": "do-notation",
+  "name": "Do Notation"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "signup-form",
+  "name": "Signup Form",
+  "uuid": "9bfded55-d829-4e60-997f-54203d4c9203",
+  "concepts": [
+    "do-notation"
+  ],
+  "prerequisites": [
+    "except",
+    "loops"
+  ],
+  "status": "beta"
+}
+
+// ---- io / quiz-master ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "3dcfea11-0fff-4a52-8a32-41e39382f74a",
+  "slug": "io",
+  "name": "Input and Output"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "quiz-master",
+  "name": "Quiz Master",
+  "uuid": "2532dace-5ebe-4ce2-b980-e4e0000900e9",
+  "concepts": [
+    "io"
+  ],
+  "prerequisites": [
+    "do-notation",
+    "string-processing"
+  ],
+  "status": "beta"
+}
+
+// ---- io-errors / vault-door ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "10ec365b-b83c-4b16-a571-c747ceff68af",
+  "slug": "io-errors",
+  "name": "Errors in IO"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "vault-door",
+  "name": "Vault Door",
+  "uuid": "d1914459-d650-412e-a0eb-1331edf5f13b",
+  "concepts": [
+    "io-errors"
+  ],
+  "prerequisites": [
+    "io"
+  ],
+  "status": "beta"
+}

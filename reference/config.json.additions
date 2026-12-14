@@ -1013,3 +1013,97 @@
   ],
   "status": "beta"
 }
+
+// ---- propositions / proof-gym ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
+  "slug": "propositions",
+  "name": "Propositions and Proofs"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "proof-gym",
+  "name": "Proof Gym",
+  "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
+  "concepts": [
+    "propositions"
+  ],
+  "prerequisites": [
+    "recursion"
+  ],
+  "status": "beta"
+}
+
+// ---- tactics / equation-editor ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
+  "slug": "tactics",
+  "name": "Tactics"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "equation-editor",
+  "name": "Equation Editor",
+  "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
+  "concepts": [
+    "tactics"
+  ],
+  "prerequisites": [
+    "propositions"
+  ],
+  "status": "beta"
+}
+
+// ---- dependent-types / weekly-planner ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
+  "slug": "dependent-types",
+  "name": "Dependent Types"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "weekly-planner",
+  "name": "Weekly Planner",
+  "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
+  "concepts": [
+    "dependent-types"
+  ],
+  "prerequisites": [
+    "arrays",
+    "propositions"
+  ],
+  "status": "beta"
+}
+
+// ---- subtypes / club-bouncer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
+  "slug": "subtypes",
+  "name": "Subtypes"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "club-bouncer",
+  "name": "Club Bouncer",
+  "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
+  "concepts": [
+    "subtypes"
+  ],
+  "prerequisites": [
+    "dependent-types",
+    "option"
+  ],
+  "status": "beta"
+}

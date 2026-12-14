@@ -1,0 +1,42 @@
+[
+  {
+    "property": "double_eq",
+    "description": "double is times two",
+    "input": {},
+    "call": "(fun (_ : ∀ n, EquationEditor.double n = 2 * n) => true) EquationEditor.double_eq",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "double_pos",
+    "description": "double keeps numbers positive",
+    "input": {},
+    "call": "(fun (_ : ∀ n, n > 0 → EquationEditor.double n > 0) => true) EquationEditor.double_pos",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "small_double",
+    "description": "small numbers stay small",
+    "input": {},
+    "call": "(fun (_ : ∀ n, n < 5 → n < 10 ∧ EquationEditor.double n < 10) => true) EquationEditor.small_double",
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "next_three",
+    "description": "three steps come back",
+    "input": {},
+    "call": "(fun (_ : ∀ l : EquationEditor.Light, l.next.next.next = l) => true) EquationEditor.next_three",
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "count_append",
+    "description": "counting joined lists",
+    "input": {},
+    "call": "(fun (_ : ∀ (xs ys : List Nat), EquationEditor.count (xs ++ ys) = EquationEditor.count xs + EquationEditor.count ys) => true) EquationEditor.count_append",
+    "expected": true,
+    "task": 5
+  }
+]

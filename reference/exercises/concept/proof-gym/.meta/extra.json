@@ -1,0 +1,70 @@
+[
+  {
+    "property": "double_three",
+    "description": "double three is six",
+    "input": {},
+    "call": "(fun (_ : ProofGym.double 3 = 6) => true) ProofGym.double_three",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "small_three",
+    "description": "three is small",
+    "input": {},
+    "call": "(fun (_ : ProofGym.isSmall 3 = true) => true) ProofGym.small_three",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "double_and_small",
+    "description": "two facts at once",
+    "input": {},
+    "call": "(fun (_ : ProofGym.double 2 = 4 ∧ ProofGym.isSmall 4 = true) => true) ProofGym.double_and_small",
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "double_one",
+    "description": "one of two",
+    "input": {},
+    "call": "(fun (_ : ProofGym.double 1 = 3 ∨ ProofGym.double 1 = 2) => true) ProofGym.double_one",
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "squares_below",
+    "description": "all squares are below twenty",
+    "input": {},
+    "call": "(fun (_ : ∀ x ∈ ProofGym.squares, x < 20) => true) ProofGym.squares_below",
+    "expected": true,
+    "task": 5
+  },
+  {
+    "property": "allSmall",
+    "description": "small numbers",
+    "input": { "xs": [1, 2, 3] },
+    "expected": true,
+    "task": 6
+  },
+  {
+    "property": "allSmall",
+    "description": "a large number",
+    "input": { "xs": [1, 20] },
+    "expected": false,
+    "task": 6
+  },
+  {
+    "property": "allSmall",
+    "description": "no numbers",
+    "input": { "xs": {"lean": "([] : List Nat)"} },
+    "expected": true,
+    "task": 6
+  },
+  {
+    "property": "allSmall",
+    "description": "ten is not small",
+    "input": { "xs": [9, 10] },
+    "expected": false,
+    "task": 6
+  }
+]

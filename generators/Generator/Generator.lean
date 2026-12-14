@@ -1,3 +1,7 @@
+import Generator.ClubBouncerGenerator
+import Generator.WeeklyPlannerGenerator
+import Generator.EquationEditorGenerator
+import Generator.ProofGymGenerator
 import Generator.PixelPaletteGenerator
 import Generator.RetroConsoleGenerator
 import Generator.RobotFactoryGenerator
@@ -153,6 +157,10 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("ClubBouncer", (ClubBouncerGenerator.genIntro, ClubBouncerGenerator.genTestCase, ClubBouncerGenerator.genEnd)),
+    ("WeeklyPlanner", (WeeklyPlannerGenerator.genIntro, WeeklyPlannerGenerator.genTestCase, WeeklyPlannerGenerator.genEnd)),
+    ("EquationEditor", (EquationEditorGenerator.genIntro, EquationEditorGenerator.genTestCase, EquationEditorGenerator.genEnd)),
+    ("ProofGym", (ProofGymGenerator.genIntro, ProofGymGenerator.genTestCase, ProofGymGenerator.genEnd)),
     ("PixelPalette", (PixelPaletteGenerator.genIntro, PixelPaletteGenerator.genTestCase, PixelPaletteGenerator.genEnd)),
     ("RetroConsole", (RetroConsoleGenerator.genIntro, RetroConsoleGenerator.genTestCase, RetroConsoleGenerator.genEnd)),
     ("RobotFactory", (RobotFactoryGenerator.genIntro, RobotFactoryGenerator.genTestCase, RobotFactoryGenerator.genEnd)),

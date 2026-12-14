@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Type-Classes/Basic-Classes/",
+    "description": "The Lean Language Reference: Basic Classes, including Ord"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Linked-Lists/",
+    "description": "The Lean Language Reference: Linked Lists, including mergeSort"
+  }
+]

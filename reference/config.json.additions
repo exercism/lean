@@ -515,3 +515,147 @@
   ],
   "status": "beta"
 }
+
+// ---- list-functions / farmers-market ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "5ffdfb23-0c79-4c9b-a101-deece7f46820",
+  "slug": "list-functions",
+  "name": "List Functions"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "farmers-market",
+  "name": "Farmers Market",
+  "uuid": "8cc4ff09-cc80-4607-a865-7696975bdb34",
+  "concepts": [
+    "list-functions"
+  ],
+  "prerequisites": [
+    "lists",
+    "function-composition"
+  ],
+  "status": "beta"
+}
+
+// ---- loops / marathon-training ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "dd90c6bd-f08f-4897-bfe9-b97f146394d4",
+  "slug": "loops",
+  "name": "Loops"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "marathon-training",
+  "name": "Marathon Training",
+  "uuid": "7a0ea432-91a4-4dc7-a89c-0355e24694fc",
+  "concepts": [
+    "loops"
+  ],
+  "prerequisites": [
+    "lists"
+  ],
+  "status": "beta"
+}
+
+// ---- arrays / cinema-seats ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "db0af996-929d-41a0-ad5c-e430b79976e9",
+  "slug": "arrays",
+  "name": "Arrays"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "cinema-seats",
+  "name": "Cinema Seats",
+  "uuid": "ee053ba5-c9bd-47bf-aa96-6dd40004e68a",
+  "concepts": [
+    "arrays"
+  ],
+  "prerequisites": [
+    "loops",
+    "list-functions"
+  ],
+  "status": "beta"
+}
+
+// ---- string-processing / log-parser ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "82bd01b2-ae80-4e1d-88a4-e7c43fdb8600",
+  "slug": "string-processing",
+  "name": "String Processing"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "log-parser",
+  "name": "Log Parser",
+  "uuid": "89c1ead8-faae-4459-a12a-f58b8a5830bb",
+  "concepts": [
+    "string-processing"
+  ],
+  "prerequisites": [
+    "strings",
+    "list-functions",
+    "loops"
+  ],
+  "status": "beta"
+}
+
+// ---- hash-maps / score-board ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "78fa9c98-e268-422a-9024-e529892f714d",
+  "slug": "hash-maps",
+  "name": "Hash Maps"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "score-board",
+  "name": "Score Board",
+  "uuid": "495cd1ff-892a-4027-bbf6-acd9892a95f4",
+  "concepts": [
+    "hash-maps"
+  ],
+  "prerequisites": [
+    "arrays",
+    "namespaces"
+  ],
+  "status": "beta"
+}
+
+// ---- ordering / race-results ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "270e60ba-8c87-4847-aa53-8140e0277408",
+  "slug": "ordering",
+  "name": "Ordering"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "race-results",
+  "name": "Race Results",
+  "uuid": "3a4b6d28-845e-4aca-a060-52113c99a9bc",
+  "concepts": [
+    "ordering"
+  ],
+  "prerequisites": [
+    "arrays",
+    "structures"
+  ],
+  "status": "beta"
+}

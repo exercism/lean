@@ -1,0 +1,135 @@
+[
+  {
+    "property": "level",
+    "description": "an error",
+    "input": { "line": "ERROR: disk full 28" },
+    "expected": "ERROR",
+    "task": 1
+  },
+  {
+    "property": "level",
+    "description": "spaces and lower case",
+    "input": { "line": "  warning : low memory" },
+    "expected": "WARNING",
+    "task": 1
+  },
+  {
+    "property": "level",
+    "description": "mixed case",
+    "input": { "line": "Info:ok" },
+    "expected": "INFO",
+    "task": 1
+  },
+  {
+    "property": "level",
+    "description": "a colon in the message",
+    "input": { "line": "debug: at 10:15" },
+    "expected": "DEBUG",
+    "task": 1
+  },
+  {
+    "property": "message",
+    "description": "an error",
+    "input": { "line": "ERROR: disk full 28" },
+    "expected": "disk full 28",
+    "task": 2
+  },
+  {
+    "property": "message",
+    "description": "a colon in the message",
+    "input": { "line": "info:  started at 12:30 " },
+    "expected": "started at 12:30",
+    "task": 2
+  },
+  {
+    "property": "message",
+    "description": "no space after the colon",
+    "input": { "line": "Info:ok" },
+    "expected": "ok",
+    "task": 2
+  },
+  {
+    "property": "message",
+    "description": "an empty message",
+    "input": { "line": "WARNING:   " },
+    "expected": "",
+    "task": 2
+  },
+  {
+    "property": "errorCode",
+    "description": "a code",
+    "input": { "line": "ERROR: disk full 28" },
+    "expected": {"lean": "some 28"},
+    "task": 3
+  },
+  {
+    "property": "errorCode",
+    "description": "no code",
+    "input": { "line": "INFO: all good" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "errorCode",
+    "description": "a number that is not at the end",
+    "input": { "line": "ERROR: 3 disks failed" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "errorCode",
+    "description": "a code and extra spaces",
+    "input": { "line": "error :  timeout 504  " },
+    "expected": {"lean": "some 504"},
+    "task": 3
+  },
+  {
+    "property": "errorCode",
+    "description": "an empty message",
+    "input": { "line": "WARNING:" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "reformat",
+    "description": "an error",
+    "input": { "line": "ERROR: disk full 28" },
+    "expected": "disk full 28 (error)",
+    "task": 4
+  },
+  {
+    "property": "reformat",
+    "description": "a messy warning",
+    "input": { "line": " Warning :low memory  " },
+    "expected": "low memory (warning)",
+    "task": 4
+  },
+  {
+    "property": "reformat",
+    "description": "a colon in the message",
+    "input": { "line": "INFO: started at 12:30" },
+    "expected": "started at 12:30 (info)",
+    "task": 4
+  },
+  {
+    "property": "hideNumbers",
+    "description": "a code",
+    "input": { "line": "ERROR: disk full 28" },
+    "expected": "ERROR: disk full ##",
+    "task": 5
+  },
+  {
+    "property": "hideNumbers",
+    "description": "no digits",
+    "input": { "line": "INFO: all good" },
+    "expected": "INFO: all good",
+    "task": 5
+  },
+  {
+    "property": "hideNumbers",
+    "description": "a time",
+    "input": { "line": "INFO: started at 12:30" },
+    "expected": "INFO: started at ##:##",
+    "task": 5
+  }
+]

@@ -1,3 +1,9 @@
+import Generator.RaceResultsGenerator
+import Generator.ScoreBoardGenerator
+import Generator.LogParserGenerator
+import Generator.CinemaSeatsGenerator
+import Generator.MarathonTrainingGenerator
+import Generator.FarmersMarketGenerator
 import Generator.CollatzExplorerGenerator
 import Generator.PedometerGenerator
 import Generator.FreightTrainGenerator
@@ -132,6 +138,12 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("RaceResults", (RaceResultsGenerator.genIntro, RaceResultsGenerator.genTestCase, RaceResultsGenerator.genEnd)),
+    ("ScoreBoard", (ScoreBoardGenerator.genIntro, ScoreBoardGenerator.genTestCase, ScoreBoardGenerator.genEnd)),
+    ("LogParser", (LogParserGenerator.genIntro, LogParserGenerator.genTestCase, LogParserGenerator.genEnd)),
+    ("CinemaSeats", (CinemaSeatsGenerator.genIntro, CinemaSeatsGenerator.genTestCase, CinemaSeatsGenerator.genEnd)),
+    ("MarathonTraining", (MarathonTrainingGenerator.genIntro, MarathonTrainingGenerator.genTestCase, MarathonTrainingGenerator.genEnd)),
+    ("FarmersMarket", (FarmersMarketGenerator.genIntro, FarmersMarketGenerator.genTestCase, FarmersMarketGenerator.genEnd)),
     ("CollatzExplorer", (CollatzExplorerGenerator.genIntro, CollatzExplorerGenerator.genTestCase, CollatzExplorerGenerator.genEnd)),
     ("Pedometer", (PedometerGenerator.genIntro, PedometerGenerator.genTestCase, PedometerGenerator.genEnd)),
     ("FreightTrain", (FreightTrainGenerator.genIntro, FreightTrainGenerator.genTestCase, FreightTrainGenerator.genEnd)),

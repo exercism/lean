@@ -1,0 +1,121 @@
+[
+  {
+    "property": "seatAt",
+    "description": "a free seat",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 1 },
+    "expected": "free",
+    "task": 1
+  },
+  {
+    "property": "seatAt",
+    "description": "a taken seat",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 2 },
+    "expected": "taken",
+    "task": 1
+  },
+  {
+    "property": "seatAt",
+    "description": "a seat beyond the row",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 7 },
+    "expected": "no such seat",
+    "task": 1
+  },
+  {
+    "property": "seatAt",
+    "description": "an empty row",
+    "input": { "row": {"lean": "(#[] : Array Bool)"}, "i": 0 },
+    "expected": "no such seat",
+    "task": 1
+  },
+  {
+    "property": "book",
+    "description": "a free seat",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 1 },
+    "expected": {"lean": "#[true, true, true]"},
+    "task": 2
+  },
+  {
+    "property": "book",
+    "description": "a seat beyond the row",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 5 },
+    "expected": {"lean": "#[true, false, true]"},
+    "task": 2
+  },
+  {
+    "property": "book",
+    "description": "a seat that is already taken",
+    "input": { "row": {"lean": "#[true, false]"}, "i": 0 },
+    "expected": {"lean": "#[true, false]"},
+    "task": 2
+  },
+  {
+    "property": "book",
+    "description": "the last seat",
+    "input": { "row": {"lean": "#[false, false, false]"}, "i": 2 },
+    "expected": {"lean": "#[false, false, true]"},
+    "task": 2
+  },
+  {
+    "property": "freeSeats",
+    "description": "two free seats",
+    "input": { "row": {"lean": "#[true, false, false, true]"} },
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "freeSeats",
+    "description": "an empty row",
+    "input": { "row": {"lean": "(#[] : Array Bool)"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "freeSeats",
+    "description": "a full row",
+    "input": { "row": {"lean": "#[true, true, true]"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "the middle seat is free",
+    "input": { "row": {"lean": "#[true, false, false, true, false]"} },
+    "expected": {"lean": "some 2"},
+    "task": 4
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "a tie goes to the lower number",
+    "input": { "row": {"lean": "#[false, true, true, true, false]"} },
+    "expected": {"lean": "some 0"},
+    "task": 4
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "a full row",
+    "input": { "row": {"lean": "#[true, true]"} },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 4
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "an empty row",
+    "input": { "row": {"lean": "(#[] : Array Bool)"} },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 4
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "an even number of seats",
+    "input": { "row": {"lean": "#[false, false, true, false]"} },
+    "expected": {"lean": "some 1"},
+    "task": 4
+  },
+  {
+    "property": "bestFreeSeat",
+    "description": "a seat after the middle",
+    "input": { "row": {"lean": "#[false, true, true, false, true, true]"} },
+    "expected": {"lean": "some 3"},
+    "task": 4
+  }
+]

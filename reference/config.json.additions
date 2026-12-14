@@ -487,8 +487,7 @@
     "tail-recursion"
   ],
   "prerequisites": [
-    "recursion",
-    "local-definitions"
+    "recursion"
   ],
   "status": "beta"
 }

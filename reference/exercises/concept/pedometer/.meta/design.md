@@ -29,7 +29,6 @@ The goal of this exercise is to teach accumulators and tail recursion in Lean.
 ## Prerequisites
 
 - `recursion`
-- `local-definitions`
 
 ## Representer
 

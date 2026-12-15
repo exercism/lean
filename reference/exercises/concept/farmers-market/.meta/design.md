@@ -6,13 +6,14 @@ The goal of this exercise is to teach the standard higher-order functions on lis
 
 ## Learning objectives
 
-- Know how to use `map`, `filter` and `filterMap`.
-- Know how to use `foldl` and `foldr`.
-- Know how to use `any`, `all`, `find?` and `partition`.
-- Know how to use `zip` and `zipWith`.
+- Know how to use `map` and `filter`.
+- Know how to use `foldl`.
+- Know how to use `find?`.
 - Know how to chain list functions with `|>.`.
 
 ## Out of scope
+
+- Practice with `filterMap`, `foldr`, `any`, `all`, `partition`, `zip` and `zipWith`: the concept shows them, but no task needs them.
 
 - Sorting (see the `ordering` concept).
 - Writing functions that work on lists of any type (see the `generics` concept).
@@ -23,10 +24,9 @@ The goal of this exercise is to teach the standard higher-order functions on lis
 
 `list-functions`:
 
-- `map`, `filter`, `filterMap`
-- `foldl`, `foldr`
-- `any`, `all`, `find?`, `partition`
-- `zip`, `zipWith`
+- `map`, `filter`
+- `foldl`
+- `find?`
 - pipelines with `|>.`
 
 ## Prerequisites

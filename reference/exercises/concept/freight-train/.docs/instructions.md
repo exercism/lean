@@ -7,9 +7,9 @@ The exercise file already defines a `Wagon` structure:
 
 ```lean
 structure Wagon where
-  cargo : String     -- what the wagon carries
-  tons : Nat         -- the weight of the wagon
-  hazardous : Bool   -- whether the cargo is dangerous
+  cargo : String   -- what the wagon carries
+  tons : Nat       -- the weight of the wagon
+  hazardous : Bool -- whether the cargo is dangerous
   deriving Repr, BEq
 ```
 
@@ -61,6 +61,10 @@ Define `addWagons`, a function with three parameters: a number of wagons, a wago
 It returns the train with that many copies of the wagon added to its front.
 
 ```lean
-#eval addWagons 2 ⟨"sand", 50, false⟩ [⟨"coal", 60, false⟩] |> wagonCount -- 3
-#eval addWagons 0 ⟨"sand", 50, false⟩ [⟨"coal", 60, false⟩] |> wagonCount -- 1
+#eval addWagons 2 ⟨"sand", 50, false⟩ [⟨"coal", 60, false⟩]
+-- [{ cargo := "sand", tons := 50, hazardous := false },
+--  { cargo := "sand", tons := 50, hazardous := false },
+--  { cargo := "coal", tons := 60, hazardous := false }]
+#eval addWagons 0 ⟨"sand", 50, false⟩ [⟨"coal", 60, false⟩]
+-- [{ cargo := "coal", tons := 60, hazardous := false }]
 ```

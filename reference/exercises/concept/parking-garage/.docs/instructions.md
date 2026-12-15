@@ -56,6 +56,6 @@ Define `cappedFee`, a function with the same two parameters as `fee`.
 It returns the price of the stay, but never more than `20` dollars.
 
 ```lean
-#eval cappedFee 4 true  -- 17
-#eval cappedFee 9 true  -- 20
+#eval cappedFee 4 true -- 17
+#eval cappedFee 9 true -- 20
 ```

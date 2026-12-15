@@ -8,9 +8,8 @@ The goal of this exercise is to teach how to declare operators and notations.
 
 - Know how to declare infix operators with `infixl` and `infixr`.
 - Know what precedence numbers mean, and the precedences of `+` and `*`.
-- Know how to declare `prefix` and `postfix` operators.
+- Know how to declare `prefix` operators.
 - Know how to declare a pattern with `notation`.
-- Know when new notation helps readers and when it does not.
 
 ## Out of scope
 
@@ -22,7 +21,7 @@ The goal of this exercise is to teach how to declare operators and notations.
 `notation`:
 
 - `infixl`, `infixr`
-- `prefix`, `postfix`
+- `prefix`
 - `notation`
 - precedence
 

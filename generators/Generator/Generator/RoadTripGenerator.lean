@@ -10,10 +10,10 @@ namespace RoadTripGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "fuelNeeded" => ["km", "litresPer100Km"]
-  | "fuelCost" => ["km", "litresPer100Km", "pricePerLitre"]
+  | "fuelNeeded" => ["km", "litersPer100Km"]
+  | "fuelCost" => ["km", "litersPer100Km", "pricePerLiter"]
   | "travelHours" => ["km", "speed"]
-  | "refuelStops" => ["km", "tankLitres", "litresPer100Km"]
+  | "refuelStops" => ["km", "tankLiters", "litersPer100Km"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

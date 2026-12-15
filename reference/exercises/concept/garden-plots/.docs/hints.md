@@ -3,6 +3,7 @@
 ## General
 
 - [Inductive Types][inductive] in the Lean reference covers constructors with data.
+- [Datatypes and Patterns][fpil] in *Functional Programming in Lean* shows constructors with data and `match`.
 
 ## 1. Define the plots
 
@@ -27,3 +28,4 @@
 - You can call `area` on both plots.
 
 [inductive]: https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Datatypes-and-Patterns/

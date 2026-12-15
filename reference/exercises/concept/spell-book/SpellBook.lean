@@ -6,6 +6,6 @@ namespace SpellBook
 
 -- Declare the `repeat!` syntax and its rules here.
 
--- Declare the `lest … then … else …` macro here.
+-- Declare the `unless! … then … else …` macro here.
 
 end SpellBook

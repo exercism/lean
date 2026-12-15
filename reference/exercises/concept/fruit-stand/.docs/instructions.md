@@ -31,6 +31,6 @@ Define `profit`, a function with two parameters, the number of apples sold and t
 It returns how much money is left after paying those expenses.
 
 ```lean
-#eval profit 10 30  -- 470
-#eval profit 0 0    -- 0
+#eval profit 10 30 -- 470
+#eval profit 0 0   -- 0
 ```

@@ -45,9 +45,9 @@ Define `withDiscount`, a function with two parameters: a price, and the discount
 It returns the price after the discount.
 
 ```lean
-#eval withDiscount 50                  -- 45
-#eval withDiscount 50 (percent := 20)  -- 40
-#eval withDiscount 15                  -- 14
+#eval withDiscount 50                 -- 45
+#eval withDiscount 50 (percent := 20) -- 40
+#eval withDiscount 15                 -- 14
 ```
 
 ## 4. Price the office order

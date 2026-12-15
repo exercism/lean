@@ -9,7 +9,7 @@ The goal of this exercise is to introduce dependent types through `Fin` and `Vec
 - Know that types can mention values.
 - Know what `Fin n` is, how to get its value, and that its arithmetic wraps around.
 - Know what `Vector α n` is, and how to index it with a `Fin n`.
-- Know how to index with a `Nat` and a proof, using `if h : …`.
+- Know how to build a `Fin n` from a `Nat` and a proof, using `if h : …`.
 - Know how a function can require a proof as an argument.
 
 ## Out of scope

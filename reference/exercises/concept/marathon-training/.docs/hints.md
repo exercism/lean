@@ -4,10 +4,12 @@
 
 - Each function can be written as `Id.run do`, followed by the steps.
 - The [`do` notation][do] chapter of the Lean reference covers `let mut`, `for`, `while`, `break`, `continue` and `return`.
+- [More do Features][fpil] in *Functional Programming in Lean* covers mutable variables, `for` loops and early `return`.
 
-## 1. Find your longest streak
+## 1. Add up your first week
 
-- Keep two mutable variables: the current streak and the best streak so far.
+- Keep two mutable variables: the total so far and the number of days counted.
+- `break` leaves the loop once seven days are counted.
 
 ## 2. Count the weeks to your goal
 
@@ -25,3 +27,4 @@
 - `plan := plan ++ [distance]` adds a distance at the end of the plan.
 
 [do]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Syntax/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Monad-Transformers/More-do-Features/

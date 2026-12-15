@@ -3,6 +3,7 @@
 ## General
 
 - [Linked Lists][lists] in the Lean reference lists the functions on `List`.
+- [Linked Lists][fpil] in *Functional Programming in Lean* introduces `List`.
 
 ## 1. Add an item
 
@@ -21,4 +22,9 @@
 
 - `take` and `drop` split a list at a position.
 
+## 5. Read out an item
+
+- `xs[i]?` returns the value at position `i` as an `Option`, counting from `0`.
+
 [lists]: https://lean-lang.org/doc/reference/latest/Basic-Types/Linked-Lists/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#linked-lists

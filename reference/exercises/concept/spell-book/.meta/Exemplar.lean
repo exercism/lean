@@ -18,7 +18,7 @@ macro_rules
     else if k > 5 then Lean.Macro.throwError "too much magic"
     else `($s ++ repeat! $(Lean.Syntax.mkNumLit (toString (k - 1))) $s)
 
-macro "lest " c:term " then " a:term " else " b:term : term =>
+macro "unless! " c:term " then " a:term " else " b:term : term =>
   `(if $c then $b else $a)
 
 end SpellBook

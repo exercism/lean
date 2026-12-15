@@ -41,4 +41,4 @@ This track has no analyzer.
 
 ## Notes
 
-The proof needed for `greatestDivisor` is shown, almost unchanged, in the introduction, so that students only need to copy it.
+The proof needed for `gcd` is shown, almost unchanged, in the introduction, so that students only need to copy it.

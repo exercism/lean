@@ -80,26 +80,26 @@
     "task": 3
   },
   {
-    "property": "lest",
+    "property": "unless!",
     "description": "the condition is false",
     "input": {},
-    "call": "lest 1 > 2 then \"cast\" else \"wait\"",
+    "call": "unless! 1 > 2 then \"cast\" else \"wait\"",
     "expected": "cast",
     "task": 4
   },
   {
-    "property": "lest",
+    "property": "unless!",
     "description": "the condition is true",
     "input": {},
-    "call": "lest 2 > 1 then \"cast\" else \"wait\"",
+    "call": "unless! 2 > 1 then \"cast\" else \"wait\"",
     "expected": "wait",
     "task": 4
   },
   {
-    "property": "lest",
-    "description": "spells that are expressions",
+    "property": "unless!",
+    "description": "guarded spells that are expressions",
     "input": {},
-    "call": "lest \"ab\".length == 3 then twice! \"go\" else chant[\"stop\"]",
+    "call": "unless! \"ab\".length == 3 then twice! \"go\" else chant[\"stop\"]",
     "expected": "gogo",
     "task": 4
   }

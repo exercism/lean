@@ -29,6 +29,8 @@ The goal of this exercise is to teach how to read and write generic functions an
 
 - `lists`
 - `structures`
+- `namespaces`
+- `list-functions`
 
 ## Representer
 

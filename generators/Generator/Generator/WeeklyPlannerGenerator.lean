@@ -13,7 +13,7 @@ def argOrder : String → List String
   | "dayName" => ["d"]
   | "nextDay" => ["d"]
   | "addTask" => ["plan", "d", "task"]
-  | "tasksOn" => ["plan", "day"]
+  | "toDay" => ["n"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

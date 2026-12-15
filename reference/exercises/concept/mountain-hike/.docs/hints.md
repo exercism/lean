@@ -3,6 +3,7 @@
 ## General
 
 - [Natural Numbers][nat] and [Integers][int] in the Lean reference cover `Nat` and `Int` in detail.
+- [Types][fpil] in *Functional Programming in Lean* introduces the types you meet first.
 - All four functions need explicit parameter and return types, as usual.
 
 ## 1. Convert hours and minutes to total minutes
@@ -25,3 +26,4 @@
 
 [nat]: https://lean-lang.org/doc/reference/latest/Basic-Types/Natural-Numbers/
 [int]: https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Types/

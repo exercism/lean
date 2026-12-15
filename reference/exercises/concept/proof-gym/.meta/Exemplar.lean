@@ -1,22 +1,22 @@
 namespace ProofGym
 
-def double (n : Nat) : Nat := n + n
+def boxesFor (cookies : Nat) : Nat := (cookies + 5) / 6
 
-def isSmall (n : Nat) : Bool := n < 10
+def isHeavy (boxes : Nat) : Bool := boxes > 4
 
-def squares : List Nat := [0, 1, 4, 9, 16]
+def standardOrders : List Nat := [6, 12, 18, 24]
 
-theorem double_three : double 3 = 6 := rfl
+theorem dozen_boxes : boxesFor 12 = 2 := rfl
 
-theorem small_three : isSmall 3 = true := by decide
+theorem ten_heavy : isHeavy 10 = true := by decide
 
-theorem double_and_small : double 2 = 4 ∧ isSmall 4 = true := ⟨rfl, rfl⟩
+theorem round_up : boxesFor 7 = 2 ∧ boxesFor 6 = 1 := ⟨rfl, rfl⟩
 
-theorem double_one : double 1 = 3 ∨ double 1 = 2 := Or.inr rfl
+theorem thirteen_cookies : boxesFor 13 = 2 ∨ boxesFor 13 = 3 := Or.inr rfl
 
-theorem squares_below : ∀ x ∈ squares, x < 20 := by decide
+theorem standard_by_bike : ∀ n ∈ standardOrders, isHeavy (boxesFor n) = false := by decide
 
-def allSmall (xs : List Nat) : Bool :=
-  decide (∀ x ∈ xs, x < 10)
+def allByBike (orders : List Nat) : Bool :=
+  decide (∀ n ∈ orders, isHeavy (boxesFor n) = false)
 
 end ProofGym

@@ -5,7 +5,7 @@ def nextTicket : StateM Nat Nat :=
 
 def issueTickets (count : Nat) : StateM Nat (List Nat) := do
   let mut tickets := []
-  for _ in [0:count] do
+  for _ in 0...count do
     tickets := tickets ++ [← nextTicket]
   return tickets
 

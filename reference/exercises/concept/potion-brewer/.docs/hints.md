@@ -3,6 +3,7 @@
 ## General
 
 - [Functions][functions] in the Lean reference covers `fun` and the `·` shorthand.
+- [Anonymous Functions][fpil] in *Functional Programming in Lean* shows `fun` and the `·` shorthand.
 
 ## 1. Add an ingredient twice
 
@@ -22,3 +23,4 @@
 - Name the new potency with `let`, then compare it with the limit.
 
 [functions]: https://lean-lang.org/doc/reference/latest/Terms/Functions/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Additional-Conveniences/#anonymous-functions

@@ -9,7 +9,7 @@ The goal of this exercise is to teach the `Option` type in Lean.
 - Know that `Option α` holds either `some` value or `none`.
 - Know how to match on an option.
 - Know how to use `if let some x := … then … else …`.
-- Know how to use `getD`, `isSome` and `isNone`.
+- Know how to use `getD`.
 - Know how to use `map` and `bind`.
 - Know how to use `<|>` to pick the first option with a value.
 
@@ -18,6 +18,7 @@ The goal of this exercise is to teach the `Option` type in Lean.
 - `Option` as a generic type (see the `generics` concept).
 - Chaining options with `do` (see the `do-notation` concept).
 - Errors with a reason (see the `except` concept).
+- Practice with `isSome` and `isNone`: the concept shows them, but no task needs them.
 - `get!`, which crashes the program on `none`.
 
 ## Concepts
@@ -27,7 +28,7 @@ The goal of this exercise is to teach the `Option` type in Lean.
 - `some` and `none`
 - matching on options
 - `if let`
-- `getD`, `isSome`, `isNone`
+- `getD`
 - `map`, `bind`, `<|>`
 
 ## Prerequisites

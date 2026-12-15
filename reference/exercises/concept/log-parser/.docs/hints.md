@@ -3,6 +3,7 @@
 ## General
 
 - The [`String` API][string] in the Lean reference describes the functions on strings.
+- [Characters, Strings, and Slices][fpil] in *Functional Programming in Lean* introduces `Char` and `String`.
 - Remember to `.copy` a slice back into a `String`.
 
 ## 1. Read the level
@@ -29,3 +30,4 @@
 - `String.map` applies a function to every character.
 
 [string]: https://lean-lang.org/doc/reference/latest/Basic-Types/Strings/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Characters___-Strings___-and-Slices/

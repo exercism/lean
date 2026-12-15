@@ -6,7 +6,7 @@
 
 ## 1. Price a drink
 
-- A default value is written after the parameter's type: `(shots : Nat := 2)`.
+- The exercise file leaves out the default values for you to add. A default value is written after the parameter's type: `(shots : Nat := 2)`.
 - An `if` expression can add the price of the milk.
 
 ## 2. Price an order
@@ -15,6 +15,7 @@
 
 ## 3. Apply a discount
 
+- Add the default value of `percent`, as in task 1.
 - The discount is the price times the percentage, divided by `100`.
 
 ## 4. Price the office order

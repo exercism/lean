@@ -5,16 +5,16 @@ open LeanTest
 
 def marathonTrainingTests : TestSuite :=
   (TestSuite.empty "MarathonTraining")
-  |>.addTest "a streak in the middle" (do
-      return assertEqual 3 (MarathonTraining.longestStreak [5, 0, 3, 4, 6, 0, 8])) (taskId := some 1)
-  |>.addTest "only rest days" (do
-      return assertEqual 0 (MarathonTraining.longestStreak [0, 0])) (taskId := some 1)
+  |>.addTest "a log longer than a week" (do
+      return assertEqual 26 (MarathonTraining.firstWeekDistance [5, 0, 3, 4, 6, 0, 8, 10])) (taskId := some 1)
+  |>.addTest "a log shorter than a week" (do
+      return assertEqual 8 (MarathonTraining.firstWeekDistance [4, 0, 4])) (taskId := some 1)
   |>.addTest "an empty log" (do
-      return assertEqual 0 (MarathonTraining.longestStreak (([] : List Nat)))) (taskId := some 1)
-  |>.addTest "a streak at the end" (do
-      return assertEqual 4 (MarathonTraining.longestStreak [4, 0, 2, 3, 5, 5])) (taskId := some 1)
-  |>.addTest "no rest days" (do
-      return assertEqual 2 (MarathonTraining.longestStreak [3, 3])) (taskId := some 1)
+      return assertEqual 0 (MarathonTraining.firstWeekDistance (([] : List Nat)))) (taskId := some 1)
+  |>.addTest "exactly one week" (do
+      return assertEqual 28 (MarathonTraining.firstWeekDistance [1, 2, 3, 4, 5, 6, 7])) (taskId := some 1)
+  |>.addTest "only rest days" (do
+      return assertEqual 0 (MarathonTraining.firstWeekDistance [0, 0, 0, 0, 0, 0, 0, 9])) (taskId := some 1)
   |>.addTest "several weeks" (do
       return assertEqual 6 (MarathonTraining.weeksToGoal 10 2 21)) (taskId := some 2)
   |>.addTest "the goal is already reached" (do
@@ -27,9 +27,9 @@ def marathonTrainingTests : TestSuite :=
       return assertEqual (some 3) (MarathonTraining.firstLongRun [5, 0, 12, 15] 10)) (taskId := some 3)
   |>.addTest "no long run" (do
       return assertEqual ((none : Option Nat)) (MarathonTraining.firstLongRun [5, 8] 10)) (taskId := some 3)
-  |>.addTest "an empty log" (do
+  |>.addTest "no long run in an empty log" (do
       return assertEqual ((none : Option Nat)) (MarathonTraining.firstLongRun (([] : List Nat)) 10)) (taskId := some 3)
-  |>.addTest "a run of exactly the limit on day 1" (do
+  |>.addTest "a run of exactly the threshold distance on day 1" (do
       return assertEqual (some 1) (MarathonTraining.firstLongRun [10, 20] 10)) (taskId := some 3)
   |>.addTest "five weeks" (do
       return assertEqual [10, 12, 14, 8, 18] (MarathonTraining.trainingPlan 10 5)) (taskId := some 4)

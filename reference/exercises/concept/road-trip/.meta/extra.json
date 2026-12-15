@@ -2,42 +2,42 @@
   {
     "property": "fuelNeeded",
     "description": "a short trip",
-    "input": { "km": 250, "litresPer100Km": 6.0 },
+    "input": { "km": 250, "litersPer100Km": 6.0 },
     "expected": 15.0,
     "task": 1
   },
   {
     "property": "fuelNeeded",
     "description": "a fractional fuel use",
-    "input": { "km": 120, "litresPer100Km": 7.5 },
+    "input": { "km": 120, "litersPer100Km": 7.5 },
     "expected": 9.0,
     "task": 1
   },
   {
     "property": "fuelNeeded",
     "description": "a fractional result",
-    "input": { "km": 50, "litresPer100Km": 5.0 },
+    "input": { "km": 50, "litersPer100Km": 5.0 },
     "expected": 2.5,
     "task": 1
   },
   {
     "property": "fuelCost",
     "description": "a cost with cents",
-    "input": { "km": 250, "litresPer100Km": 6.0, "pricePerLitre": 1.5 },
+    "input": { "km": 250, "litersPer100Km": 6.0, "pricePerLiter": 1.5 },
     "expected": 22.5,
     "task": 2
   },
   {
     "property": "fuelCost",
     "description": "a whole cost",
-    "input": { "km": 120, "litresPer100Km": 7.5, "pricePerLitre": 2.0 },
+    "input": { "km": 120, "litersPer100Km": 7.5, "pricePerLiter": 2.0 },
     "expected": 18.0,
     "task": 2
   },
   {
     "property": "fuelCost",
     "description": "no distance costs nothing",
-    "input": { "km": 0, "litresPer100Km": 7.5, "pricePerLitre": 2.0 },
+    "input": { "km": 0, "litersPer100Km": 7.5, "pricePerLiter": 2.0 },
     "expected": 0.0,
     "task": 2
   },
@@ -65,35 +65,35 @@
   {
     "property": "refuelStops",
     "description": "two stops",
-    "input": { "km": 2500, "tankLitres": 50.0, "litresPer100Km": 5.0 },
+    "input": { "km": 2500, "tankLiters": 50.0, "litersPer100Km": 5.0 },
     "expected": 2,
     "task": 4
   },
   {
     "property": "refuelStops",
     "description": "no stops on a short trip",
-    "input": { "km": 800, "tankLitres": 50.0, "litresPer100Km": 5.0 },
+    "input": { "km": 800, "tankLiters": 50.0, "litersPer100Km": 5.0 },
     "expected": 0,
     "task": 4
   },
   {
     "property": "refuelStops",
     "description": "no stop when one tank is exactly enough",
-    "input": { "km": 1000, "tankLitres": 50.0, "litresPer100Km": 5.0 },
+    "input": { "km": 1000, "tankLiters": 50.0, "litersPer100Km": 5.0 },
     "expected": 0,
     "task": 4
   },
   {
     "property": "refuelStops",
     "description": "one stop just past the range",
-    "input": { "km": 1001, "tankLitres": 50.0, "litresPer100Km": 5.0 },
+    "input": { "km": 1001, "tankLiters": 50.0, "litersPer100Km": 5.0 },
     "expected": 1,
     "task": 4
   },
   {
     "property": "refuelStops",
     "description": "a car that uses more fuel",
-    "input": { "km": 1000, "tankLitres": 40.0, "litresPer100Km": 8.0 },
+    "input": { "km": 1000, "tankLiters": 40.0, "litersPer100Km": 8.0 },
     "expected": 1,
     "task": 4
   }

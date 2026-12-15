@@ -36,7 +36,7 @@
   },
   {
     "property": "toBinary",
-    "description": "zero",
+    "description": "zero in binary",
     "input": { "n": 0 },
     "expected": [0],
     "task": 2
@@ -63,59 +63,66 @@
     "task": 2
   },
   {
-    "property": "greatestDivisor",
+    "property": "gcd",
     "description": "a common divisor",
     "input": { "a": 48, "b": 18 },
     "expected": 6,
     "task": 3
   },
   {
-    "property": "greatestDivisor",
+    "property": "gcd",
     "description": "the second number is zero",
     "input": { "a": 7, "b": 0 },
     "expected": 7,
     "task": 3
   },
   {
-    "property": "greatestDivisor",
+    "property": "gcd",
     "description": "the first number is smaller",
     "input": { "a": 18, "b": 48 },
     "expected": 6,
     "task": 3
   },
   {
-    "property": "greatestDivisor",
+    "property": "gcd",
     "description": "numbers without a common divisor",
     "input": { "a": 17, "b": 5 },
     "expected": 1,
     "task": 3
   },
   {
-    "property": "collatzSteps",
-    "description": "one takes no steps",
+    "property": "collatzPeak",
+    "description": "the peak of one",
     "input": { "n": 1 },
-    "expected": 0,
+    "expected": 1,
     "task": 4
   },
   {
-    "property": "collatzSteps",
-    "description": "a power of two",
+    "property": "collatzPeak",
+    "description": "a power of two starts at its peak",
     "input": { "n": 16 },
-    "expected": 4,
+    "expected": 16,
     "task": 4
   },
   {
-    "property": "collatzSteps",
-    "description": "six",
+    "property": "collatzPeak",
+    "description": "the peak of six",
     "input": { "n": 6 },
-    "expected": 8,
+    "expected": 16,
     "task": 4
   },
   {
-    "property": "collatzSteps",
-    "description": "twenty-seven takes a long time",
+    "property": "collatzPeak",
+    "description": "the peak of seven",
+    "input": { "n": 7 },
+    "expected": 52,
+    "task": 4
+  },
+  {
+    "property": "collatzPeak",
+    "description": "twenty-seven climbs very high",
     "input": { "n": 27 },
-    "expected": 111,
+    "expected": 9232,
     "task": 4
   }
 ]

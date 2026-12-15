@@ -4,23 +4,23 @@ namespace ScoreBoard
 
 open Std
 
-/- Returns the board with a team added.
+/-- Returns the board with a team added.
    Arguments:
    1. `board`: the score board
    2. `name`: the name of the team
 -/
-def addPlayer (board : HashMap String Nat) (name : String) : HashMap String Nat :=
-  sorry -- replace `sorry` with your implementation
+def addTeam (board : HashMap String Nat) (name : String) : HashMap String Nat :=
+  sorry --remove this line and implement the function
 
-/- Returns the line for a team on the screen.
+/-- Returns the line for a team on the screen.
    Arguments:
    1. `board`: the score board
    2. `name`: the name of the team
 -/
 def scoreLine (board : HashMap String Nat) (name : String) : String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the board with the points of a match added.
+/-- Returns the board with the points of a match added.
    Arguments:
    1. `board`: the score board
    2. `home`: the name of the home team
@@ -29,10 +29,10 @@ def scoreLine (board : HashMap String Nat) (name : String) : String :=
    5. `awayGoals`: the goals of the away team
 -/
 def recordMatch (board : HashMap String Nat) (home away : String) (homeGoals awayGoals : Nat) : HashMap String Nat :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the total number of points of all teams on `board`. -/
+/-- Returns the total number of points of all teams on `board`. -/
 def totalPoints (board : HashMap String Nat) : Nat :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
 end ScoreBoard

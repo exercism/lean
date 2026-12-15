@@ -1,6 +1,8 @@
 # Instructions
 
-You are writing a small program to explore sequences of numbers.
+Your school's math club spends its Friday afternoons on puzzles about whole numbers, and you are writing the program the club uses to check its answers.
+Each function in the program calls itself on a smaller number, until it reaches an answer.
+The last one is the club's favorite puzzle: there, nobody knows whether the numbers ever get small.
 
 ## 1. Add the digits
 
@@ -31,15 +33,15 @@ Euclid found a way to compute it more than two thousand years ago:
 - the greatest common divisor of `a` and `0` is `a`,
 - otherwise, the greatest common divisor of `a` and `b` is the greatest common divisor of `b` and `a % b`.
 
-Define `greatestDivisor`, a function with two parameters, `a` and `b`.
+Define `gcd`, a function that takes two numbers, `a` and `b`.
 It returns their greatest common divisor, using Euclid's method.
 
 ```lean
-#eval greatestDivisor 48 18 -- 6
-#eval greatestDivisor 7 0   -- 7
+#eval gcd 48 18 -- 6
+#eval gcd 7 0   -- 7
 ```
 
-## 4. Count Collatz steps
+## 4. Find the highest point of a Collatz sequence
 
 The Collatz sequence of a number starts with that number.
 Then, as long as the number is not `1`:
@@ -48,12 +50,13 @@ Then, as long as the number is not `1`:
 - an odd number is multiplied by `3`, and `1` is added.
 
 Every number anyone has tried eventually reaches `1`, but nobody has been able to prove that this always happens.
+On the way, the numbers can climb very high: the sequence of `6` is `6, 3, 10, 5, 16, 8, 4, 2, 1`.
 
-Define `collatzSteps`, a function that takes a number of at least `1`.
-It returns how many steps its sequence takes to reach `1`.
+Define `collatzPeak`, a function that takes a number of at least `1`.
+It returns the largest number in its sequence.
 
 ```lean
-#eval collatzSteps 1  -- 0
-#eval collatzSteps 6  -- 8
-#eval collatzSteps 27 -- 111
+#eval collatzPeak 1  -- 1
+#eval collatzPeak 6  -- 16
+#eval collatzPeak 27 -- 9232
 ```

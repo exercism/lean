@@ -3,6 +3,7 @@
 ## General
 
 - [Basic Types][basic-types] in the Lean reference covers `Bool`, including `&&`, `||`, and `!`.
+- [Types][fpil] in *Functional Programming in Lean* introduces the types you meet first.
 - All five functions return a `Bool`, and need explicit parameter and return types, as usual.
 
 ## 1. Check who can join
@@ -27,3 +28,4 @@
 
 [basic-types]: https://lean-lang.org/doc/reference/latest/Basic-Types/
 [bool-operators]: https://lean-lang.org/doc/reference/latest/Basic-Types/Booleans/#The-Lean-Language-Reference--Basic-Types--Booleans--Syntax
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Types/

@@ -14,7 +14,7 @@ def argOrder : String → List String
   | "Device.powerUsage" => ["device"]
   | "totalPower" => ["devices"]
   | "statusLine" => ["device"]
-  | "hungriest" => ["devices"]
+  | "mostPower" => ["devices"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

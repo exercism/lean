@@ -11,6 +11,7 @@ namespace DungeonDelverGenerator
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
   | "treasureIn" => ["room"]
+  | "mapNote" => ["room"]
   | "goldOrZero" => ["room"]
   | "withCharm" => ["room"]
   | "treasureBehind" => ["door"]

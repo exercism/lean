@@ -3,6 +3,7 @@
 ## General
 
 - [Characters][chars] in the Lean reference lists the functions on `Char`.
+- [Characters, Strings, and Slices][fpil] in *Functional Programming in Lean* introduces `Char` and `String`.
 
 ## 1. Find a letter's position
 
@@ -24,3 +25,4 @@
 - `shiftLetter` always returns a lowercase letter, so you may need `toUpper`.
 
 [chars]: https://lean-lang.org/doc/reference/latest/Basic-Types/Characters/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Characters___-Strings___-and-Slices/

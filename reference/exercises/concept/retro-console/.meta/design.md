@@ -30,6 +30,7 @@ The goal of this exercise is to teach fixed-width integers and how their arithme
 ## Prerequisites
 
 - `conditionals`
+- `tuples`
 
 ## Representer
 

@@ -22,21 +22,21 @@
   },
   {
     "property": "totalWeight",
-    "description": "a train with two wagons",
+    "description": "the weight of a train with two wagons",
     "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"} },
     "expected": 140,
     "task": 2
   },
   {
     "property": "totalWeight",
-    "description": "an empty train",
+    "description": "the weight of an empty train",
     "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
     "expected": 0,
     "task": 2
   },
   {
     "property": "totalWeight",
-    "description": "a long train",
+    "description": "the weight of a long train",
     "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩, ⟨\"wood\", 30, false⟩, ⟨\"grain\", 45, false⟩] : List FreightTrain.Wagon"} },
     "expected": 215,
     "task": 2
@@ -57,7 +57,7 @@
   },
   {
     "property": "hasHazard",
-    "description": "an empty train",
+    "description": "no hazard on an empty train",
     "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
     "expected": false,
     "task": 3
@@ -85,7 +85,7 @@
   },
   {
     "property": "heaviest",
-    "description": "an empty train",
+    "description": "no heaviest wagon on an empty train",
     "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
     "expected": {"lean": "none"},
     "task": 4

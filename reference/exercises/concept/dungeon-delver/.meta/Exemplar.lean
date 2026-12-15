@@ -1,6 +1,6 @@
 namespace DungeonDelver
 
-def keyRoom (door : Nat) : Option Nat :=
+def roomBehind (door : Nat) : Option Nat :=
   match door with
   | 1 => some 3
   | 2 => some 4
@@ -14,6 +14,11 @@ def treasureIn (room : Nat) : Option Nat :=
   | 7 => some 5
   | _ => none
 
+def mapNote (room : Nat) : String :=
+  match treasureIn room with
+  | some gold => s!"room {room}: {gold} gold"
+  | none => s!"room {room}: empty"
+
 def goldOrZero (room : Nat) : Nat :=
   (treasureIn room).getD 0
 
@@ -21,7 +26,7 @@ def withCharm (room : Nat) : Option Nat :=
   (treasureIn room).map (· * 2)
 
 def treasureBehind (door : Nat) : Option Nat :=
-  (keyRoom door).bind treasureIn
+  (roomBehind door).bind treasureIn
 
 def firstTreasure (a b : Nat) : Option Nat :=
   treasureIn a <|> treasureIn b

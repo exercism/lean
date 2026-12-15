@@ -55,9 +55,11 @@ The function may change the type of the items.
 
 ## 4. Take an item out
 
-Define `takeOut`, a function that takes a locker.
+Define `takeOut`, a function that takes a locker holding any type of item.
 It returns the first item inside, together with the locker without that item.
 If the locker is empty, it returns `none`.
+
+The exercise file has no signature for `takeOut`: write it yourself, so that it works for every type of item.
 
 ```lean
 #eval takeOut { number := 7, items := ["tent", "bicycle"] } -- some ("tent", { number := 7, items := ["bicycle"] })

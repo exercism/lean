@@ -21,11 +21,11 @@ def pixelPaletteTests : TestSuite :=
       return assertEqual ((136 : UInt8)) (PixelPalette.green ((0xFF8800 : UInt32)))) (taskId := some 2)
   |>.addTest "the blue channel of orange" (do
       return assertEqual ((0 : UInt8)) (PixelPalette.blue ((0xFF8800 : UInt32)))) (taskId := some 2)
-  |>.addTest "the red channel of a mixed colour" (do
+  |>.addTest "the red channel of a mixed color" (do
       return assertEqual ((18 : UInt8)) (PixelPalette.red ((0x123456 : UInt32)))) (taskId := some 2)
-  |>.addTest "the green channel of a mixed colour" (do
+  |>.addTest "the green channel of a mixed color" (do
       return assertEqual ((52 : UInt8)) (PixelPalette.green ((0x123456 : UInt32)))) (taskId := some 2)
-  |>.addTest "the blue channel of a mixed colour" (do
+  |>.addTest "the blue channel of a mixed color" (do
       return assertEqual ((86 : UInt8)) (PixelPalette.blue ((0x123456 : UInt32)))) (taskId := some 2)
   |>.addTest "the red channel of black" (do
       return assertEqual ((0 : UInt8)) (PixelPalette.red ((0x000000 : UInt32)))) (taskId := some 2)
@@ -33,17 +33,17 @@ def pixelPaletteTests : TestSuite :=
       return assertEqual ((0 : UInt8)) (PixelPalette.green ((0x000000 : UInt32)))) (taskId := some 2)
   |>.addTest "the blue channel of black" (do
       return assertEqual ((0 : UInt8)) (PixelPalette.blue ((0x000000 : UInt32)))) (taskId := some 2)
-  |>.addTest "orange" (do
+  |>.addTest "inverting orange" (do
       return assertEqual ((0x0077FF : UInt32)) (PixelPalette.invert ((0xFF8800 : UInt32)))) (taskId := some 3)
-  |>.addTest "black" (do
+  |>.addTest "inverting black" (do
       return assertEqual ((0xFFFFFF : UInt32)) (PixelPalette.invert ((0x000000 : UInt32)))) (taskId := some 3)
-  |>.addTest "white" (do
+  |>.addTest "inverting white" (do
       return assertEqual ((0x000000 : UInt32)) (PixelPalette.invert ((0xFFFFFF : UInt32)))) (taskId := some 3)
-  |>.addTest "a mixed colour" (do
+  |>.addTest "a mixed color" (do
       return assertEqual ((0xEDCBA9 : UInt32)) (PixelPalette.invert ((0x123456 : UInt32)))) (taskId := some 3)
   |>.addTest "red and blue" (do
       return assertEqual ((0x7F007F : UInt32)) (PixelPalette.blend ((0xFF0000 : UInt32)) ((0x0000FF : UInt32)))) (taskId := some 4)
-  |>.addTest "a colour with itself" (do
+  |>.addTest "a color with itself" (do
       return assertEqual ((0xFFFFFF : UInt32)) (PixelPalette.blend ((0xFFFFFF : UInt32)) ((0xFFFFFF : UInt32)))) (taskId := some 4)
   |>.addTest "black and white" (do
       return assertEqual ((0x7F7F7F : UInt32)) (PixelPalette.blend ((0x000000 : UInt32)) ((0xFFFFFF : UInt32)))) (taskId := some 4)

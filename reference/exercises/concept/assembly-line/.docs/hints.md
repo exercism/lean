@@ -18,4 +18,4 @@
 
 ## 4. Inspect the parts
 
-- The last step of a pipeline can be an anonymous function that returns a `Bool`.
+- `f <| x` means `f x`, so `(· % 3 == 0) <| fullLine part` checks the finished part without parentheses around `fullLine part`.

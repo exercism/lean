@@ -16,7 +16,7 @@ The goal of this exercise is to teach how to take strings apart, clean them up a
 ## Out of scope
 
 - Reading lines from input (see the `io` concept).
-- `String.Pos`, iterators, `String.split` with predicates, regular expressions and Unicode normalisation.
+- `String.Pos`, iterators, `String.split` with predicates, regular expressions and Unicode normalization.
 
 ## Concepts
 

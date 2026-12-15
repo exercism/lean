@@ -6,14 +6,14 @@ def digitSum (n : Nat) : Nat :=
 def toBinary (n : Nat) : List Nat :=
   if n < 2 then [n] else toBinary (n / 2) ++ [n % 2]
 
-def greatestDivisor (a b : Nat) : Nat :=
-  if b = 0 then a else greatestDivisor b (a % b)
+def gcd (a b : Nat) : Nat :=
+  if b = 0 then a else gcd b (a % b)
 termination_by b
 decreasing_by exact Nat.mod_lt _ (by omega)
 
-partial def collatzSteps (n : Nat) : Nat :=
-  if n <= 1 then 0
-  else if n % 2 == 0 then 1 + collatzSteps (n / 2)
-  else 1 + collatzSteps (3 * n + 1)
+partial def collatzPeak (n : Nat) : Nat :=
+  if n <= 1 then n
+  else if n % 2 == 0 then max n (collatzPeak (n / 2))
+  else max n (collatzPeak (3 * n + 1))
 
 end CollatzExplorer

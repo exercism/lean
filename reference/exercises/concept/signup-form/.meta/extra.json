@@ -64,7 +64,7 @@
   },
   {
     "property": "validateName",
-    "description": "an empty field",
+    "description": "an empty name",
     "input": { "input": "" },
     "expected": {"lean": "(Except.error \"name must not be empty\" : Except String String)"},
     "task": 2
@@ -127,7 +127,7 @@
   },
   {
     "property": "validateAll",
-    "description": "an invalid email",
+    "description": "one form with an invalid email",
     "input": { "forms": {"lean": "[(\"Ada\", \"36\", \"ada@example.com\"), (\"Alan\", \"41\", \"alan\")]"} },
     "expected": {"lean": "(Except.error \"email must contain @\" : Except String (List SignupForm.Form))"},
     "task": 4

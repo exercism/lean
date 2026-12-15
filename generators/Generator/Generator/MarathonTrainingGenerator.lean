@@ -10,9 +10,9 @@ namespace MarathonTrainingGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "longestStreak" => ["runs"]
+  | "firstWeekDistance" => ["runs"]
   | "weeksToGoal" => ["start", "increase", "goal"]
-  | "firstLongRun" => ["runs", "limit"]
+  | "firstLongRun" => ["runs", "threshold"]
   | "trainingPlan" => ["start", "weeks"]
   | _ => []
 

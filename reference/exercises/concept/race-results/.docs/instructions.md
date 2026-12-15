@@ -9,6 +9,13 @@ structure Runner where
   time : Nat
 ```
 
+Some examples below use these runners:
+
+```lean
+def runners : List Runner :=
+  [{ name := "Ben", time := 1620 }, { name := "Cleo", time := 1500 }, { name := "Ana", time := 1500 }]
+```
+
 ## 1. Compare two runners
 
 The faster runner is ahead.
@@ -39,8 +46,8 @@ Define `rankRunners`, a function that takes a list of runners.
 It returns their names, from the first to the last runner.
 
 ```lean
-#eval rankRunners [{ name := "Ben", time := 1620 }, { name := "Cleo", time := 1500 }, { name := "Ana", time := 1500 }] -- ["Ana", "Cleo", "Ben"]
-#eval rankRunners [] -- []
+#eval rankRunners runners -- ["Ana", "Cleo", "Ben"]
+#eval rankRunners []      -- []
 ```
 
 ## 4. Find a runner's place
@@ -53,6 +60,6 @@ Define `place`, a function with two parameters:
 It returns the place of the runner with that name, where the first runner is in place `1`, or `none` if no runner has that name.
 
 ```lean
-#eval place [{ name := "Ben", time := 1620 }, { name := "Cleo", time := 1500 }, { name := "Ana", time := 1500 }] "Cleo" -- some 2
-#eval place [{ name := "Ben", time := 1620 }] "Dara" -- none
+#eval place runners "Cleo" -- some 2
+#eval place runners "Dara" -- none
 ```

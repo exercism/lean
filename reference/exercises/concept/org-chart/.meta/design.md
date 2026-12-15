@@ -10,7 +10,6 @@ The goal of this exercise is to teach how to define and use recursive types.
 - Know that `List` is defined this way.
 - Know how to write recursive functions that follow the shape of a recursive type.
 - Know how to build new values of a recursive type.
-- Know how an expression tree can represent a program.
 
 ## Out of scope
 
@@ -41,4 +40,4 @@ This track has no analyzer.
 ## Notes
 
 The chart uses a binary tree, so that the exercise does not need nested inductive types.
-The `Team` type is given in the stub, because the stub cannot compile without it.
+The stub only names `Team` in its signatures, so it compiles before the student defines the type.

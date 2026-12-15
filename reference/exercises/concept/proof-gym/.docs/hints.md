@@ -3,29 +3,31 @@
 ## General
 
 - The [Propositions][props] chapter of the Lean reference explains `Prop` and the connectives.
+- [Interlude: Propositions, Proofs, and Indexing][fpil] in *Functional Programming in Lean* introduces propositions and proofs.
 
-## 1. Double three
+## 1. A dozen cookies
 
-- Lean can compute `double 3`, so `rfl` works.
+- Lean can compute `boxesFor 12`.
 
-## 2. Three is small
+## 2. Ten boxes go by van
 
-- Both `rfl` and `by decide` work.
+- `isHeavy 10` is a `Bool` that Lean can compute, too.
 
-## 3. Two facts at once
+## 3. A partial box counts
 
-- A proof of `∧` is a pair `⟨_, _⟩`.
+- Each side of the pair is a proof of one of the two facts.
 
-## 4. One of two
+## 4. Two boxes or three
 
-- Only the right side is true, so use `Or.inr`.
+- Work out `boxesFor 13` first, to know which side is true.
 
-## 5. All squares are below twenty
+## 5. Standard orders go by bike
 
-- `by decide` can check every element of a given list.
+- The list is given, so Lean can check every element of it.
 
-## 6. Check a list
+## 6. Check an order list
 
-- `decide (∀ x ∈ xs, x < 10)` turns the proposition into a `Bool`.
+- `decide` turns a proposition into a `Bool`, as in the introduction.
 
 [props]: https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Interlude___-Propositions___-Proofs___-and-Indexing/

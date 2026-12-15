@@ -1,37 +1,37 @@
 namespace RoadTrip
 
-/- Returns the litres of fuel needed for a trip.
+/-- Returns the liters of fuel needed for a trip.
    Arguments:
-   1. `km`: the distance in kilometres
-   2. `litresPer100Km`: the car's fuel use
+   1. `km`: the distance in kilometers
+   2. `litersPer100Km`: the car's fuel use
 -/
-def fuelNeeded (km : Nat) (litresPer100Km : Float) : Float :=
-  sorry -- replace `sorry` with your implementation
+def fuelNeeded (km : Nat) (litersPer100Km : Float) : Float :=
+  sorry --remove this line and implement the function
 
-/- Returns the cost of the fuel for a trip.
+/-- Returns the cost of the fuel for a trip.
    Arguments:
-   1. `km`: the distance in kilometres
-   2. `litresPer100Km`: the car's fuel use
-   3. `pricePerLitre`: the price of one litre of fuel
+   1. `km`: the distance in kilometers
+   2. `litersPer100Km`: the car's fuel use
+   3. `pricePerLiter`: the price of one liter of fuel
 -/
-def fuelCost (km : Nat) (litresPer100Km pricePerLitre : Float) : Float :=
-  sorry -- replace `sorry` with your implementation
+def fuelCost (km : Nat) (litersPer100Km pricePerLiter : Float) : Float :=
+  sorry --remove this line and implement the function
 
-/- Returns the hours of driving for a trip.
+/-- Returns the hours of driving for a trip.
    Arguments:
-   1. `km`: the distance in kilometres
-   2. `speed`: the average speed in kilometres per hour
+   1. `km`: the distance in kilometers
+   2. `speed`: the average speed in kilometers per hour
 -/
 def travelHours (km : Nat) (speed : Float) : Float :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns how many times the tank has to be filled up during the trip.
+/-- Returns how many times the tank has to be filled up during the trip.
    Arguments:
-   1. `km`: the distance in kilometres
-   2. `tankLitres`: the size of the tank in litres
-   3. `litresPer100Km`: the car's fuel use
+   1. `km`: the distance in kilometers
+   2. `tankLiters`: the size of the tank in liters
+   3. `litersPer100Km`: the car's fuel use
 -/
-def refuelStops (km : Nat) (tankLitres litresPer100Km : Float) : Nat :=
-  sorry -- replace `sorry` with your implementation
+def refuelStops (km : Nat) (tankLiters litersPer100Km : Float) : Nat :=
+  sorry --remove this line and implement the function
 
 end RoadTrip

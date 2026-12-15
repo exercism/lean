@@ -17,7 +17,7 @@ def groceryListTests : TestSuite :=
       return assertEqual "eggs" (GroceryList.nextItem ["eggs", "bread"])) (taskId := some 2)
   |>.addTest "an empty list" (do
       return assertEqual "nothing to buy" (GroceryList.nextItem ([]))) (taskId := some 2)
-  |>.addTest "an empty list" (do
+  |>.addTest "describing an empty list" (do
       return assertEqual "empty" (GroceryList.describe ([]))) (taskId := some 3)
   |>.addTest "one item" (do
       return assertEqual "only eggs" (GroceryList.describe ["eggs"])) (taskId := some 3)
@@ -35,6 +35,16 @@ def groceryListTests : TestSuite :=
       return assertEqual ((["eggs", "tea"], [])) (GroceryList.splitForBasket ["eggs", "tea"] 2)) (taskId := some 4)
   |>.addTest "an empty basket" (do
       return assertEqual (([], ["eggs", "tea"])) (GroceryList.splitForBasket ["eggs", "tea"] 0)) (taskId := some 4)
+  |>.addTest "the first item" (do
+      return assertEqual "eggs" (GroceryList.itemAt ["eggs", "bread", "milk"] 1)) (taskId := some 5)
+  |>.addTest "an item in the middle" (do
+      return assertEqual "bread" (GroceryList.itemAt ["eggs", "bread", "milk"] 2)) (taskId := some 5)
+  |>.addTest "the last item" (do
+      return assertEqual "milk" (GroceryList.itemAt ["eggs", "bread", "milk"] 3)) (taskId := some 5)
+  |>.addTest "a number past the end of the list" (do
+      return assertEqual "no such item" (GroceryList.itemAt ["eggs"] 3)) (taskId := some 5)
+  |>.addTest "an item on an empty list" (do
+      return assertEqual "no such item" (GroceryList.itemAt ([]) 1)) (taskId := some 5)
 
 def main : IO UInt32 := do
   runTestSuitesWithExitCode [groceryListTests]

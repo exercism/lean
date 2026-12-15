@@ -29,7 +29,7 @@
   },
   {
     "property": "soldOut",
-    "description": "no items",
+    "description": "nothing sold out when there are no items",
     "input": { "items": {"lean": "[] : List FarmersMarket.Item"} },
     "expected": {"lean": "([] : List String)"},
     "task": 2
@@ -50,7 +50,7 @@
   },
   {
     "property": "revenue",
-    "description": "no items",
+    "description": "no revenue without items",
     "input": { "items": {"lean": "[] : List FarmersMarket.Item"} },
     "expected": 0,
     "task": 3
@@ -106,7 +106,7 @@
   },
   {
     "property": "restockList",
-    "description": "no items",
+    "description": "nothing to restock without items",
     "input": { "items": {"lean": "[] : List FarmersMarket.Item"}, "minimum": 10 },
     "expected": {"lean": "([] : List String)"},
     "task": 5

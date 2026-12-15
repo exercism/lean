@@ -58,43 +58,43 @@
   {
     "property": "addTask",
     "description": "other days are unchanged",
-    "input": { "plan": {"lean": "#v[[\"work\"], [], [\"swim\"], [], [], [], []] : Vector (List String) 7"}, "d": 0, "task": "call mum" },
-    "expected": {"lean": "(#v[[\"work\", \"call mum\"], [], [\"swim\"], [], [], [], []] : Vector (List String) 7)"},
+    "input": { "plan": {"lean": "#v[[\"work\"], [], [\"swim\"], [], [], [], []] : Vector (List String) 7"}, "d": 0, "task": "call mom" },
+    "expected": {"lean": "(#v[[\"work\", \"call mom\"], [], [\"swim\"], [], [], [], []] : Vector (List String) 7)"},
     "task": 3
   },
   {
-    "property": "tasksOn",
-    "description": "a valid day",
-    "input": { "plan": {"lean": "#v[[], [\"gym\"], [], [], [], [], []] : Vector (List String) 7"}, "day": 1 },
-    "expected": {"lean": "some [\"gym\"]"},
+    "property": "toDay",
+    "description": "day number 0 is Monday",
+    "input": { "n": 0 },
+    "expected": {"lean": "some 0"},
     "task": 4
   },
   {
-    "property": "tasksOn",
-    "description": "no such day",
-    "input": { "plan": {"lean": "#v[[], [\"gym\"], [], [], [], [], []] : Vector (List String) 7"}, "day": 9 },
-    "expected": {"lean": "(none : Option (List String))"},
+    "property": "toDay",
+    "description": "a day in the middle of the week",
+    "input": { "n": 3 },
+    "expected": {"lean": "some 3"},
     "task": 4
   },
   {
-    "property": "tasksOn",
+    "property": "toDay",
     "description": "the last day",
-    "input": { "plan": {"lean": "#v[[], [], [], [], [], [], [\"rest\"]] : Vector (List String) 7"}, "day": 6 },
-    "expected": {"lean": "some [\"rest\"]"},
+    "input": { "n": 6 },
+    "expected": {"lean": "some 6"},
     "task": 4
   },
   {
-    "property": "tasksOn",
+    "property": "toDay",
     "description": "just past the last day",
-    "input": { "plan": {"lean": "#v[[], [], [], [], [], [], [\"rest\"]] : Vector (List String) 7"}, "day": 7 },
-    "expected": {"lean": "(none : Option (List String))"},
+    "input": { "n": 7 },
+    "expected": {"lean": "(none : Option (Fin 7))"},
     "task": 4
   },
   {
-    "property": "tasksOn",
-    "description": "an empty day",
-    "input": { "plan": {"lean": "#v[[], [\"gym\"], [], [], [], [], []] : Vector (List String) 7"}, "day": 0 },
-    "expected": {"lean": "some ([] : List String)"},
+    "property": "toDay",
+    "description": "no such day",
+    "input": { "n": 9 },
+    "expected": {"lean": "(none : Option (Fin 7))"},
     "task": 4
   }
 ]

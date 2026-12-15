@@ -3,6 +3,7 @@
 ## General
 
 - The [`Except`][except] section of the Lean reference lists its functions.
+- [One API, Many Applications][fpil] in *Functional Programming in Lean* shows how `Except` carries errors through a chain of steps.
 
 ## 1. List the errors
 
@@ -26,3 +27,4 @@
 - `Option.getD` provides a default value.
 
 [except]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Varieties-of-Monads/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Monads/One-API___-Many-Applications/

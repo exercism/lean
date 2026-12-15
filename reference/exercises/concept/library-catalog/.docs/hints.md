@@ -3,6 +3,7 @@
 ## General
 
 - The [Deriving Instances][deriving] chapter of the Lean reference lists the classes that can be derived.
+- [Deriving Standard Classes][fpil] in *Functional Programming in Lean* covers `deriving`.
 
 ## 1. Make books comparable
 
@@ -13,7 +14,7 @@
 
 - `instance : ToString Book where` is followed by the definition of `toString`.
 
-## 3. Print the catalogue
+## 3. Print the catalog
 
 - `mergeSort` can use `compare`, if you check that the result is not `.gt`.
 - `toString` uses your instance from task 2.
@@ -28,3 +29,4 @@
 - Sorting the books first makes ties easy: then you only replace the best book when another has strictly more copies.
 
 [deriving]: https://lean-lang.org/doc/reference/latest/Type-Classes/Deriving-Instances/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Standard-Classes/#deriving-standard-classes

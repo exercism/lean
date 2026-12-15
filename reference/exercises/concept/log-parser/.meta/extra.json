@@ -29,14 +29,14 @@
   },
   {
     "property": "message",
-    "description": "an error",
+    "description": "the message of an error",
     "input": { "line": "ERROR: disk full 28" },
     "expected": "disk full 28",
     "task": 2
   },
   {
     "property": "message",
-    "description": "a colon in the message",
+    "description": "the message keeps its colons",
     "input": { "line": "info:  started at 12:30 " },
     "expected": "started at 12:30",
     "task": 2
@@ -85,14 +85,14 @@
   },
   {
     "property": "errorCode",
-    "description": "an empty message",
+    "description": "no code in an empty message",
     "input": { "line": "WARNING:" },
     "expected": {"lean": "(none : Option Nat)"},
     "task": 3
   },
   {
     "property": "reformat",
-    "description": "an error",
+    "description": "reformatting an error",
     "input": { "line": "ERROR: disk full 28" },
     "expected": "disk full 28 (error)",
     "task": 4
@@ -106,14 +106,14 @@
   },
   {
     "property": "reformat",
-    "description": "a colon in the message",
+    "description": "reformatting a message with a colon",
     "input": { "line": "INFO: started at 12:30" },
     "expected": "started at 12:30 (info)",
     "task": 4
   },
   {
     "property": "hideNumbers",
-    "description": "a code",
+    "description": "hiding a code",
     "input": { "line": "ERROR: disk full 28" },
     "expected": "ERROR: disk full ##",
     "task": 5

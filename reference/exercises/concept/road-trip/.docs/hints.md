@@ -16,9 +16,9 @@
 
 - Time is distance divided by speed.
 
-## 4. Count the refuelling stops
+## 4. Count the refueling stops
 
-- First work out how many kilometres one full tank lasts.
+- First work out how many kilometers one full tank lasts.
 - The number of tanks the trip needs is the distance divided by that, rounded up with `ceil`.
 - `toUInt64` and `toNat` turn a whole `Float` into a `Nat`.
 

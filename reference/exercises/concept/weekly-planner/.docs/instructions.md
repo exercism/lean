@@ -39,18 +39,14 @@ It returns the plan with the task added at the end of that day's list.
 #eval addTask #v[[], [], [], [], [], [], []] 6 "rest"      -- #v[[], [], [], [], [], [], ["rest"]]
 ```
 
-## 4. Look up a day by number
+## 4. Read a day number
 
 The planner's search box gives day numbers as plain `Nat` values, which may be out of range.
 
-Define `tasksOn`, a function with two parameters:
-
-1. a plan,
-2. a day number, as a `Nat`.
-
-It returns the tasks of that day, or `none` if there is no such day.
+Define `toDay`, a function that takes a day number, as a `Nat`.
+It returns that day as a `Fin 7`, or `none` if there is no such day.
 
 ```lean
-#eval tasksOn #v[[], ["gym"], [], [], [], [], []] 1 -- some ["gym"]
-#eval tasksOn #v[[], ["gym"], [], [], [], [], []] 9 -- none
+#eval toDay 1 -- some 1
+#eval toDay 9 -- none
 ```

@@ -1,45 +1,54 @@
 # Instructions
 
-Welcome to the proof gym, where you train your proving muscles on a few small functions.
-These are given in the file you start with:
+You are writing the delivery app of a small bakery, which packs its cookies in boxes of six.
+Your teammates check the app with tests.
+You will check a few facts with theorems instead: Lean checks every theorem each time the app is compiled, so a theorem cannot be skipped or forgotten.
+
+These definitions are given in the file you start with:
 
 ```lean
-def double (n : Nat) : Nat := n + n
+def boxesFor (cookies : Nat) : Nat := (cookies + 5) / 6
 
-def isSmall (n : Nat) : Bool := n < 10
+def isHeavy (boxes : Nat) : Bool := boxes > 4
 
-def squares : List Nat := [0, 1, 4, 9, 16]
+def standardOrders : List Nat := [6, 12, 18, 24]
 ```
+
+`boxesFor` returns the number of boxes an order needs, and `isHeavy` tells the driver to use the van instead of the bike.
 
 In tasks 1 to 5, the exercise file states a theorem, and you replace its `sorry` with a proof.
 The program only compiles if every proof is correct.
 
-## 1. Double three
+## 1. A dozen cookies
 
-Prove `double_three : double 3 = 6`.
+Prove `dozen_boxes : boxesFor 12 = 2`.
 
-## 2. Three is small
+## 2. Ten boxes go by van
 
-Prove `small_three : isSmall 3 = true`.
+Prove `ten_heavy : isHeavy 10 = true`.
 
-## 3. Two facts at once
+## 3. A partial box counts
 
-Prove `double_and_small : double 2 = 4 ∧ isSmall 4 = true`.
+Prove `round_up : boxesFor 7 = 2 ∧ boxesFor 6 = 1`.
+Write the proof as a pair, `⟨_, _⟩`.
 
-## 4. One of two
+## 4. Two boxes or three
 
-Prove `double_one : double 1 = 3 ∨ double 1 = 2`.
+A teammate is not sure whether thirteen cookies need two boxes or three.
 
-## 5. All squares are below twenty
+Prove `thirteen_cookies : boxesFor 13 = 2 ∨ boxesFor 13 = 3`.
+Write the proof with `Or.inl` or `Or.inr`.
 
-Prove `squares_below : ∀ x ∈ squares, x < 20`.
+## 5. Standard orders go by bike
 
-## 6. Check a list
+Prove `standard_by_bike : ∀ n ∈ standardOrders, isHeavy (boxesFor n) = false`.
 
-Define `allSmall`, a function that takes a list of numbers.
-It returns whether every number in the list is less than `10`, by deciding that proposition.
+## 6. Check an order list
+
+Define `allByBike`, a function that takes a list of orders, each one a number of cookies.
+It returns whether every order can go by bike, by deciding the proposition `∀ n ∈ orders, isHeavy (boxesFor n) = false`.
 
 ```lean
-#eval allSmall [1, 2, 3] -- true
-#eval allSmall [1, 20]   -- false
+#eval allByBike [6, 12, 24] -- true
+#eval allByBike [6, 30]     -- false
 ```

@@ -14,7 +14,7 @@ It prints the number, a dot, a space and the question, on one line.
 
 ```lean
 #eval ask 1 "What is 2 + 2" -- 1. What is 2 + 2
-#eval ask 7 "Who wrote Emma" -- 7. Who wrote Emma
+#eval ask 7 "How many legs does a spider have" -- 7. How many legs does a spider have
 ```
 
 ## 2. Read an answer

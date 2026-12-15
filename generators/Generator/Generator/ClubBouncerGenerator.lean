@@ -14,6 +14,7 @@ def argOrder : String → List String
   | "isAdult" => ["age"]
   | "birthday" => ["age"]
   | "admit" => ["guests"]
+  | "entryFee" => ["age"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

@@ -12,10 +12,10 @@ structure Cents where
   deriving Repr, BEq
 
 structure Coins where
-  quarters : Nat
-  dimes : Nat
-  nickels : Nat
-  pennies : Nat
+  fifties : Nat
+  twenties : Nat
+  tens : Nat
+  ones : Nat
   deriving Repr, BEq
 ```
 
@@ -36,13 +36,13 @@ It returns his new balance, which may be negative.
 
 ## 2. Count the coins
 
-A quarter is worth `25` cents, a dime `10` cents, a nickel `5` cents and a penny `1` cent.
+The jar holds coins of `50`, `20`, `10` and `1` cents: `fifties` counts the coins of `50` cents, `twenties` the coins of `20` cents, `tens` the coins of `10` cents, and `ones` the coins of `1` cent.
 
 Define an instance of `Coe Coins Cents`, which converts coins to the number of cents they are worth.
 
 ```lean
-#eval (({ quarters := 2, dimes := 1, nickels := 0, pennies := 3 } : Coins) : Cents) -- { value := 63 }
-#eval (({ quarters := 0, dimes := 0, nickels := 0, pennies := 0 } : Coins) : Cents) -- { value := 0 }
+#eval (({ fifties := 2, twenties := 1, tens := 0, ones := 3 } : Coins) : Cents) -- { value := 123 }
+#eval (({ fifties := 0, twenties := 0, tens := 0, ones := 0 } : Coins) : Cents) -- { value := 0 }
 ```
 
 ## 3. Check a purchase
@@ -55,8 +55,8 @@ Define `canAfford`, a function with two parameters:
 It returns whether the coins are worth at least the price.
 
 ```lean
-#eval canAfford { quarters := 2, dimes := 1, nickels := 0, pennies := 3 } { value := 60 } -- true
-#eval canAfford { quarters := 2, dimes := 1, nickels := 0, pennies := 3 } { value := 75 } -- false
+#eval canAfford { fifties := 2, twenties := 1, tens := 0, ones := 3 } { value := 120 } -- true
+#eval canAfford { fifties := 2, twenties := 1, tens := 0, ones := 3 } { value := 150 } -- false
 ```
 
 ## 4. Work out the debt

@@ -2,38 +2,34 @@ namespace EquationEditor
 
 def double (n : Nat) : Nat := n + n
 
-inductive Light where
-  | red
-  | yellow
-  | green
-
-def Light.next : Light → Light
-  | .red => .green
-  | .green => .yellow
-  | .yellow => .red
-
 def count : List α → Nat
   | [] => 0
   | _ :: rest => 1 + count rest
+
+inductive View where
+  | formula
+  | steps
+  | graph
+  deriving Repr, BEq
+
+def View.next : View → View
+  | .formula => .steps
+  | .steps => .graph
+  | .graph => .formula
 
 theorem double_eq (n : Nat) : double n = 2 * n := by
   unfold double
   omega
 
-theorem double_pos (n : Nat) : n > 0 → double n > 0 := by
-  intro h
-  unfold double
-  omega
-
-theorem small_double (n : Nat) : n < 5 → n < 10 ∧ double n < 10 := by
+theorem keypad (n : Nat) : n < 5 → double n < 10 ∧ count [n, double n] = 2 := by
   intro h
   constructor
-  · omega
   · unfold double
     omega
+  · rfl
 
-theorem next_three (l : Light) : l.next.next.next = l := by
-  cases l <;> rfl
+theorem next_three (v : View) : v.next.next.next = v := by
+  cases v <;> rfl
 
 theorem count_append (xs ys : List α) : count (xs ++ ys) = count xs + count ys := by
   induction xs with
@@ -41,5 +37,8 @@ theorem count_append (xs ys : List α) : count (xs ++ ys) = count xs + count ys 
   | cons x rest ih =>
     simp [count, ih]
     omega
+
+theorem count_twice (xs : List α) : count (xs ++ xs) = count xs + count xs := by
+  exact count_append xs xs
 
 end EquationEditor

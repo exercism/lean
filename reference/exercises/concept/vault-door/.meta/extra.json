@@ -25,7 +25,7 @@
   },
   {
     "property": "openVault",
-    "description": "the right code",
+    "description": "opening the vault with the right code",
     "input": {},
     "call": "(← runWith \"\" (outcome (VaultDoor.openVault \"1234\" \"1234\")))",
     "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},
@@ -33,7 +33,7 @@
   },
   {
     "property": "openVault",
-    "description": "a wrong code",
+    "description": "opening the vault with a wrong code",
     "input": {},
     "call": "(← runWith \"\" (outcome (VaultDoor.openVault \"1234\" \"9999\")))",
     "expected": {"lean": "(\"\", (.ok \"access denied: wrong code\" : Except String String))"},
@@ -52,6 +52,14 @@
     "description": "three wrong codes",
     "input": {},
     "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1\", \"2\", \"3\", \"1234\"])))",
+    "expected": {"lean": "(\"Trying 1\\nTrying 2\\nTrying 3\\nDoor closed\\n\", (.error \"vault locked\" : Except String Bool))"},
+    "task": 3
+  },
+  {
+    "property": "attempt",
+    "description": "the third wrong code is the last one",
+    "input": {},
+    "call": "(← runWith \"\" (outcome (VaultDoor.attempt \"1234\" [\"1\", \"2\", \"3\"])))",
     "expected": {"lean": "(\"Trying 1\\nTrying 2\\nTrying 3\\nDoor closed\\n\", (.error \"vault locked\" : Except String Bool))"},
     "task": 3
   },
@@ -116,7 +124,7 @@
   },
   {
     "property": "enterCode",
-    "description": "the right code",
+    "description": "entering the right code",
     "input": {},
     "call": "(← runWith \"1234\\n\" (outcome (VaultDoor.enterCode \"1234\")))",
     "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},
@@ -124,7 +132,7 @@
   },
   {
     "property": "enterCode",
-    "description": "a wrong code",
+    "description": "entering a wrong code",
     "input": {},
     "call": "(← runWith \"9999\\n\" (outcome (VaultDoor.enterCode \"1234\")))",
     "expected": {"lean": "(\"\", (.ok \"access denied: wrong code\" : Except String String))"},
@@ -140,7 +148,7 @@
   },
   {
     "property": "enterCode",
-    "description": "a code with spaces",
+    "description": "entering a code with spaces",
     "input": {},
     "call": "(← runWith \" 1234 \\n\" (outcome (VaultDoor.enterCode \"1234\")))",
     "expected": {"lean": "(\"\", (.ok \"vault open\" : Except String String))"},

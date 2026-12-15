@@ -6,11 +6,11 @@ open LeanTest
 def scoreBoardTests : TestSuite :=
   (TestSuite.empty "ScoreBoard")
   |>.addTest "a team on an empty board" (do
-      return assertEqual (Std.HashMap.ofList [("Owls", 0)]) (ScoreBoard.addPlayer (({} : Std.HashMap String Nat)) "Owls")) (taskId := some 1)
+      return assertEqual (Std.HashMap.ofList [("Owls", 0)]) (ScoreBoard.addTeam (({} : Std.HashMap String Nat)) "Owls")) (taskId := some 1)
   |>.addTest "a team already on the board keeps its points" (do
-      return assertEqual (Std.HashMap.ofList [("Owls", 6)]) (ScoreBoard.addPlayer (Std.HashMap.ofList [("Owls", 6)]) "Owls")) (taskId := some 1)
+      return assertEqual (Std.HashMap.ofList [("Owls", 6)]) (ScoreBoard.addTeam (Std.HashMap.ofList [("Owls", 6)]) "Owls")) (taskId := some 1)
   |>.addTest "a new team next to others" (do
-      return assertEqual (Std.HashMap.ofList [("Owls", 6), ("Foxes", 1), ("Bears", 0)]) (ScoreBoard.addPlayer (Std.HashMap.ofList [("Owls", 6), ("Foxes", 1)]) "Bears")) (taskId := some 1)
+      return assertEqual (Std.HashMap.ofList [("Owls", 6), ("Foxes", 1), ("Bears", 0)]) (ScoreBoard.addTeam (Std.HashMap.ofList [("Owls", 6), ("Foxes", 1)]) "Bears")) (taskId := some 1)
   |>.addTest "a team on the board" (do
       return assertEqual "Owls: 6" (ScoreBoard.scoreLine (Std.HashMap.ofList [("Owls", 6)]) "Owls")) (taskId := some 2)
   |>.addTest "a team that is not playing" (do

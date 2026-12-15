@@ -1,65 +1,69 @@
 # Instructions
 
-A small company keeps its organisation chart as a tree.
+A small company keeps its organization chart as a tree.
 At the top is the director.
-Every person manages at most two people, who may in turn manage others:
+Every person manages at most two people, who may in turn manage others.
 
-```lean
-inductive Team where
-  | nobody
-  | person (name : String) (salary : Nat) (left right : Team)
-  deriving Repr, BEq
-```
+## 1. Define the chart
+
+Define a type `Team`, with two constructors:
+
+- `nobody`, for an empty place in the chart,
+- `person`, with a name (a `String`), a salary (a `Nat`), and two teams: the left one and the right one, which that person manages.
+
+The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
+Name it exactly `Team`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
 
 For example, Ada manages Bo and Di, and Bo manages Cy:
 
-```text
-.person "Ada" 9000
-  (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody)
-  (.person "Di" 5500 .nobody .nobody)
+```lean
+def company : Team :=
+  .person "Ada" 9000
+    (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody)
+    (.person "Di" 5500 .nobody .nobody)
 ```
 
-## 1. Count the people
+## 2. Count the people
 
 Define `headcount`, a function that takes a team.
 It returns how many people are in it.
 
 ```lean
-#eval headcount (.person "Ada" 9000 (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody) (.person "Di" 5500 .nobody .nobody)) -- 4
+#eval headcount company -- 4
 #eval headcount .nobody -- 0
 ```
 
-## 2. Count the levels
+## 3. Count the levels
 
 Define `levels`, a function that takes a team.
 It returns the number of levels in the chart: the number of people on the longest path from the top down.
 
 ```lean
-#eval levels (.person "Ada" 9000 (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody) (.person "Di" 5500 .nobody .nobody)) -- 3
+#eval levels company -- 3
 #eval levels (.person "Ada" 9000 .nobody .nobody) -- 1
 ```
 
-## 3. Add up the salaries
+## 4. Add up the salaries
 
 Define `payroll`, a function that takes a team.
 It returns the sum of the salaries of all people in it.
 
 ```lean
-#eval payroll (.person "Ada" 9000 (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody) (.person "Di" 5500 .nobody .nobody)) -- 22500
+#eval payroll company -- 22500
 #eval payroll .nobody -- 0
 ```
 
-## 4. List the names
+## 5. List the names
 
 Define `names`, a function that takes a team.
 It returns the names of all people, with every manager before the people they manage, and the left team before the right one.
 
 ```lean
-#eval names (.person "Ada" 9000 (.person "Bo" 5000 (.person "Cy" 3000 .nobody .nobody) .nobody) (.person "Di" 5500 .nobody .nobody)) -- ["Ada", "Bo", "Cy", "Di"]
+#eval names company -- ["Ada", "Bo", "Cy", "Di"]
 #eval names .nobody -- []
 ```
 
-## 5. Give everyone a raise
+## 6. Give everyone a raise
 
 Define `giveRaise`, a function with two parameters:
 
@@ -69,6 +73,6 @@ Define `giveRaise`, a function with two parameters:
 It returns the team with the amount added to everyone's salary.
 
 ```lean
-#eval giveRaise 100 (.person "Ada" 9000 .nobody (.person "Di" 5500 .nobody .nobody)) == .person "Ada" 9100 .nobody (.person "Di" 5600 .nobody .nobody) -- true
+#eval payroll (giveRaise 100 company) -- 22900
 #eval giveRaise 100 .nobody -- OrgChart.Team.nobody
 ```

@@ -13,5 +13,5 @@
       ".meta/Exemplar.lean"
     ]
   },
-  "blurb": "Learn about accumulators and tail recursion by analysing a pedometer's step counts."
+  "blurb": "Learn about accumulators and tail recursion by analyzing a pedometer's step counts."
 }

@@ -41,7 +41,7 @@ def retroConsoleTests : TestSuite :=
       return assertEqual ((512 : UInt16)) (RetroConsole.address 2 0)) (taskId := some 4)
   |>.addTest "a few frames" (do
       return assertEqual ((7 : UInt8)) (RetroConsole.tick 10 3)) (taskId := some 5)
-  |>.addTest "wraps around" (do
+  |>.addTest "the timer wraps around" (do
       return assertEqual ((253 : UInt8)) (RetroConsole.tick 2 5)) (taskId := some 5)
   |>.addTest "a full turn" (do
       return assertEqual ((0 : UInt8)) (RetroConsole.tick 0 256)) (taskId := some 5)

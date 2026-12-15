@@ -4,8 +4,7 @@ def increment (r : UInt8) : UInt8 :=
   r + 1
 
 def addWithCarry (a b : UInt8) : UInt8 × Bool :=
-  let sum := a + b
-  (sum, sum < a)
+  (a + b, a + b < a)
 
 def toSigned (r : UInt8) : Int :=
   r.toInt8.toInt

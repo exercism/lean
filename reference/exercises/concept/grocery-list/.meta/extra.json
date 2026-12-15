@@ -43,7 +43,7 @@
   },
   {
     "property": "describe",
-    "description": "an empty list",
+    "description": "describing an empty list",
     "input": { "list": {"lean": "[]"} },
     "expected": "empty",
     "task": 3
@@ -103,5 +103,40 @@
     "input": { "list": ["eggs", "tea"], "basketSize": 0 },
     "expected": {"lean": "([], [\"eggs\", \"tea\"])"},
     "task": 4
+  },
+  {
+    "property": "itemAt",
+    "description": "the first item",
+    "input": { "list": ["eggs", "bread", "milk"], "number": 1 },
+    "expected": "eggs",
+    "task": 5
+  },
+  {
+    "property": "itemAt",
+    "description": "an item in the middle",
+    "input": { "list": ["eggs", "bread", "milk"], "number": 2 },
+    "expected": "bread",
+    "task": 5
+  },
+  {
+    "property": "itemAt",
+    "description": "the last item",
+    "input": { "list": ["eggs", "bread", "milk"], "number": 3 },
+    "expected": "milk",
+    "task": 5
+  },
+  {
+    "property": "itemAt",
+    "description": "a number past the end of the list",
+    "input": { "list": ["eggs"], "number": 3 },
+    "expected": "no such item",
+    "task": 5
+  },
+  {
+    "property": "itemAt",
+    "description": "an item on an empty list",
+    "input": { "list": {"lean": "[]"}, "number": 1 },
+    "expected": "no such item",
+    "task": 5
   }
 ]

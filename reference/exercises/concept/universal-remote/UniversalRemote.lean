@@ -19,16 +19,16 @@ structure Speaker where
 
 -- Define the `Device` instance for `Speaker` here.
 
-/- Returns how many watts all `devices` use together. -/
+/-- Returns how many watts all `devices` use together. -/
 def totalPower [Device α] (devices : List α) : Nat :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the status line of `device`. -/
+/-- Returns the status line of `device`. -/
 def statusLine [Device α] (device : α) : String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the label of the device in `devices` that uses the most power, if there is one. -/
-def hungriest [Device α] (devices : List α) : Option String :=
-  sorry -- replace `sorry` with your implementation
+/-- Returns the label of the device in `devices` that uses the most power, if there is one. -/
+def mostPower [Device α] (devices : List α) : Option String :=
+  sorry --remove this line and implement the function
 
 end UniversalRemote

@@ -10,7 +10,7 @@ namespace ProofGymGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "allSmall" => ["xs"]
+  | "allByBike" => ["orders"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

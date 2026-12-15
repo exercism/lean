@@ -38,10 +38,10 @@ Wizards cannot hold more than `5` repetitions, so a larger number is an error wi
 
 ## 4. Hold a spell back
 
-Declare a macro `lest c then a else b`, where `c`, `a` and `b` are terms.
+Declare a macro `unless! c then a else b`, where `c`, `a` and `b` are terms.
 It stands for the spell `a`, unless the condition `c` holds, in which case it stands for `b`.
 
 ```lean
-#eval lest 1 > 2 then "cast" else "wait" -- "cast"
-#eval lest 2 > 1 then "cast" else "wait" -- "wait"
+#eval unless! 1 > 2 then "cast" else "wait" -- "cast"
+#eval unless! 2 > 1 then "cast" else "wait" -- "wait"
 ```

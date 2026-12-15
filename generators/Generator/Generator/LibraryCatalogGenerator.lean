@@ -10,7 +10,7 @@ namespace LibraryCatalogGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "catalogue" => ["books"]
+  | "catalog" => ["books"]
   | "sameBook" => ["a", "b"]
   | "mostCopies" => ["books"]
   | _ => []

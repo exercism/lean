@@ -22,17 +22,17 @@ def weeklyPlannerTests : TestSuite :=
   |>.addTest "a task on Sunday" (do
       return assertEqual ((#v[[], [], [], [], [], [], ["rest"]] : Vector (List String) 7)) (WeeklyPlanner.addTask (#v[[], [], [], [], [], [], []] : Vector (List String) 7) 6 "rest")) (taskId := some 3)
   |>.addTest "other days are unchanged" (do
-      return assertEqual ((#v[["work", "call mum"], [], ["swim"], [], [], [], []] : Vector (List String) 7)) (WeeklyPlanner.addTask (#v[["work"], [], ["swim"], [], [], [], []] : Vector (List String) 7) 0 "call mum")) (taskId := some 3)
-  |>.addTest "a valid day" (do
-      return assertEqual (some ["gym"]) (WeeklyPlanner.tasksOn (#v[[], ["gym"], [], [], [], [], []] : Vector (List String) 7) 1)) (taskId := some 4)
-  |>.addTest "no such day" (do
-      return assertEqual ((none : Option (List String))) (WeeklyPlanner.tasksOn (#v[[], ["gym"], [], [], [], [], []] : Vector (List String) 7) 9)) (taskId := some 4)
+      return assertEqual ((#v[["work", "call mom"], [], ["swim"], [], [], [], []] : Vector (List String) 7)) (WeeklyPlanner.addTask (#v[["work"], [], ["swim"], [], [], [], []] : Vector (List String) 7) 0 "call mom")) (taskId := some 3)
+  |>.addTest "day number 0 is Monday" (do
+      return assertEqual (some 0) (WeeklyPlanner.toDay 0)) (taskId := some 4)
+  |>.addTest "a day in the middle of the week" (do
+      return assertEqual (some 3) (WeeklyPlanner.toDay 3)) (taskId := some 4)
   |>.addTest "the last day" (do
-      return assertEqual (some ["rest"]) (WeeklyPlanner.tasksOn (#v[[], [], [], [], [], [], ["rest"]] : Vector (List String) 7) 6)) (taskId := some 4)
+      return assertEqual (some 6) (WeeklyPlanner.toDay 6)) (taskId := some 4)
   |>.addTest "just past the last day" (do
-      return assertEqual ((none : Option (List String))) (WeeklyPlanner.tasksOn (#v[[], [], [], [], [], [], ["rest"]] : Vector (List String) 7) 7)) (taskId := some 4)
-  |>.addTest "an empty day" (do
-      return assertEqual (some ([] : List String)) (WeeklyPlanner.tasksOn (#v[[], ["gym"], [], [], [], [], []] : Vector (List String) 7) 0)) (taskId := some 4)
+      return assertEqual ((none : Option (Fin 7))) (WeeklyPlanner.toDay 7)) (taskId := some 4)
+  |>.addTest "no such day" (do
+      return assertEqual ((none : Option (Fin 7))) (WeeklyPlanner.toDay 9)) (taskId := some 4)
 
 def main : IO UInt32 := do
   runTestSuitesWithExitCode [weeklyPlannerTests]

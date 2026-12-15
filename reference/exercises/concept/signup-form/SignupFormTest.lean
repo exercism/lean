@@ -29,7 +29,7 @@ def signupFormTests : TestSuite :=
       return assertEqual ((Except.ok "Ada Lovelace" : Except String String)) (SignupForm.validateName "  Ada Lovelace ")) (taskId := some 2)
   |>.addTest "only spaces" (do
       return assertEqual ((Except.error "name must not be empty" : Except String String)) (SignupForm.validateName "   ")) (taskId := some 2)
-  |>.addTest "an empty field" (do
+  |>.addTest "an empty name" (do
       return assertEqual ((Except.error "name must not be empty" : Except String String)) (SignupForm.validateName "")) (taskId := some 2)
   |>.addTest "digits" (do
       return assertEqual ((Except.error "name must contain only letters and spaces" : Except String String)) (SignupForm.validateName "R2D2")) (taskId := some 2)
@@ -47,7 +47,7 @@ def signupFormTests : TestSuite :=
       return assertEqual ((Except.ok { name := "Grace Hopper", age := 85, email := "grace@example.com" } : Except String SignupForm.Form)) (SignupForm.validateForm " Grace Hopper " "85" "grace@example.com")) (taskId := some 3)
   |>.addTest "two valid forms" (do
       return assertEqual ((Except.ok [{ name := "Ada", age := 36, email := "ada@example.com" }, { name := "Alan", age := 41, email := "alan@example.com" }] : Except String (List SignupForm.Form))) (SignupForm.validateAll ([("Ada", "36", "ada@example.com"), ("Alan", "41", "alan@example.com")]))) (taskId := some 4)
-  |>.addTest "an invalid email" (do
+  |>.addTest "one form with an invalid email" (do
       return assertEqual ((Except.error "email must contain @" : Except String (List SignupForm.Form))) (SignupForm.validateAll ([("Ada", "36", "ada@example.com"), ("Alan", "41", "alan")]))) (taskId := some 4)
   |>.addTest "no forms" (do
       return assertEqual ((Except.ok [] : Except String (List SignupForm.Form))) (SignupForm.validateAll (([] : List (String × String × String))))) (taskId := some 4)

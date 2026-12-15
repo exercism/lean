@@ -22,11 +22,11 @@ def libraryCatalogTests : TestSuite :=
   |>.addTest "a book in interpolation" (do
       return assertEqual "New: Emma by Jane Austen (1815)" (s!"New: {({ title := "Emma", author := "Jane Austen", year := 1815 } : LibraryCatalog.Book)}")) (taskId := some 2)
   |>.addTest "two books" (do
-      return assertEqual ["Dune by Frank Herbert (1965)", "Emma by Jane Austen (1815)"] (LibraryCatalog.catalogue ([{ title := "Emma", author := "Jane Austen", year := 1815 }, { title := "Dune", author := "Frank Herbert", year := 1965 }] : List LibraryCatalog.Book))) (taskId := some 3)
+      return assertEqual ["Dune by Frank Herbert (1965)", "Emma by Jane Austen (1815)"] (LibraryCatalog.catalog ([{ title := "Emma", author := "Jane Austen", year := 1815 }, { title := "Dune", author := "Frank Herbert", year := 1965 }] : List LibraryCatalog.Book))) (taskId := some 3)
   |>.addTest "no books" (do
-      return assertEqual (([] : List String)) (LibraryCatalog.catalogue (([] : List LibraryCatalog.Book)))) (taskId := some 3)
+      return assertEqual (([] : List String)) (LibraryCatalog.catalog (([] : List LibraryCatalog.Book)))) (taskId := some 3)
   |>.addTest "two editions" (do
-      return assertEqual ["Dune by Frank Herbert (1965)", "Dune by Frank Herbert (2021)", "Poems by Emily Dickinson (1890)"] (LibraryCatalog.catalogue ([{ title := "Dune", author := "Frank Herbert", year := 2021 }, { title := "Poems", author := "Emily Dickinson", year := 1890 }, { title := "Dune", author := "Frank Herbert", year := 1965 }] : List LibraryCatalog.Book))) (taskId := some 3)
+      return assertEqual ["Dune by Frank Herbert (1965)", "Dune by Frank Herbert (2021)", "Poems by Emily Dickinson (1890)"] (LibraryCatalog.catalog ([{ title := "Dune", author := "Frank Herbert", year := 2021 }, { title := "Poems", author := "Emily Dickinson", year := 1890 }, { title := "Dune", author := "Frank Herbert", year := 1965 }] : List LibraryCatalog.Book))) (taskId := some 3)
   |>.addTest "a new edition in other case" (do
       return assertEqual true (LibraryCatalog.sameBook ({ title := "Dune", author := "Frank Herbert", year := 1965 } : LibraryCatalog.Book) ({ title := "DUNE", author := "frank herbert", year := 2021 } : LibraryCatalog.Book))) (taskId := some 4)
   |>.addTest "different books" (do
@@ -35,7 +35,7 @@ def libraryCatalogTests : TestSuite :=
       return assertEqual false (LibraryCatalog.sameBook ({ title := "Poems", author := "Walt Whitman", year := 1900 } : LibraryCatalog.Book) ({ title := "poems", author := "Emily Dickinson", year := 1900 } : LibraryCatalog.Book))) (taskId := some 4)
   |>.addTest "two copies of one book" (do
       return assertEqual (some ({ title := "Emma", author := "Jane Austen", year := 1815 } : LibraryCatalog.Book)) (LibraryCatalog.mostCopies ([{ title := "Emma", author := "Jane Austen", year := 1815 }, { title := "Dune", author := "Frank Herbert", year := 1965 }, { title := "Emma", author := "Jane Austen", year := 1815 }] : List LibraryCatalog.Book))) (taskId := some 5)
-  |>.addTest "no books" (do
+  |>.addTest "no most-copied book without books" (do
       return assertEqual ((none : Option LibraryCatalog.Book)) (LibraryCatalog.mostCopies (([] : List LibraryCatalog.Book)))) (taskId := some 5)
   |>.addTest "a tie goes to the first book in order" (do
       return assertEqual (some ({ title := "Dune", author := "Frank Herbert", year := 1965 } : LibraryCatalog.Book)) (LibraryCatalog.mostCopies ([{ title := "Emma", author := "Jane Austen", year := 1815 }, { title := "Dune", author := "Frank Herbert", year := 1965 }] : List LibraryCatalog.Book))) (taskId := some 5)

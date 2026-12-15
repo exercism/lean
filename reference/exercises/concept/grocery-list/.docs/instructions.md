@@ -13,8 +13,8 @@ Define `addItem`, a function with two parameters: an item and a list.
 It returns the list with the item added to the front, or the list unchanged when the item is already on it.
 
 ```lean
-#eval addItem "milk" ["eggs", "bread"]  -- ["milk", "eggs", "bread"]
-#eval addItem "eggs" ["eggs", "bread"]  -- ["eggs", "bread"]
+#eval addItem "milk" ["eggs", "bread"] -- ["milk", "eggs", "bread"]
+#eval addItem "eggs" ["eggs", "bread"] -- ["eggs", "bread"]
 ```
 
 ## 2. Find the next item
@@ -40,10 +40,10 @@ Define `describe`, a function that takes a list.
 It returns the summary of the list.
 
 ```lean
-#eval describe []                         -- "empty"
-#eval describe ["eggs"]                   -- "only eggs"
-#eval describe ["eggs", "bread"]          -- "eggs and bread"
-#eval describe ["eggs", "bread", "milk"]  -- "eggs and 2 more"
+#eval describe []                        -- "empty"
+#eval describe ["eggs"]                  -- "only eggs"
+#eval describe ["eggs", "bread"]         -- "eggs and bread"
+#eval describe ["eggs", "bread", "milk"] -- "eggs and 2 more"
 ```
 
 ## 4. Fill the basket
@@ -57,4 +57,17 @@ It returns a pair: the items in the basket, and the items left on the list.
 ```lean
 #eval splitForBasket ["eggs", "bread", "milk"] 2 -- (["eggs", "bread"], ["milk"])
 #eval splitForBasket ["eggs"] 5                  -- (["eggs"], [])
+```
+
+## 5. Read out an item
+
+Your phone numbers the items on the list, starting from `1`.
+Someone at home asks what item number 2 is.
+
+Define `itemAt`, a function with two parameters: a list and an item number, which is at least `1`.
+It returns the item with that number, or `"no such item"` when the list is too short.
+
+```lean
+#eval itemAt ["eggs", "bread", "milk"] 2 -- "bread"
+#eval itemAt ["eggs"] 3                  -- "no such item"
 ```

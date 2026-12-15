@@ -59,7 +59,8 @@ Define `trajectory`, a function with three parameters:
 It returns the list of positions, from the start to the position after the last step.
 
 ```lean
-#eval trajectory { x := 0, y := 0 } { x := 1, y := 2 } 3 -- [{ x := 0, y := 0 }, { x := 1, y := 2 }, { x := 2, y := 4 }, { x := 3, y := 6 }]
+#eval trajectory { x := 0, y := 0 } { x := 1, y := 2 } 3
+-- [{ x := 0, y := 0 }, { x := 1, y := 2 }, { x := 2, y := 4 }, { x := 3, y := 6 }]
 #eval trajectory { x := 5, y := 5 } { x := -1, y := 0 } 0 -- [{ x := 5, y := 5 }]
 ```
 

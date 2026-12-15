@@ -54,7 +54,8 @@ It returns the form, or the first error, checking the name, then the age, then t
 An invalid email gives the error `"email must contain @"`.
 
 ```lean
-#eval validateForm "Ada" "36" "ada@example.com" -- Except.ok { name := "Ada", age := 36, email := "ada@example.com" }
+#eval validateForm "Ada" "36" "ada@example.com"
+-- Except.ok { name := "Ada", age := 36, email := "ada@example.com" }
 #eval validateForm "Ada" "6" "ada"              -- Except.error "age must be between 13 and 120"
 ```
 
@@ -67,6 +68,8 @@ It returns the list of checked forms if every form is valid, or the first error 
 
 ```lean
 #eval validateAll [("Ada", "36", "ada@example.com"), ("Alan", "41", "alan@example.com")]
--- Except.ok [{ name := "Ada", age := 36, email := "ada@example.com" }, { name := "Alan", age := 41, email := "alan@example.com" }]
-#eval validateAll [("Ada", "36", "ada@example.com"), ("Alan", "41", "alan")] -- Except.error "email must contain @"
+-- Except.ok [{ name := "Ada", age := 36, email := "ada@example.com" },
+--  { name := "Alan", age := 41, email := "alan@example.com" }]
+#eval validateAll [("Ada", "36", "ada@example.com"), ("Alan", "41", "alan")]
+-- Except.error "email must contain @"
 ```

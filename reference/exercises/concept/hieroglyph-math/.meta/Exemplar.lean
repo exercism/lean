@@ -16,7 +16,7 @@ infixl:65 " ⊞ " => merge
 def times (n : Nat) (g : Glyph) : Glyph :=
   ⟪n * g.coils, n * g.heels, n * g.strokes⟫
 
-infixl:70 " ⊠ " => times
+infixr:70 " ⊠ " => times
 
 def normalize (g : Glyph) : Glyph :=
   let total := 100 * g.coils + 10 * g.heels + g.strokes

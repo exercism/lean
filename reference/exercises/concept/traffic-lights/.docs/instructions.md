@@ -3,7 +3,7 @@
 The town council has bought a new traffic light, and you are writing its software.
 The light shows red, yellow or green.
 
-## 1. Define the colours
+## 1. Define the colors
 
 Define a type `Light`, with the constructors `red`, `yellow` and `green`.
 The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
@@ -18,8 +18,8 @@ Name it exactly `Light`, and define it above the functions that use it: a misspe
 
 The light changes from green to yellow, from yellow to red, and from red back to green.
 
-Define `next`, a function that takes a colour.
-It returns the colour that comes after it.
+Define `next`, a function that takes a color.
+It returns the color that comes after it.
 
 ```lean
 #eval next Light.green -- TrafficLights.Light.yellow
@@ -29,9 +29,9 @@ It returns the colour that comes after it.
 ## 3. Decide who can go
 
 Cars can only go when the light is green.
-Emergency vehicles can go whatever the colour of the light.
+Emergency vehicles can go whatever the color of the light.
 
-Define `canGo`, a function with two parameters: a colour, and whether the vehicle is an emergency vehicle.
+Define `canGo`, a function with two parameters: a color, and whether the vehicle is an emergency vehicle.
 It returns whether the vehicle can go.
 
 ```lean
@@ -40,18 +40,18 @@ It returns whether the vehicle can go.
 #eval canGo Light.red true    -- true
 ```
 
-## 4. Time each colour
+## 4. Time each color
 
-Each colour stays on for a number of seconds:
+Each color stays on for a number of seconds:
 
-| colour | normally | in rush hour |
+| color | normally | in rush hour |
 | ------ | -------- | ------------ |
 | red    | `30`     | `20`         |
 | yellow | `5`      | `5`          |
 | green  | `45`     | `60`         |
 
-Define `duration`, a function with two parameters: a colour, and whether it is rush hour.
-It returns how many seconds the colour stays on.
+Define `duration`, a function with two parameters: a color, and whether it is rush hour.
+It returns how many seconds the color stays on.
 
 ```lean
 #eval duration Light.green false -- 45
@@ -60,7 +60,7 @@ It returns how many seconds the colour stays on.
 
 ## 5. Time a full cycle
 
-A full cycle shows each colour once.
+A full cycle shows each color once.
 
 Define `cycleTime`, a function that takes whether it is rush hour.
 It returns how many seconds a full cycle takes.

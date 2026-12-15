@@ -3,6 +3,7 @@
 ## General
 
 - [Definitions][definitions] in the Lean reference covers `let` and `where`.
+- [Local Definitions][fpil] in *Functional Programming in Lean* shows `let` inside a definition.
 
 ## 1. Order enough pizza
 
@@ -22,3 +23,4 @@
 - This is another division that rounds up.
 
 [definitions]: https://lean-lang.org/doc/reference/latest/Definitions/Definitions/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Additional-Conveniences/#local-definitions

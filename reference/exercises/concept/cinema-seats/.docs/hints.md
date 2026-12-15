@@ -3,6 +3,7 @@
 ## General
 
 - The [`Array` API][array] in the Lean reference describes the functions on arrays.
+- [Arrays and Indexing][fpil] in *Functional Programming in Lean* introduces arrays and indexing.
 
 ## 1. Look up a seat
 
@@ -10,7 +11,8 @@
 
 ## 2. Book a seat
 
-- `set!` panics when the index is too large, so check the size first.
+- `modify` changes the seat at an index with a function, and does nothing when the index is too large.
+- `set!` would panic on a seat that does not exist, so avoid it here.
 
 ## 3. Count the free seats
 
@@ -23,3 +25,4 @@
 - On `Nat`, `a - b` is `0` when `b` is larger, so compute the distance with an `if`.
 
 [array]: https://lean-lang.org/doc/reference/latest/Basic-Types/Arrays/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Arrays-and-Indexing/

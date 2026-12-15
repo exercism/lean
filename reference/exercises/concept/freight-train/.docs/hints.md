@@ -3,6 +3,7 @@
 ## General
 
 - [Recursive Definitions][recursion] in the Lean reference explains how Lean checks recursive functions.
+- [Datatypes and Patterns][fpil] in *Functional Programming in Lean* shows recursive functions on datatypes.
 - Every function needs a case for the empty train, `[]`, and a case for a wagon in front of the rest of the train, `wagon :: rest`.
 
 ## 1. Count the wagons
@@ -27,3 +28,4 @@
 - This time, the recursion is on the number of wagons: match on `0` and `n + 1`.
 
 [recursion]: https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Datatypes-and-Patterns/

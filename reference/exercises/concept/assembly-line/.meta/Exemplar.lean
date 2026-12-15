@@ -15,6 +15,6 @@ def customLine (extra : Nat → Nat) : Nat → Nat :=
   pack ∘ extra ∘ paint ∘ polish ∘ cut
 
 def passesInspection (part : Nat) : Bool :=
-  part |> fullLine |> (· % 3 == 0)
+  (· % 3 == 0) <| fullLine part
 
 end AssemblyLine

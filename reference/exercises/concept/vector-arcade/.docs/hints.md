@@ -3,6 +3,7 @@
 ## General
 
 - The [Basic Classes][operators] chapter of the Lean reference lists the class behind each operator.
+- [Arithmetic][fpil] in *Functional Programming in Lean* lists the class behind each arithmetic operator.
 
 ## 1. Add and subtract vectors
 
@@ -32,3 +33,4 @@
 - `Int.natAbs` returns the absolute value of an `Int`, as a `Nat`.
 
 [operators]: https://lean-lang.org/doc/reference/latest/Type-Classes/Basic-Classes/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Standard-Classes/#arithmetic-classes

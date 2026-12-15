@@ -23,7 +23,7 @@ def clubBouncerTests : TestSuite :=
       return assertEqual true (ClubBouncer.isAdult ((⟨18, by decide⟩ : ClubBouncer.Age)))) (taskId := some 2)
   |>.addTest "a year older" (do
       return assertEqual (some (⟨31, by decide⟩ : ClubBouncer.Age)) (ClubBouncer.birthday ((⟨30, by decide⟩ : ClubBouncer.Age)))) (taskId := some 3)
-  |>.addTest "the oldest age" (do
+  |>.addTest "a birthday at the oldest age" (do
       return assertEqual ((none : Option ClubBouncer.Age)) (ClubBouncer.birthday ((⟨130, by decide⟩ : ClubBouncer.Age)))) (taskId := some 3)
   |>.addTest "turning eighteen" (do
       return assertEqual (some (⟨18, by decide⟩ : ClubBouncer.Age)) (ClubBouncer.birthday ((⟨17, by decide⟩ : ClubBouncer.Age)))) (taskId := some 3)
@@ -35,6 +35,16 @@ def clubBouncerTests : TestSuite :=
       return assertEqual (([] : List String)) (ClubBouncer.admit ([("Ben", 16), ("Cleo", 131)]))) (taskId := some 4)
   |>.addTest "the oldest guest gets in" (do
       return assertEqual ["Eli"] (ClubBouncer.admit ([("Eli", 130)]))) (taskId := some 4)
+  |>.addTest "the fee for an adult" (do
+      return assertEqual 20 (ClubBouncer.entryFee ((⟨30, by decide⟩ : ClubBouncer.Age)))) (taskId := some 5)
+  |>.addTest "the fee for a young adult" (do
+      return assertEqual 10 (ClubBouncer.entryFee ((⟨18, by decide⟩ : ClubBouncer.Age)))) (taskId := some 5)
+  |>.addTest "the fee for an older guest" (do
+      return assertEqual 5 (ClubBouncer.entryFee ((⟨70, by decide⟩ : ClubBouncer.Age)))) (taskId := some 5)
+  |>.addTest "the fee at the oldest age" (do
+      return assertEqual 5 (ClubBouncer.entryFee ((⟨130, by decide⟩ : ClubBouncer.Age)))) (taskId := some 5)
+  |>.addTest "the fee for a child" (do
+      return assertEqual 0 (ClubBouncer.entryFee ((⟨4, by decide⟩ : ClubBouncer.Age)))) (taskId := some 5)
 
 def main : IO UInt32 := do
   runTestSuitesWithExitCode [clubBouncerTests]

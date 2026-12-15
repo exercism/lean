@@ -1,20 +1,20 @@
 [
   {
-    "property": "addPlayer",
+    "property": "addTeam",
     "description": "a team on an empty board",
     "input": { "board": {"lean": "({} : Std.HashMap String Nat)"}, "name": "Owls" },
     "expected": {"lean": "Std.HashMap.ofList [(\"Owls\", 0)]"},
     "task": 1
   },
   {
-    "property": "addPlayer",
+    "property": "addTeam",
     "description": "a team already on the board keeps its points",
     "input": { "board": {"lean": "Std.HashMap.ofList [(\"Owls\", 6)]"}, "name": "Owls" },
     "expected": {"lean": "Std.HashMap.ofList [(\"Owls\", 6)]"},
     "task": 1
   },
   {
-    "property": "addPlayer",
+    "property": "addTeam",
     "description": "a new team next to others",
     "input": { "board": {"lean": "Std.HashMap.ofList [(\"Owls\", 6), (\"Foxes\", 1)]"}, "name": "Bears" },
     "expected": {"lean": "Std.HashMap.ofList [(\"Owls\", 6), (\"Foxes\", 1), (\"Bears\", 0)]"},

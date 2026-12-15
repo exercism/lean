@@ -11,10 +11,10 @@ namespace PixelPaletteGenerator
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
   | "pack" => ["r", "g", "b"]
-  | "red" => ["colour"]
-  | "green" => ["colour"]
-  | "blue" => ["colour"]
-  | "invert" => ["colour"]
+  | "red" => ["color"]
+  | "green" => ["color"]
+  | "blue" => ["color"]
+  | "invert" => ["color"]
   | "blend" => ["a", "b"]
   | _ => []
 

@@ -3,6 +3,7 @@
 ## General
 
 - The [`do` notation][do] chapter of the Lean reference covers `←`, `return`, `throw` and `try`.
+- [`do`-Notation for Monads][fpil] in *Functional Programming in Lean* explains `do` and `←`.
 
 ## 1. Check the age
 
@@ -24,3 +25,4 @@
 - `fun (name, age, email) => …` takes a triple apart.
 
 [do]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Syntax/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Monads/do--Notation-for-Monads/

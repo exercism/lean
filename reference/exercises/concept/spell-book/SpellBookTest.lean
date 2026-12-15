@@ -26,11 +26,11 @@ def spellBookTests : TestSuite :=
   |>.addTest "the most magic" (do
       return assertEqual "aaaaa" (repeat! 5 "a")) (taskId := some 3)
   |>.addTest "the condition is false" (do
-      return assertEqual "cast" (lest 1 > 2 then "cast" else "wait")) (taskId := some 4)
+      return assertEqual "cast" (unless! 1 > 2 then "cast" else "wait")) (taskId := some 4)
   |>.addTest "the condition is true" (do
-      return assertEqual "wait" (lest 2 > 1 then "cast" else "wait")) (taskId := some 4)
-  |>.addTest "spells that are expressions" (do
-      return assertEqual "gogo" (lest "ab".length == 3 then twice! "go" else chant["stop"])) (taskId := some 4)
+      return assertEqual "wait" (unless! 2 > 1 then "cast" else "wait")) (taskId := some 4)
+  |>.addTest "guarded spells that are expressions" (do
+      return assertEqual "gogo" (unless! "ab".length == 3 then twice! "go" else chant["stop"])) (taskId := some 4)
 
 def main : IO UInt32 := do
   runTestSuitesWithExitCode [spellBookTests]

@@ -37,91 +37,91 @@
   {
     "property": "red",
     "description": "the red channel of orange",
-    "input": { "colour": {"lean": "(0xFF8800 : UInt32)"} },
+    "input": { "color": {"lean": "(0xFF8800 : UInt32)"} },
     "expected": {"lean": "(255 : UInt8)"},
     "task": 2
   },
   {
     "property": "green",
     "description": "the green channel of orange",
-    "input": { "colour": {"lean": "(0xFF8800 : UInt32)"} },
+    "input": { "color": {"lean": "(0xFF8800 : UInt32)"} },
     "expected": {"lean": "(136 : UInt8)"},
     "task": 2
   },
   {
     "property": "blue",
     "description": "the blue channel of orange",
-    "input": { "colour": {"lean": "(0xFF8800 : UInt32)"} },
+    "input": { "color": {"lean": "(0xFF8800 : UInt32)"} },
     "expected": {"lean": "(0 : UInt8)"},
     "task": 2
   },
   {
     "property": "red",
-    "description": "the red channel of a mixed colour",
-    "input": { "colour": {"lean": "(0x123456 : UInt32)"} },
+    "description": "the red channel of a mixed color",
+    "input": { "color": {"lean": "(0x123456 : UInt32)"} },
     "expected": {"lean": "(18 : UInt8)"},
     "task": 2
   },
   {
     "property": "green",
-    "description": "the green channel of a mixed colour",
-    "input": { "colour": {"lean": "(0x123456 : UInt32)"} },
+    "description": "the green channel of a mixed color",
+    "input": { "color": {"lean": "(0x123456 : UInt32)"} },
     "expected": {"lean": "(52 : UInt8)"},
     "task": 2
   },
   {
     "property": "blue",
-    "description": "the blue channel of a mixed colour",
-    "input": { "colour": {"lean": "(0x123456 : UInt32)"} },
+    "description": "the blue channel of a mixed color",
+    "input": { "color": {"lean": "(0x123456 : UInt32)"} },
     "expected": {"lean": "(86 : UInt8)"},
     "task": 2
   },
   {
     "property": "red",
     "description": "the red channel of black",
-    "input": { "colour": {"lean": "(0x000000 : UInt32)"} },
+    "input": { "color": {"lean": "(0x000000 : UInt32)"} },
     "expected": {"lean": "(0 : UInt8)"},
     "task": 2
   },
   {
     "property": "green",
     "description": "the green channel of black",
-    "input": { "colour": {"lean": "(0x000000 : UInt32)"} },
+    "input": { "color": {"lean": "(0x000000 : UInt32)"} },
     "expected": {"lean": "(0 : UInt8)"},
     "task": 2
   },
   {
     "property": "blue",
     "description": "the blue channel of black",
-    "input": { "colour": {"lean": "(0x000000 : UInt32)"} },
+    "input": { "color": {"lean": "(0x000000 : UInt32)"} },
     "expected": {"lean": "(0 : UInt8)"},
     "task": 2
   },
   {
     "property": "invert",
-    "description": "orange",
-    "input": { "colour": {"lean": "(0xFF8800 : UInt32)"} },
+    "description": "inverting orange",
+    "input": { "color": {"lean": "(0xFF8800 : UInt32)"} },
     "expected": {"lean": "(0x0077FF : UInt32)"},
     "task": 3
   },
   {
     "property": "invert",
-    "description": "black",
-    "input": { "colour": {"lean": "(0x000000 : UInt32)"} },
+    "description": "inverting black",
+    "input": { "color": {"lean": "(0x000000 : UInt32)"} },
     "expected": {"lean": "(0xFFFFFF : UInt32)"},
     "task": 3
   },
   {
     "property": "invert",
-    "description": "white",
-    "input": { "colour": {"lean": "(0xFFFFFF : UInt32)"} },
+    "description": "inverting white",
+    "input": { "color": {"lean": "(0xFFFFFF : UInt32)"} },
     "expected": {"lean": "(0x000000 : UInt32)"},
     "task": 3
   },
   {
     "property": "invert",
-    "description": "a mixed colour",
-    "input": { "colour": {"lean": "(0x123456 : UInt32)"} },
+    "description": "a mixed color",
+    "input": { "color": {"lean": "(0x123456 : UInt32)"} },
     "expected": {"lean": "(0xEDCBA9 : UInt32)"},
     "task": 3
   },
@@ -134,7 +134,7 @@
   },
   {
     "property": "blend",
-    "description": "a colour with itself",
+    "description": "a color with itself",
     "input": { "a": {"lean": "(0xFFFFFF : UInt32)"}, "b": {"lean": "(0xFFFFFF : UInt32)"} },
     "expected": {"lean": "(0xFFFFFF : UInt32)"},
     "task": 4

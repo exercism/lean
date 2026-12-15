@@ -17,6 +17,7 @@
 
 ## 3. Repeat glyphs
 
+- `infixr` declares an operator that groups to the right, as in the introduction.
 - The precedence of `*` is `70`.
 
 ## 4. Tidy up

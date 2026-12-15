@@ -7,9 +7,9 @@ The goal of this exercise is to teach the basics of the `List` type in Lean.
 ## Learning objectives
 
 - Know how to write list literals and list types.
-- Know how to build lists with `::` and `++`.
-- Know common functions such as `length`, `reverse`, `contains`, `take` and `drop`.
-- Know that `head?`, `getLast?` and `xs[i]?` return an `Option`.
+- Know how to build lists with `::`.
+- Know common functions such as `length`, `contains`, `take` and `drop`.
+- Know that `head?` and `xs[i]?` return an `Option`.
 - Know how to match on lists with `[]`, `x :: rest` and list literal patterns.
 
 ## Out of scope
@@ -18,13 +18,15 @@ The goal of this exercise is to teach the basics of the `List` type in Lean.
 - `map`, `filter` and folds (see the `list-functions` concept).
 - Sorting (see the `ordering` concept).
 - `List.get` with a proof.
+- Practice with `++`, `reverse` and `getLast?`: the concept shows them, but no task needs them.
 
 ## Concepts
 
 `lists`:
 
 - list literals and types
-- `::` and `++`
+- `::`
+- `xs[i]?`
 - common list functions
 - list patterns
 

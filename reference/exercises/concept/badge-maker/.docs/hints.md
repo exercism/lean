@@ -3,6 +3,7 @@
 ## General
 
 - [Strings][strings] in the Lean reference lists the functions on `String`.
+- [Characters, Strings, and Slices][fpil] in *Functional Programming in Lean* introduces `Char` and `String`.
 
 ## 1. Format the name
 
@@ -23,3 +24,4 @@
 - `length` counts the characters of a string.
 
 [strings]: https://lean-lang.org/doc/reference/latest/Basic-Types/Strings/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Characters___-Strings___-and-Slices/

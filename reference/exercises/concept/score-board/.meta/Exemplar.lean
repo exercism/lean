@@ -4,7 +4,7 @@ namespace ScoreBoard
 
 open Std
 
-def addPlayer (board : HashMap String Nat) (name : String) : HashMap String Nat :=
+def addTeam (board : HashMap String Nat) (name : String) : HashMap String Nat :=
   if board.contains name then board else board.insert name 0
 
 def scoreLine (board : HashMap String Nat) (name : String) : String :=

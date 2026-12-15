@@ -3,6 +3,7 @@
 ## General
 
 - The [Monads][monads] chapter of the Lean reference covers `Monad`, `pure` and `bind`.
+- [The Monad Type Class][fpil] in *Functional Programming in Lean* introduces `Monad`, `pure` and `bind`.
 
 ## 1. Write `pure` and `bind`
 
@@ -23,3 +24,4 @@
 - `return` gives the final value.
 
 [monads]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Monads/The-Monad-Type-Class/

@@ -46,3 +46,16 @@ It returns the names of the guests whose age is a real age of an adult, in the s
 #eval admit [("Ana", 30), ("Ben", 16), ("Cleo", 250), ("Dara", 18)] -- ["Ana", "Dara"]
 #eval admit [] -- []
 ```
+
+## 5. Charge the entry fee
+
+The exercise file already defines `fees`, a `Vector Nat 131` with the entry fee for every real age, from `0` to `130`.
+
+Define `entryFee`, a function that takes an age.
+It returns the fee for that age, read from `fees`.
+Because an `Age` is never larger than `130`, the lookup cannot fail, so the result is a plain `Nat`, not an `Option`.
+
+```lean
+#eval entryFee ⟨30, by decide⟩ -- 20
+#eval entryFee ⟨70, by decide⟩ -- 5
+```

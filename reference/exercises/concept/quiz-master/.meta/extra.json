@@ -11,8 +11,8 @@
     "property": "ask",
     "description": "another question",
     "input": {},
-    "call": "(← runWith \"\" (QuizMaster.ask 7 \"Who wrote Emma\")).1",
-    "expected": "7. Who wrote Emma\n",
+    "call": "(← runWith \"\" (QuizMaster.ask 7 \"How many legs does a spider have\")).1",
+    "expected": "7. How many legs does a spider have\n",
     "task": 1
   },
   {
@@ -71,7 +71,7 @@
   },
   {
     "property": "checkAnswer",
-    "description": "a number",
+    "description": "checking a number",
     "input": { "expected": "4", "answer": "4" },
     "expected": true,
     "task": 3
@@ -88,8 +88,8 @@
     "property": "runQuiz",
     "description": "all answers right",
     "input": {},
-    "call": "(← runWith \" PARIS\\nemma\\n\" (QuizMaster.runQuiz [(\"What is the capital of France\", \"Paris\"), (\"Which novel did Jane Austen publish in 1815\", \"Emma\")]))",
-    "expected": {"lean": "(\"1. What is the capital of France\\nCorrect!\\n2. Which novel did Jane Austen publish in 1815\\nCorrect!\\nYou scored 2 out of 2.\\n\", 2)"},
+    "call": "(← runWith \" PARIS\\nEIGHT\\n\" (QuizMaster.runQuiz [(\"What is the capital of France\", \"Paris\"), (\"How many legs does a spider have\", \"eight\")]))",
+    "expected": {"lean": "(\"1. What is the capital of France\\nCorrect!\\n2. How many legs does a spider have\\nCorrect!\\nYou scored 2 out of 2.\\n\", 2)"},
     "task": 4
   },
   {

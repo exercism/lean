@@ -127,7 +127,7 @@
   },
   {
     "property": "tick",
-    "description": "wraps around",
+    "description": "the timer wraps around",
     "input": { "timer": 2, "frames": 5 },
     "expected": {"lean": "(253 : UInt8)"},
     "task": 5

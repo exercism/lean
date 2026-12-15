@@ -20,8 +20,8 @@ Define `Robot.charge`, a function that takes a robot.
 It returns the robot after charging.
 
 ```lean
-#eval ({ x := 0, y := 0, battery := 50 } : Robot).charge  -- { x := 0, y := 0, battery := 70 }
-#eval ({ x := 0, y := 0, battery := 90 } : Robot).charge  -- { x := 0, y := 0, battery := 100 }
+#eval ({ x := 0, y := 0, battery := 50 } : Robot).charge -- { x := 0, y := 0, battery := 70 }
+#eval ({ x := 0, y := 0, battery := 90 } : Robot).charge -- { x := 0, y := 0, battery := 100 }
 ```
 
 ## 2. Turn around
@@ -51,7 +51,8 @@ It returns the robot after trying to move one square in that direction.
 
 To clean around a spot, the robot moves north, then east, then south, then west.
 
-Define `Robot.cleanSquare`, a function that takes a robot.
+Define `cleanSquare`, a function that takes a robot, in the namespace `Robot`.
+This time the exercise file has no definition to fill in: open the namespace with `namespace Robot`, define `cleanSquare` inside it, and close it with `end Robot`.
 It returns the robot after these four moves.
 Write it as a pipeline with `|>.`.
 

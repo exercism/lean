@@ -43,7 +43,7 @@
   },
   {
     "property": "levelUp",
-    "description": "levelling up heals a wounded character",
+    "description": "leveling up heals a wounded character",
     "input": { "character": {"lean": "{ name := \"Borin\", level := 3, health := 12, gold := 7 } : CharacterSheet.Character"} },
     "expected": {"lean": "{ name := \"Borin\", level := 4, health := 130, gold := 7 } : CharacterSheet.Character"},
     "task": 4

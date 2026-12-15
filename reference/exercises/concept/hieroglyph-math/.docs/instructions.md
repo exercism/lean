@@ -46,11 +46,14 @@ Define `times`, a function with two parameters:
 
 It returns the glyph with every count multiplied by the number.
 
-Then declare the infix operator `⊠` for `times`, with the same precedence as `*`, and grouping to the left.
+Then declare the infix operator `⊠` for `times`, with the same precedence as `*`, and grouping to the right.
+Grouping to the right lets a scribe repeat a glyph several times over: `2 ⊠ 3 ⊠ g` means `2 ⊠ (3 ⊠ g)`.
+Grouped to the left, it would mean `(2 ⊠ 3) ⊠ g`, and `2 ⊠ 3` does not make sense, because `3` is not a glyph.
 
 ```lean
 #eval 3 ⊠ ⟪0, 1, 2⟫             -- { coils := 0, heels := 3, strokes := 6 }
-#eval 2 ⊠ ⟪1, 2, 3⟫ ⊞ ⟪0, 0, 1⟫ -- { coils := 2, heels := 4, strokes := 7 }
+#eval 2 ⊠ 3 ⊠ ⟪0, 1, 2⟫         -- { coils := 0, heels := 6, strokes := 12 }
+#eval ⟪0, 0, 1⟫ ⊞ 2 ⊠ ⟪1, 2, 3⟫ -- { coils := 2, heels := 4, strokes := 7 }
 ```
 
 ## 4. Tidy up
@@ -65,4 +68,5 @@ Then declare the prefix operator `♮` for `normalize`, with precedence `max`.
 ```lean
 #eval ♮⟪1, 11, 12⟫        -- { coils := 2, heels := 2, strokes := 2 }
 #eval normalize ⟪0, 0, 7⟫ -- { coils := 0, heels := 0, strokes := 7 }
+#eval 2 ⊠ ♮⟪0, 0, 15⟫     -- { coils := 0, heels := 2, strokes := 10 }
 ```

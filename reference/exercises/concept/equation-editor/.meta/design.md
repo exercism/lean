@@ -3,6 +3,7 @@
 ## Goal
 
 The goal of this exercise is to teach how to write simple tactic proofs, including proofs by induction.
+The story frames each theorem as a fact that one of the editor's shortcuts relies on: a test checks a shortcut on a few inputs, while a theorem covers every input.
 
 ## Learning objectives
 
@@ -31,6 +32,8 @@ The goal of this exercise is to teach how to write simple tactic proofs, includi
 ## Prerequisites
 
 - `propositions`
+- `namespaces`
+- `generics`
 
 ## Representer
 
@@ -43,3 +46,6 @@ This track has no analyzer.
 ## Notes
 
 The tests check each theorem with a function whose argument has the theorem's type, so a theorem with a changed statement does not compile.
+They also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
+
+Tactics can be combined in many ways, so the tests cannot force one: the instructions ask for `intro` and `constructor` in task 2 and `exact` in task 5, and `View` derives no `DecidableEq`, so `decide` cannot replace `cases` in task 3.

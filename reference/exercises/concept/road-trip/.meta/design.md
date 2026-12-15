@@ -32,6 +32,7 @@ The goal of this exercise is to teach the `Float` type in Lean.
 ## Prerequisites
 
 - `local-definitions`
+- `chars`
 
 ## Representer
 

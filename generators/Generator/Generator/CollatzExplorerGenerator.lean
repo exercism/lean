@@ -12,8 +12,8 @@ namespace CollatzExplorerGenerator
 def argOrder : String → List String
   | "digitSum" => ["n"]
   | "toBinary" => ["n"]
-  | "greatestDivisor" => ["a", "b"]
-  | "collatzSteps" => ["n"]
+  | "gcd" => ["a", "b"]
+  | "collatzPeak" => ["n"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

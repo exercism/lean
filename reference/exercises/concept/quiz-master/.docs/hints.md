@@ -3,6 +3,7 @@
 ## General
 
 - The [IO][io] chapter of the Lean reference covers printing and reading.
+- [Hello, World!][fpil] in *Functional Programming in Lean* builds programs that print and read.
 
 ## 1. Ask a question
 
@@ -23,3 +24,4 @@
 - Reuse the actions and the function from the previous tasks.
 
 [io]: https://lean-lang.org/doc/reference/latest/IO/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Hello___-World___/

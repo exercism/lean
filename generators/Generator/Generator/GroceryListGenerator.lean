@@ -14,6 +14,7 @@ def argOrder : String → List String
   | "nextItem" => ["list"]
   | "describe" => ["list"]
   | "splitForBasket" => ["list", "basketSize"]
+  | "itemAt" => ["list", "number"]
   | _ => []
 
 def genIntro (exercise : String) : String :=

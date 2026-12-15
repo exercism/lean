@@ -16,4 +16,7 @@ def describe (list : List String) : String :=
 def splitForBasket (list : List String) (basketSize : Nat) : List String × List String :=
   (list.take basketSize, list.drop basketSize)
 
+def itemAt (list : List String) (number : Nat) : String :=
+  list[number - 1]?.getD "no such item"
+
 end GroceryList

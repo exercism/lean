@@ -19,20 +19,20 @@ inductive Model where
 
 abbrev Factory := ExceptT String (StateM Stock)
 
-/- Removes one `part` from the stock, or fails if there is none left. -/
+/-- Removes one `part` from the stock, or fails if there is none left. -/
 def takePart (part : Part) : Factory Unit :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Takes the parts of `model` from the stock, and returns a message. -/
+/-- Takes the parts of `model` from the stock, and returns a message. -/
 def buildRobot (model : Model) : Factory String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Builds the robots in order, and returns how many were built, with the stock left.
+/-- Builds the robots in order, and returns how many were built, with the stock left.
    Arguments:
    1. `models`: the models to build
    2. `stock`: the stock at the start
 -/
 def buildAll (models : List Model) (stock : Stock) : Except String Nat × Stock :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
 end RobotFactory

@@ -1,28 +1,28 @@
 namespace ProofGym
 
-def double (n : Nat) : Nat := n + n
+def boxesFor (cookies : Nat) : Nat := (cookies + 5) / 6
 
-def isSmall (n : Nat) : Bool := n < 10
+def isHeavy (boxes : Nat) : Bool := boxes > 4
 
-def squares : List Nat := [0, 1, 4, 9, 16]
+def standardOrders : List Nat := [6, 12, 18, 24]
 
-theorem double_three : double 3 = 6 :=
-  sorry -- replace `sorry` with your proof
+theorem dozen_boxes : boxesFor 12 = 2 :=
+  sorry --remove this line and implement the proof
 
-theorem small_three : isSmall 3 = true :=
-  sorry -- replace `sorry` with your proof
+theorem ten_heavy : isHeavy 10 = true :=
+  sorry --remove this line and implement the proof
 
-theorem double_and_small : double 2 = 4 ∧ isSmall 4 = true :=
-  sorry -- replace `sorry` with your proof
+theorem round_up : boxesFor 7 = 2 ∧ boxesFor 6 = 1 :=
+  sorry --remove this line and implement the proof
 
-theorem double_one : double 1 = 3 ∨ double 1 = 2 :=
-  sorry -- replace `sorry` with your proof
+theorem thirteen_cookies : boxesFor 13 = 2 ∨ boxesFor 13 = 3 :=
+  sorry --remove this line and implement the proof
 
-theorem squares_below : ∀ x ∈ squares, x < 20 :=
-  sorry -- replace `sorry` with your proof
+theorem standard_by_bike : ∀ n ∈ standardOrders, isHeavy (boxesFor n) = false :=
+  sorry --remove this line and implement the proof
 
-/- Returns whether every number in `xs` is less than 10. -/
-def allSmall (xs : List Nat) : Bool :=
-  sorry -- replace `sorry` with your implementation
+/-- Returns whether every order in `orders` can go by bike. -/
+def allByBike (orders : List Nat) : Bool :=
+  sorry --remove this line and implement the function
 
 end ProofGym

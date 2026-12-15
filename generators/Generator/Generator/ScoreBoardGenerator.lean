@@ -10,7 +10,7 @@ namespace ScoreBoardGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "addPlayer" => ["board", "name"]
+  | "addTeam" => ["board", "name"]
   | "scoreLine" => ["board", "name"]
   | "recordMatch" => ["board", "home", "away", "homeGoals", "awayGoals"]
   | "totalPoints" => ["board"]

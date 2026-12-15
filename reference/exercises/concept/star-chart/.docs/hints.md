@@ -3,6 +3,7 @@
 ## General
 
 - [Tuples][tuples] in the Lean reference covers pairs and longer tuples.
+- [Prod][fpil] in *Functional Programming in Lean* introduces pairs.
 
 ## 1. Move a point
 
@@ -23,3 +24,4 @@
 - You can call `distanceSquared` with the star's position.
 
 [tuples]: https://lean-lang.org/doc/reference/latest/Basic-Types/Tuples/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#prod

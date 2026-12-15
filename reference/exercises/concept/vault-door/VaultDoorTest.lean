@@ -26,14 +26,16 @@ def vaultDoorTests : TestSuite :=
       return assertEqual (("", (.error "wrong code" : Except String Unit))) ((← runWith "" (outcome (VaultDoor.checkCode "1234" "9999"))))) (taskId := some 1)
   |>.addTest "a code that is almost right" (do
       return assertEqual (("", (.error "wrong code" : Except String Unit))) ((← runWith "" (outcome (VaultDoor.checkCode "1234" "1235"))))) (taskId := some 1)
-  |>.addTest "the right code" (do
+  |>.addTest "opening the vault with the right code" (do
       return assertEqual (("", (.ok "vault open" : Except String String))) ((← runWith "" (outcome (VaultDoor.openVault "1234" "1234"))))) (taskId := some 2)
-  |>.addTest "a wrong code" (do
+  |>.addTest "opening the vault with a wrong code" (do
       return assertEqual (("", (.ok "access denied: wrong code" : Except String String))) ((← runWith "" (outcome (VaultDoor.openVault "1234" "9999"))))) (taskId := some 2)
   |>.addTest "the second code is right" (do
       return assertEqual (("Trying 1111\nTrying 1234\nDoor closed\n", (.ok true : Except String Bool))) ((← runWith "" (outcome (VaultDoor.attempt "1234" ["1111", "1234"]))))) (taskId := some 3)
   |>.addTest "three wrong codes" (do
       return assertEqual (("Trying 1\nTrying 2\nTrying 3\nDoor closed\n", (.error "vault locked" : Except String Bool))) ((← runWith "" (outcome (VaultDoor.attempt "1234" ["1", "2", "3", "1234"]))))) (taskId := some 3)
+  |>.addTest "the third wrong code is the last one" (do
+      return assertEqual (("Trying 1\nTrying 2\nTrying 3\nDoor closed\n", (.error "vault locked" : Except String Bool))) ((← runWith "" (outcome (VaultDoor.attempt "1234" ["1", "2", "3"]))))) (taskId := some 3)
   |>.addTest "the codes run out" (do
       return assertEqual (("Trying 1\nTrying 2\nDoor closed\n", (.ok false : Except String Bool))) ((← runWith "" (outcome (VaultDoor.attempt "1234" ["1", "2"]))))) (taskId := some 3)
   |>.addTest "no codes" (do
@@ -50,13 +52,13 @@ def vaultDoorTests : TestSuite :=
       return assertEqual ((Except.error "a code has four digits" : Except String String)) (VaultDoor.validateCode "12345")) (taskId := some 4)
   |>.addTest "an empty code" (do
       return assertEqual ((Except.error "a code has four digits" : Except String String)) (VaultDoor.validateCode "")) (taskId := some 4)
-  |>.addTest "the right code" (do
+  |>.addTest "entering the right code" (do
       return assertEqual (("", (.ok "vault open" : Except String String))) ((← runWith "1234\n" (outcome (VaultDoor.enterCode "1234"))))) (taskId := some 5)
-  |>.addTest "a wrong code" (do
+  |>.addTest "entering a wrong code" (do
       return assertEqual (("", (.ok "access denied: wrong code" : Except String String))) ((← runWith "9999\n" (outcome (VaultDoor.enterCode "1234"))))) (taskId := some 5)
   |>.addTest "an invalid code" (do
       return assertEqual (("", (.error "a code has four digits" : Except String String))) ((← runWith "12\n" (outcome (VaultDoor.enterCode "1234"))))) (taskId := some 5)
-  |>.addTest "a code with spaces" (do
+  |>.addTest "entering a code with spaces" (do
       return assertEqual (("", (.ok "vault open" : Except String String))) ((← runWith " 1234 \n" (outcome (VaultDoor.enterCode "1234"))))) (taskId := some 5)
 
 def main : IO UInt32 := do

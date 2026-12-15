@@ -22,7 +22,7 @@
   },
   {
     "property": "totalSteps",
-    "description": "a very long list",
+    "description": "a month of days",
     "input": { "days": {"lean": "List.replicate 100000 10"} },
     "expected": 1000000,
     "task": 1
@@ -43,7 +43,7 @@
   },
   {
     "property": "bestDay",
-    "description": "no days",
+    "description": "no best day without days",
     "input": { "days": {"lean": "[]"} },
     "expected": 0,
     "task": 2
@@ -78,7 +78,7 @@
   },
   {
     "property": "daysToGoal",
-    "description": "no days",
+    "description": "no goal reached without days",
     "input": { "days": {"lean": "[]"}, "goal": 5000 },
     "expected": {"lean": "none"},
     "task": 3
@@ -113,7 +113,7 @@
   },
   {
     "property": "longestStreak",
-    "description": "no days",
+    "description": "no streak without days",
     "input": { "days": {"lean": "[]"}, "goal": 8000 },
     "expected": 0,
     "task": 4

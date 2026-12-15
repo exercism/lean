@@ -35,11 +35,15 @@ def Robot.move (robot : Robot) (direction : Direction) : Robot :=
       | .west => { robot with x := robot.x - 1 }
     { moved with battery := robot.battery - 5 }
 
-def Robot.cleanSquare (robot : Robot) : Robot :=
+namespace Robot
+
+def cleanSquare (robot : Robot) : Robot :=
   robot
   |>.move .north
   |>.move .east
   |>.move .south
   |>.move .west
+
+end Robot
 
 end RobotVacuum

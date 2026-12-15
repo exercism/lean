@@ -8,8 +8,8 @@ Define `canJoin`, a function with two `Bool` parameters, `hasConfirmed` and `isI
 The function returns `true` only when both are `true`.
 
 ```lean
-#eval canJoin true true   -- true
-#eval canJoin true false  -- false
+#eval canJoin true true  -- true
+#eval canJoin true false -- false
 ```
 
 ## 2. Check who brings snacks
@@ -39,8 +39,8 @@ Each vote is `true` for "board game" and `false` for "video game".
 It returns `true` when both friends voted for the same kind of game.
 
 ```lean
-#eval votedSame true true   -- true
-#eval votedSame true false  -- false
+#eval votedSame true true  -- true
+#eval votedSame true false -- false
 ```
 
 ## 5. Check if there's exactly one scorekeeper

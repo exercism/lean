@@ -17,7 +17,7 @@ def characterSheetTests : TestSuite :=
       return assertEqual ({ name := "Borin", level := 4, health := 100, gold := 33 } : CharacterSheet.Character) (CharacterSheet.takeDamage ({ name := "Borin", level := 4, health := 120, gold := 33 } : CharacterSheet.Character) 20)) (taskId := some 3)
   |>.addTest "from level 1 to level 2" (do
       return assertEqual ({ name := "Ana", level := 2, health := 110, gold := 0 } : CharacterSheet.Character) (CharacterSheet.levelUp ({ name := "Ana" } : CharacterSheet.Character))) (taskId := some 4)
-  |>.addTest "levelling up heals a wounded character" (do
+  |>.addTest "leveling up heals a wounded character" (do
       return assertEqual ({ name := "Borin", level := 4, health := 130, gold := 7 } : CharacterSheet.Character) (CharacterSheet.levelUp ({ name := "Borin", level := 3, health := 12, gold := 7 } : CharacterSheet.Character))) (taskId := some 4)
   |>.addTest "a potion heals 25" (do
       return assertEqual ({ name := "Ana", level := 1, health := 75, gold := 5 } : CharacterSheet.Character) (CharacterSheet.buyPotion ({ name := "Ana", health := 50, gold := 15 } : CharacterSheet.Character))) (taskId := some 5)

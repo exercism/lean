@@ -10,7 +10,7 @@ The goal of this exercise is to teach imperative-style code with `do` blocks ins
 - Know how to declare and reassign mutable variables with `let mut` and `:=`.
 - Know that `let mut` rebinds a local name, and that values stay immutable.
 - Know how to loop over lists and ranges with `for`.
-- Know how to use `while`, `break`, `continue` and early `return`.
+- Know how to use `while`, `break` and early `return`.
 
 ## Out of scope
 

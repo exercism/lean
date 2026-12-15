@@ -11,17 +11,17 @@ def freightTrainTests : TestSuite :=
       return assertEqual 0 (FreightTrain.wagonCount ([] : List FreightTrain.Wagon))) (taskId := some 1)
   |>.addTest "a long train" (do
       return assertEqual 4 (FreightTrain.wagonCount ([⟨"coal", 60, false⟩, ⟨"oil", 80, true⟩, ⟨"wood", 30, false⟩, ⟨"grain", 45, false⟩] : List FreightTrain.Wagon))) (taskId := some 1)
-  |>.addTest "a train with two wagons" (do
+  |>.addTest "the weight of a train with two wagons" (do
       return assertEqual 140 (FreightTrain.totalWeight ([⟨"coal", 60, false⟩, ⟨"oil", 80, true⟩] : List FreightTrain.Wagon))) (taskId := some 2)
-  |>.addTest "an empty train" (do
+  |>.addTest "the weight of an empty train" (do
       return assertEqual 0 (FreightTrain.totalWeight ([] : List FreightTrain.Wagon))) (taskId := some 2)
-  |>.addTest "a long train" (do
+  |>.addTest "the weight of a long train" (do
       return assertEqual 215 (FreightTrain.totalWeight ([⟨"coal", 60, false⟩, ⟨"oil", 80, true⟩, ⟨"wood", 30, false⟩, ⟨"grain", 45, false⟩] : List FreightTrain.Wagon))) (taskId := some 2)
   |>.addTest "a train with dangerous cargo" (do
       return assertEqual true (FreightTrain.hasHazard ([⟨"coal", 60, false⟩, ⟨"oil", 80, true⟩] : List FreightTrain.Wagon))) (taskId := some 3)
   |>.addTest "a safe train" (do
       return assertEqual false (FreightTrain.hasHazard ([⟨"coal", 60, false⟩, ⟨"wood", 30, false⟩] : List FreightTrain.Wagon))) (taskId := some 3)
-  |>.addTest "an empty train" (do
+  |>.addTest "no hazard on an empty train" (do
       return assertEqual false (FreightTrain.hasHazard ([] : List FreightTrain.Wagon))) (taskId := some 3)
   |>.addTest "the heaviest wagon in the middle" (do
       return assertEqual (some 80) (FreightTrain.heaviest ([⟨"coal", 60, false⟩, ⟨"oil", 80, true⟩, ⟨"wood", 30, false⟩] : List FreightTrain.Wagon))) (taskId := some 4)
@@ -29,7 +29,7 @@ def freightTrainTests : TestSuite :=
       return assertEqual (some 95) (FreightTrain.heaviest ([⟨"steel", 95, false⟩, ⟨"oil", 80, true⟩] : List FreightTrain.Wagon))) (taskId := some 4)
   |>.addTest "a single wagon" (do
       return assertEqual (some 30) (FreightTrain.heaviest ([⟨"wood", 30, false⟩] : List FreightTrain.Wagon))) (taskId := some 4)
-  |>.addTest "an empty train" (do
+  |>.addTest "no heaviest wagon on an empty train" (do
       return assertEqual (none) (FreightTrain.heaviest ([] : List FreightTrain.Wagon))) (taskId := some 4)
   |>.addTest "adding two wagons" (do
       return assertEqual ([⟨"sand", 50, false⟩, ⟨"sand", 50, false⟩, ⟨"coal", 60, false⟩] : List FreightTrain.Wagon) (FreightTrain.addWagons 2 (⟨"sand", 50, false⟩ : FreightTrain.Wagon) ([⟨"coal", 60, false⟩] : List FreightTrain.Wagon))) (taskId := some 5)

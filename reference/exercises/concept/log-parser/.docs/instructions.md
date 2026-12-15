@@ -50,8 +50,8 @@ Define `reformat`, a function that takes a log line.
 It returns the line in the new format.
 
 ```lean
-#eval reformat "ERROR: disk full 28"     -- "disk full 28 (error)"
-#eval reformat " Warning :low memory  "  -- "low memory (warning)"
+#eval reformat "ERROR: disk full 28"    -- "disk full 28 (error)"
+#eval reformat " Warning :low memory  " -- "low memory (warning)"
 ```
 
 ## 5. Hide the numbers

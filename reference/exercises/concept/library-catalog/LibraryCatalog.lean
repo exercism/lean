@@ -1,4 +1,8 @@
+import Std.Data.HashMap
+
 namespace LibraryCatalog
+
+open Std
 
 structure Book where
   title : String
@@ -8,20 +12,20 @@ structure Book where
 
 -- Define the `ToString` instance for `Book` here.
 
-/- Returns the books in `books`, shown as strings, in order. -/
-def catalogue (books : List Book) : List String :=
-  sorry -- replace `sorry` with your implementation
+/-- Returns the books in `books`, shown as strings, in order. -/
+def catalog (books : List Book) : List String :=
+  sorry --remove this line and implement the function
 
-/- Returns whether two books have the same title and author, ignoring case.
+/-- Returns whether two books have the same title and author, ignoring case.
    Arguments:
    1. `a`: the first book
    2. `b`: the second book
 -/
 def sameBook (a b : Book) : Bool :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the book with the most copies in `books`, if there is one. -/
+/-- Returns the book with the most copies in `books`, if there is one. -/
 def mostCopies (books : List Book) : Option Book :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
 end LibraryCatalog

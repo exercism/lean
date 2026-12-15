@@ -25,6 +25,14 @@ abbrev Factory := ExceptT String (StateM Stock)
 ```
 
 A `Factory` computation can change the stock, and can fail with an error message.
+`.run.run` runs it on a stock, and returns its result together with the stock that is left.
+The examples below use these stocks:
+
+```lean
+def armsOnly : Stock := { heads := 1, arms := 2, wheels := 0 }
+def scoutKit : Stock := { heads := 1, arms := 0, wheels := 3 }
+def lifterKit : Stock := { heads := 1, arms := 1, wheels := 2 }
+```
 
 ## 1. Take a part
 
@@ -33,8 +41,10 @@ It returns a `Factory` computation that removes one of that part from the stock.
 If there is none left, it fails with the error `"out of heads"`, `"out of arms"` or `"out of wheels"`.
 
 ```lean
-#eval (takePart .arm).run.run { heads := 1, arms := 2, wheels := 0 }   -- (Except.ok (), { heads := 1, arms := 1, wheels := 0 })
-#eval (takePart .wheel).run.run { heads := 1, arms := 2, wheels := 0 } -- (Except.error "out of wheels", { heads := 1, arms := 2, wheels := 0 })
+#eval (takePart .arm).run.run armsOnly
+-- (Except.ok (), { heads := 1, arms := 1, wheels := 0 })
+#eval (takePart .wheel).run.run armsOnly
+-- (Except.error "out of wheels", { heads := 1, arms := 2, wheels := 0 })
 ```
 
 ## 2. Build a robot
@@ -51,8 +61,10 @@ It returns a `Factory` computation that takes the parts of the model from the st
 It stops at the first missing part, and returns the name of the model followed by `" built"` otherwise.
 
 ```lean
-#eval (buildRobot .scout).run.run { heads := 1, arms := 0, wheels := 3 } -- (Except.ok "scout built", { heads := 0, arms := 0, wheels := 0 })
-#eval (buildRobot .lifter).run.run { heads := 1, arms := 1, wheels := 2 } -- (Except.error "out of arms", { heads := 0, arms := 0, wheels := 2 })
+#eval (buildRobot .scout).run.run scoutKit
+-- (Except.ok "scout built", { heads := 0, arms := 0, wheels := 0 })
+#eval (buildRobot .lifter).run.run lifterKit
+-- (Except.error "out of arms", { heads := 0, arms := 0, wheels := 2 })
 ```
 
 The second example shows that the parts taken before the failure stay out of the stock.
@@ -68,6 +80,8 @@ It builds the robots in order, and stops at the first failure.
 It returns the number of robots built, or the first error, together with the stock that is left.
 
 ```lean
-#eval buildAll [.scout, .scout] { heads := 2, arms := 0, wheels := 6 } -- (Except.ok 2, { heads := 0, arms := 0, wheels := 0 })
-#eval buildAll [.scout, .lifter] { heads := 2, arms := 1, wheels := 5 } -- (Except.error "out of arms", { heads := 0, arms := 0, wheels := 2 })
+#eval buildAll [.scout, .scout] { heads := 2, arms := 0, wheels := 6 }
+-- (Except.ok 2, { heads := 0, arms := 0, wheels := 0 })
+#eval buildAll [.scout, .lifter] { heads := 2, arms := 1, wheels := 5 }
+-- (Except.error "out of arms", { heads := 0, arms := 0, wheels := 2 })
 ```

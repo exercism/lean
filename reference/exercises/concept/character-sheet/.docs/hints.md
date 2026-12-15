@@ -3,6 +3,7 @@
 ## General
 
 - [Structures and Constructors][structures] in the Lean reference covers creating and updating structures.
+- [Structures][fpil] in *Functional Programming in Lean* shows how to define, create and update structures.
 
 ## 1. Define the character sheet
 
@@ -28,3 +29,4 @@
 - Use `if` to keep the healed health at or below the highest health.
 
 [structures]: https://lean-lang.org/doc/reference/latest/Terms/Structures-and-Constructors/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Structures/

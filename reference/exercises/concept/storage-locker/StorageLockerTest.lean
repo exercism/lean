@@ -19,11 +19,11 @@ def storageLockerTests : TestSuite :=
       return assertEqual ({ number := 3, items := [4, 5] } : StorageLocker.Locker Nat) (StorageLocker.mapLocker (String.length) ({ number := 3, items := ["tent", "kayak"] } : StorageLocker.Locker String))) (taskId := some 3)
   |>.addTest "numbers to numbers" (do
       return assertEqual ({ number := 4, items := [2, 4, 6] } : StorageLocker.Locker Nat) (StorageLocker.mapLocker (fun (n : Nat) => n * 2) ({ number := 4, items := [1, 2, 3] } : StorageLocker.Locker Nat))) (taskId := some 3)
-  |>.addTest "an empty locker" (do
+  |>.addTest "mapping an empty locker" (do
       return assertEqual ({ number := 8, items := [] } : StorageLocker.Locker Bool) (StorageLocker.mapLocker (fun (n : Nat) => n > 2) ({ number := 8, items := [] } : StorageLocker.Locker Nat))) (taskId := some 3)
   |>.addTest "the first of two items" (do
       return assertEqual (some ("tent", ({ number := 7, items := ["bicycle"] } : StorageLocker.Locker String))) (StorageLocker.takeOut ({ number := 7, items := ["tent", "bicycle"] } : StorageLocker.Locker String))) (taskId := some 4)
-  |>.addTest "an empty locker" (do
+  |>.addTest "nothing to take out of an empty locker" (do
       return assertEqual ((none : Option (Nat × StorageLocker.Locker Nat))) (StorageLocker.takeOut ({ number := 2, items := [] } : StorageLocker.Locker Nat))) (taskId := some 4)
   |>.addTest "the last item" (do
       return assertEqual (some (10, ({ number := 3, items := [] } : StorageLocker.Locker Nat))) (StorageLocker.takeOut ({ number := 3, items := [10] } : StorageLocker.Locker Nat))) (taskId := some 4)

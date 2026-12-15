@@ -11,7 +11,7 @@ structure Book where
 instance : ToString Book where
   toString book := s!"{book.title} by {book.author} ({book.year})"
 
-def catalogue (books : List Book) : List String :=
+def catalog (books : List Book) : List String :=
   books
     |>.mergeSort (fun a b => compare a b != .gt)
     |>.map toString

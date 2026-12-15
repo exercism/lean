@@ -85,41 +85,41 @@
   },
   {
     "property": "statusLine",
-    "description": "a speaker",
+    "description": "the status of a speaker",
     "input": { "device": {"lean": "{ room := \"Hall\", volume := 90 } : UniversalRemote.Speaker"} },
     "expected": "Hall speaker: 14 W",
     "task": 4
   },
   {
     "property": "statusLine",
-    "description": "a TV that is off",
+    "description": "the status of a TV that is off",
     "input": { "device": {"lean": "{ brand := \"Vista\", inches := 85, on := false } : UniversalRemote.TV"} },
     "expected": "Vista TV: 1 W",
     "task": 4
   },
   {
-    "property": "hungriest",
-    "description": "two speakers",
+    "property": "mostPower",
+    "description": "the speaker that uses more power",
     "input": { "devices": {"lean": "[{ room := \"Kitchen\", volume := 25 }, { room := \"Hall\", volume := 90 }] : List UniversalRemote.Speaker"} },
     "expected": {"lean": "some \"Hall speaker\""},
     "task": 5
   },
   {
-    "property": "hungriest",
-    "description": "no devices",
+    "property": "mostPower",
+    "description": "no device uses the most power in an empty list",
     "input": { "devices": {"lean": "([] : List UniversalRemote.Speaker)"} },
     "expected": {"lean": "(none : Option String)"},
     "task": 5
   },
   {
-    "property": "hungriest",
+    "property": "mostPower",
     "description": "a tie goes to the first device",
     "input": { "devices": {"lean": "[{ brand := \"Sola\", inches := 40, on := false }, { brand := \"Vista\", inches := 50, on := true }, { brand := \"Nova\", inches := 50, on := true }] : List UniversalRemote.TV"} },
     "expected": {"lean": "some \"Vista TV\""},
     "task": 5
   },
   {
-    "property": "hungriest",
+    "property": "mostPower",
     "description": "a single device",
     "input": { "devices": {"lean": "[{ brand := \"Sola\", inches := 40, on := false }] : List UniversalRemote.TV"} },
     "expected": {"lean": "some \"Sola TV\""},

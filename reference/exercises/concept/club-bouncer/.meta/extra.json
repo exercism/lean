@@ -64,7 +64,7 @@
   },
   {
     "property": "birthday",
-    "description": "the oldest age",
+    "description": "a birthday at the oldest age",
     "input": { "age": {"lean": "(⟨130, by decide⟩ : ClubBouncer.Age)"} },
     "expected": {"lean": "(none : Option ClubBouncer.Age)"},
     "task": 3
@@ -103,5 +103,40 @@
     "input": { "guests": {"lean": "[(\"Eli\", 130)]"} },
     "expected": ["Eli"],
     "task": 4
+  },
+  {
+    "property": "entryFee",
+    "description": "the fee for an adult",
+    "input": { "age": {"lean": "(⟨30, by decide⟩ : ClubBouncer.Age)"} },
+    "expected": 20,
+    "task": 5
+  },
+  {
+    "property": "entryFee",
+    "description": "the fee for a young adult",
+    "input": { "age": {"lean": "(⟨18, by decide⟩ : ClubBouncer.Age)"} },
+    "expected": 10,
+    "task": 5
+  },
+  {
+    "property": "entryFee",
+    "description": "the fee for an older guest",
+    "input": { "age": {"lean": "(⟨70, by decide⟩ : ClubBouncer.Age)"} },
+    "expected": 5,
+    "task": 5
+  },
+  {
+    "property": "entryFee",
+    "description": "the fee at the oldest age",
+    "input": { "age": {"lean": "(⟨130, by decide⟩ : ClubBouncer.Age)"} },
+    "expected": 5,
+    "task": 5
+  },
+  {
+    "property": "entryFee",
+    "description": "the fee for a child",
+    "input": { "age": {"lean": "(⟨4, by decide⟩ : ClubBouncer.Age)"} },
+    "expected": 0,
+    "task": 5
   }
 ]

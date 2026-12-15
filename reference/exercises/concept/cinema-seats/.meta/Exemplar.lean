@@ -7,7 +7,7 @@ def seatAt (row : Array Bool) (i : Nat) : String :=
   | none => "no such seat"
 
 def book (row : Array Bool) (i : Nat) : Array Bool :=
-  if i < row.size then row.set! i true else row
+  row.modify i (fun _ => true)
 
 def freeSeats (row : Array Bool) : Nat :=
   (row.filter (· == false)).size

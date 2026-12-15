@@ -1,69 +1,93 @@
 [
   {
-    "property": "double_three",
-    "description": "double three is six",
+    "property": "boxesFor",
+    "description": "the given boxesFor is unchanged",
     "input": {},
-    "call": "(fun (_ : ProofGym.double 3 = 6) => true) ProofGym.double_three",
+    "call": "ProofGym.boxesFor 25",
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "dozen_boxes",
+    "description": "a dozen cookies need two boxes",
+    "input": {},
+    "call": "(fun (_ : ProofGym.boxesFor 12 = 2) => true) ProofGym.dozen_boxes",
     "expected": true,
     "task": 1
   },
   {
-    "property": "small_three",
-    "description": "three is small",
+    "property": "isHeavy",
+    "description": "the given isHeavy is unchanged",
     "input": {},
-    "call": "(fun (_ : ProofGym.isSmall 3 = true) => true) ProofGym.small_three",
+    "call": "ProofGym.isHeavy 4",
+    "expected": false,
+    "task": 2
+  },
+  {
+    "property": "ten_heavy",
+    "description": "ten boxes go by van",
+    "input": {},
+    "call": "(fun (_ : ProofGym.isHeavy 10 = true) => true) ProofGym.ten_heavy",
     "expected": true,
     "task": 2
   },
   {
-    "property": "double_and_small",
-    "description": "two facts at once",
+    "property": "round_up",
+    "description": "a partial box counts",
     "input": {},
-    "call": "(fun (_ : ProofGym.double 2 = 4 ∧ ProofGym.isSmall 4 = true) => true) ProofGym.double_and_small",
+    "call": "(fun (_ : ProofGym.boxesFor 7 = 2 ∧ ProofGym.boxesFor 6 = 1) => true) ProofGym.round_up",
     "expected": true,
     "task": 3
   },
   {
-    "property": "double_one",
-    "description": "one of two",
+    "property": "thirteen_cookies",
+    "description": "two boxes or three",
     "input": {},
-    "call": "(fun (_ : ProofGym.double 1 = 3 ∨ ProofGym.double 1 = 2) => true) ProofGym.double_one",
+    "call": "(fun (_ : ProofGym.boxesFor 13 = 2 ∨ ProofGym.boxesFor 13 = 3) => true) ProofGym.thirteen_cookies",
     "expected": true,
     "task": 4
   },
   {
-    "property": "squares_below",
-    "description": "all squares are below twenty",
+    "property": "standardOrders",
+    "description": "the given standardOrders is unchanged",
     "input": {},
-    "call": "(fun (_ : ∀ x ∈ ProofGym.squares, x < 20) => true) ProofGym.squares_below",
+    "call": "ProofGym.standardOrders",
+    "expected": [6, 12, 18, 24],
+    "task": 5
+  },
+  {
+    "property": "standard_by_bike",
+    "description": "standard orders go by bike",
+    "input": {},
+    "call": "(fun (_ : ∀ n ∈ ProofGym.standardOrders, ProofGym.isHeavy (ProofGym.boxesFor n) = false) => true) ProofGym.standard_by_bike",
     "expected": true,
     "task": 5
   },
   {
-    "property": "allSmall",
-    "description": "small numbers",
-    "input": { "xs": [1, 2, 3] },
+    "property": "allByBike",
+    "description": "small orders",
+    "input": { "orders": [6, 12, 24] },
     "expected": true,
     "task": 6
   },
   {
-    "property": "allSmall",
-    "description": "a large number",
-    "input": { "xs": [1, 20] },
+    "property": "allByBike",
+    "description": "one large order",
+    "input": { "orders": [6, 30] },
     "expected": false,
     "task": 6
   },
   {
-    "property": "allSmall",
-    "description": "no numbers",
-    "input": { "xs": {"lean": "([] : List Nat)"} },
+    "property": "allByBike",
+    "description": "no orders",
+    "input": { "orders": {"lean": "([] : List Nat)"} },
     "expected": true,
     "task": 6
   },
   {
-    "property": "allSmall",
-    "description": "ten is not small",
-    "input": { "xs": [9, 10] },
+    "property": "allByBike",
+    "description": "an order just too large for the bike",
+    "input": { "orders": [24, 25] },
     "expected": false,
     "task": 6
   }

@@ -32,7 +32,7 @@
   },
   {
     "property": "⊞",
-    "description": "the operator groups to the left",
+    "description": "chaining the operator",
     "input": {},
     "call": "⟪1, 0, 0⟫ ⊞ ⟪0, 1, 0⟫ ⊞ ⟪0, 0, 1⟫",
     "expected": {"lean": "({ coils := 1, heels := 1, strokes := 1 } : HieroglyphMath.Glyph)"},
@@ -47,7 +47,7 @@
   },
   {
     "property": "⊠",
-    "description": "the operator",
+    "description": "the scaling operator",
     "input": {},
     "call": "3 ⊠ ⟪0, 1, 2⟫",
     "expected": {"lean": "({ coils := 0, heels := 3, strokes := 6 } : HieroglyphMath.Glyph)"},
@@ -57,8 +57,16 @@
     "property": "⊠",
     "description": "the operator binds more tightly than ⊞",
     "input": {},
-    "call": "2 ⊠ ⟪1, 2, 3⟫ ⊞ ⟪0, 0, 1⟫",
+    "call": "⟪0, 0, 1⟫ ⊞ 2 ⊠ ⟪1, 2, 3⟫",
     "expected": {"lean": "({ coils := 2, heels := 4, strokes := 7 } : HieroglyphMath.Glyph)"},
+    "task": 3
+  },
+  {
+    "property": "⊠",
+    "description": "the operator groups to the right",
+    "input": {},
+    "call": "2 ⊠ 3 ⊠ ⟪0, 1, 2⟫",
+    "expected": {"lean": "({ coils := 0, heels := 6, strokes := 12 } : HieroglyphMath.Glyph)"},
     "task": 3
   },
   {
@@ -94,10 +102,10 @@
   },
   {
     "property": "♮",
-    "description": "the operator binds more tightly than ⊞",
+    "description": "the prefix operator binds more tightly than ⊠",
     "input": {},
-    "call": "♮⟪0, 0, 15⟫ ⊞ ⟪0, 0, 15⟫",
-    "expected": {"lean": "({ coils := 0, heels := 1, strokes := 20 } : HieroglyphMath.Glyph)"},
+    "call": "2 ⊠ ♮⟪0, 0, 15⟫",
+    "expected": {"lean": "({ coils := 0, heels := 2, strokes := 10 } : HieroglyphMath.Glyph)"},
     "task": 4
   }
 ]

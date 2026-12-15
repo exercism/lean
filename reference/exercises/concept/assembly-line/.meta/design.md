@@ -9,7 +9,7 @@ The goal of this exercise is to teach pipelines and function composition in Lean
 - Know that `x |> f` means `f x`, and how to chain it.
 - Know that `f <| x` means `f x`, and how it avoids parentheses.
 - Know that `f ∘ g` is a function that applies `g` first, then `f`.
-- Know when to use a pipeline and when to use composition.
+- Know when to use a pipeline, `<|` and composition.
 
 ## Out of scope
 

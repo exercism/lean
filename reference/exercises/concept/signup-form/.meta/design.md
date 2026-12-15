@@ -32,6 +32,7 @@ The goal of this exercise is to teach how to chain computations that may fail wi
 
 - `except`
 - `loops`
+- `string-processing`
 
 ## Representer
 

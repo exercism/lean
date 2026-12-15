@@ -27,19 +27,19 @@ def cashMachineTests : TestSuite :=
       return assertEqual ((Except.ok 0 : Except CashMachine.WithdrawError Nat)) (CashMachine.withdraw 100 100)) (taskId := some 3)
   |>.addTest "an invalid amount comes before the balance" (do
       return assertEqual ((Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)) (CashMachine.withdraw 10 45)) (taskId := some 3)
-  |>.addTest "zero" (do
+  |>.addTest "withdrawing zero" (do
       return assertEqual ((Except.error .notPositive : Except CashMachine.WithdrawError Nat)) (CashMachine.withdraw 100 0)) (taskId := some 3)
   |>.addTest "a new balance" (do
       return assertEqual "Done. Your balance is 70." (CashMachine.describe ((Except.ok 70 : Except CashMachine.WithdrawError Nat)))) (taskId := some 4)
   |>.addTest "no amount" (do
       return assertEqual "Please enter an amount." (CashMachine.describe ((Except.error .notPositive : Except CashMachine.WithdrawError Nat)))) (taskId := some 4)
-  |>.addTest "not a multiple of ten" (do
+  |>.addTest "describing an amount that is not a multiple of ten" (do
       return assertEqual "Please enter a multiple of 10." (CashMachine.describe ((Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)))) (taskId := some 4)
-  |>.addTest "not enough money" (do
+  |>.addTest "describing a balance that is too low" (do
       return assertEqual "Not enough money." (CashMachine.describe ((Except.error .insufficientFunds : Except CashMachine.WithdrawError Nat)))) (taskId := some 4)
-  |>.addTest "a valid withdrawal" (do
+  |>.addTest "keeping the new balance after a valid withdrawal" (do
       return assertEqual 70 (CashMachine.withdrawOrKeep 100 30)) (taskId := some 5)
-  |>.addTest "not enough money" (do
+  |>.addTest "keeping the old balance when there is not enough money" (do
       return assertEqual 100 (CashMachine.withdrawOrKeep 100 300)) (taskId := some 5)
   |>.addTest "an invalid amount" (do
       return assertEqual 100 (CashMachine.withdrawOrKeep 100 15)) (taskId := some 5)

@@ -29,7 +29,7 @@ def totalPower [Device α] (devices : List α) : Nat :=
 def statusLine [Device α] (device : α) : String :=
   s!"{Device.label device}: {Device.powerUsage device} W"
 
-def hungriest [Device α] (devices : List α) : Option String :=
+def mostPower [Device α] (devices : List α) : Option String :=
   match devices with
   | [] => none
   | first :: rest =>

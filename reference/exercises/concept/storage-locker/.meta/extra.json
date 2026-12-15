@@ -50,7 +50,7 @@
   },
   {
     "property": "mapLocker",
-    "description": "an empty locker",
+    "description": "mapping an empty locker",
     "input": { "f": {"lean": "fun (n : Nat) => n > 2"}, "locker": {"lean": "{ number := 8, items := [] } : StorageLocker.Locker Nat"} },
     "expected": {"lean": "{ number := 8, items := [] } : StorageLocker.Locker Bool"},
     "task": 3
@@ -64,7 +64,7 @@
   },
   {
     "property": "takeOut",
-    "description": "an empty locker",
+    "description": "nothing to take out of an empty locker",
     "input": { "locker": {"lean": "{ number := 2, items := [] } : StorageLocker.Locker Nat"} },
     "expected": {"lean": "(none : Option (Nat × StorageLocker.Locker Nat))"},
     "task": 4

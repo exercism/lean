@@ -3,6 +3,7 @@
 ## General
 
 - [Recursive Definitions][recursion] in the Lean reference explains termination in detail.
+- [Arrays and Termination][fpil] in *Functional Programming in Lean* shows how Lean checks that a recursive function stops.
 
 ## 1. Add the digits
 
@@ -20,8 +21,10 @@
 - Write the condition as `b = 0`, so that Lean can use it in a proof.
 - Add `termination_by b`, and the same `decreasing_by` line as `remainders` in the introduction.
 
-## 4. Count Collatz steps
+## 4. Find the highest point of a Collatz sequence
 
 - Since nobody can prove that the sequence reaches `1`, the function has to be `partial`.
+- `max a b` returns the larger of two numbers.
 
 [recursion]: https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/
+[fpil]: https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/Arrays-and-Termination/

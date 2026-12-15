@@ -1,18 +1,18 @@
 namespace BadgeMaker
 
-/- Returns the name as shown on a badge.
+/-- Returns the name as shown on a badge.
    Arguments:
    1. `first`: the first name
    2. `last`: the last name
 -/
 def displayName (first last : String) : String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the role as shown on a badge, using `ATTENDEE` for an empty role. -/
+/-- Returns the role as shown on a badge, using `ATTENDEE` for an empty role. -/
 def roleLabel (role : String) : String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the full badge line.
+/-- Returns the full badge line.
    Arguments:
    1. `first`: the first name
    2. `last`: the last name
@@ -20,9 +20,9 @@ def roleLabel (role : String) : String :=
    4. `number`: the badge number
 -/
 def badgeLine (first last role : String) (number : Nat) : String :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns whether the badge line has at most 30 characters.
+/-- Returns whether the badge line has at most 30 characters.
    Arguments:
    1. `first`: the first name
    2. `last`: the last name
@@ -30,6 +30,6 @@ def badgeLine (first last role : String) (number : Nat) : String :=
    4. `number`: the badge number
 -/
 def fitsOnBadge (first last role : String) (number : Nat) : Bool :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
 end BadgeMaker

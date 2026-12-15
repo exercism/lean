@@ -49,7 +49,7 @@ The highest health a character can have is `90` plus `10` times its level.
 When a character levels up, its level goes up by one, and its health is restored to the highest health for the new level.
 
 Define `levelUp`, a function that takes a character.
-It returns the character after levelling up.
+It returns the character after leveling up.
 
 ```lean
 #eval (levelUp (newCharacter "Ana")).level  -- 2

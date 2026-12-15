@@ -13,24 +13,22 @@ structure Robot where
   battery : Nat
   deriving Repr, BEq
 
-/- Returns `robot` after charging its battery by 20, up to 100. -/
+/-- Returns `robot` after charging its battery by 20, up to 100. -/
 def Robot.charge (robot : Robot) : Robot :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the opposite of `direction`. -/
+/-- Returns the opposite of `direction`. -/
 def Direction.opposite (direction : Direction) : Direction :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns the robot after trying to move one square.
+/-- Returns the robot after trying to move one square.
    Arguments:
    1. `robot`: the robot
    2. `direction`: the direction to move in
 -/
 def Robot.move (robot : Robot) (direction : Direction) : Robot :=
-  sorry -- replace `sorry` with your implementation
+  sorry --remove this line and implement the function
 
-/- Returns `robot` after moving north, east, south and west. -/
-def Robot.cleanSquare (robot : Robot) : Robot :=
-  sorry -- replace `sorry` with your implementation
+-- Define `cleanSquare` here, in a `namespace Robot … end Robot` block.
 
 end RobotVacuum

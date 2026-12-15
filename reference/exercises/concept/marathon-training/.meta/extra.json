@@ -1,37 +1,37 @@
 [
   {
-    "property": "longestStreak",
-    "description": "a streak in the middle",
-    "input": { "runs": [5, 0, 3, 4, 6, 0, 8] },
-    "expected": 3,
+    "property": "firstWeekDistance",
+    "description": "a log longer than a week",
+    "input": { "runs": [5, 0, 3, 4, 6, 0, 8, 10] },
+    "expected": 26,
     "task": 1
   },
   {
-    "property": "longestStreak",
-    "description": "only rest days",
-    "input": { "runs": [0, 0] },
-    "expected": 0,
+    "property": "firstWeekDistance",
+    "description": "a log shorter than a week",
+    "input": { "runs": [4, 0, 4] },
+    "expected": 8,
     "task": 1
   },
   {
-    "property": "longestStreak",
+    "property": "firstWeekDistance",
     "description": "an empty log",
     "input": { "runs": {"lean": "([] : List Nat)"} },
     "expected": 0,
     "task": 1
   },
   {
-    "property": "longestStreak",
-    "description": "a streak at the end",
-    "input": { "runs": [4, 0, 2, 3, 5, 5] },
-    "expected": 4,
+    "property": "firstWeekDistance",
+    "description": "exactly one week",
+    "input": { "runs": [1, 2, 3, 4, 5, 6, 7] },
+    "expected": 28,
     "task": 1
   },
   {
-    "property": "longestStreak",
-    "description": "no rest days",
-    "input": { "runs": [3, 3] },
-    "expected": 2,
+    "property": "firstWeekDistance",
+    "description": "only rest days",
+    "input": { "runs": [0, 0, 0, 0, 0, 0, 0, 9] },
+    "expected": 0,
     "task": 1
   },
   {
@@ -65,28 +65,28 @@
   {
     "property": "firstLongRun",
     "description": "a long run on day 3",
-    "input": { "runs": [5, 0, 12, 15], "limit": 10 },
+    "input": { "runs": [5, 0, 12, 15], "threshold": 10 },
     "expected": {"lean": "some 3"},
     "task": 3
   },
   {
     "property": "firstLongRun",
     "description": "no long run",
-    "input": { "runs": [5, 8], "limit": 10 },
+    "input": { "runs": [5, 8], "threshold": 10 },
     "expected": {"lean": "(none : Option Nat)"},
     "task": 3
   },
   {
     "property": "firstLongRun",
-    "description": "an empty log",
-    "input": { "runs": {"lean": "([] : List Nat)"}, "limit": 10 },
+    "description": "no long run in an empty log",
+    "input": { "runs": {"lean": "([] : List Nat)"}, "threshold": 10 },
     "expected": {"lean": "(none : Option Nat)"},
     "task": 3
   },
   {
     "property": "firstLongRun",
-    "description": "a run of exactly the limit on day 1",
-    "input": { "runs": [10, 20], "limit": 10 },
+    "description": "a run of exactly the threshold distance on day 1",
+    "input": { "runs": [10, 20], "threshold": 10 },
     "expected": {"lean": "some 1"},
     "task": 3
   },

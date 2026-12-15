@@ -57,7 +57,7 @@
   },
   {
     "property": "withdraw",
-    "description": "zero",
+    "description": "withdrawing zero",
     "input": { "balance": 100, "amount": 0 },
     "expected": {"lean": "(Except.error .notPositive : Except CashMachine.WithdrawError Nat)"},
     "task": 3
@@ -78,28 +78,28 @@
   },
   {
     "property": "describe",
-    "description": "not a multiple of ten",
+    "description": "describing an amount that is not a multiple of ten",
     "input": { "result": {"lean": "(Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)"} },
     "expected": "Please enter a multiple of 10.",
     "task": 4
   },
   {
     "property": "describe",
-    "description": "not enough money",
+    "description": "describing a balance that is too low",
     "input": { "result": {"lean": "(Except.error .insufficientFunds : Except CashMachine.WithdrawError Nat)"} },
     "expected": "Not enough money.",
     "task": 4
   },
   {
     "property": "withdrawOrKeep",
-    "description": "a valid withdrawal",
+    "description": "keeping the new balance after a valid withdrawal",
     "input": { "balance": 100, "amount": 30 },
     "expected": 70,
     "task": 5
   },
   {
     "property": "withdrawOrKeep",
-    "description": "not enough money",
+    "description": "keeping the old balance when there is not enough money",
     "input": { "balance": 100, "amount": 300 },
     "expected": 100,
     "task": 5

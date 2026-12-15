@@ -23,8 +23,11 @@ Define `Logged.bind`, a function with two parameters:
 It applies the function to the value, and returns its result, with the first log followed by the second.
 
 ```lean
+def double (n : Nat) : Logged Nat := { value := n * 2, log := ["doubled"] }
+
 #eval (Logged.pure 7 : Logged Nat) -- { value := 7, log := [] }
-#eval Logged.bind { value := 3, log := ["start"] } (fun n => { value := n * 2, log := ["doubled"] }) -- { value := 6, log := ["start", "doubled"] }
+#eval Logged.bind { value := 3, log := ["start"] } double
+-- { value := 6, log := ["start", "doubled"] }
 ```
 
 ## 2. Make `Logged` a monad
@@ -49,7 +52,7 @@ It returns a logged value with nothing interesting as its value, `()`, and the m
 
 Define `flightCheck`, a function with three parameters:
 
-1. the fuel in the tanks, in litres,
+1. the fuel in the tanks, in liters,
 2. the number of passengers on board,
 3. the number of seats.
 
@@ -57,11 +60,13 @@ It logs, in order:
 
 1. `fuel: <fuel>`,
 2. `passengers: <passengers>/<seats>`,
-3. `ready` if there are at least `1000` litres of fuel and no more passengers than seats, or `not ready` otherwise.
+3. `ready` if there are at least `1000` liters of fuel and no more passengers than seats, or `not ready` otherwise.
 
 It returns whether the plane is ready.
 
 ```lean
-#eval flightCheck 1200 48 50 -- { value := true, log := ["fuel: 1200", "passengers: 48/50", "ready"] }
-#eval flightCheck 800 48 50  -- { value := false, log := ["fuel: 800", "passengers: 48/50", "not ready"] }
+#eval flightCheck 1200 48 50
+-- { value := true, log := ["fuel: 1200", "passengers: 48/50", "ready"] }
+#eval flightCheck 800 48 50
+-- { value := false, log := ["fuel: 800", "passengers: 48/50", "not ready"] }
 ```

@@ -7,7 +7,7 @@ Each plot in the garden has one of three shapes:
 - a square, with the length of its side,
 - an L-shape: a square with a smaller square cut out of one corner, given by the side of the outer square and the side of the cut-out square.
 
-All lengths are in whole metres.
+All lengths are in whole meters.
 
 ## 1. Define the plots
 
@@ -28,7 +28,7 @@ Name it exactly `Plot`, and define it above the functions that use it: a misspel
 ## 2. Calculate the area
 
 Define `area`, a function that takes a plot.
-It returns the plot's area in square metres.
+It returns the plot's area in square meters.
 
 ```lean
 #eval area (Plot.rectangle 2 5) -- 10
@@ -41,7 +41,7 @@ Every plot has a fence along its whole outside edge.
 The outside edge of an L-shape is exactly as long as the outside edge of its outer square.
 
 Define `fenceLength`, a function that takes a plot.
-It returns the length of the plot's fence in metres.
+It returns the length of the plot's fence in meters.
 
 ```lean
 #eval fenceLength (Plot.rectangle 2 5) -- 14
@@ -56,8 +56,8 @@ Define `resize`, a function with two parameters: a plot and a factor.
 It returns the resized plot, which has the same shape.
 
 ```lean
-#eval resize (Plot.square 3) 2      -- GardenPlots.Plot.square 6
-#eval resize (Plot.lShape 4 1) 3    -- GardenPlots.Plot.lShape 12 3
+#eval resize (Plot.square 3) 2   -- GardenPlots.Plot.square 6
+#eval resize (Plot.lShape 4 1) 3 -- GardenPlots.Plot.lShape 12 3
 ```
 
 ## 5. Pick the larger plot

@@ -12,7 +12,8 @@ structure Book where
 
 ## 1. Make books comparable
 
-Add a `deriving` clause to `Book`, so that books can be shown with `#eval`, compared with `==`, hashed, and compared with `compare`.
+Add a `deriving` clause to `Book`, so that the tests can show books, and so that books can be compared with `==`, hashed, and compared with `compare`.
+`#eval` shows a single book even without `Repr`, but not a list of books or an `Option Book`.
 Books are ordered by title, then by author, then by year.
 
 ```lean
@@ -56,7 +57,7 @@ The year does not matter.
 
 ## 5. Find the most common book
 
-Define `mostCopies`, a function that takes a list of books, which may contain the same book more than once.
+Define `mostCopies`, a function that takes a list of books, which may contain several identical copies of a book (equal with `==`: same title, author and year).
 It returns the book with the most copies in the list, or `none` if the list is empty.
 When several books have the same, highest number of copies, it returns the first of them in the order of task 1.
 

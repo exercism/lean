@@ -17,7 +17,8 @@ Define a type `Plot`, with three constructors:
 - `square`, with one `Nat`, the side,
 - `lShape`, with two `Nat`s, the side of the outer square and the side of the cut-out square.
 
-Values of the type must be shown by `#eval` and compared with `==`.
+The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
+Name it exactly `Plot`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
 
 ```lean
 #eval Plot.square 3 -- GardenPlots.Plot.square 3

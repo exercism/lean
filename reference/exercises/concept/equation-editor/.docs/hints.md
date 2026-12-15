@@ -3,7 +3,7 @@
 ## General
 
 - The [Tactic Reference][tactics] of the Lean reference describes every tactic.
-- Read the goal after each step.
+- Read the goal after each step. VS Code with the Lean extension, and the Lean web editor, show it next to the proof; Exercism's online editor does not.
 
 ## 1. Double is times two
 
@@ -19,7 +19,7 @@
 
 ## 4. Three steps come back
 
-- `cases l <;> rfl` checks every colour.
+- `cases` splits the proof into one case per colour.
 
 ## 5. Counting joined lists
 

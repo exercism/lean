@@ -10,7 +10,7 @@
 
 ## 2. Check the name
 
-- `trimAscii` removes the spaces, and `.copy` turns the result back into a `String`.
+- `trimAscii` removes whitespace at both ends, and `.copy` turns the result back into a `String`.
 - `String.all` checks every character.
 
 ## 3. Check the whole form

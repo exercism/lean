@@ -6,7 +6,7 @@
 
 ## 1. Make books comparable
 
-- You need `Repr`, `BEq`, `Hashable` and `Ord`.
+- The introduction's table says which class provides each of the four abilities.
 - The order of the fields already gives the right order for `compare`.
 
 ## 2. Show a book

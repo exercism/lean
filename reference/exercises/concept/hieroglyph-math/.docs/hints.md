@@ -7,12 +7,13 @@
 
 ## 1. Write glyphs
 
-- `notation "⟪" c ", " h ", " s "⟫" => …` declares the pattern.
-- `Glyph.mk c h s` builds the glyph.
+- `notation` declares a pattern of symbols and arguments, as in the introduction.
+- The pattern stands for a call to `Glyph.mk`.
 
 ## 2. Combine glyphs
 
-- `infixl:65 " ⊞ " => merge` declares the operator.
+- `infixl` declares an operator between two arguments, as in the introduction.
+- The precedence of `+` is `65`.
 
 ## 3. Repeat glyphs
 
@@ -21,6 +22,6 @@
 ## 4. Tidy up
 
 - Work out the number the glyph stands for, then split it into hundreds, tens and ones again.
-- `prefix:max "♮" => normalize` declares the operator.
+- `prefix` declares an operator written before its argument, as in the introduction; `max` is the highest precedence.
 
 [notations]: https://lean-lang.org/doc/reference/latest/Notations-and-Macros/

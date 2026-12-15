@@ -6,6 +6,7 @@ Every badge has a number, the attendee's name, and their role at the conference.
 ## 1. Format the name
 
 Badges show the first name with a capital first letter, and the last name in capitals.
+The rest of the first name is left as it was typed.
 
 Define `displayName`, a function with two parameters, the first name and the last name.
 It returns the name as it is shown on a badge.

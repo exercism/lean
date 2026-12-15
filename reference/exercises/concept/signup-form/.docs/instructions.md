@@ -63,7 +63,7 @@ An invalid email gives the error `"email must contain @"`.
 The club also signs up whole school teams at once.
 
 Define `validateAll`, a function that takes a list of forms, each a triple of the name, age and email fields.
-It returns all the valid forms, or the first error.
+It returns the list of checked forms if every form is valid, or the first error otherwise.
 
 ```lean
 #eval validateAll [("Ada", "36", "ada@example.com"), ("Alan", "41", "alan@example.com")]

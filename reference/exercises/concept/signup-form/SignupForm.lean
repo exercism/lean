@@ -23,7 +23,7 @@ def validateName (input : String) : Except String String :=
 def validateForm (name age email : String) : Except String Form :=
   sorry -- replace `sorry` with your implementation
 
-/- Returns all valid forms in `forms`, or the first error. -/
+/- Returns the checked forms if every form in `forms` is valid, or the first error otherwise. -/
 def validateAll (forms : List (String × String × String)) : Except String (List Form) :=
   sorry -- replace `sorry` with your implementation
 

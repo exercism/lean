@@ -7,7 +7,7 @@ You know how many guests are coming, and how many slices each guest will eat.
 ## 1. Order enough pizza
 
 Define `pizzasToOrder`, a function with two parameters: the number of guests, and the number of slices each guest eats.
-It returns the smallest number of whole pizzas that has a slice for everyone.
+It returns the smallest number of whole pizzas that has enough slices for everyone.
 
 ```lean
 #eval pizzasToOrder 4 2  -- 1

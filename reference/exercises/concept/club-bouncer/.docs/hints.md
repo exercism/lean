@@ -6,7 +6,7 @@
 
 ## 1. Check an age
 
-- `if h : n ≤ 130 then some ⟨n, h⟩ else none` builds the age with its proof.
+- Follow `mkPercent` from the introduction.
 
 ## 2. Check for adults
 

@@ -70,6 +70,7 @@ The distance between two positions is the number of horizontal steps plus the nu
 
 Define `distance`, a function that takes two positions.
 It returns the distance between them, as a `Nat`.
+`Int.natAbs` turns an `Int` into its absolute value, as a `Nat`.
 
 ```lean
 #eval distance { x := 1, y := 2 } { x := 4, y := -2 } -- 7

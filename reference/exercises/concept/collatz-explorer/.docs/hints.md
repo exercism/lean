@@ -7,12 +7,13 @@
 ## 1. Add the digits
 
 - `n % 10` is the last digit of `n`, and `n / 10` is the rest.
-- Lean can see on its own that `n / 10` is smaller than `n`.
+- Lean can see on its own that `n / 10` is smaller than `n`, if you compare with `<` (or `=`), not `==`.
 
 ## 2. Write a number in binary
 
 - `n % 2` is the last binary digit of `n`, and `n / 2` is the rest.
 - `++ [d]` adds a digit at the end of a list.
+- As in task 1, compare with `<` (or `=`), not `==`, so that Lean sees that `n / 2` is smaller than `n`.
 
 ## 3. Find the greatest common divisor
 

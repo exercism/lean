@@ -12,6 +12,7 @@ Define an enumeration `WithdrawError` with three constructors:
 - `insufficientFunds`: the account does not have enough money.
 
 End the definition with `deriving Repr, BEq`.
+Name the type exactly `WithdrawError`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
 
 ## 2. Check the amount
 

@@ -6,7 +6,7 @@
 
 ## 1. Pack a colour
 
-- Convert each channel to a `UInt32` before shifting it, or its bits are lost.
+- Convert each channel to a `UInt32` before shifting it: shifting a `UInt8` by 8 or more does not move its bits out of the byte.
 - `<<<` moves a channel to its place, and `|||` combines the channels.
 
 ## 2. Read the channels

@@ -16,7 +16,7 @@
 
 ## 3. Calculate the fence length
 
-- The data of a constructor you don't need can be matched with `_`.
+- The data of a constructor you don't need must be matched with `_`: a name you do not use is an error.
 
 ## 4. Resize a plot
 

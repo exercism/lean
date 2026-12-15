@@ -11,7 +11,8 @@ Define a structure `Character`, with these four fields, in this order:
 - `health`, a `Nat`, which is `100` by default,
 - `gold`, a `Nat`, which is `0` by default.
 
-Values of the structure must be shown by `#eval` and compared with `==`.
+The tests show values of the structure and compare them with `==`, so the structure needs `deriving Repr, BEq`.
+Name it exactly `Character`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
 
 ```lean
 #eval ({ name := "Ana" } : Character).health -- 100

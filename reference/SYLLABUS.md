@@ -8,8 +8,8 @@ All Lean facts below were checked against the track's toolchain, Lean v4.36.0, w
 
 ## Goals
 
-- Teach Lean as a **general-purpose programming language**: types, functions, data modelling, collections, errors, effects.
-- Cover proofs and dependent types in a few dedicated concepts, lightly, as a taste of what makes Lean different.
+- Teach Lean as a **general-purpose programming language**: types, functions, data modeling, collections, errors, effects.
+- Cover proofs and dependent types in a few dedicated concepts, lightly, as a feature that improves the code: a theorem about a function is a test that covers every input and cannot be skipped, and a type can carry a fact so that the code never checks it again.
 - Write for high school or college students who know some programming (for example Python or JavaScript), but not necessarily functional programming.
 - Keep text short and simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
 - Pair every concept with exactly one concept exercise, with an original story.
@@ -30,6 +30,9 @@ These follow from the toolchain and the test runner, and apply to every exercise
 - `HashMap.toList` has no fixed order, so tests never depend on it.
 - IO is testable: a test can capture standard output with `IO.FS.withIsolatedStreams`, and fake standard input with `IO.withStdin` and `IO.FS.Stream.ofBuffer`.
 - Proof exercises are checked by compiling: the test restates each theorem's statement and refers to the student's proof, so the statement cannot be weakened.
+  The tests also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
+  A student who wants to cheat still can (with `set_option warn.sorry false`, or an `axiom`); Exercism does not try to stop that.
+- Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`), with a `/-- … -/` doc comment above the declaration.
 
 ## The syllabus at a glance
 
@@ -43,12 +46,12 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 5 | `chars` | `cipher-wheel` | `conditionals` | written |
 | 6 | `strings` | `badge-maker` | `chars` | written |
 | 7 | `local-definitions` | `pizza-party` | `conditionals` | written |
-| 8 | `floats` | `road-trip` | `local-definitions` | written |
+| 8 | `floats` | `road-trip` | `local-definitions`, `chars` | written |
 | | **2. Functions** | | | |
 | 9 | `function-arguments` | `coffee-order` | `local-definitions` | written |
 | 10 | `higher-order-functions` | `potion-brewer` | `function-arguments` | written |
 | 11 | `function-composition` | `assembly-line` | `higher-order-functions` | written |
-| | **3. Modelling data** | | | |
+| | **3. Modeling data** | | | |
 | 12 | `pattern-matching` | `vending-machine` | `strings`, `local-definitions` | written |
 | 13 | `tuples` | `star-chart` | `pattern-matching` | written |
 | 14 | `enumerations` | `traffic-lights` | `pattern-matching` | written |
@@ -69,34 +72,34 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 27 | `hash-maps` | `score-board` | `arrays`, `namespaces` | written |
 | 28 | `ordering` | `race-results` | `arrays`, `structures` | written |
 | | **6. Types and abstraction** | | | |
-| 29 | `generics` | `storage-locker` | `lists`, `structures` | written |
+| 29 | `generics` | `storage-locker` | `lists`, `structures`, `namespaces`, `list-functions` | written |
 | 30 | `recursive-types` | `org-chart` | `generics`, `recursion` | written |
-| 31 | `type-classes` | `universal-remote` | `generics` | written |
+| 31 | `type-classes` | `universal-remote` | `generics`, `list-functions` | written |
 | 32 | `deriving` | `library-catalog` | `type-classes`, `hash-maps`, `ordering` | written |
 | 33 | `operator-overloading` | `vector-arcade` | `type-classes` | written |
 | 34 | `coercions` | `pocket-money` | `operator-overloading` | written |
 | | **7. Errors and effects** | | | |
 | 35 | `except` | `cash-machine` | `option`, `generics` | written |
-| 36 | `do-notation` | `signup-form` | `except`, `loops` | written |
+| 36 | `do-notation` | `signup-form` | `except`, `loops`, `string-processing` | written |
 | 37 | `io` | `quiz-master` | `do-notation`, `string-processing` | written |
 | 38 | `io-errors` | `vault-door` | `io` | written |
-| 39 | `monads` | `flight-recorder` | `do-notation`, `type-classes` | written |
+| 39 | `monads` | `flight-recorder` | `do-notation`, `type-classes`, `io` | written |
 | 40 | `state` | `ticket-machine` | `monads` | written |
 | 41 | `monad-transformers` | `robot-factory` | `state`, `io-errors` | written |
 | | **8. Working with bits** | | | |
-| 42 | `fixed-width-integers` | `retro-console` | `conditionals` | written |
+| 42 | `fixed-width-integers` | `retro-console` | `conditionals`, `tuples` | written |
 | 43 | `bitwise-operations` | `pixel-palette` | `fixed-width-integers` | written |
 | | **9. Proofs and dependent types** | | | |
 | 44 | `propositions` | `proof-gym` | `recursion` | written |
-| 45 | `tactics` | `equation-editor` | `propositions` | written |
+| 45 | `tactics` | `equation-editor` | `propositions`, `namespaces`, `generics` | written |
 | 46 | `dependent-types` | `weekly-planner` | `arrays`, `propositions` | written |
 | 47 | `subtypes` | `club-bouncer` | `dependent-types`, `option` | written |
 | | **10. Extending the language** | | | |
 | 48 | `notation` | `hieroglyph-math` | `operator-overloading` | written |
-| 49 | `macros` | `spell-book` | `notation` | written |
+| 49 | `macros` | `spell-book` | `notation`, `loops` | written |
 
 The order is a valid order for `config.json`: every concept comes after its prerequisites.
-Sections 8 to 10 unlock early in the tree, but are listed last because few other concepts build on them.
+Section 8 unlocks early in the tree, but is listed late because few other concepts build on it.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
 ## How to read a brief
@@ -137,7 +140,7 @@ Each brief has the same parts.
 - **Left to later concepts:** `if` expressions and comparisons → `conditionals`. `Prop` versus `Bool` → `propositions`.
 - **Not covered:** `Bool` functions such as `Bool.toNat`, `xor` as a function name.
 
-### 4. `conditionals` — Conditionals and comparison
+### 4. `conditionals` — Conditionals
 
 - **Teaches:** comparison operators `< <= > >= == !=` on numbers, `if … then … else …` as an expression with a value, both branches having the same type, `else if` chains, combining conditions with `&&` and `||`.
   The text calls the part after `if` a "condition", without claiming it must be a `Bool`.
@@ -174,7 +177,7 @@ Each brief has the same parts.
 - **Lean 4.36 notes:** `String.get?`, `String.get` and `String.iter` are deprecated (build failure), and `String.trim`, `String.reverse` no longer exist.
   `drop`, `take`, and `trimAscii` return a `String.Slice`, so they wait until `string-processing`.
 
-### 7. `local-definitions` — `let` and `where`
+### 7. `local-definitions` — Local Definitions
 
 - **Teaches:** `let x := e` (optionally with a type) to name intermediate values, several `let`s on their own lines, shadowing, helper functions defined after the body with `where`, the difference between a top-level `def` and a local name.
 - **Exercise:** `pizza-party`. Plan pizzas for a party.
@@ -185,14 +188,14 @@ Each brief has the same parts.
 - **Left to later concepts:** `let mut` → `loops`. Destructuring `let (a, b) := …` → `tuples`. Recursive helpers in `where` → `tail-recursion`.
 - **Not covered:** `let rec` (the track uses `where`), `have` (only in `tactics`).
 
-### 8. `floats` — Floating-point numbers
+### 8. `floats` — Floating-Point Numbers
 
 - **Teaches:** `Float` literals (`2.5`, `1e3`), arithmetic, `/` as true division, `Nat.toFloat` and `Int.toFloat`, `floor`, `ceil`, `round`, `sqrt`, converting back with `toUInt64` and `toNat`, why `0.1 + 0.2 == 0.3` is `false`.
 - **Exercise:** `road-trip`. Plan fuel and time for a drive.
-  1. `fuelNeeded km litresPer100Km`: calculate the fuel needed.
-  2. `fuelCost km litresPer100Km pricePerLitre`: calculate the fuel cost.
+  1. `fuelNeeded km litersPer100Km`: calculate the fuel needed.
+  2. `fuelCost km litersPer100Km pricePerLiter`: calculate the fuel cost.
   3. `travelHours km speed`: calculate the driving time.
-  4. `refuelStops km tankLitres litresPer100Km`: count the refuelling stops.
+  4. `refuelStops km tankLiters litersPer100Km`: count the refueling stops.
 - **Left to later concepts:** `UInt64` as a type → `fixed-width-integers`.
 - **Not covered:** `Float32`, NaN and infinity, formatting with a chosen number of decimals, `OfScientific`.
 - **Lean 4.36 notes:** `Float` prints with six decimals (`2.500000`).
@@ -200,7 +203,7 @@ Each brief has the same parts.
 
 ## 2. Functions
 
-### 9. `function-arguments` — Default and named arguments
+### 9. `function-arguments` — Default and Named Arguments
 
 - **Teaches:** default values for parameters (`(shots : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(shots := 2)`), named arguments in any order.
 - **Exercise:** `coffee-order`. Price coffee orders.
@@ -211,7 +214,7 @@ Each brief has the same parts.
 - **Left to later concepts:** implicit arguments `{α : Type}` → `generics`. Instance arguments `[…]` → `type-classes`.
 - **Not covered:** `optParam` and `autoParam` by name.
 
-### 10. `higher-order-functions` — Anonymous and higher-order functions
+### 10. `higher-order-functions` — Higher-Order Functions
 
 - **Teaches:** function types (`Nat → Nat`), `fun x => e`, the `·` shorthand (`(· + 1)`), passing functions as arguments, returning functions, currying (every function takes one argument at a time), partial application.
 - **Exercise:** `potion-brewer`. Combine magical effects.
@@ -222,7 +225,7 @@ Each brief has the same parts.
 - **Left to later concepts:** `|>` and `∘` → `function-composition`. Functions over any type → `generics`. Functions on lists → `list-functions`.
 - **Not covered:** `Function.const`, `flip`, `id` by name (`generics` mentions `id`).
 
-### 11. `function-composition` — Pipelines and composition
+### 11. `function-composition` — Pipelines and Composition
 
 - **Teaches:** `x |> f`, `f <| x`, `f ∘ g`, reading long pipelines top to bottom, why `<|` avoids parentheses.
 - **Exercise:** `assembly-line`. Each station transforms a part number.
@@ -233,9 +236,9 @@ Each brief has the same parts.
 - **Left to later concepts:** `|>.method` → `namespaces`.
 - **Not covered:** `>>=` (`monads`), point-free style as a goal in itself.
 
-## 3. Modelling data
+## 3. Modeling data
 
-### 12. `pattern-matching` — Pattern matching
+### 12. `pattern-matching` — Pattern Matching
 
 - **Teaches:** `match e with | p => …`, literal patterns on `Nat`, `Int`, `Char`, `String` and `Bool`, wildcard `_`, variable patterns, alternatives (`| 1 | 2 => …`), `n + 1` patterns, matching several values at once (`match a, b with`), defining functions by equations (`def f : Nat → String | 0 => … | n + 1 => …`), exhaustiveness and the error for a missing case.
 - **Exercise:** `vending-machine`. Map button codes to snacks and prices.
@@ -261,10 +264,10 @@ Each brief has the same parts.
 
 - **Teaches:** `inductive T where | a | b | c`, constructors with qualified names (`Light.red`) and the `.red` shorthand when the type is known, matching on enumerations, exhaustiveness, `deriving Repr, BEq` as a recipe to print and compare values.
 - **Exercise:** `traffic-lights`. Program a traffic light.
-  1. `Light`: define the colours.
+  1. `Light`: define the colors.
   2. `next light`: change the light.
   3. `canGo light isEmergency`: decide who can go.
-  4. `duration light isRushHour`: time each colour.
+  4. `duration light isRushHour`: time each color.
   5. `cycleTime isRushHour`: time a full cycle.
 - **Left to later concepts:** constructors with data → `inductive-types`. What `deriving` does → `deriving`. `open` → `namespaces`.
 - **Not covered:** `Fin`-based encodings, `toCtorIdx`.
@@ -281,10 +284,10 @@ Each brief has the same parts.
 - **Left to later concepts:** functions in the structure's namespace and dot calls like `c.levelUp` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
 - **Not covered:** inheritance with `extends`, structure eta, `@[ext]`.
 
-### 16. `inductive-types` — Custom types with data
+### 16. `inductive-types` — Inductive Types
 
-- **Teaches:** constructors that carry values (`| circle (r : Nat)`), several fields per constructor, building values, extracting data by matching, modelling "one of several shapes" (sum types), combining structures and inductives.
-- **Exercise:** `garden-plots`. Plots are rectangles, circles or L-shapes.
+- **Teaches:** constructors that carry values (`| square (side : Nat)`), several fields per constructor, building values, extracting data by matching, modeling "one of several shapes" (sum types), combining structures and inductives.
+- **Exercise:** `garden-plots`. Plots are rectangles, squares or L-shapes.
   1. `Plot`: define the plots.
   2. `area plot`: calculate the area.
   3. `fenceLength plot`: calculate the fence length.
@@ -293,7 +296,7 @@ Each brief has the same parts.
 - **Left to later concepts:** types that contain themselves → `recursive-types`. Type parameters → `generics`.
 - **Not covered:** indexed families, mutual inductive types, structural eta.
 
-### 17. `namespaces` — Namespaces and dot notation
+### 17. `namespaces` — Namespaces and Dot Notation
 
 - **Teaches:** `namespace X … end X`, qualified names, `open X` and `open X in`, defining `def Robot.charge` to put a function in a type's namespace, calling it with dot notation (`r.charge`), `|>.charge` in pipelines, `private def`.
 - **Exercise:** `robot-vacuum`. A robot vacuum moves around a room.
@@ -304,15 +307,16 @@ Each brief has the same parts.
 - **Left to later concepts:** `Std` namespaces → `hash-maps`.
 - **Not covered:** `section` and `variable`, `export`, `protected`, `_root_`.
 
-### 18. `option` — Optional values
+### 18. `option` — Option
 
 - **Teaches:** `Option α` as "maybe a value", `some x` and `none`, matching on options, `if let some x := o then … else …`, `getD`, `isSome`, `isNone`, `map`, `bind`, `<|>` (first value that is present).
 - **Exercise:** `dungeon-delver`. Look up rooms and treasure.
   1. `treasureIn room`: find the treasure.
-  2. `goldOrZero room`: count the gold.
-  3. `withCharm room`: use a lucky charm.
-  4. `treasureBehind door`: open a locked door.
-  5. `firstTreasure a b`: search two rooms.
+  2. `mapNote room`: write the map note, by matching on an option.
+  3. `goldOrZero room`: count the gold.
+  4. `withCharm room`: use a lucky charm.
+  5. `treasureBehind door`: open a door.
+  6. `firstTreasure a b`: search two rooms.
 - **Left to later concepts:** `Option` as a generic type → `generics`. Chaining with `do` → `do-notation`. Errors with a reason → `except`.
 - **Not covered:** `get!` (panics, avoid), `Option.get` with a proof, `Option` as `Alternative`.
 
@@ -326,6 +330,7 @@ Each brief has the same parts.
   2. `nextItem list`: find the next item.
   3. `describe list`: describe the list.
   4. `splitForBasket list basketSize`: fill the basket.
+  5. `itemAt list number`: read out an item, with `xs[i]?`.
 - **Left to later concepts:** writing recursive list functions → `recursion`. `map`, `filter`, folds → `list-functions`. Sorting → `ordering`.
 - **Not covered:** `List.get` with a proof, `List.iota` and `List.enum` (removed), lazy lists.
 
@@ -341,10 +346,10 @@ Each brief has the same parts.
 - **Left to later concepts:** accumulators → `tail-recursion`. When Lean cannot see the recursion ends → `termination`. Recursion over trees → `recursive-types`.
 - **Not covered:** `mutual` blocks, `Nat.rec` and recursors.
 
-### 21. `tail-recursion` — Accumulators and tail recursion
+### 21. `tail-recursion` — Tail Recursion
 
 - **Teaches:** threading an accumulator, a helper `go` defined with `where`, why compiled tail calls do not grow the stack, reversing as a side effect of accumulating.
-- **Exercise:** `pedometer`. Summarise a list of daily step counts.
+- **Exercise:** `pedometer`. Summarize a list of daily step counts.
   1. `totalSteps days`: count all steps.
   2. `bestDay days`: find the best day.
   3. `daysToGoal days goal`: reach a goal.
@@ -352,25 +357,26 @@ Each brief has the same parts.
 - **Left to later concepts:** loops with `let mut` → `loops`. Folds → `list-functions`.
 - **Not covered:** how the compiler implements tail calls, `@[specialize]`.
 
-### 22. `termination` — Termination and `partial`
+### 22. `termination` — Termination
 
 - **Teaches:** why Lean requires every function to finish, that Lean often proves this itself (for example recursion on `n / 10`), reading a "failed to prove termination" error, `termination_by` to name the decreasing measure, `decreasing_by` with a hint, `partial def` as an escape hatch and what it costs (no reasoning about the function, the return type must be inhabited).
-- **Exercise:** `collatz-explorer`. Explore number sequences.
+- **Exercise:** `collatz-explorer`. A math club's number puzzles.
   1. `digitSum n`: add the digits.
   2. `toBinary n`: write a number in binary.
-  3. `greatestDivisor a b`: find the greatest common divisor.
-  4. `collatzSteps n`: count Collatz steps.
+  3. `gcd a b`: find the greatest common divisor.
+  4. `collatzPeak n`: find the highest point of a Collatz sequence, which needs `partial`.
 - **Left to later concepts:** what a proof is → `propositions`. `omega` → `tactics`.
 - **Not covered:** well-founded relations, lexicographic measures, `WellFounded.fix`, `unsafe`, `implemented_by`.
 - **Lean 4.36 notes:** verified: `n / 10` recursion and a `hi - lo` binary search are accepted with no annotation.
   `gcd` on `a % b` fails without help.
-  A hypothesis used only inside `decreasing_by` triggers the unused-variable warning, so the brief's hint uses `have` inside the body instead.
+  The introduction, the hint and the exemplar all use `decreasing_by exact Nat.mod_lt _ (by omega)`, with no named hypothesis: a hypothesis used only inside `decreasing_by` triggers the unused-variable warning.
+  The introduction explains `exact`, `_` and `by omega` in one sentence each, and the hint points to that example, so task 3 reuses it.
   `partial` fails on a type without an `Inhabited` or `Nonempty` instance.
 
-### 23. `list-functions` — List functions
+### 23. `list-functions` — List Functions
 
 - **Teaches:** `map`, `filter`, `foldl`, `foldr`, `any`, `all`, `find?`, `filterMap`, `zip`, `zipWith`, `partition`, chaining them with `|>`.
-- **Exercise:** `farmers-market`. Analyse a day of sales.
+- **Exercise:** `farmers-market`. Analyze a day of sales.
   1. `earnings items`: find what each product earned.
   2. `soldOut items`: find what sold out.
   3. `revenue items`: count the day's revenue.
@@ -379,14 +385,14 @@ Each brief has the same parts.
 - **Left to later concepts:** `mergeSort` → `ordering`. Functions on any element type → `generics`. `mapM` → `do-notation`.
 - **Not covered:** `List.enum` (removed, use `zipIdx`), `List.bind`/`flatMap`, laziness.
 
-### 24. `loops` — `do`, `let mut`, `for` and `while`
+### 24. `loops` — Loops
 
 - **Teaches:** imperative-style code in pure functions with `Id.run do`, `let mut` and reassignment with `:=`, `for x in xs do`, ranges `0...n` and `1...=n`, `while`, `break`, `continue`, early `return`, `if` without `else` inside `do`.
   The text stresses that values are still immutable: `let mut` only rebinds a local name.
 - **Exercise:** `marathon-training`. Plan weekly runs.
-  1. `longestStreak runs`: find your longest streak.
+  1. `firstWeekDistance runs`: add up your first week.
   2. `weeksToGoal start increase goal`: count the weeks to your goal.
-  3. `firstLongRun runs limit`: find your first long run.
+  3. `firstLongRun runs threshold`: find your first long run.
   4. `trainingPlan start weeks`: plan your weeks.
 - **Left to later concepts:** `do` with `Option`, `Except` and `IO` → `do-notation` and `io`. What `Id` is → `monads`.
 - **Not covered:** `repeat`, nested-action rules in detail, `ForIn` instances for custom types.
@@ -407,7 +413,7 @@ Each brief has the same parts.
 - **Not covered:** `Array.get?` (gone), `Subarray`, `ByteArray`, `FloatArray`, performance internals.
 - **Lean 4.36 notes:** `Array.set` needs a proof, so the track uses `set!` until `dependent-types`.
 
-### 26. `string-processing` — String processing
+### 26. `string-processing` — String Processing
 
 - **Teaches:** `for c in s do`, `toList` and `String.ofList`, `any`, `all`, `map`, `foldl` on strings, `splitOn`, `intercalate`, `String.join`, `replace`, `toNat?` and `toInt?`, slices: `trimAscii`, `drop` and `take` return a `String.Slice`, and `.copy` turns it back into a `String`.
 - **Exercise:** `log-parser`. Clean up and read log lines.
@@ -417,15 +423,15 @@ Each brief has the same parts.
   4. `reformat line`: rewrite the line.
   5. `hideNumbers line`: hide the numbers.
 - **Left to later concepts:** reading lines from input → `io`.
-- **Not covered:** `String.Pos`, `String.split` with iterators (mentioned only), regular expressions, Unicode normalisation.
+- **Not covered:** `String.Pos`, `String.split` with iterators (mentioned only), regular expressions, Unicode normalization.
 - **Lean 4.36 notes:** `String.mk` is deprecated, use `String.ofList`.
   `String.split` returns an iterator of slices, so the exercise uses `splitOn`.
 
-### 27. `hash-maps` — Hash maps and sets
+### 27. `hash-maps` — Hash Maps
 
 - **Teaches:** `import Std.Data.HashMap`, `Std.HashMap String Nat`, the empty map `{}`, `insert`, `m[k]?`, `getD`, `contains`, `erase`, `alter`, `modify`, `fold`, `toList`, `ofList`, `size`, and `Std.HashSet` briefly.
 - **Exercise:** `score-board`. Keep scores for a tournament.
-  1. `addPlayer board name`: add a team.
+  1. `addTeam board name`: add a team.
   2. `scoreLine board name`: show a team's score.
   3. `recordMatch board home away homeGoals awayGoals`: record a match.
   4. `totalPoints board`: count all points.
@@ -433,7 +439,7 @@ Each brief has the same parts.
 - **Not covered:** `Std.TreeMap` and `Std.DHashMap`, hashing internals, iteration order (unspecified).
 - **Lean 4.36 notes:** there is no `HashMap.empty`; use `{}`, `∅` or `ofList`.
 
-### 28. `ordering` — Comparing and sorting
+### 28. `ordering` — Ordering
 
 - **Teaches:** `compare` and the `Ordering` type (`.lt`, `.eq`, `.gt`), `max` and `min`, `Ordering.then` for tie-breaks, `List.mergeSort` with the default order and with a custom comparison, `Array.qsort`, sorting by a field.
 - **Exercise:** `race-results`. Rank runners in a race.
@@ -446,7 +452,7 @@ Each brief has the same parts.
 
 ## 6. Types and abstraction
 
-### 29. `generics` — Type parameters
+### 29. `generics` — Generics
 
 - **Teaches:** reading types like `List α → Option α`, explicit type parameters `(α : Type)`, implicit parameters `{α : Type}`, automatically bound type variables, writing polymorphic functions, `structure Pair (α β : Type)` and `inductive Box (α : Type)`, `id` as the simplest example.
 - **Exercise:** `storage-locker`. A locker can hold any kind of item.
@@ -457,19 +463,20 @@ Each brief has the same parts.
 - **Left to later concepts:** constraints such as "`α` can be printed" → `type-classes`.
 - **Not covered:** universe levels (`Type u`), `Sort`, explicit `@` application.
 
-### 30. `recursive-types` — Recursive types
+### 30. `recursive-types` — Recursive Types
 
 - **Teaches:** inductive types that refer to themselves, a binary `Tree α` with `leaf` and `node`, recursion over trees, an expression tree with an evaluator.
 - **Exercise:** `org-chart`. A company's reporting structure is a tree.
-  1. `headcount team`: count the people.
-  2. `levels team`: count the levels.
-  3. `payroll team`: add up the salaries.
-  4. `names team`: list the names.
-  5. `giveRaise amount team`: give everyone a raise.
+  1. `Team`: define the chart.
+  2. `headcount team`: count the people.
+  3. `levels team`: count the levels.
+  4. `payroll team`: add up the salaries.
+  5. `names team`: list the names.
+  6. `giveRaise amount team`: give everyone a raise.
 - **Left to later concepts:** proofs by induction over such types → `tactics`.
 - **Not covered:** nested and mutual inductives, `Nat` and `List` as inductive types (mentioned in one sentence).
 
-### 31. `type-classes` — Type classes
+### 31. `type-classes` — Type Classes
 
 - **Teaches:** a class as an interface for many types, `class Describe (α : Type) where describe : α → String`, `instance : Describe Dog where …`, calling class methods, constrained functions with `[Describe α]`, how standard operations like `toString` and `==` are classes.
 - **Exercise:** `universal-remote`. One remote controls several kinds of devices.
@@ -477,17 +484,17 @@ Each brief has the same parts.
   2. `instance : Device Speaker`: control a speaker.
   3. `totalPower devices`: add up the power.
   4. `statusLine device`: show a status line.
-  5. `hungriest devices`: find the hungriest device.
+  5. `mostPower devices`: find the device that uses the most power.
 - **Left to later concepts:** standard classes and `deriving` → `deriving`. Arithmetic classes → `operator-overloading`. `Monad` → `monads`.
 - **Not covered:** default methods, instance priorities, `outParam`, class inheritance with `extends`.
 
-### 32. `deriving` — Standard classes and `deriving`
+### 32. `deriving` — Deriving
 
 - **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord`, `DecidableEq` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
-- **Exercise:** `library-catalog`. Catalogue books.
+- **Exercise:** `library-catalog`. Catalog books.
   1. a `deriving` clause for `Book`: make books comparable.
   2. `instance : ToString Book`: show a book.
-  3. `catalogue books`: print the catalogue.
+  3. `catalog books`: print the catalog.
   4. `sameBook a b`: spot the same book.
   5. `mostCopies books`: find the most common book.
 - **Left to later concepts:** —
@@ -495,7 +502,7 @@ Each brief has the same parts.
 - **Lean 4.36 notes:** verified: core derives `Repr`, `BEq`, `DecidableEq`, `Hashable`, `Ord`, `Inhabited`, `Nonempty`; `deriving ToString` is an error.
   `<` on a type that derives `Ord` needs `instance : LT T := ltOfOrd`.
 
-### 33. `operator-overloading` — Operators for your own types
+### 33. `operator-overloading` — Operator Overloading
 
 - **Teaches:** `Add`, `Sub`, `Mul`, `Neg`, `HMul` for mixing types (vector times number), `OfNat` so that literals like `0` work for your type, which class each operator uses.
 - **Exercise:** `vector-arcade`. Move sprites in a 2D game.
@@ -521,7 +528,7 @@ Each brief has the same parts.
 
 ## 7. Errors and effects
 
-### 35. `except` — Error values with `Except`
+### 35. `except` — Except
 
 - **Teaches:** `Except ε α`, `.ok` and `.error`, matching on results, error types as enumerations, `toOption`, when to use `Option` and when to use `Except`.
 - **Exercise:** `cash-machine`. An ATM withdraws money.
@@ -533,7 +540,7 @@ Each brief has the same parts.
 - **Left to later concepts:** chaining failures with `do` → `do-notation`. Exceptions in `IO` → `io-errors`.
 - **Not covered:** `ExceptT` (→ `monad-transformers`), `MonadExcept`.
 
-### 36. `do-notation` — Chaining with `do`
+### 36. `do-notation` — Do Notation
 
 - **Teaches:** `do` blocks for `Option` and `Except`, `let x ← e`, nested actions `(← e)`, `return` and `pure`, `throw` in `Except`, stopping at the first `none` or error, `try … catch` in `Except`, `List.mapM`, `for` loops inside these blocks.
 - **Exercise:** `signup-form`. Validate a sign-up form.
@@ -544,7 +551,7 @@ Each brief has the same parts.
 - **Left to later concepts:** what makes `do` work for many types → `monads`. `IO` → `io`.
 - **Not covered:** `guard`, `Alternative`, `MonadExcept` in general.
 
-### 37. `io` — Input and output
+### 37. `io` — Input and Output
 
 - **Teaches:** `IO α` as a description of an action, `main : IO Unit`, `IO.println` and `IO.print`, reading a line with `(← IO.getStdin).getLine`, trimming and parsing input, loops in `IO`, keeping logic in pure functions and doing IO at the edges.
 - **Exercise:** `quiz-master`. Run a quiz at the terminal.
@@ -557,7 +564,7 @@ Each brief has the same parts.
 - **Not covered:** files (`IO.FS`), processes, time, randomness, `IO.mkRef` and `ST`, tasks and concurrency.
 - **Lean 4.36 notes:** there is no `IO.readLine`.
 
-### 38. `io-errors` — Errors in `IO`
+### 38. `io-errors` — Errors in IO
 
 - **Teaches:** `throw (IO.userError "…")`, `try … catch e => …`, `finally`, turning an `Except` into an `IO` error with `IO.ofExcept`, choosing between `Except` values and `IO` exceptions.
 - **Exercise:** `vault-door`. Open a bank vault with a code.
@@ -569,7 +576,7 @@ Each brief has the same parts.
 - **Left to later concepts:** combining errors with state → `monad-transformers`.
 - **Not covered:** `EIO`, `IO.Error` constructors, `MonadExcept`.
 
-### 39. `monads` — The monad pattern
+### 39. `monads` — Monads
 
 - **Teaches:** that `Option`, `Except`, `IO` and `Id` share `pure` and `bind`, `>>=`, the `Monad` class, `Functor` and `<$>`, writing a `Monad` instance for a small custom type so that `do` works with it.
 - **Exercise:** `flight-recorder`. A `Logged α` value carries a result and a list of log lines.
@@ -580,7 +587,7 @@ Each brief has the same parts.
 - **Left to later concepts:** `StateM` → `state`. Stacking monads → `monad-transformers`.
 - **Not covered:** monad laws, `Applicative` and `Seq` in detail, `LawfulMonad`.
 
-### 40. `state` — State with `StateM`
+### 40. `state` — State
 
 - **Teaches:** `StateM σ α`, `get`, `set`, `modify`, `getModify`, `run` and `run'`, loops and `mapM` inside `StateM`.
 - **Exercise:** `ticket-machine`. Hand out numbered tickets.
@@ -591,7 +598,7 @@ Each brief has the same parts.
 - **Left to later concepts:** state with errors → `monad-transformers`.
 - **Not covered:** `ST`, `IO.Ref`, `MonadState` classes.
 
-### 41. `monad-transformers` — Monad transformers
+### 41. `monad-transformers` — Monad Transformers
 
 - **Teaches:** combining effects with `ExceptT ε (StateM σ)` and `StateT σ IO`, `ReaderT` for configuration, running each layer (`.run`), automatic lifting of `get` and `throw` through layers.
 - **Exercise:** `robot-factory`. Assemble robots from a parts inventory that can run out.
@@ -603,7 +610,7 @@ Each brief has the same parts.
 
 ## 8. Working with bits
 
-### 42. `fixed-width-integers` — Fixed-width integers
+### 42. `fixed-width-integers` — Fixed-Width Integers
 
 - **Teaches:** `UInt8`, `UInt16`, `UInt32`, `UInt64` and the signed `Int8` to `Int64`, wrap-around arithmetic, hex and binary literals (`0xFF`, `0b101`), `toNat`, `Nat.toUInt8` (which wraps), when to use them.
 - **Exercise:** `retro-console`. Emulate the 8-bit registers of an old console.
@@ -615,51 +622,51 @@ Each brief has the same parts.
 - **Left to later concepts:** bit operations → `bitwise-operations`.
 - **Not covered:** `BitVec`, `USize`, `ByteArray`.
 
-### 43. `bitwise-operations` — Bitwise operations
+### 43. `bitwise-operations` — Bitwise Operations
 
 - **Teaches:** `&&&`, `|||`, `^^^`, `~~~`, `<<<`, `>>>`, masks, `testBit`.
-- **Exercise:** `pixel-palette`. Pack colours into a `UInt32`.
-  1. `pack r g b`: pack a colour.
-  2. `red colour`, `green colour` and `blue colour`: read the channels.
-  3. `invert colour`: invert a colour.
-  4. `blend a b`: blend two colours.
+- **Exercise:** `pixel-palette`. Pack colors into a `UInt32`.
+  1. `pack r g b`: pack a color.
+  2. `red color`, `green color` and `blue color`: read the channels.
+  3. `invert color`: invert a color.
+  4. `blend a b`: blend two colors.
 - **Not covered:** `BitVec` and `bv_decide`.
 
 ## 9. Proofs and dependent types
 
-### 44. `propositions` — Propositions and proofs
+### 44. `propositions` — Propositions and Proofs
 
 - **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition).
-- **Exercise:** `proof-gym`. Prove facts about given functions.
-  1. `double_three : double 3 = 6`: double three.
-  2. `small_three : isSmall 3 = true`: three is small.
-  3. `double_and_small : double 2 = 4 ∧ isSmall 4 = true`: two facts at once.
-  4. `double_one : double 1 = 3 ∨ double 1 = 2`: one of two.
-  5. `squares_below : ∀ x ∈ squares, x < 20`: all squares are below twenty.
-  6. `allSmall xs`: check a list.
+- **Exercise:** `proof-gym`. A bakery's delivery app checks facts about its own code with theorems, which Lean checks at every build.
+  1. `dozen_boxes : boxesFor 12 = 2`: a dozen cookies.
+  2. `ten_heavy : isHeavy 10 = true`: ten boxes go by van.
+  3. `round_up : boxesFor 7 = 2 ∧ boxesFor 6 = 1`: a partial box counts (with `⟨_, _⟩`).
+  4. `thirteen_cookies : boxesFor 13 = 2 ∨ boxesFor 13 = 3`: two boxes or three (with `Or.inl` or `Or.inr`).
+  5. `standard_by_bike : ∀ n ∈ standardOrders, isHeavy (boxesFor n) = false`: standard orders go by bike.
+  6. `allByBike orders`: check an order list.
 - **Left to later concepts:** statements about all numbers → `tactics`.
 - **Not covered:** `Classical`, `propext`, universes, `Sort`.
 
-### 45. `tactics` — Tactic proofs
+### 45. `tactics` — Tactics
 
 - **Teaches:** `by` blocks and reading the goal, `intro`, `exact`, `constructor`, `simp`, `omega`, `cases`, and simple `induction` on `Nat` and `List`.
-- **Exercise:** `equation-editor`. Prove that a few list and number functions behave as promised.
-  1. `double_eq (n : Nat) : double n = 2 * n`: double is times two.
-  2. `double_pos (n : Nat) : n > 0 → double n > 0`: double keeps numbers positive.
-  3. `small_double (n : Nat) : n < 5 → n < 10 ∧ double n < 10`: small numbers stay small.
-  4. `next_three (l : Light) : l.next.next.next = l`: three steps come back.
-  5. `count_append (xs ys : List α) : count (xs ++ ys) = count xs + count ys`: counting joined lists.
+- **Exercise:** `equation-editor`. The editor takes shortcuts that rely on facts about its own functions; the student proves each fact for every input.
+  1. `double_eq (n : Nat) : double n = 2 * n`: writing `x + x` as `2 * x`.
+  2. `keypad (n : Nat) : n < 5 → double n < 10 ∧ count [n, double n] = 2`: doubling on the keypad (with `intro` and `constructor`).
+  3. `next_three (v : View) : v.next.next.next = v`: three presses come back.
+  4. `count_append (xs ys : List α) : count (xs ++ ys) = count xs + count ys`: counting joined sums.
+  5. `count_twice (xs : List α) : count (xs ++ xs) = count xs + count xs`: a sum added to itself (with `exact`).
 - **Left to later concepts:** —
 - **Not covered:** `rw` chains, `calc`, `grind`, `mvcgen`, writing `@[simp]` lemmas, `conv`.
 
-### 46. `dependent-types` — Types that depend on values
+### 46. `dependent-types` — Dependent Types
 
 - **Teaches:** types that mention values, `Fin n` (a number guaranteed to be below `n`), `Vector α n` and `#v[…]` (length in the type), proof-carrying array access with `if h : i < xs.size then xs[i] else …`, functions that take a proof argument.
 - **Exercise:** `weekly-planner`. A week is a `Vector` of 7 days.
   1. `dayName d`: name a day.
   2. `nextDay d`: go to the next day.
   3. `addTask plan d task`: add a task.
-  4. `tasksOn plan day`: look up a day by number.
+  4. `toDay n`: read a day number, building a `Fin 7` from a proof.
 - **Left to later concepts:** values with attached facts → `subtypes`.
 - **Not covered:** Σ- and Π-types by name, indexed inductive families, `Array.set` proofs beyond one example.
 
@@ -671,11 +678,12 @@ Each brief has the same parts.
   2. `isAdult age`: check for adults.
   3. `birthday age`: have a birthday.
   4. `admit guests`: let guests in.
+  5. `entryFee age`: read a `Vector Nat 131` with no `Option`, because the age carries its bound.
 - **Not covered:** `Subtype.mk` details, quotients, coercions from subtypes.
 
 ## 10. Extending the language
 
-### 48. `notation` — Custom notation
+### 48. `notation` — Notation
 
 - **Teaches:** `infixl`, `infixr`, `prefix`, `postfix` and `notation`, precedence numbers (`+` is 65, `*` is 70), giving a function an operator symbol.
 - **Exercise:** `hieroglyph-math`. Decode an ancient number system with its own symbols.
@@ -693,12 +701,25 @@ Each brief has the same parts.
   1. `twice! s`: double a spell.
   2. `chant[s₁, s₂, …]`: chant several spells.
   3. `repeat! n s`: repeat a spell.
-  4. `lest c then a else b`: hold a spell back.
+  4. `unless! c then a else b`: hold a spell back.
 - **Not covered:** elaborators (`elab`), `MetaM`, `TermElabM`, custom tactics, because they need `import Lean`, which the runner does not allow.
   Hygiene is mentioned but not explained.
 - **Lean 4.36 notes:** verified: `macro`, `syntax`, `macro_rules`, `declare_syntax_cat`, `notation`, `infixl` and `Lean.Macro.throwError` all work without `import Lean`.
 
 ---
+
+## Planned work
+
+### Fuller `about.md` files
+
+- **Now:** each concept's `about.md` is identical to its `introduction.md`, apart from the heading, and `bin/sync-concept-introductions` copies `introduction.md` to the exercise's `.docs/introduction.md` once a concept is promoted.
+  On Exercism, `about.md` is what a student reads after finishing the exercise, so today it adds nothing.
+- **Plan:** once all 49 concepts are promoted out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
+  1. the edge cases the exercise skipped (for example `Nat` subtraction stopping at `0`, `xs[i]?` past the end, `HashMap` order),
+  2. the functions the concept shows but no task needs (each exercise's `design.md` lists them under "Out of scope"),
+  3. a link to the matching chapter of *Functional Programming in Lean* and of the Lean reference.
+- **Rule:** from then on, `about.md` is no longer a copy of `introduction.md`, so a fix to one is checked against the other by hand.
+- **Done when:** every `about.md` has at least one section that the introduction does not.
 
 ## Deliberately left out of the syllabus
 
@@ -718,13 +739,14 @@ All 46 new concepts are written, in `reference/concepts/` and `reference/exercis
 The task lists above match the exercises as written.
 Beyond renamed or added tasks, these choices changed the plan:
 
-- **Stubs must compile.** A type that the stub's signatures mention in an applied form (`Locker α`, `Team`, the `Device` class, `Glyph`, `Vec2`, `Age`) is given in the stub, and the task to define it was dropped.
-  Students still define types that the stub only names bare (`Light`, `Character`, `Plot`, `WithdrawError`), and add the `deriving` clause of `Book`.
+- **Stubs must compile.** A type that the stub's signatures mention in an applied form (`Locker α`, the `Device` class), or that the tests write as a literal (`Glyph`, `Vec2`, `Age`), is given in the stub, and the task to define it was dropped.
+  Students still define types that the stub only names bare (`Light`, `Character`, `Plot`, `WithdrawError`, `Team`), and add the `deriving` clause of `Book`.
+  A stub with such a type compiles because Lean binds an unknown name in a signature as an implicit type variable, so the instructions ask for the exact name, defined above the functions.
 - **`tail-recursion`** only needs `recursion` (it was briefly drafted with `local-definitions` too, which is already an ancestor).
-- **`fixed-width-integers`** does not use lists, so that it only needs `conditionals`.
+- **`fixed-width-integers`** does not use lists, so that it only needs `conditionals` and `tuples` (for the result of `addWithCarry`).
 - **`deriving`** uses a `HashMap Book Nat` inside `mostCopies`, rather than in a signature, so that the stub compiles before `Book` derives `Hashable`.
 - **`tactics`** proves `next_three` by `cases` instead of `max_comm`, because `omega` cannot see through `if` without `split`, which the concept does not teach.
-- **`macros`** names its last macro `lest`, because `unless` is already a keyword of `do` blocks.
+- **`macros`** names its last macro `unless!`, because `unless` is already a keyword of `do` blocks.
 
 The test generator gained two features for these exercises:
 
@@ -732,24 +754,15 @@ The test generator gained two features for these exercises:
 - An exercise's generator can add declarations before the tests, with `conceptIntroWith`.
   The tests use this for a `BEq (Except ε α)` instance (Lean 4.36 has none), and for helpers that run `IO` actions with a given standard input.
 
-## Changes from the concept tree in the project instructions
+## Lean 4.36 facts that shaped the plan
 
-The project instructions hold an older tree (sections 1 to 18).
-This plan replaces it.
-The main changes are below.
-
-- **Aligned with the drafts in `reference/`**: concepts use Exercism slugs (`basics`, `numbers`, `booleans`), and `if` moved out of `booleans` into its own `conditionals` concept, as in the drafts.
-- **More general-purpose material**: added `loops` (`let mut`, `for`, `while`), `arrays`, `string-processing`, `hash-maps`, `ordering`, `operator-overloading`, `fixed-width-integers`, `bitwise-operations`, `io-errors`.
-- **Lighter proofs and dependent types**: five concepts (`termination`, `propositions`, `tactics`, `dependent-types`, `subtypes`) instead of sixteen across old sections 13 to 16.
-- **Merged small concepts**: currying, partial application and anonymous functions are one concept; the three `Option` concepts are one; "Defining functions" is part of `basics`.
-- **Metaprogramming**: kept to `notation` and `macros`; elaboration and custom tactics need `import Lean`.
-
-These corrections apply to the old tree, and were checked against Lean v4.36.0:
+These were checked against Lean v4.36.0:
 
 - `Int` division is Euclidean, not rounding towards zero: `(-7 : Int) / 3 = -3` (the `numbers` draft is already right).
-- Lean 4 has no guards in `match` arms, so the old "Guards and nested patterns" concept cannot exist as described.
-- `String.get?` is deprecated and would fail the build, so the old 1.5 scope cannot use it.
-- `ToString` cannot be derived, so the old 5.3 scope cannot teach `deriving ToString`.
+- Lean 4 has no guards in `match` arms, so `pattern-matching` says so, and shows what to write instead.
+- `String.get?` is deprecated and would fail the build, so `strings` does not use it.
+- `ToString` cannot be derived, so `deriving` writes a `ToString` instance by hand.
+- Metaprogramming stays at `notation` and `macros`: elaboration and custom tactics need `import Lean`.
 - `Array.get?` is gone (use `xs[i]?`), and `Array.set` needs a proof (use `set!`).
 - `IO.readLine` does not exist (use `(← IO.getStdin).getLine`).
 

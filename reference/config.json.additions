@@ -184,7 +184,8 @@
     "floats"
   ],
   "prerequisites": [
-    "local-definitions"
+    "local-definitions",
+    "chars"
   ],
   "status": "beta"
 }
@@ -678,7 +679,9 @@
   ],
   "prerequisites": [
     "lists",
-    "structures"
+    "structures",
+    "namespaces",
+    "list-functions"
   ],
   "status": "beta"
 }
@@ -725,7 +728,8 @@
     "type-classes"
   ],
   "prerequisites": [
-    "generics"
+    "generics",
+    "list-functions"
   ],
   "status": "beta"
 }
@@ -844,7 +848,8 @@
   ],
   "prerequisites": [
     "except",
-    "loops"
+    "loops",
+    "string-processing"
   ],
   "status": "beta"
 }
@@ -915,7 +920,8 @@
   ],
   "prerequisites": [
     "do-notation",
-    "type-classes"
+    "type-classes",
+    "io"
   ],
   "status": "beta"
 }
@@ -985,7 +991,8 @@
     "fixed-width-integers"
   ],
   "prerequisites": [
-    "conditionals"
+    "conditionals",
+    "tuples"
   ],
   "status": "beta"
 }
@@ -1054,7 +1061,9 @@
     "tactics"
   ],
   "prerequisites": [
-    "propositions"
+    "propositions",
+    "namespaces",
+    "generics"
   ],
   "status": "beta"
 }
@@ -1148,7 +1157,8 @@
     "macros"
   ],
   "prerequisites": [
-    "notation"
+    "notation",
+    "loops"
   ],
   "status": "beta"
 }

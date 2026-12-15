@@ -2,6 +2,7 @@
 
 ## General
 
+- [Recursive Definitions][recursion] in the Lean reference explains how Lean handles recursive functions.
 - [Tail Recursion][fpil] in *Functional Programming in Lean* explains accumulators and tail recursion.
 - Define a helper `go` with `where`, and call it with the starting values of the accumulators.
 
@@ -23,4 +24,5 @@
 - You need two accumulators: the current streak, and the longest streak so far.
 - A day below the goal sets the current streak back to `0`.
 
+[recursion]: https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/Tail-Recursion/

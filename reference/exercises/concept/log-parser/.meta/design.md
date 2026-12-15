@@ -29,7 +29,6 @@ The goal of this exercise is to teach how to take strings apart, clean them up a
 
 ## Prerequisites
 
-- `strings`
 - `list-functions`
 - `loops`
 

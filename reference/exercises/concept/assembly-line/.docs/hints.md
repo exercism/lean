@@ -2,6 +2,7 @@
 
 ## General
 
+- [Function Application][application] in the Lean reference covers `|>` and `<|`.
 - `x |> f` means `f x`, and `(f ∘ g) x` means `f (g x)`.
 
 ## 1. Combine two stations
@@ -18,4 +19,6 @@
 
 ## 4. Inspect the parts
 
-- `f <| x` means `f x`, so `(· % 3 == 0) <| fullLine part` checks the finished part without parentheses around `fullLine part`.
+- `f <| x` means `f x`, so a check can be applied to the result of `fullLine` without parentheses around the call.
+
+[application]: https://lean-lang.org/doc/reference/latest/Terms/Function-Application/

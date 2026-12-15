@@ -27,7 +27,6 @@ The goal of this exercise is to teach how subtypes attach a fact to a value.
 ## Prerequisites
 
 - `dependent-types`
-- `option`
 
 ## Representer
 

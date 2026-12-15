@@ -5,6 +5,8 @@ open LeanTest
 
 def gardenPlotsTests : TestSuite :=
   (TestSuite.empty "GardenPlots")
+  |>.addTest "the three kinds of plot" (do
+      return assertEqual ([GardenPlots.Plot.rectangle 3 4, GardenPlots.Plot.square 3, GardenPlots.Plot.lShape 5 2]) ([GardenPlots.Plot.rectangle 3 4, GardenPlots.Plot.square 3, GardenPlots.Plot.lShape 5 2])) (taskId := some 1)
   |>.addTest "the area of a rectangle" (do
       return assertEqual 10 (GardenPlots.area (GardenPlots.Plot.rectangle 2 5))) (taskId := some 2)
   |>.addTest "the area of a square" (do

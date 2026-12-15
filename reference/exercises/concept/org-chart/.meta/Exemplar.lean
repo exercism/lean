@@ -11,7 +11,10 @@ def headcount : Team → Nat
 
 def levels : Team → Nat
   | .nobody => 0
-  | .person _ _ left right => 1 + max (levels left) (levels right)
+  | .person _ _ left right =>
+    let l := levels left
+    let r := levels right
+    1 + (if l > r then l else r)
 
 def payroll : Team → Nat
   | .nobody => 0

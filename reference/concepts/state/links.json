@@ -2,5 +2,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Varieties-of-Monads/",
     "description": "The Lean Language Reference: Varieties of Monads, including StateM"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Monads/One-API___-Many-Applications/",
+    "description": "Functional Programming in Lean: One API, Many Applications"
   }
 ]

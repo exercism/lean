@@ -31,7 +31,6 @@ The goal of this exercise is to teach how to declare classes, write instances, a
 ## Prerequisites
 
 - `generics`
-- `list-functions`
 
 ## Representer
 

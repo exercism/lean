@@ -12,7 +12,7 @@ Define an enumeration `WithdrawError` with three constructors:
 - `insufficientFunds`: the account does not have enough money.
 
 End the definition with `deriving Repr, BEq`.
-Name the type exactly `WithdrawError`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
+Name the type exactly `WithdrawError`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 ## 2. Check the amount
 

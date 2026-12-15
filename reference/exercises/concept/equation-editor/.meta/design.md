@@ -32,7 +32,6 @@ The story frames each theorem as a fact that one of the editor's shortcuts relie
 ## Prerequisites
 
 - `propositions`
-- `namespaces`
 - `generics`
 
 ## Representer

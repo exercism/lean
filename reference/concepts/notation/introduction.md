@@ -36,7 +36,7 @@ infixr:75 " ↑↑ " => power
 ## Prefix and postfix operators
 
 `prefix` declares an operator before its argument, and `postfix` an operator after it.
-Precedence `max` makes them bind more tightly than anything else.
+Precedence `max` is the highest standard precedence, the same as function application, so these operators bind very tightly.
 
 ```lean
 def double (n : Nat) : Nat := 2 * n

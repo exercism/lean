@@ -5,6 +5,10 @@ open LeanTest
 
 def trafficLightsTests : TestSuite :=
   (TestSuite.empty "TrafficLights")
+  |>.addTest "the three colors" (do
+      return assertEqual ([TrafficLights.Light.red, TrafficLights.Light.yellow, TrafficLights.Light.green]) ([TrafficLights.Light.red, TrafficLights.Light.yellow, TrafficLights.Light.green])) (taskId := some 1)
+  |>.addTest "two different colors" (do
+      return assertEqual false (TrafficLights.Light.red == TrafficLights.Light.green)) (taskId := some 1)
   |>.addTest "green changes to yellow" (do
       return assertEqual (TrafficLights.Light.yellow) (TrafficLights.next (TrafficLights.Light.green))) (taskId := some 2)
   |>.addTest "yellow changes to red" (do

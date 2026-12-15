@@ -30,7 +30,6 @@ The goal of this exercise is to teach how to write programs that print and read 
 ## Prerequisites
 
 - `do-notation`
-- `string-processing`
 
 ## Representer
 

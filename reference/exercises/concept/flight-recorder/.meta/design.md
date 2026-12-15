@@ -27,7 +27,6 @@ The goal of this exercise is to teach what a monad is, by building one.
 
 ## Prerequisites
 
-- `do-notation`
 - `type-classes`
 - `io`
 

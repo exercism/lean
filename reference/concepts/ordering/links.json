@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Linked-Lists/",
     "description": "The Lean Language Reference: Linked Lists, including mergeSort"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Standard-Classes/#equality-and-ordering",
+    "description": "Functional Programming in Lean: Equality and Ordering"
   }
 ]

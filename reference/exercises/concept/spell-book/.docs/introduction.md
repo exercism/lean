@@ -28,6 +28,8 @@ Arguments can be separated by keywords of your choice.
 Each such word becomes a reserved word from then on, also in every file that imports this one.
 If you picked `and`, for example, the function `and` could no longer be called by its name, so pick words that are not already names in Lean.
 
+The example below uses `max a b`, which returns the larger of two values, and `min a b`, which returns the smaller.
+
 ```lean
 macro "clamp " x:term " within " lo:term " upto " hi:term : term =>
   `(min (max $x $lo) $hi)

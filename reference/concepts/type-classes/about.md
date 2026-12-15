@@ -66,7 +66,6 @@ Many operations you have already used are methods of classes from Lean's standar
 | `toString x` | `ToString` |
 | `a == b`     | `BEq`      |
 | `a < b`      | `LT`       |
-| `compare a b`| `Ord`      |
 
 That is why `toString` works for numbers, strings and lists alike: each type has its own instance.
 Your own types can have instances of these classes too.

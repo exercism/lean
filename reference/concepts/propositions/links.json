@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Definitions/Theorems/",
     "description": "The Lean Language Reference: Theorems"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Interlude___-Propositions___-Proofs___-and-Indexing/",
+    "description": "Functional Programming in Lean: Interlude: Propositions, Proofs, and Indexing"
   }
 ]

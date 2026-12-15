@@ -12,7 +12,7 @@ Define a structure `Character`, with these four fields, in this order:
 - `gold`, a `Nat`, which is `0` by default.
 
 The tests show values of the structure and compare them with `==`, so the structure needs `deriving Repr, BEq`.
-Name it exactly `Character`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
+Name it exactly `Character`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 ```lean
 #eval ({ name := "Ana" } : Character).health -- 100

@@ -8,6 +8,7 @@ This concept introduces the basic ideas.
 
 A `Bool` is a value that a program computes: `true` or `false`.
 A proposition is a statement, which may be true or false, and whose type is `Prop`.
+`#check` shows an expression and its type, without evaluating it.
 
 ```lean
 #check 2 + 2 == 4 -- 2 + 2 == 4 : Bool

@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Terms/Function-Application/#generalized-field-notation",
     "description": "The Lean Language Reference: Generalized Field Notation (dot notation)"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Additional-Conveniences/#namespaces",
+    "description": "Functional Programming in Lean: Namespaces"
   }
 ]

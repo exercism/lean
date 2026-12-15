@@ -12,7 +12,7 @@ Define a type `Team`, with two constructors:
 - `person`, with a name (a `String`), a salary (a `Nat`), and two teams: the left one and the right one, which that person manages.
 
 The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
-Name it exactly `Team`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
+Name it exactly `Team`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 For example, Ada manages Bo and Di, and Bo manages Cy:
 

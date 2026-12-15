@@ -2,6 +2,8 @@ import Std.Data.HashMap
 
 namespace LibraryCatalog
 
+open Std
+
 structure Book where
   title : String
   author : String
@@ -20,7 +22,7 @@ def sameBook (a b : Book) : Bool :=
   a.title.toLower == b.title.toLower && a.author.toLower == b.author.toLower
 
 def mostCopies (books : List Book) : Option Book :=
-  let counts : Std.HashMap Book Nat :=
+  let counts : HashMap Book Nat :=
     books.foldl (fun counts book => counts.insert book (counts.getD book 0 + 1)) {}
   let sorted := books.mergeSort (fun a b => compare a b != .gt)
   sorted.foldl

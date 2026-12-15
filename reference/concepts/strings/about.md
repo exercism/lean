@@ -50,7 +50,7 @@ As with characters, a function whose name starts with `String.` can be called wi
 `length` counts characters, so `"naïve".length` is `5`.
 
 Strings can be compared with `==`, `!=`, `<`, `<=`, `>` and `>=`.
-`<` compares strings character by character, like a dictionary, so uppercase letters come before lowercase ones.
+`<` compares strings character by character, by character code, so uppercase letters come before lowercase ones.
 
 ```lean
 #eval "apple" == "apple" -- true

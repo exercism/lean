@@ -5,7 +5,6 @@ For a recursive function, this means that Lean has to be sure that the function 
 This is called termination.
 
 Lean relies on this rule: proofs and types may mention any function, and that is only safe if every call gives a result.
-A `while` loop, from the `loops` concept, is different: it runs inside `do` as an effect, Lean does not reason about it, and it is allowed to run forever.
 
 ## When Lean sees it on its own
 
@@ -82,3 +81,5 @@ partial def findPower (n : Nat) : Nat :=
   This is true of `Nat`, `String`, `List` and most types you will use.
 
 Use `partial` only when there is no reasonable way to show that a function finishes.
+
+If you have written `while` loops, this is also why they may run forever: Lean runs a `while` loop with a helper function from its library that is marked `partial`.

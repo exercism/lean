@@ -1,5 +1,21 @@
 [
   {
+    "property": "Light",
+    "description": "the three colors",
+    "input": {},
+    "call": "[TrafficLights.Light.red, TrafficLights.Light.yellow, TrafficLights.Light.green]",
+    "expected": {"lean": "[TrafficLights.Light.red, TrafficLights.Light.yellow, TrafficLights.Light.green]"},
+    "task": 1
+  },
+  {
+    "property": "Light",
+    "description": "two different colors",
+    "input": {},
+    "call": "TrafficLights.Light.red == TrafficLights.Light.green",
+    "expected": false,
+    "task": 1
+  },
+  {
     "property": "next",
     "description": "green changes to yellow",
     "input": { "light": {"lean": "TrafficLights.Light.green"} },

@@ -1,5 +1,13 @@
 [
   {
+    "property": "WithdrawError",
+    "description": "the three errors",
+    "input": {},
+    "call": "[CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds]",
+    "expected": {"lean": "[CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds]"},
+    "task": 1
+  },
+  {
     "property": "checkAmount",
     "description": "a valid amount",
     "input": { "amount": 50 },

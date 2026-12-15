@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/IO/Console-Output/",
     "description": "The Lean Language Reference: Console Output"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Hello___-World___/",
+    "description": "Functional Programming in Lean: Hello, World!"
   }
 ]

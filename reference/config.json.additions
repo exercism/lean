@@ -68,7 +68,6 @@
     "booleans"
   ],
   "prerequisites": [
-    "basics",
     "numbers"
   ],
   "status": "beta"
@@ -120,29 +119,6 @@
   "status": "beta"
 }
 
-// ---- strings / badge-maker ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "38aaf2b5-97bf-43d6-8a83-6d6489a98aa7",
-  "slug": "strings",
-  "name": "Strings"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "badge-maker",
-  "name": "Badge Maker",
-  "uuid": "c62a8cbe-0830-40a6-b5f6-e8d816bb24a0",
-  "concepts": [
-    "strings"
-  ],
-  "prerequisites": [
-    "chars"
-  ],
-  "status": "beta"
-}
-
 // ---- local-definitions / pizza-party ----
 
 // Append to the top-level "concepts" array:
@@ -162,6 +138,29 @@
   ],
   "prerequisites": [
     "conditionals"
+  ],
+  "status": "beta"
+}
+
+// ---- strings / badge-maker ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "38aaf2b5-97bf-43d6-8a83-6d6489a98aa7",
+  "slug": "strings",
+  "name": "Strings"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "badge-maker",
+  "name": "Badge Maker",
+  "uuid": "c62a8cbe-0830-40a6-b5f6-e8d816bb24a0",
+  "concepts": [
+    "strings"
+  ],
+  "prerequisites": [
+    "chars"
   ],
   "status": "beta"
 }
@@ -236,29 +235,6 @@
   "status": "beta"
 }
 
-// ---- function-composition / assembly-line ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "77369337-fab6-4672-8cf2-9d71de1cadce",
-  "slug": "function-composition",
-  "name": "Pipelines and Composition"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "assembly-line",
-  "name": "Assembly Line",
-  "uuid": "8b6af25e-f347-4f9e-8fb4-5ff6fdebbdc2",
-  "concepts": [
-    "function-composition"
-  ],
-  "prerequisites": [
-    "higher-order-functions"
-  ],
-  "status": "beta"
-}
-
 // ---- pattern-matching / vending-machine ----
 
 // Append to the top-level "concepts" array:
@@ -279,6 +255,29 @@
   "prerequisites": [
     "strings",
     "local-definitions"
+  ],
+  "status": "beta"
+}
+
+// ---- function-composition / assembly-line ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "77369337-fab6-4672-8cf2-9d71de1cadce",
+  "slug": "function-composition",
+  "name": "Pipelines and Composition"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "assembly-line",
+  "name": "Assembly Line",
+  "uuid": "8b6af25e-f347-4f9e-8fb4-5ff6fdebbdc2",
+  "concepts": [
+    "function-composition"
+  ],
+  "prerequisites": [
+    "higher-order-functions"
   ],
   "status": "beta"
 }
@@ -353,6 +352,29 @@
   "status": "beta"
 }
 
+// ---- fixed-width-integers / retro-console ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "eeab3454-af86-4d43-9400-13f589be27a8",
+  "slug": "fixed-width-integers",
+  "name": "Fixed-Width Integers"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "retro-console",
+  "name": "Retro Console",
+  "uuid": "68de3eab-4be0-424b-a7dc-7f66daab6c00",
+  "concepts": [
+    "fixed-width-integers"
+  ],
+  "prerequisites": [
+    "tuples"
+  ],
+  "status": "beta"
+}
+
 // ---- inductive-types / garden-plots ----
 
 // Append to the top-level "concepts" array:
@@ -372,6 +394,29 @@
   ],
   "prerequisites": [
     "structures"
+  ],
+  "status": "beta"
+}
+
+// ---- bitwise-operations / pixel-palette ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "d72dd1ed-f8b0-4b93-912f-72a48e566c96",
+  "slug": "bitwise-operations",
+  "name": "Bitwise Operations"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pixel-palette",
+  "name": "Pixel Palette",
+  "uuid": "c7629fb6-90b8-4263-9f9f-7217e8ec2a5a",
+  "concepts": [
+    "bitwise-operations"
+  ],
+  "prerequisites": [
+    "fixed-width-integers"
   ],
   "status": "beta"
 }
@@ -470,52 +515,6 @@
   "status": "beta"
 }
 
-// ---- tail-recursion / pedometer ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "de1acf65-c8f7-4e17-890b-104e4e0176c1",
-  "slug": "tail-recursion",
-  "name": "Tail Recursion"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "pedometer",
-  "name": "Pedometer",
-  "uuid": "57e6b5ca-085e-4f24-9c53-c9917bab843a",
-  "concepts": [
-    "tail-recursion"
-  ],
-  "prerequisites": [
-    "recursion"
-  ],
-  "status": "beta"
-}
-
-// ---- termination / collatz-explorer ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "be99a869-049d-4374-887e-9ac27140427c",
-  "slug": "termination",
-  "name": "Termination"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "collatz-explorer",
-  "name": "Collatz Explorer",
-  "uuid": "9499a651-b64e-42f2-80ad-b2c17f529768",
-  "concepts": [
-    "termination"
-  ],
-  "prerequisites": [
-    "recursion"
-  ],
-  "status": "beta"
-}
-
 // ---- list-functions / farmers-market ----
 
 // Append to the top-level "concepts" array:
@@ -563,6 +562,52 @@
   "status": "beta"
 }
 
+// ---- tail-recursion / pedometer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "de1acf65-c8f7-4e17-890b-104e4e0176c1",
+  "slug": "tail-recursion",
+  "name": "Tail Recursion"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "pedometer",
+  "name": "Pedometer",
+  "uuid": "57e6b5ca-085e-4f24-9c53-c9917bab843a",
+  "concepts": [
+    "tail-recursion"
+  ],
+  "prerequisites": [
+    "recursion"
+  ],
+  "status": "beta"
+}
+
+// ---- termination / collatz-explorer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "be99a869-049d-4374-887e-9ac27140427c",
+  "slug": "termination",
+  "name": "Termination"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "collatz-explorer",
+  "name": "Collatz Explorer",
+  "uuid": "9499a651-b64e-42f2-80ad-b2c17f529768",
+  "concepts": [
+    "termination"
+  ],
+  "prerequisites": [
+    "recursion"
+  ],
+  "status": "beta"
+}
+
 // ---- arrays / cinema-seats ----
 
 // Append to the top-level "concepts" array:
@@ -605,9 +650,55 @@
     "string-processing"
   ],
   "prerequisites": [
-    "strings",
     "list-functions",
     "loops"
+  ],
+  "status": "beta"
+}
+
+// ---- generics / storage-locker ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "a59bf4ea-4706-4d7d-bbde-d3d58c571cd4",
+  "slug": "generics",
+  "name": "Generics"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "storage-locker",
+  "name": "Storage Locker",
+  "uuid": "58f5bc0f-6156-4083-a09f-e64989dd8ba9",
+  "concepts": [
+    "generics"
+  ],
+  "prerequisites": [
+    "namespaces",
+    "list-functions"
+  ],
+  "status": "beta"
+}
+
+// ---- propositions / proof-gym ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
+  "slug": "propositions",
+  "name": "Propositions and Proofs"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "proof-gym",
+  "name": "Proof Gym",
+  "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
+  "concepts": [
+    "propositions"
+  ],
+  "prerequisites": [
+    "recursion"
   ],
   "status": "beta"
 }
@@ -654,34 +745,7 @@
     "ordering"
   ],
   "prerequisites": [
-    "arrays",
-    "structures"
-  ],
-  "status": "beta"
-}
-
-// ---- generics / storage-locker ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "a59bf4ea-4706-4d7d-bbde-d3d58c571cd4",
-  "slug": "generics",
-  "name": "Generics"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "storage-locker",
-  "name": "Storage Locker",
-  "uuid": "58f5bc0f-6156-4083-a09f-e64989dd8ba9",
-  "concepts": [
-    "generics"
-  ],
-  "prerequisites": [
-    "lists",
-    "structures",
-    "namespaces",
-    "list-functions"
+    "arrays"
   ],
   "status": "beta"
 }
@@ -728,8 +792,78 @@
     "type-classes"
   ],
   "prerequisites": [
-    "generics",
-    "list-functions"
+    "generics"
+  ],
+  "status": "beta"
+}
+
+// ---- except / cash-machine ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "579ce02c-1db8-4df5-a375-1b1fae6991e1",
+  "slug": "except",
+  "name": "Except"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "cash-machine",
+  "name": "Cash Machine",
+  "uuid": "780f4b3c-fe1e-4079-b915-5c36563a55e4",
+  "concepts": [
+    "except"
+  ],
+  "prerequisites": [
+    "generics"
+  ],
+  "status": "beta"
+}
+
+// ---- tactics / equation-editor ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
+  "slug": "tactics",
+  "name": "Tactics"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "equation-editor",
+  "name": "Equation Editor",
+  "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
+  "concepts": [
+    "tactics"
+  ],
+  "prerequisites": [
+    "propositions",
+    "generics"
+  ],
+  "status": "beta"
+}
+
+// ---- dependent-types / weekly-planner ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
+  "slug": "dependent-types",
+  "name": "Dependent Types"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "weekly-planner",
+  "name": "Weekly Planner",
+  "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
+  "concepts": [
+    "dependent-types"
+  ],
+  "prerequisites": [
+    "arrays",
+    "propositions"
   ],
   "status": "beta"
 }
@@ -782,6 +916,53 @@
   "status": "beta"
 }
 
+// ---- do-notation / signup-form ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "eceb5f99-b3de-4481-9ddb-ec761e14c6a8",
+  "slug": "do-notation",
+  "name": "Do Notation"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "signup-form",
+  "name": "Signup Form",
+  "uuid": "9bfded55-d829-4e60-997f-54203d4c9203",
+  "concepts": [
+    "do-notation"
+  ],
+  "prerequisites": [
+    "except",
+    "string-processing"
+  ],
+  "status": "beta"
+}
+
+// ---- subtypes / club-bouncer ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
+  "slug": "subtypes",
+  "name": "Subtypes"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "club-bouncer",
+  "name": "Club Bouncer",
+  "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
+  "concepts": [
+    "subtypes"
+  ],
+  "prerequisites": [
+    "dependent-types"
+  ],
+  "status": "beta"
+}
+
 // ---- coercions / pocket-money ----
 
 // Append to the top-level "concepts" array:
@@ -805,55 +986,6 @@
   "status": "beta"
 }
 
-// ---- except / cash-machine ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "579ce02c-1db8-4df5-a375-1b1fae6991e1",
-  "slug": "except",
-  "name": "Except"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "cash-machine",
-  "name": "Cash Machine",
-  "uuid": "780f4b3c-fe1e-4079-b915-5c36563a55e4",
-  "concepts": [
-    "except"
-  ],
-  "prerequisites": [
-    "option",
-    "generics"
-  ],
-  "status": "beta"
-}
-
-// ---- do-notation / signup-form ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "eceb5f99-b3de-4481-9ddb-ec761e14c6a8",
-  "slug": "do-notation",
-  "name": "Do Notation"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "signup-form",
-  "name": "Signup Form",
-  "uuid": "9bfded55-d829-4e60-997f-54203d4c9203",
-  "concepts": [
-    "do-notation"
-  ],
-  "prerequisites": [
-    "except",
-    "loops",
-    "string-processing"
-  ],
-  "status": "beta"
-}
-
 // ---- io / quiz-master ----
 
 // Append to the top-level "concepts" array:
@@ -872,8 +1004,30 @@
     "io"
   ],
   "prerequisites": [
-    "do-notation",
-    "string-processing"
+    "do-notation"
+  ],
+  "status": "beta"
+}
+
+// ---- notation / hieroglyph-math ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
+  "slug": "notation",
+  "name": "Notation"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "hieroglyph-math",
+  "name": "Hieroglyph Math",
+  "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
+  "concepts": [
+    "notation"
+  ],
+  "prerequisites": [
+    "operator-overloading"
   ],
   "status": "beta"
 }
@@ -919,13 +1073,35 @@
     "monads"
   ],
   "prerequisites": [
-    "do-notation",
     "type-classes",
     "io"
   ],
   "status": "beta"
 }
 
+// ---- macros / spell-book ----
+
+// Append to the top-level "concepts" array:
+{
+  "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
+  "slug": "macros",
+  "name": "Macros"
+}
+
+// Append to "exercises.concept":
+{
+  "slug": "spell-book",
+  "name": "Spell Book",
+  "uuid": "cef8c36d-06fc-43ad-8f59-d8ae8af5380f",
+  "concepts": [
+    "macros"
+  ],
+  "prerequisites": [
+    "notation",
+    "loops"
+  ],
+  "status": "beta"
+}
 // ---- state / ticket-machine ----
 
 // Append to the top-level "concepts" array:
@@ -973,192 +1149,3 @@
   "status": "beta"
 }
 
-// ---- fixed-width-integers / retro-console ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "eeab3454-af86-4d43-9400-13f589be27a8",
-  "slug": "fixed-width-integers",
-  "name": "Fixed-Width Integers"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "retro-console",
-  "name": "Retro Console",
-  "uuid": "68de3eab-4be0-424b-a7dc-7f66daab6c00",
-  "concepts": [
-    "fixed-width-integers"
-  ],
-  "prerequisites": [
-    "conditionals",
-    "tuples"
-  ],
-  "status": "beta"
-}
-
-// ---- bitwise-operations / pixel-palette ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "d72dd1ed-f8b0-4b93-912f-72a48e566c96",
-  "slug": "bitwise-operations",
-  "name": "Bitwise Operations"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "pixel-palette",
-  "name": "Pixel Palette",
-  "uuid": "c7629fb6-90b8-4263-9f9f-7217e8ec2a5a",
-  "concepts": [
-    "bitwise-operations"
-  ],
-  "prerequisites": [
-    "fixed-width-integers"
-  ],
-  "status": "beta"
-}
-
-// ---- propositions / proof-gym ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
-  "slug": "propositions",
-  "name": "Propositions and Proofs"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "proof-gym",
-  "name": "Proof Gym",
-  "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
-  "concepts": [
-    "propositions"
-  ],
-  "prerequisites": [
-    "recursion"
-  ],
-  "status": "beta"
-}
-
-// ---- tactics / equation-editor ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
-  "slug": "tactics",
-  "name": "Tactics"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "equation-editor",
-  "name": "Equation Editor",
-  "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
-  "concepts": [
-    "tactics"
-  ],
-  "prerequisites": [
-    "propositions",
-    "namespaces",
-    "generics"
-  ],
-  "status": "beta"
-}
-
-// ---- dependent-types / weekly-planner ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
-  "slug": "dependent-types",
-  "name": "Dependent Types"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "weekly-planner",
-  "name": "Weekly Planner",
-  "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
-  "concepts": [
-    "dependent-types"
-  ],
-  "prerequisites": [
-    "arrays",
-    "propositions"
-  ],
-  "status": "beta"
-}
-
-// ---- subtypes / club-bouncer ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
-  "slug": "subtypes",
-  "name": "Subtypes"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "club-bouncer",
-  "name": "Club Bouncer",
-  "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
-  "concepts": [
-    "subtypes"
-  ],
-  "prerequisites": [
-    "dependent-types",
-    "option"
-  ],
-  "status": "beta"
-}
-
-// ---- notation / hieroglyph-math ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
-  "slug": "notation",
-  "name": "Notation"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "hieroglyph-math",
-  "name": "Hieroglyph Math",
-  "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
-  "concepts": [
-    "notation"
-  ],
-  "prerequisites": [
-    "operator-overloading"
-  ],
-  "status": "beta"
-}
-
-// ---- macros / spell-book ----
-
-// Append to the top-level "concepts" array:
-{
-  "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
-  "slug": "macros",
-  "name": "Macros"
-}
-
-// Append to "exercises.concept":
-{
-  "slug": "spell-book",
-  "name": "Spell Book",
-  "uuid": "cef8c36d-06fc-43ad-8f59-d8ae8af5380f",
-  "concepts": [
-    "macros"
-  ],
-  "prerequisites": [
-    "notation",
-    "loops"
-  ],
-  "status": "beta"
-}

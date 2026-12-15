@@ -23,6 +23,7 @@ In `steps + change`, Lean sees one `Nat` and one `Int`, so it converts `steps` a
 ## The `↑` arrow
 
 When Lean shows code with a coercion, it marks the conversion with an arrow, `↑`.
+`#check` shows an expression and its type, without evaluating it.
 
 ```lean
 #check steps + change -- ↑steps + change : Int

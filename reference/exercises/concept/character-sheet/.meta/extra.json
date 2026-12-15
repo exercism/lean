@@ -1,5 +1,13 @@
 [
   {
+    "property": "Character",
+    "description": "a character built from its name",
+    "input": {},
+    "call": "({ name := \"Ada\" } : CharacterSheet.Character)",
+    "expected": {"lean": "CharacterSheet.Character.mk \"Ada\" 1 100 0"},
+    "task": 1
+  },
+  {
     "property": "newCharacter",
     "description": "a new character has default values",
     "input": { "name": "Ana" },

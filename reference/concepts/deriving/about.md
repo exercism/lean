@@ -57,6 +57,7 @@ With `BEq` and `Hashable`, your own types can be keys of a `HashMap`, or element
 As before, the file needs `import Std.Data.HashMap` at the top.
 
 ```lean
+import Std.Data.HashMap
 open Std
 
 def places : HashMap Point String :=

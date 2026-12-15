@@ -11,6 +11,8 @@ instance [BEq ε] [BEq α] : BEq (Except ε α) where
 
 def cashMachineTests : TestSuite :=
   (TestSuite.empty "CashMachine")
+  |>.addTest "the three errors" (do
+      return assertEqual ([CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds]) ([CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds])) (taskId := some 1)
   |>.addTest "a valid amount" (do
       return assertEqual ((Except.ok 50 : Except CashMachine.WithdrawError Nat)) (CashMachine.checkAmount 50)) (taskId := some 2)
   |>.addTest "zero" (do

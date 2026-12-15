@@ -96,4 +96,3 @@ You can compare numbers with `< <= > >= == !=`.
 
 These comparisons return a `Bool`.
 You will learn about `Bool` later.
-

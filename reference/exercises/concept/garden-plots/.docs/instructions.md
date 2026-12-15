@@ -18,7 +18,7 @@ Define a type `Plot`, with three constructors:
 - `lShape`, with two `Nat`s, the side of the outer square and the side of the cut-out square.
 
 The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
-Name it exactly `Plot`, and define it above the functions that use it: a misspelled or misplaced type gives a confusing error rather than an unknown name.
+Name it exactly `Plot`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 ```lean
 #eval Plot.square 3 -- GardenPlots.Plot.square 3

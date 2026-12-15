@@ -5,6 +5,8 @@ open LeanTest
 
 def characterSheetTests : TestSuite :=
   (TestSuite.empty "CharacterSheet")
+  |>.addTest "a character built from its name" (do
+      return assertEqual (CharacterSheet.Character.mk "Ada" 1 100 0) (({ name := "Ada" } : CharacterSheet.Character))) (taskId := some 1)
   |>.addTest "a new character has default values" (do
       return assertEqual ({ name := "Ana", level := 1, health := 100, gold := 0 } : CharacterSheet.Character) (CharacterSheet.newCharacter "Ana")) (taskId := some 2)
   |>.addTest "a new character keeps its name" (do

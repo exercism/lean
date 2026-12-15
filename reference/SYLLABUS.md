@@ -33,6 +33,8 @@ These follow from the toolchain and the test runner, and apply to every exercise
   The tests also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
   A student who wants to cheat still can (with `set_option warn.sorry false`, or an `axiom`); Exercism does not try to stop that.
 - Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`), with a `/-- … -/` doc comment above the declaration.
+  The test runner builds with `lake --wfail`, so a `sorry` anywhere stops the whole test file from compiling: a student sees test results only once every task is done.
+  "Per-task test results" under "Planned work" describes the options.
 
 ## The syllabus at a glance
 
@@ -41,7 +43,7 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | | **1. Foundations** | | | |
 | 1 | `basics` | `fruit-stand` | — | drafted |
 | 2 | `numbers` | `mountain-hike` | `basics` | drafted |
-| 3 | `booleans` | `game-night` | `basics`, `numbers` | drafted |
+| 3 | `booleans` | `game-night` | `numbers` | drafted |
 | 4 | `conditionals` | `parking-garage` | `booleans` | written |
 | 5 | `chars` | `cipher-wheel` | `conditionals` | written |
 | 6 | `strings` | `badge-maker` | `chars` | written |
@@ -68,37 +70,40 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 24 | `loops` | `marathon-training` | `lists` | written |
 | | **5. Collections** | | | |
 | 25 | `arrays` | `cinema-seats` | `loops`, `list-functions` | written |
-| 26 | `string-processing` | `log-parser` | `strings`, `list-functions`, `loops` | written |
+| 26 | `string-processing` | `log-parser` | `list-functions`, `loops` | written |
 | 27 | `hash-maps` | `score-board` | `arrays`, `namespaces` | written |
-| 28 | `ordering` | `race-results` | `arrays`, `structures` | written |
+| 28 | `ordering` | `race-results` | `arrays` | written |
 | | **6. Types and abstraction** | | | |
-| 29 | `generics` | `storage-locker` | `lists`, `structures`, `namespaces`, `list-functions` | written |
+| 29 | `generics` | `storage-locker` | `namespaces`, `list-functions` | written |
 | 30 | `recursive-types` | `org-chart` | `generics`, `recursion` | written |
-| 31 | `type-classes` | `universal-remote` | `generics`, `list-functions` | written |
+| 31 | `type-classes` | `universal-remote` | `generics` | written |
 | 32 | `deriving` | `library-catalog` | `type-classes`, `hash-maps`, `ordering` | written |
 | 33 | `operator-overloading` | `vector-arcade` | `type-classes` | written |
 | 34 | `coercions` | `pocket-money` | `operator-overloading` | written |
 | | **7. Errors and effects** | | | |
-| 35 | `except` | `cash-machine` | `option`, `generics` | written |
-| 36 | `do-notation` | `signup-form` | `except`, `loops`, `string-processing` | written |
-| 37 | `io` | `quiz-master` | `do-notation`, `string-processing` | written |
+| 35 | `except` | `cash-machine` | `generics` | written |
+| 36 | `do-notation` | `signup-form` | `except`, `string-processing` | written |
+| 37 | `io` | `quiz-master` | `do-notation` | written |
 | 38 | `io-errors` | `vault-door` | `io` | written |
-| 39 | `monads` | `flight-recorder` | `do-notation`, `type-classes`, `io` | written |
+| 39 | `monads` | `flight-recorder` | `type-classes`, `io` | written |
 | 40 | `state` | `ticket-machine` | `monads` | written |
 | 41 | `monad-transformers` | `robot-factory` | `state`, `io-errors` | written |
 | | **8. Working with bits** | | | |
-| 42 | `fixed-width-integers` | `retro-console` | `conditionals`, `tuples` | written |
+| 42 | `fixed-width-integers` | `retro-console` | `tuples` | written |
 | 43 | `bitwise-operations` | `pixel-palette` | `fixed-width-integers` | written |
 | | **9. Proofs and dependent types** | | | |
 | 44 | `propositions` | `proof-gym` | `recursion` | written |
-| 45 | `tactics` | `equation-editor` | `propositions`, `namespaces`, `generics` | written |
+| 45 | `tactics` | `equation-editor` | `propositions`, `generics` | written |
 | 46 | `dependent-types` | `weekly-planner` | `arrays`, `propositions` | written |
-| 47 | `subtypes` | `club-bouncer` | `dependent-types`, `option` | written |
+| 47 | `subtypes` | `club-bouncer` | `dependent-types` | written |
 | | **10. Extending the language** | | | |
 | 48 | `notation` | `hieroglyph-math` | `operator-overloading` | written |
 | 49 | `macros` | `spell-book` | `notation`, `loops` | written |
 
-The order is a valid order for `config.json`: every concept comes after its prerequisites.
+The table is in teaching order, and every concept comes after its prerequisites.
+`bin/sort-concepts`, which the track's CI runs with `--check`, sorts `config.json` wave by wave instead, so the promoted `config.json` lists the concepts in a different order that is also valid.
+`reference/config.json.additions` is already in that order.
+No prerequisite in the table is implied by another one, so the syllabus graph has no redundant edges.
 Section 8 unlocks early in the tree, but is listed late because few other concepts build on it.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
@@ -120,8 +125,8 @@ Each brief has the same parts.
 
 - **Teaches:** `def` for values and functions, explicit parameter and return types, grouping parameters of the same type (`(a b : Nat)`), calling functions with space-separated arguments, `#eval` for exploring, line and block comments, the `namespace` wrapper of every exercise file.
 - **Exercise:** `fruit-stand`. Price apples, compute revenue and profit.
-- **Left to later concepts:** `Nat` and `Int` details → `numbers`. Local names → `local-definitions`. Default and named arguments → `function-arguments`. Namespaces beyond the wrapper → `namespaces`.
-- **Not covered:** type inference details (the track always writes types), `#check`, `#print`.
+- **Left to later concepts:** `Nat` and `Int` details → `numbers`. Local names → `local-definitions`. Default and named arguments → `function-arguments`. Namespaces beyond the wrapper → `namespaces`. `#check` → `coercions` and `propositions`, which each explain it in one sentence where they first use it.
+- **Not covered:** type inference details (the track always writes types), `#print`.
 - **Lean 4.36 notes:** the drafted exemplar compiles as written.
   Tests should not have expenses above revenue, which would expose `Nat` subtraction before `numbers` teaches it.
 
@@ -233,7 +238,7 @@ Each brief has the same parts.
   2. `fullLine part`: run the full line.
   3. `customLine extra`: add a special station.
   4. `passesInspection part`: inspect the parts.
-- **Left to later concepts:** `|>.method` → `namespaces`.
+- **Left to later concepts:** `|>.method` → `list-functions` (for list functions in pipelines) and `namespaces` (for your own functions).
 - **Not covered:** `>>=` (`monads`), point-free style as a goal in itself.
 
 ## 3. Modeling data
@@ -375,7 +380,7 @@ Each brief has the same parts.
 
 ### 23. `list-functions` — List Functions
 
-- **Teaches:** `map`, `filter`, `foldl`, `foldr`, `any`, `all`, `find?`, `filterMap`, `zip`, `zipWith`, `partition`, chaining them with `|>`.
+- **Teaches:** `map`, `filter`, `foldl`, `foldr`, `any`, `all`, `find?`, `filterMap`, `zip`, `zipWith`, `partition`, chaining them with `|>` and `|>.map`.
 - **Exercise:** `farmers-market`. Analyze a day of sales.
   1. `earnings items`: find what each product earned.
   2. `soldOut items`: find what sold out.
@@ -490,7 +495,7 @@ Each brief has the same parts.
 
 ### 32. `deriving` — Deriving
 
-- **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord`, `DecidableEq` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
+- **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
 - **Exercise:** `library-catalog`. Catalog books.
   1. a `deriving` clause for `Book`: make books comparable.
   2. `instance : ToString Book`: show a book.
@@ -721,6 +726,28 @@ Each brief has the same parts.
 - **Rule:** from then on, `about.md` is no longer a copy of `introduction.md`, so a fix to one is checked against the other by hand.
 - **Done when:** every `about.md` has at least one section that the introduction does not.
 
+### Per-task test results
+
+- **Now:** stubs use `sorry`, and both `templates/lakefile.toml` and the test runner build with warnings as errors, so the tests of one task cannot run while another task still has `sorry`.
+  `LeanTest` reports results by task, but a student only sees them at the end.
+  Three exercises (`robot-vacuum`, `storage-locker`, `coffee-order`) also leave a declaration for the student to add, so their tests cannot compile before that task is done either.
+- **Options:** keep this, as the track's practice exercises do; or give concept stubs a body that compiles without a warning (for example `panic! "not implemented"` where the result type has a default value), and add every declaration to the stub.
+  Proof tasks and the tasks that define a type stay all-or-nothing either way.
+- **Done when:** the track has chosen, and the stubs follow that choice.
+
+### Practice exercises in Learning Mode
+
+- **Now:** no practice exercise lists a concept of this syllabus in `prerequisites` or `practices`, so Learning Mode does not unlock or recommend any of them.
+- **Plan:** once the concepts are promoted, map each of the track's practice exercises to the concepts it needs and the ones it practices, in a table in this file, then copy the table into `config.json`.
+- **Done when:** most practice exercises have `prerequisites`, and each concept is practiced by at least one exercise.
+
+### Promotion out of `reference/`
+
+- **Now:** the 49 concepts and exercises live in `reference/`, which `bin/verify-exercises`, `bin/update-from-templates`, `bin/sync-concept-introductions` and the `configlet` workflows do not scan, so a toolchain or template change will not reach them.
+  `bin/run-generator` does find them, so their test files can be regenerated.
+- **Plan:** move them to `concepts/` and `exercises/concept/` with `"status": "wip"`, so that CI checks them from then on, and then set them to `beta` one section at a time.
+- **Done when:** `reference/` holds only this plan.
+
 ## Deliberately left out of the syllabus
 
 These are left to practice exercises, `about.md` files, or are out of scope for the track.
@@ -742,8 +769,9 @@ Beyond renamed or added tasks, these choices changed the plan:
 - **Stubs must compile.** A type that the stub's signatures mention in an applied form (`Locker α`, the `Device` class), or that the tests write as a literal (`Glyph`, `Vec2`, `Age`), is given in the stub, and the task to define it was dropped.
   Students still define types that the stub only names bare (`Light`, `Character`, `Plot`, `WithdrawError`, `Team`), and add the `deriving` clause of `Book`.
   A stub with such a type compiles because Lean binds an unknown name in a signature as an implicit type variable, so the instructions ask for the exact name, defined above the functions.
+  They also warn that a misspelled or misplaced type name is not reported as unknown, but quietly becomes a type variable, and `generics` explains why.
 - **`tail-recursion`** only needs `recursion` (it was briefly drafted with `local-definitions` too, which is already an ancestor).
-- **`fixed-width-integers`** does not use lists, so that it only needs `conditionals` and `tuples` (for the result of `addWithCarry`).
+- **`fixed-width-integers`** does not use lists, so that it only needs `tuples` (for the result of `addWithCarry`), which already comes after `conditionals`.
 - **`deriving`** uses a `HashMap Book Nat` inside `mostCopies`, rather than in a signature, so that the stub compiles before `Book` derives `Hashable`.
 - **`tactics`** proves `next_three` by `cases` instead of `max_comm`, because `omega` cannot see through `if` without `split`, which the concept does not teach.
 - **`macros`** names its last macro `unless!`, because `unless` is already a keyword of `do` blocks.
@@ -758,7 +786,7 @@ The test generator gained two features for these exercises:
 
 These were checked against Lean v4.36.0:
 
-- `Int` division is Euclidean, not rounding towards zero: `(-7 : Int) / 3 = -3` (the `numbers` draft is already right).
+- `Int` division is Euclidean, not rounding toward zero: `(-7 : Int) / 3 = -3` (the `numbers` draft is already right).
 - Lean 4 has no guards in `match` arms, so `pattern-matching` says so, and shows what to write instead.
 - `String.get?` is deprecated and would fail the build, so `strings` does not use it.
 - `ToString` cannot be derived, so `deriving` writes a `ToString` instance by hand.

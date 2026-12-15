@@ -2,5 +2,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/",
     "description": "The Lean Language Reference: Recursive Definitions"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/Arrays-and-Termination/",
+    "description": "Functional Programming in Lean: Arrays and Termination"
   }
 ]

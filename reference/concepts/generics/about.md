@@ -42,6 +42,7 @@ def firstOrElse {α : Type} (fallback : α) (xs : List α) : α :=
 
 You can even leave the implicit parameter out.
 When a signature uses a name like `α` that is not defined anywhere, Lean adds `{α : Type}` for you.
+This applies to any unknown name, so a misspelled type name in a signature also becomes a type variable, instead of an error saying that the name is unknown.
 
 ```lean
 def twice (f : α → α) (x : α) : α :=

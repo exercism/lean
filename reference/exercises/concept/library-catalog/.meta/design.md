@@ -6,7 +6,7 @@ The goal of this exercise is to teach which standard classes can be derived, and
 
 ## Learning objectives
 
-- Know what `Repr`, `BEq`, `DecidableEq`, `Hashable`, `Ord` and `Inhabited` provide.
+- Know what `Repr`, `BEq`, `Hashable`, `Ord` and `Inhabited` provide.
 - Know how to derive them for structures and enumerations.
 - Know how derived `Ord` orders values.
 - Know how to get `<` from `Ord` with `ltOfOrd`.
@@ -23,7 +23,7 @@ The goal of this exercise is to teach which standard classes can be derived, and
 `deriving`:
 
 - `deriving`
-- `Repr`, `BEq`, `DecidableEq`, `Hashable`, `Ord`, `Inhabited`
+- `Repr`, `BEq`, `Hashable`, `Ord`, `Inhabited`
 - hand-written `ToString` instances
 
 ## Prerequisites

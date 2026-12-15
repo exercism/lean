@@ -28,7 +28,6 @@ The goal of this exercise is to teach how to represent failures that carry an er
 
 ## Prerequisites
 
-- `option`
 - `generics`
 
 ## Representer

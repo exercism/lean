@@ -1,5 +1,13 @@
 [
   {
+    "property": "Plot",
+    "description": "the three kinds of plot",
+    "input": {},
+    "call": "[GardenPlots.Plot.rectangle 3 4, GardenPlots.Plot.square 3, GardenPlots.Plot.lShape 5 2]",
+    "expected": {"lean": "[GardenPlots.Plot.rectangle 3 4, GardenPlots.Plot.square 3, GardenPlots.Plot.lShape 5 2]"},
+    "task": 1
+  },
+  {
     "property": "area",
     "description": "the area of a rectangle",
     "input": { "plot": {"lean": "GardenPlots.Plot.rectangle 2 5"} },

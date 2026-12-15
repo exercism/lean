@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Ranges/",
     "description": "The Lean Language Reference: Ranges"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Monad-Transformers/More-do-Features/",
+    "description": "Functional Programming in Lean: More do Features"
   }
 ]

@@ -40,8 +40,8 @@ def main : IO Unit := do
 Its `getLine` action reads one line, including the newline at its end.
 
 ```lean
--- Another program, whose `main` greets the user by name.
-def main : IO Unit := do
+-- An action that reads the user's name and greets them; `main` can run it.
+def greetByName : IO Unit := do
   let stdin ← IO.getStdin
   let line ← stdin.getLine
   let name := line.trimAscii.copy

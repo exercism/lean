@@ -2,5 +2,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Syntax/",
     "description": "The Lean Language Reference: do-notation syntax"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Monads/do--Notation-for-Monads/",
+    "description": "Functional Programming in Lean: do-Notation for Monads"
   }
 ]

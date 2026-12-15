@@ -32,7 +32,6 @@ The goal of this exercise is to teach how to compare values and sort collections
 ## Prerequisites
 
 - `arrays`
-- `structures`
 
 ## Representer
 

@@ -24,7 +24,7 @@
 ## 4. Find the highest point of a Collatz sequence
 
 - Since nobody can prove that the sequence reaches `1`, the function has to be `partial`.
-- `max a b` returns the larger of two numbers.
+- The highest point is either `n` itself or the highest point of the rest of the sequence, whichever is larger.
 
 [recursion]: https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/Arrays-and-Termination/

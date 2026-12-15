@@ -13,7 +13,8 @@ decreasing_by exact Nat.mod_lt _ (by omega)
 
 partial def collatzPeak (n : Nat) : Nat :=
   if n <= 1 then n
-  else if n % 2 == 0 then max n (collatzPeak (n / 2))
-  else max n (collatzPeak (3 * n + 1))
+  else
+    let rest := if n % 2 == 0 then collatzPeak (n / 2) else collatzPeak (3 * n + 1)
+    if n > rest then n else rest
 
 end CollatzExplorer

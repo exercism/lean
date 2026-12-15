@@ -733,7 +733,8 @@ Each brief has the same parts.
   Three exercises (`robot-vacuum`, `storage-locker`, `coffee-order`) also leave a declaration for the student to add, so their tests cannot compile before that task is done either.
 - **Options:** keep this, as the track's practice exercises do; or give concept stubs a body that compiles without a warning (for example `panic! "not implemented"` where the result type has a default value), and add every declaration to the stub.
   Proof tasks and the tasks that define a type stay all-or-nothing either way.
-- **Done when:** the track has chosen, and the stubs follow that choice.
+- **Decision (2026-12-15):** keep `sorry` for now, as the practice exercises do; revisit when the concepts are promoted.
+- **Done when:** the choice is revisited at promotion, and the stubs follow it.
 
 ### Practice exercises in Learning Mode
 

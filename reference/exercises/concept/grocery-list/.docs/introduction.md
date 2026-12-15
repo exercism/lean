@@ -17,8 +17,8 @@ def nothing : List Nat := []
 `++` joins two lists.
 
 ```lean
-#eval 1 :: primes         -- [1, 2, 3, 5, 7]
-#eval primes ++ [11, 13]  -- [2, 3, 5, 7, 11, 13]
+#eval 1 :: primes        -- [1, 2, 3, 5, 7]
+#eval primes ++ [11, 13] -- [2, 3, 5, 7, 11, 13]
 ```
 
 In fact, every list is built from `[]` and `::`.
@@ -27,24 +27,24 @@ In fact, every list is built from `[]` and `::`.
 ## Common functions
 
 ```lean
-#eval primes.length       -- 4
-#eval primes.isEmpty      -- false
-#eval primes.reverse      -- [7, 5, 3, 2]
-#eval primes.contains 5   -- true
-#eval primes.sum          -- 17
-#eval primes.take 2       -- [2, 3]
-#eval primes.drop 2       -- [5, 7]
+#eval primes.length     -- 4
+#eval primes.isEmpty    -- false
+#eval primes.reverse    -- [7, 5, 3, 2]
+#eval primes.contains 5 -- true
+#eval primes.sum        -- 17
+#eval primes.take 2     -- [2, 3]
+#eval primes.drop 2     -- [5, 7]
 ```
 
 Getting a single value may fail, because the list may be too short.
 So these functions return an `Option`.
 
 ```lean
-#eval primes.head?        -- some 2
-#eval primes.getLast?     -- some 7
-#eval primes[1]?          -- some 3
-#eval primes[10]?         -- none
-#eval nothing.head?       -- none
+#eval primes.head?    -- some 2
+#eval primes.getLast? -- some 7
+#eval primes[1]?      -- some 3
+#eval primes[10]?     -- none
+#eval nothing.head?   -- none
 ```
 
 `xs[i]?` gets the value at position `i`, counting from `0`.
@@ -67,16 +67,16 @@ def firstOrZero (xs : List Nat) : Nat :=
 List literals work as patterns too, for lists of an exact length.
 
 ```lean
-def describe (xs : List Nat) : String :=
+def shape (xs : List Nat) : String :=
   match xs with
-  | [] => "empty"
-  | [x] => s!"only {x}"
-  | [x, y] => s!"{x} and {y}"
-  | x :: rest => s!"{x} and {rest.length} more"
+  | [] => "nothing"
+  | [x] => s!"a point at {x}"
+  | [x, y] => s!"a line from {x} to {y}"
+  | _ => "a path"
 
-#eval describe [4]          -- "only 4"
-#eval describe [4, 5]       -- "4 and 5"
-#eval describe [4, 5, 6, 7] -- "4 and 3 more"
+#eval shape [4]          -- "a point at 4"
+#eval shape [4, 5]       -- "a line from 4 to 5"
+#eval shape [4, 5, 6, 7] -- "a path"
 ```
 
 As always, the patterns are tried from top to bottom.

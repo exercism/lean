@@ -55,7 +55,8 @@ Both test whether `b` is `0`, but only `=` gives Lean a fact it can use in the p
 
 Here, the measure is `b`.
 In the recursive call, `b` is replaced by `a % b`, which is smaller than `b` because `b` is not `0`.
-`Nat.mod_lt` is the fact that a remainder is smaller than the number you divide by, and `by omega` proves that `b` is not `0`.
+`Nat.mod_lt` is the fact that a remainder is smaller than the number you divide by.
+`exact` gives Lean that fact as the proof, `_` lets Lean fill in an argument it can work out by itself, and `by omega` proves that `b` is not `0`.
 You will learn more about proofs later.
 
 ## `partial`

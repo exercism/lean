@@ -8,8 +8,8 @@ Lean has functions for every step of that work.
 `toList` turns a string into a list of characters, and `String.ofList` turns it back.
 
 ```lean
-#eval "Lean".toList                -- ['L', 'e', 'a', 'n']
-#eval String.ofList ['o', 'k']     -- "ok"
+#eval "Lean".toList            -- ['L', 'e', 'a', 'n']
+#eval String.ofList ['o', 'k'] -- "ok"
 ```
 
 Some list functions also work directly on strings.
@@ -70,7 +70,7 @@ That part has the type `String.Slice`.
 They return `none` when the string is not a number.
 
 ```lean
-#eval "42".toNat?   -- some 42
-#eval "-7".toInt?   -- some (-7)
-#eval "4 2".toNat?  -- none
+#eval "42".toNat?  -- some 42
+#eval "-7".toInt?  -- some (-7)
+#eval "4 2".toNat? -- none
 ```

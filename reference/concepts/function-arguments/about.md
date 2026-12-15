@@ -23,9 +23,9 @@ So you can only leave out defaulted arguments at the end of a call.
 def boxVolume (length : Nat) (width : Nat := 10) (height : Nat := 10) : Nat :=
   length * width * height
 
-#eval boxVolume 2       -- 200
-#eval boxVolume 2 5     -- 100
-#eval boxVolume 2 5 3   -- 30
+#eval boxVolume 2     -- 200
+#eval boxVolume 2 5   -- 100
+#eval boxVolume 2 5 3 -- 30
 ```
 
 ## Named arguments

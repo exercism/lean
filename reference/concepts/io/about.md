@@ -29,7 +29,7 @@ A `do` block runs its actions in order, as you have seen for `Option` and `Excep
 
 A program starts at an action called `main`.
 
-```text
+```lean
 def main : IO Unit := do
   IO.println "Hello, world!"
 ```
@@ -39,7 +39,8 @@ def main : IO Unit := do
 `IO.getStdin` returns the standard input, which is usually what the user types.
 Its `getLine` action reads one line, including the newline at its end.
 
-```text
+```lean
+-- Another program, whose `main` greets the user by name.
 def main : IO Unit := do
   let stdin ← IO.getStdin
   let line ← stdin.getLine
@@ -58,7 +59,7 @@ An `IO` action can return a value with `return`, just like a `do` block for `Exc
 
 ```lean
 def countdown (n : Nat) : IO Nat := do
-  for i in [0:n] do
+  for i in 0...n do
     IO.println s!"{n - i}..."
   IO.println "Lift off!"
   return n

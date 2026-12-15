@@ -30,8 +30,8 @@ In general, the result is the remainder of the true result divided by `256`, the
 An `Int8` goes from `-128` to `127`, and it wraps around too.
 
 ```lean
-#eval (-1 : Int8)        -- -1
-#eval (127 : Int8) + 1   -- -128
+#eval (-1 : Int8)      -- -1
+#eval (127 : Int8) + 1 -- -128
 ```
 
 ## Hexadecimal and binary literals
@@ -63,4 +63,4 @@ Converting a `UInt8` to an `Int8` keeps the same 8 bits, but reads them as a sig
 ## When to use them
 
 Use `Nat` and `Int` for ordinary counting and arithmetic: they never overflow.
-Use fixed-width types when the size is part of the problem, such as bytes in a file, colours, or emulating hardware.
+Use fixed-width types when the size is part of the problem, such as bytes in a file, colors, or emulating hardware.

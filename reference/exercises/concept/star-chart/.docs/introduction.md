@@ -62,24 +62,18 @@ def describeBook (b : String × Nat × Bool) : String :=
 #eval describeBook book -- "Dune (1965)"
 ```
 
-The same works for the parameter of an anonymous function.
-
-```lean
-#eval (fun (a, b) => a * b) location -- 21
-```
-
 ## Tuples in patterns
 
 Tuples can also be used in the patterns of a `match`.
 
 ```lean
-def classify (point : Nat × Nat) : String :=
-  match point with
-  | (0, 0) => "origin"
-  | (0, _) => "on the vertical axis"
-  | (_, 0) => "on the horizontal axis"
-  | (x, y) => s!"at {x}, {y}"
+def scoreLine (score : Nat × Nat) : String :=
+  match score with
+  | (0, 0) => "no goals yet"
+  | (home, 0) => s!"home team leads by {home}"
+  | (0, away) => s!"away team leads by {away}"
+  | (home, away) => s!"{home} to {away}"
 
-#eval classify (0, 4) -- "on the vertical axis"
-#eval classify (2, 5) -- "at 2, 5"
+#eval scoreLine (0, 2) -- "away team leads by 2"
+#eval scoreLine (3, 1) -- "3 to 1"
 ```

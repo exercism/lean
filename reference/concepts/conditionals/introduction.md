@@ -47,11 +47,12 @@ In `ticketPrice`, both `5` and `10` are a `Nat`.
 The condition can be any comparison or `Bool` value, including one built with `&&`, `||` and `!`.
 
 ```lean
-def canRide (age height : Nat) : Bool :=
-  if age >= 8 || height >= 140 then true else false
+def busFare (age : Nat) (hasPass : Bool) : Nat :=
+  if age < 6 || hasPass then 0 else 2
 
-#eval canRide 6 150 -- true
-#eval canRide 6 120 -- false
+#eval busFare 4 false  -- 0
+#eval busFare 30 true  -- 0
+#eval busFare 30 false -- 2
 ```
 
 ## More than two cases

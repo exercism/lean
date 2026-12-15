@@ -61,9 +61,9 @@ Strings can be compared with `==`, `!=`, `<`, `<=`, `>` and `>=`.
 ## Changing case
 
 ```lean
-#eval "Lean".toUpper      -- "LEAN"
-#eval "Lean".toLower      -- "lean"
-#eval "lean".capitalize   -- "Lean"
+#eval "Lean".toUpper    -- "LEAN"
+#eval "Lean".toLower    -- "lean"
+#eval "lean".capitalize -- "Lean"
 ```
 
 `capitalize` only changes the first character.
@@ -86,6 +86,6 @@ Each expression is turned into a string with `toString`.
 ```lean
 def apples : Nat := 3
 
-#eval s!"I have {apples} apples."           -- "I have 3 apples."
-#eval s!"Twice as many is {apples * 2}."    -- "Twice as many is 6."
+#eval s!"I have {apples} apples."        -- "I have 3 apples."
+#eval s!"Twice as many is {apples * 2}." -- "Twice as many is 6."
 ```

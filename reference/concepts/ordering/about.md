@@ -14,9 +14,9 @@ To sort values, it helps to get the whole answer at once: is the first value sma
 | `Ordering.gt` | `a` is greater than `b` |
 
 ```lean
-#eval compare 3 5         -- Ordering.lt
-#eval compare "b" "a"     -- Ordering.gt
-#eval compare 'x' 'x'     -- Ordering.eq
+#eval compare 3 5     -- Ordering.lt
+#eval compare "b" "a" -- Ordering.gt
+#eval compare 'x' 'x' -- Ordering.eq
 ```
 
 Strings are compared character by character, by character code, so uppercase letters come before lowercase ones: `compare "Zoo" "apple"` is `Ordering.lt`.

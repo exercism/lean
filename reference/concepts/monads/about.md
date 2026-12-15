@@ -84,7 +84,7 @@ Some functors are not monads: `List` has a `map`, but no `Monad` instance.
 `f <$> x` applies `f` to the value inside `x`, without changing the effect.
 
 ```lean
-#eval (· + 1) <$> some 3          -- some 4
-#eval (· * 2) <$> [1, 2, 3]       -- [2, 4, 6]
-#eval (· + 1) <$> addThree 10     -- { value := 14, steps := 3 }
+#eval (· + 1) <$> some 3      -- some 4
+#eval (· * 2) <$> [1, 2, 3]   -- [2, 4, 6]
+#eval (· + 1) <$> addThree 10 -- { value := 14, steps := 3 }
 ```

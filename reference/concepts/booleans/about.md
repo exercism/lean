@@ -58,7 +58,7 @@ The result is already known to be `false` from the left side alone.
 `Bool` supports `==` and `!=`, like `Nat` and `Int` do.
 
 ```lean
-#eval true == true   -- true
-#eval true == false  -- false
-#eval true != false  -- true
+#eval true == true  -- true
+#eval true == false -- false
+#eval true != false -- true
 ```

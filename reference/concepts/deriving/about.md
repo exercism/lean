@@ -20,7 +20,6 @@ Each class gives the type something new:
 | -------------- | -------------------------------------------------------------------- |
 | `Repr`         | a way to show values, used by `#eval`                                |
 | `BEq`          | `==` and `!=`, comparing the values field by field                   |
-| `DecidableEq`  | `=` in `if` conditions and proofs, also field by field               |
 | `Hashable`     | `hash`, needed to use the type as a key of a `HashMap`               |
 | `Ord`          | `compare`, comparing the first field, then the second, and so on     |
 | `Inhabited`    | a `default` value, built from the defaults of the fields             |
@@ -49,7 +48,7 @@ One more line makes `<` use `compare`:
 ```lean
 instance : LT Point := ltOfOrd
 
-#eval decide (({ x := 1, y := 2 } : Point) < { x := 1, y := 3 }) -- true
+#eval ({ x := 1, y := 2 } : Point) < { x := 1, y := 3 } -- true
 ```
 
 ## Your own types as keys

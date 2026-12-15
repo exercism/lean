@@ -23,8 +23,8 @@ def firstOr (α : Type) (fallback : α) (xs : List α) : α :=
   | [] => fallback
   | x :: _ => x
 
-#eval firstOr Nat 0 [5, 6]         -- 5
-#eval firstOr String "none" []     -- "none"
+#eval firstOr Nat 0 [5, 6]     -- 5
+#eval firstOr String "none" [] -- "none"
 ```
 
 Passing the type every time is tedious, and Lean can usually work it out from the other arguments.
@@ -36,8 +36,8 @@ def firstOrElse {α : Type} (fallback : α) (xs : List α) : α :=
   | [] => fallback
   | x :: _ => x
 
-#eval firstOrElse 0 [5, 6]     -- 5
-#eval firstOrElse "none" []    -- "none"
+#eval firstOrElse 0 [5, 6]  -- 5
+#eval firstOrElse "none" [] -- "none"
 ```
 
 You can even leave the implicit parameter out.
@@ -84,7 +84,8 @@ inductive Box (α : Type) where
   | full (item : α)
   deriving Repr
 
-def Box.unpack (fallback : α) : Box α → α
+def Box.unpack (box : Box α) (fallback : α) : α :=
+  match box with
   | .empty => fallback
   | .full item => item
 

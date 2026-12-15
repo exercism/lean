@@ -12,10 +12,10 @@ A `Nat` has no fixed upper limit.
 `Nat` supports the usual arithmetic operators.
 
 ```lean
-#eval 3 + 4  -- 7
-#eval 3 * 4  -- 12
-#eval 7 / 2  -- 3
-#eval 7 % 2  -- 1
+#eval 3 + 4 -- 7
+#eval 3 * 4 -- 12
+#eval 7 / 2 -- 3
+#eval 7 % 2 -- 1
 ```
 
 `/` rounds down.
@@ -90,8 +90,8 @@ In `Int` division, as a rule of thumb:
 You can compare numbers with `< <= > >= == !=`.
 
 ```lean
-#eval 3 < 5   -- true
-#eval 3 == 3  -- true
+#eval 3 < 5  -- true
+#eval 3 == 3 -- true
 ```
 
 These comparisons return a `Bool`.

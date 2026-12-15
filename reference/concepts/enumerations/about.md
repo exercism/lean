@@ -25,8 +25,8 @@ The full name of a constructor starts with the name of its type: `Weather.sunny`
 ```lean
 def today : Weather := Weather.sunny
 
-#eval today                    -- Weather.sunny
-#eval today == Weather.rainy   -- false
+#eval today                  -- Weather.sunny
+#eval today == Weather.rainy -- false
 ```
 
 When Lean already knows which type is expected, you can leave out the type's name and write just `.sunny`.
@@ -54,6 +54,7 @@ When every constructor has a pattern, no `_` is needed.
 If you later add a new constructor, such as `snowy`, Lean points out every `match` that does not handle it yet.
 
 A function can also be defined by patterns, and can match on several values at once.
+`Weather → Bool → String` is the type of a function that takes a `Weather` and a `Bool`, and returns a `String`.
 
 ```lean
 def outfit : Weather → Bool → String

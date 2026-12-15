@@ -102,6 +102,7 @@ def stepsLabel (steps : Nat) : String :=
 
 When a function does nothing but match on its argument, you can leave out the parameter name and the `match`.
 Write the type of the function after the colon, and the patterns right after it.
+`Nat → String` is the type of a function that takes a `Nat` and returns a `String`.
 
 ```lean
 def ordinal : Nat → String

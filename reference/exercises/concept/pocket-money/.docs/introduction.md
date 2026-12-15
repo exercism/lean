@@ -14,8 +14,8 @@ def change : Int := -3
 
 def double (x : Int) : Int := x * 2
 
-#eval double steps    -- 10
-#eval steps + change  -- 2
+#eval double steps   -- 10
+#eval steps + change -- 2
 ```
 
 In `steps + change`, Lean sees one `Nat` and one `Int`, so it converts `steps` and does the addition on `Int`.

@@ -81,8 +81,8 @@ It answers one question quickly: is this value in the set?
 ```lean
 def seen : HashSet String := HashSet.ofList ["owl", "fox"]
 
-#eval seen.contains "fox"                  -- true
-#eval (seen.insert "owl").size             -- 2
+#eval seen.contains "fox"      -- true
+#eval (seen.insert "owl").size -- 2
 ```
 
 To use both hash maps and hash sets, you can also write `import Std`, which brings in all of `Std`.

@@ -1,6 +1,6 @@
 # Introduction
 
-Most work on lists does not need recursion.
+You rarely need to walk through a list yourself.
 The `List` namespace has functions that walk through a list for you.
 You give them a function that says what to do with each element.
 

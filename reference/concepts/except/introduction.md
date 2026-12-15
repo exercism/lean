@@ -37,16 +37,16 @@ An enumeration lists every possible error, so that code can react to each of the
 ```lean
 inductive PinError where
   | tooShort
-  | notDigits
+  | tooLong
   deriving Repr
 
 def checkPin (pin : String) : Except PinError String :=
   if pin.length < 4 then .error .tooShort
-  else if !pin.all Char.isDigit then .error .notDigits
+  else if pin.length > 8 then .error .tooLong
   else .ok pin
 
 #eval checkPin "12"   -- Except.error (PinError.tooShort)
-#eval checkPin "12ab" -- Except.error (PinError.notDigits)
+#eval checkPin "123456789" -- Except.error (PinError.tooLong)
 #eval checkPin "1234" -- Except.ok "1234"
 ```
 

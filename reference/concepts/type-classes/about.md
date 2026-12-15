@@ -39,8 +39,8 @@ Methods are called like functions in the class's namespace.
 Lean picks the right instance from the type of the argument.
 
 ```lean
-#eval Describe.describe ({ name := "Rex" } : Dog)              -- "Rex the dog"
-#eval Describe.describe ({ name := "Tom", lives := 9 } : Cat)  -- "Tom the cat, with 9 lives"
+#eval Describe.describe ({ name := "Rex" } : Dog)             -- "Rex the dog"
+#eval Describe.describe ({ name := "Tom", lives := 9 } : Cat) -- "Tom the cat, with 9 lives"
 ```
 
 ## Functions with constraints

@@ -1,8 +1,11 @@
 # Introduction
 
 `rfl` and `decide` prove facts about particular values, by computing them.
-A statement about all numbers, such as `∀ n : Nat, n + 0 = n`, cannot be checked by computing every case.
+A statement about all numbers, such as `∀ n : Nat, 0 + n = n`, cannot be checked by computing every case.
 For these, you write the proof step by step, with tactics.
+
+This is where proofs pay off in a program.
+A test checks your function on the few inputs you thought of; a theorem about it covers every input, and Lean checks it again at every build, so it cannot be skipped or go stale.
 
 ## Tactic proofs
 
@@ -12,7 +15,7 @@ In VS Code with the Lean extension, and in the Lean web editor, the goal is show
 Exercism's online editor does not show it.
 
 ```lean
-theorem add_zero_again (n : Nat) : n + 0 = n := by
+theorem zero_add_again (n : Nat) : 0 + n = n := by
   simp
 ```
 

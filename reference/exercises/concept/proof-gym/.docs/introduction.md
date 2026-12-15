@@ -1,6 +1,7 @@
 # Introduction
 
-Lean is a programming language, but it is also a proof assistant: it can check that a statement about your code is true, for every case it covers.
+Lean is a programming language, but it is also a proof assistant: it can check that a statement about your code is true.
+Such a statement, once proved, works like a test that Lean runs at every build: it cannot be skipped, and if a change to the code makes it false, the build fails.
 This concept introduces the basic ideas.
 
 ## Propositions

@@ -25,13 +25,14 @@ macro "sq!" x:term:max : term => `($x * $x)
 ## Several arguments
 
 Arguments can be separated by keywords of your choice.
-Each such word becomes a reserved word from then on, also in every file that imports this one, so pick words that are not already names in Lean.
+Each such word becomes a reserved word from then on, also in every file that imports this one.
+If you picked `and`, for example, the function `and` could no longer be called by its name, so pick words that are not already names in Lean.
 
 ```lean
-macro "clamp " x:term " between " lo:term " and " hi:term : term =>
+macro "clamp " x:term " within " lo:term " upto " hi:term : term =>
   `(min (max $x $lo) $hi)
 
-#eval clamp 15 between 0 and 10 -- 10
+#eval clamp 15 within 0 upto 10 -- 10
 ```
 
 ## `syntax` and `macro_rules`
@@ -61,6 +62,7 @@ macro_rules
 A macro can look at its arguments.
 `num` matches a number literal, and `getNat` reads its value.
 `Lean.Macro.throwError` reports an error at compile time.
+Inside a quotation, `$(e)` inserts syntax computed by `e`, and `Lean.quote` turns a value, here a list, into the syntax that writes it.
 
 ```lean
 syntax "countdown!" num : term

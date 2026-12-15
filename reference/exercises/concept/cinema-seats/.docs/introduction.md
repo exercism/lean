@@ -38,10 +38,10 @@ Like every value in Lean, an array is immutable.
 Functions that change an array return a new array.
 
 ```lean
-#eval scores.push 25           -- #[12, 7, 30, 18, 25]
-#eval scores.pop               -- #[12, 7, 30]
-#eval scores.set! 1 10         -- #[12, 10, 30, 18]
-#eval scores.modify 1 (· * 2)  -- #[12, 14, 30, 18]
+#eval scores.push 25          -- #[12, 7, 30, 18, 25]
+#eval scores.pop              -- #[12, 7, 30]
+#eval scores.set! 1 10        -- #[12, 10, 30, 18]
+#eval scores.modify 1 (· * 2) -- #[12, 14, 30, 18]
 ```
 
 `set!` panics when the index is too large, and `modify` does nothing.

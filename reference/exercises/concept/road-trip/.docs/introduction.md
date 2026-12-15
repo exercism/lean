@@ -24,9 +24,9 @@ When Lean shows a `Float`, it shows six digits after the decimal point.
 Unlike `Nat` division, `Float` division keeps the fractional part.
 
 ```lean
-#eval 7 / 2             -- 3
-#eval 7.0 / 2.0         -- 3.500000
-#eval (7 : Float) / 2   -- 3.500000
+#eval 7 / 2           -- 3
+#eval 7.0 / 2.0       -- 3.500000
+#eval (7 : Float) / 2 -- 3.500000
 ```
 
 A `Float` can be negative, and subtraction does not stop at zero.
@@ -60,6 +60,7 @@ The result is still a `Float`.
 ```
 
 To get a `Nat` back, use `toUInt64` and then `toNat`.
+`toUInt64` gives a whole number of another type, `UInt64`, which a later concept covers.
 `toUInt64` drops the fractional part, and gives `0` for negative numbers.
 
 ```lean

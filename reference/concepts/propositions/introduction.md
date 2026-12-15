@@ -14,18 +14,20 @@ A proposition is a statement, which may be true or false, and whose type is `Pro
 ```
 
 `==` computes a `Bool`, while `=` states that two values are equal.
-Propositions are built with these connectives:
+Propositions are built with these symbols:
 
-| Symbol  | Meaning     | Example                   |
-| ------- | ----------- | ------------------------- |
-| `=`     | equals      | `2 + 2 = 4`               |
-| `∧`     | and         | `1 < 2 ∧ 2 < 3`           |
-| `∨`     | or          | `1 = 2 ∨ 2 = 2`           |
-| `¬`     | not         | `¬ (1 = 2)`               |
-| `→`     | implies     | `x = 1 → x + 1 = 2`       |
-| `∀`     | for all     | `∀ n : Nat, n + 0 = n`    |
+| symbol | meaning          | example                |
+| ------ | ---------------- | ---------------------- |
+| `=`    | equals           | `2 + 2 = 4`            |
+| `≠`    | is not equal to  | `2 + 2 ≠ 5`            |
+| `∧`    | and              | `1 < 2 ∧ 2 < 3`        |
+| `∨`    | or               | `1 = 2 ∨ 2 = 2`        |
+| `¬`    | not              | `¬ (1 = 2)`            |
+| `→`    | implies          | `x = 1 → x + 1 = 2`    |
+| `∀`    | for all          | `∀ n : Nat, n + 0 = n` |
+| `∈`    | is an element of | `4 ∈ [2, 4, 6]`        |
 
-You can type them as `\and`, `\or`, `\not`, `\to` and `\forall`.
+In an editor with Lean support, you can type them as `\ne`, `\and`, `\or`, `\not`, `\to`, `\forall` and `\in`.
 
 ## Theorems and proofs
 
@@ -77,7 +79,7 @@ theorem triple_two : triple 2 = 6 := rfl
 `decide` also works as a function: it turns a proposition that Lean can check into a `Bool`.
 
 ```lean
-#eval decide (2 + 2 = 4)           -- true
+#eval decide (2 + 2 = 4)              -- true
 #eval decide (∀ x ∈ [1, 3, 5], x < 4) -- false
 ```
 

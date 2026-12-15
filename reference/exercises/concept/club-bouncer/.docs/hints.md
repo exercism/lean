@@ -19,6 +19,6 @@
 ## 4. Let guests in
 
 - `filterMap` can check each guest, and keep only the names it should.
-- `Option.bind` or a `match` on `mkAge` both work.
+- Both `Option.bind` and a `match` on `mkAge` work.
 
 [subtypes]: https://lean-lang.org/doc/reference/latest/Basic-Types/Subtypes/

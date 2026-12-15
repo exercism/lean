@@ -25,12 +25,10 @@ Lean does not accept `⟨150, by decide⟩`: `by decide` fails, because `150 ≤
 `.val` returns the value, and `.property` the proof.
 
 ```lean
-#eval half.val      -- 50
-#check half.property -- half.property : ↑half ≤ 100
-#eval half.val + 1  -- 51
+#eval half.val       -- 50
+#check half.property -- half.property : half.val ≤ 100
+#eval half.val + 1   -- 51
 ```
-
-The arrow `↑` in `↑half` is short for `half.val`.
 
 ## Smart constructors
 

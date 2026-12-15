@@ -19,7 +19,7 @@ To sort values, it helps to get the whole answer at once: is the first value sma
 #eval compare 'x' 'x'     -- Ordering.eq
 ```
 
-Strings are compared alphabetically, character by character.
+Strings are compared character by character, by character code, so uppercase letters come before lowercase ones: `compare "Zoo" "apple"` is `Ordering.lt`.
 
 `max` and `min` return the larger and the smaller of two values.
 

@@ -24,7 +24,7 @@ Define `boost`, a function that takes an amount.
 It returns the effect of a booster of that amount.
 
 ```lean
-#eval boost 5 10   -- 15
+#eval boost 5 10              -- 15
 #eval applyTwice (boost 5) 10 -- 20
 ```
 
@@ -47,7 +47,7 @@ Define `stabilize`, a function with three parameters: a limit, an effect, and a 
 It returns the potency after adding the ingredient, but never more than the limit.
 
 ```lean
-#eval stabilize 50 (· * 10) 7  -- 50
+#eval stabilize 50 (· * 10) 7   -- 50
 #eval stabilize 50 (boost 10) 7 -- 17
 ```
 

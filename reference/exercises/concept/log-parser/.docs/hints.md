@@ -2,7 +2,7 @@
 
 ## General
 
-- The [`String` API][string] in the Lean reference lists every string function.
+- The [`String` API][string] in the Lean reference describes the functions on strings.
 - Remember to `.copy` a slice back into a `String`.
 
 ## 1. Read the level

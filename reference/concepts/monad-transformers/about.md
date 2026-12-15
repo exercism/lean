@@ -39,8 +39,11 @@ To run the stack, run each layer, from the outside in: first the `ExceptT`, then
 #eval (spend 30).run.run 10 -- (Except.error "cannot spend 30", 10)
 ```
 
-The final state is always returned, even after an error.
-Changes made before the error are kept.
+Here the final state is returned even after an error, and changes made before the error are kept.
+This is because the error layer, `ExceptT`, is on top of the state layer: an error stops the computation, but the state below it stays. The order of the layers decides this.
+With `StateT Nat (Except String)`, the same program returns only `Except.error "cannot spend 30"`, and the state is lost.
+
+In a `do` block written on one line, `;` separates the steps.
 
 ```lean
 #eval (do spend 3; spend 30 : Counter Unit).run.run 10 -- (Except.error "cannot spend 30", 7)

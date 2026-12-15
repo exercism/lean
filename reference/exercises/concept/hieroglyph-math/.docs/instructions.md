@@ -27,7 +27,7 @@ Declare a notation `⟪c, h, s⟫` for the glyph with `c` coils, `h` heels and `
 
 Scribes added numbers by writing all their symbols together.
 
-Define `merge`, a function with two parameters, two glyphs.
+Define `merge`, a function that takes two glyphs.
 It returns the glyph with the symbols of both: the coils added, the heels added and the strokes added.
 
 Then declare the infix operator `⊞` for `merge`, with the same precedence as `+`, and grouping to the left.
@@ -49,7 +49,7 @@ It returns the glyph with every count multiplied by the number.
 Then declare the infix operator `⊠` for `times`, with the same precedence as `*`, and grouping to the left.
 
 ```lean
-#eval 3 ⊠ ⟪0, 1, 2⟫          -- { coils := 0, heels := 3, strokes := 6 }
+#eval 3 ⊠ ⟪0, 1, 2⟫             -- { coils := 0, heels := 3, strokes := 6 }
 #eval 2 ⊠ ⟪1, 2, 3⟫ ⊞ ⟪0, 0, 1⟫ -- { coils := 2, heels := 4, strokes := 7 }
 ```
 
@@ -63,6 +63,6 @@ It returns the glyph for the same number, with fewer than ten strokes and fewer 
 Then declare the prefix operator `♮` for `normalize`, with precedence `max`.
 
 ```lean
-#eval ♮⟪1, 11, 12⟫    -- { coils := 2, heels := 2, strokes := 2 }
+#eval ♮⟪1, 11, 12⟫        -- { coils := 2, heels := 2, strokes := 2 }
 #eval normalize ⟪0, 0, 7⟫ -- { coils := 0, heels := 0, strokes := 7 }
 ```

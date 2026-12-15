@@ -14,7 +14,7 @@ It returns the board with the team added with `0` points.
 A team that is already on the board keeps its points.
 
 ```lean
-#eval (addPlayer {} "Owls")["Owls"]?                         -- some 0
+#eval (addPlayer {} "Owls")["Owls"]?                                 -- some 0
 #eval (addPlayer (Std.HashMap.ofList [("Owls", 6)]) "Owls")["Owls"]? -- some 6
 ```
 

@@ -42,7 +42,7 @@ The highest 8 bits stay `0`.
 
 ## 4. Blend two colours
 
-Define `blend`, a function with two parameters, two packed colours.
+Define `blend`, a function that takes two packed colours.
 It returns the colour whose channels are the averages of the channels of the two colours, rounded down.
 
 ```lean

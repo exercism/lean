@@ -7,6 +7,7 @@ In Lean, these actions have their own type, `IO`.
 ## `IO` actions
 
 A value of type `IO α` is an action that, when it runs, may interact with the world and then produces a value of type `α`.
+`Unit` is a type with a single value, written `()`.
 `IO Unit` is an action that produces nothing interesting, like printing.
 
 `IO.println` prints a line, and `IO.print` prints without starting a new line.
@@ -48,7 +49,7 @@ def main : IO Unit := do
 
 When there is no more input, `getLine` returns the empty string.
 
-To read a number, read a line and parse it with `toNat?`.
+To read a number, read a line, trim it, then parse it with `toNat?`: `"4\n".toNat?` is `none`, but `"4\n".trimAscii.copy.toNat?` is `some 4`.
 
 ## Results from actions
 

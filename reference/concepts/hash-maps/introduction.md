@@ -23,7 +23,7 @@ def ages : HashMap String Nat :=
 
 ## Looking up keys
 
-`m[k]?` returns `some` value, or `none` when the key is not in the map.
+`m[k]?` returns the value wrapped in `some`, or `none` when the key is not in the map.
 `getD` returns a default value instead.
 
 ```lean
@@ -39,8 +39,8 @@ def ages : HashMap String Nat :=
 Like lists and arrays, maps are immutable: these functions return a new map.
 
 ```lean
-#eval (ages.insert "Cleo" 18)["Cleo"]? -- some 18
-#eval (ages.erase "Ana").size          -- 1
+#eval (ages.insert "Cleo" 18)["Cleo"]?    -- some 18
+#eval (ages.erase "Ana").size             -- 1
 #eval (ages.modify "Ana" (· + 1))["Ana"]? -- some 18
 ```
 

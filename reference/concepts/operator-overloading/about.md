@@ -1,6 +1,6 @@
 # About
 
-In Lean, operators are methods of type classes.
+In Lean, the arithmetic and comparison operators are methods of type classes.
 `a + b` is a call to the `add` method of the `Add` class, for the type of `a` and `b`.
 So you can make an operator work for your own type by writing an instance.
 
@@ -38,9 +38,9 @@ def snack : Money := { cents := 275 }
 ## Mixing types
 
 `Add`, `Mul` and the others combine two values of the same type.
-Sometimes the two sides have different types: you can multiply an amount of money by a number of days, but not by another amount of money.
+Sometimes the two sides have different types: you can multiply a number of days by an amount of money, but not an amount of money by another amount of money.
 
-For that, each operator also has a heterogeneous class, whose name starts with `H`.
+For that, each operator with two sides also has a heterogeneous class, whose name starts with `H`.
 `HMul α β γ` says that multiplying an `α` by a `β` gives a `γ`.
 
 ```lean
@@ -49,6 +49,8 @@ instance : HMul Nat Money Money where
 
 #eval 5 * lunch -- { cents := 4250 }
 ```
+
+The order matters: this instance is for a number times an amount, so `lunch * 5` would need its own instance, `HMul Money Nat Money`.
 
 The other heterogeneous classes are `HAdd`, `HSub`, `HDiv` and `HMod`.
 In fact, `+` always uses `HAdd`, and an `Add` instance is a shortcut for the common case in which all three types are the same.

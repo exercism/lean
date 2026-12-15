@@ -12,7 +12,7 @@ You give them a function that says what to do with each element.
 ```lean
 def numbers : List Nat := [1, 2, 3, 4, 5, 6]
 
-#eval numbers.map (fun n => n * n)   -- [1, 4, 9, 16, 25, 36]
+#eval numbers.map (fun n => n * n)         -- [1, 4, 9, 16, 25, 36]
 #eval numbers.filter (fun n => n % 2 == 0) -- [2, 4, 6]
 ```
 
@@ -46,8 +46,8 @@ The function receives the value so far and the next element.
 `find?` returns the first element that passes, if there is one.
 
 ```lean
-#eval numbers.any (fun n => n > 5)  -- true
-#eval numbers.all (fun n => n > 5)  -- false
+#eval numbers.any (fun n => n > 5)   -- true
+#eval numbers.all (fun n => n > 5)   -- false
 #eval numbers.find? (fun n => n > 3) -- some 4
 #eval numbers.find? (fun n => n > 9) -- none
 ```

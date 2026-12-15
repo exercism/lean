@@ -32,14 +32,16 @@ Letters are ordered alphabetically, but every uppercase letter comes before ever
 Lean has functions that check what kind of character you have.
 Each of them returns a `Bool`.
 
-| function            | `true` when the character is…        | example                     |
-| ------------------- | ------------------------------------ | --------------------------- |
-| `Char.isAlpha`      | a letter from `a` to `z` or `A` to `Z` | `Char.isAlpha 'q' -- true`  |
-| `Char.isDigit`      | a digit from `0` to `9`              | `Char.isDigit '4' -- true`  |
-| `Char.isAlphanum`   | a letter or a digit                  | `Char.isAlphanum '!' -- false` |
-| `Char.isUpper`      | an uppercase letter                  | `Char.isUpper 'Q' -- true`  |
-| `Char.isLower`      | a lowercase letter                   | `Char.isLower 'Q' -- false` |
-| `Char.isWhitespace` | a space, tab or new line             | `Char.isWhitespace ' ' -- true` |
+| function            | `true` when the character is…             | example                         |
+| ------------------- | ----------------------------------------- | ------------------------------- |
+| `Char.isAlpha`      | a letter from `a` to `z` or `A` to `Z`    | `Char.isAlpha 'q' -- true`      |
+| `Char.isDigit`      | a digit from `0` to `9`                   | `Char.isDigit '4' -- true`      |
+| `Char.isAlphanum`   | a letter or a digit                       | `Char.isAlphanum '!' -- false`  |
+| `Char.isUpper`      | a letter from `A` to `Z`                  | `Char.isUpper 'Q' -- true`      |
+| `Char.isLower`      | a letter from `a` to `z`                  | `Char.isLower 'Q' -- false`     |
+| `Char.isWhitespace` | a space, a tab or a line-ending character | `Char.isWhitespace ' ' -- true` |
+
+These functions only know the letters `a` to `z` and `A` to `Z`: `'É'.isUpper` is `false`.
 
 When a function's name starts with the name of a value's type, you can also call it with a dot after the value.
 `c.isDigit` means the same as `Char.isDigit c`.
@@ -55,8 +57,8 @@ def isCodeSymbol (c : Char) : Bool :=
 
 ## Changing case
 
-`toUpper` and `toLower` change the case of a letter.
-Any other character is returned unchanged.
+`toUpper` and `toLower` change the case of a letter from `a` to `z` or `A` to `Z`.
+Any other character is returned unchanged, including letters with accents such as `'é'`.
 
 ```lean
 #eval 'g'.toUpper -- 'G'

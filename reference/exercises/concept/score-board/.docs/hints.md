@@ -2,7 +2,7 @@
 
 ## General
 
-- The [Maps and Sets][maps] chapter of the Lean reference lists every hash map function.
+- The [Maps and Sets][maps] chapter of the Lean reference describes the functions on hash maps.
 
 ## 1. Add a team
 

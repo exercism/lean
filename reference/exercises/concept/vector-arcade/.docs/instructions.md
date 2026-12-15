@@ -44,7 +44,7 @@ Multiplying a vector by a number multiplies both coordinates.
 Define an instance of `OfNat Vec2 0`, so that `0` means the vector with both coordinates `0`.
 
 ```lean
-#eval (0 : Vec2)                    -- { x := 0, y := 0 }
+#eval (0 : Vec2)                      -- { x := 0, y := 0 }
 #eval ({ x := 5, y := 7 } : Vec2) + 0 -- { x := 5, y := 7 }
 ```
 
@@ -68,7 +68,7 @@ It returns the list of positions, from the start to the position after the last 
 On a grid, sprites can only move along the rows and columns.
 The distance between two positions is the number of horizontal steps plus the number of vertical steps between them.
 
-Define `distance`, a function with two parameters, two positions.
+Define `distance`, a function that takes two positions.
 It returns the distance between them, as a `Nat`.
 
 ```lean

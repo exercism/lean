@@ -25,6 +25,7 @@ macro "sq!" x:term:max : term => `($x * $x)
 ## Several arguments
 
 Arguments can be separated by keywords of your choice.
+Each such word becomes a reserved word from then on, also in every file that imports this one, so pick words that are not already names in Lean.
 
 ```lean
 macro "clamp " x:term " between " lo:term " and " hi:term : term =>

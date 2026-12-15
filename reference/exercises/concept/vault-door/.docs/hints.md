@@ -27,4 +27,4 @@
 
 - `IO.ofExcept` turns the result of `validateCode` into an action.
 
-[exceptions]: https://lean-lang.org/doc/reference/latest/IO/Control-Structures/
+[exceptions]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Varieties-of-Monads/#exception-monads

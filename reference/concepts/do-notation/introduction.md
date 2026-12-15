@@ -17,6 +17,7 @@ A `do` block writes the same steps one after another, and stops at the first fai
 ## `do` with `Option`
 
 Inside a `do` block for `Option`, `let x ← e` runs `e`.
+In an editor with Lean support you can type `←` as `\l`; everywhere, you can write `<-` instead.
 If `e` is `none`, the whole block returns `none` at once.
 If it is `some v`, then `x` is `v`, and the block goes on.
 

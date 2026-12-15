@@ -8,7 +8,7 @@ namespace VaultDoor
 def checkCode (secret code : String) : IO Unit :=
   sorry -- replace `sorry` with your implementation
 
-/- Returns whether the vault opened.
+/- Returns the message that the vault shows.
    Arguments:
    1. `secret`: the secret code
    2. `code`: the code that was typed

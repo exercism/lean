@@ -24,6 +24,7 @@ A literal, such as `3`, `'a'`, `"yes"` or `true`, matches only that value.
 The wildcard `_` matches any value.
 
 A name matches any value, and gives it that name in the result.
+On this track, a name that the result does not use is an error: write `_` instead.
 
 ```lean
 def describe (n : Nat) : String :=
@@ -51,10 +52,12 @@ def isVowel (c : Char) : Bool :=
 
 A `match` must have a result for every possible value.
 This is checked when your code is compiled.
-If a case is missing, Lean reports an error and shows an example of a value that no pattern matches.
+If a case is missing, Lean reports an error.
+For `Bool` and for types you define yourself, the error shows an example of a value that no pattern matches.
+On numbers, characters and strings the error is less clear, so check that you have a `_` case.
 
 ```lean
--- error: missing cases
+-- error: missing cases, with the example `false`
 def sign (b : Bool) : String :=
   match b with
   | true => "yes"
@@ -81,7 +84,8 @@ def canEnter (age : Nat) (withAdult : Bool) : Bool :=
 
 ## Matching on numbers with `n + 1`
 
-A pattern such as `n + 1` matches any number of at least `1`, and names the number one less than it `n`.
+A pattern such as `n + 1` matches any `Nat` of at least `1`, and gives the name `n` to the number that is one less.
+This works only for `Nat`, not for `Int`.
 In the same way, `n + 2` matches any number of at least `2`.
 
 ```lean

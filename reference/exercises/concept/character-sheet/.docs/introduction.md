@@ -14,7 +14,7 @@ structure Book where
 ```
 
 This defines a new type, `Book`, with three fields.
-As with enumerations, `deriving Repr, BEq` lets Lean show and compare values of the type.
+As with enumerations, `deriving Repr, BEq` lets the tests show values of the type, and lets you compare them with `==`.
 
 ## Creating values
 
@@ -32,7 +32,7 @@ Every structure also has a constructor called `mk`, which takes the fields in th
 def hobbit : Book := Book.mk "The Hobbit" 310 false
 ```
 
-When Lean knows which structure is expected, you can also use angle brackets, which you can type as `\<` and `\>`.
+When Lean knows which structure is expected, you can also use angle brackets, which you can type as `\<` and `\>` in an editor with Lean support.
 
 ```lean
 def emma : Book := ⟨"Emma", 474, false⟩
@@ -43,7 +43,7 @@ def emma : Book := ⟨"Emma", 474, false⟩
 A field is read with a dot after the value.
 
 ```lean
-#eval dune.title  -- "Dune"
+#eval dune.title   -- "Dune"
 #eval hobbit.pages -- 310
 ```
 
@@ -74,7 +74,7 @@ def secondEdition (b : Book) : Book :=
 ## Default values
 
 A field can have a default value.
-When you create a value without that field, the default is used.
+When you create a value with `{ … }` and leave out that field, the default is used.
 
 ```lean
 structure Settings where

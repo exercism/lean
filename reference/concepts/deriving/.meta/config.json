@@ -1,5 +1,5 @@
 {
-  "blurb": "Learn which standard classes Lean can write for you with deriving, and when to write an instance by hand.",
+  "blurb": "Learn which standard instances Lean can write for you with deriving, and when to write an instance by hand.",
   "authors": [
     "oxe-i"
   ]

@@ -10,7 +10,7 @@ Declare a macro `twice! s` that stands for the spell `s` followed by itself.
 Its argument is a term at precedence `max`.
 
 ```lean
-#eval twice! "abra"      -- "abraabra"
+#eval twice! "abra"        -- "abraabra"
 #eval twice! ("ka" ++ "-") -- "ka-ka-"
 ```
 

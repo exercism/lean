@@ -3,7 +3,7 @@
 You are writing the software for a robot vacuum cleaner.
 The robot moves around a room on a grid, and runs on a battery.
 
-The stub already defines two types:
+The exercise file already defines two types:
 
 - `Direction`, with the constructors `north`, `south`, `east` and `west`,
 - `Robot`, a structure with the fields `x` and `y` (the robot's position, as `Int`s) and `battery` (the battery level, a `Nat` from `0` to `100`).

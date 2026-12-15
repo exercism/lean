@@ -70,4 +70,4 @@ The strings are the fixed symbols, and the names stand for the arguments.
 
 Notation makes code shorter, but only readers who know it can read it.
 Use it for symbols that are standard in a field, such as `∘` for composition, or for operations that a program uses everywhere.
-Lean's editors can type most Unicode symbols: `⊞` is `\boxplus`, and `⟪` and `⟫` are `\<<` and `\>>`.
+Editors with Lean support can type most Unicode symbols: `⊞` is `\boxplus`, and `⟪` and `⟫` are `\<<` and `\>>`.

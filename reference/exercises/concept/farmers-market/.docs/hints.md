@@ -2,7 +2,7 @@
 
 ## General
 
-- The [`List` API][list] in the Lean reference lists every list function.
+- The [`List` API][list] in the Lean reference describes the functions on lists.
 - `(·.name)` is short for `fun item => item.name`.
 
 ## 1. Find what each product earned

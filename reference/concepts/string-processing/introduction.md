@@ -15,9 +15,9 @@ Lean has functions for every step of that work.
 Some list functions also work directly on strings.
 
 ```lean
-#eval "Lean".map Char.toUpper     -- "LEAN"
-#eval "Lean".any Char.isUpper     -- true
-#eval "Lean".all Char.isAlpha     -- true
+#eval "Lean".map Char.toUpper                                     -- "LEAN"
+#eval "Lean".any Char.isUpper                                     -- true
+#eval "Lean".all Char.isAlpha                                     -- true
 #eval "banana".foldl (fun n c => if c == 'a' then n + 1 else n) 0 -- 3
 ```
 
@@ -62,7 +62,7 @@ That part has the type `String.Slice`.
 #eval ("lambda".take 3).copy     -- "lam"
 ```
 
-`trimAscii` removes the spaces at both ends, `drop n` leaves out the first `n` characters, and `take n` keeps only the first `n`.
+`trimAscii` removes whitespace (spaces, tabs and line breaks) at both ends, `drop n` leaves out the first `n` characters, and `take n` keeps only the first `n`.
 
 ## Reading numbers
 

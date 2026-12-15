@@ -43,7 +43,7 @@ def addBoth' (a b : Option Nat) : Option Nat := do
 ## The `Monad` class
 
 `Monad` is a type class.
-`Option`, `Except ε`, `IO` and `List` all have an instance, and so does `Id`, the monad with no effect at all, which you met as `Id.run do`.
+`Option`, `Except ε` and `IO` all have an instance, and so does `Id`, the monad with no effect at all, which you met as `Id.run do`.
 Any type with a `Monad` instance can be used with `do`.
 
 ## Writing your own monad
@@ -73,11 +73,14 @@ def addThree (n : Nat) : Counted Nat := do
 #eval addThree 10 -- { value := 13, steps := 3 }
 ```
 
-A line like `tick`, whose result is not named, is a step whose result is thrown away.
+A line like `tick` is a step with no interesting result.
+Its type is `Counted Unit`: `Unit` is a type with a single value, written `()`, used where there is nothing to return.
+A step that returns a value needs a name, as in `let x ← step`, or `let _ ← step` to throw the value away.
 
 ## `Functor` and `<$>`
 
 Every monad is also a functor: a type with `map`.
+Some functors are not monads: `List` has a `map`, but no `Monad` instance.
 `f <$> x` applies `f` to the value inside `x`, without changing the effect.
 
 ```lean

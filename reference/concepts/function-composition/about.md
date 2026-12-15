@@ -51,7 +51,8 @@ It is useful to avoid parentheses around a long last argument.
 
 `f ∘ g` is a new function that first applies `g`, then `f`.
 So `(f ∘ g) x` means `f (g x)`.
-You can type `∘` as `\comp`.
+In an editor with Lean support you can type `∘` as `\comp`.
+Otherwise, copy the character, or write `Function.comp f g`, which means the same.
 
 ```lean
 def doubleThenAddTen : Nat → Nat :=

@@ -5,14 +5,14 @@ Bitwise operations work on those bits directly, which is how programs pack sever
 
 ## Bitwise operators
 
-| Operator | Meaning                                  | Example                      |
-| -------- | ---------------------------------------- | ---------------------------- |
-| `&&&`    | and: a bit is `1` if it is `1` in both   | `0b1100 &&& 0b1010 = 0b1000` |
-| `\|\|\|` | or: a bit is `1` if it is `1` in either  | `0b1100 \|\|\| 0b1010 = 0b1110` |
-| `^^^`    | xor: a bit is `1` if the bits differ     | `0b1100 ^^^ 0b1010 = 0b0110` |
-| `~~~`    | not: every bit is flipped                | `~~~(0b00001111 : UInt8) = 0b11110000` |
-| `<<<`    | shift left: bits move to the left        | `0b0011 <<< 2 = 0b1100`      |
-| `>>>`    | shift right: bits move to the right      | `0b1100 >>> 2 = 0b0011`      |
+| operator | meaning                                 | example                                |
+| -------- | --------------------------------------- | -------------------------------------- |
+| `&&&`    | and: a bit is `1` if it is `1` in both  | `0b1100 &&& 0b1010 = 0b1000`           |
+| `\|\|\|` | or: a bit is `1` if it is `1` in either | `0b1100 \|\|\| 0b1010 = 0b1110`        |
+| `^^^`    | xor: a bit is `1` if the bits differ    | `0b1100 ^^^ 0b1010 = 0b0110`           |
+| `~~~`    | not: every bit is flipped               | `~~~(0b00001111 : UInt8) = 0b11110000` |
+| `<<<`    | shift left: bits move to the left       | `0b0011 <<< 2 = 0b1100`                |
+| `>>>`    | shift right: bits move to the right     | `0b1100 >>> 2 = 0b0011`                |
 
 ```lean
 #eval (0b1100 : UInt8) &&& 0b1010 -- 8
@@ -24,7 +24,8 @@ Bitwise operations work on those bits directly, which is how programs pack sever
 ```
 
 Shifting left by `n` multiplies by `2^n`, and shifting right by `n` divides by `2^n`, rounding down.
-Bits that are shifted past the edge of a fixed-width number are lost.
+On a fixed-width number, bits that are shifted past the edge are lost.
+This holds for `n` smaller than the number of bits: a larger `n` wraps around too, so `(1 : UInt8) <<< 8` is `1`, not `0`.
 
 These operators work on `Nat` and on all fixed-width integer types, except `~~~`, which needs a fixed width to know how many bits to flip.
 

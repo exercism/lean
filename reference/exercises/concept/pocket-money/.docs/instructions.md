@@ -41,8 +41,8 @@ A quarter is worth `25` cents, a dime `10` cents, a nickel `5` cents and a penny
 Define an instance of `Coe Coins Cents`, which converts coins to the number of cents they are worth.
 
 ```lean
-#eval ((({ quarters := 2, dimes := 1, nickels := 0, pennies := 3 } : Coins) : Cents)) -- { value := 63 }
-#eval ((({ quarters := 0, dimes := 0, nickels := 0, pennies := 0 } : Coins) : Cents)) -- { value := 0 }
+#eval (({ quarters := 2, dimes := 1, nickels := 0, pennies := 3 } : Coins) : Cents) -- { value := 63 }
+#eval (({ quarters := 0, dimes := 0, nickels := 0, pennies := 0 } : Coins) : Cents) -- { value := 0 }
 ```
 
 ## 3. Check a purchase

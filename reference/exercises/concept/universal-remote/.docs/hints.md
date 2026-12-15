@@ -24,6 +24,6 @@
 ## 5. Find the hungriest device
 
 - Keep the best device so far, and only replace it when another uses strictly more power.
-- `foldl` or a `for` loop both work.
+- Both `foldl` and a `for` loop work.
 
 [classes]: https://lean-lang.org/doc/reference/latest/Type-Classes/

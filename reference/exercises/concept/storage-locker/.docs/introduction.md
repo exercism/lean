@@ -8,13 +8,10 @@ Such functions are called generic, or polymorphic.
 
 Lean writes generic types with Greek letters, such as `α` (alpha) and `β` (beta).
 Each letter stands for any type.
-
-```lean
-#check @List.head? -- @List.head? : {α : Type u_1} → List α → Option α
-```
+For example, the type of `List.head?` is `List α → Option α`.
 
 `List α → Option α` means: for any type `α`, the function takes a list of `α`s and returns an optional `α`.
-You can type `α` in most editors as `\a`, and `β` as `\b`.
+In an editor with Lean support you can type `α` as `\a`, and `β` as `\b`.
 
 ## Type parameters
 
@@ -53,6 +50,8 @@ def twice (f : α → α) (x : α) : α :=
 #eval twice (· + 3) 10       -- 16
 #eval twice (· ++ "!") "hey" -- "hey!!"
 ```
+
+The Greek letter is only a habit: with `item` in place of `α`, as in `def twice (f : item → item) (x : item) : item`, the function is the same.
 
 The simplest generic function is `id`, which returns its argument unchanged.
 

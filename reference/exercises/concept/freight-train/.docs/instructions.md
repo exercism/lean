@@ -3,7 +3,15 @@
 You work at a train yard, where freight trains are put together.
 A train is a list of wagons, with the engine's wagon first.
 
-The stub defines a `Wagon` structure with three fields: `cargo` (a `String`), `tons` (the weight of the wagon, a `Nat`) and `hazardous` (whether the cargo is dangerous, a `Bool`).
+The exercise file already defines a `Wagon` structure:
+
+```lean
+structure Wagon where
+  cargo : String     -- what the wagon carries
+  tons : Nat         -- the weight of the wagon
+  hazardous : Bool   -- whether the cargo is dangerous
+  deriving Repr, BEq
+```
 
 In this exercise, write every function with recursion, without using the functions of `List` that already do the work.
 

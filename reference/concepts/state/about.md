@@ -42,8 +42,8 @@ A `StateM` computation does nothing on its own: it needs a starting state.
 `run'` returns only the value.
 
 ```lean
-#eval (counterLabel "box").run 7  -- ("box7", 8)
-#eval (counterLabel "box").run' 7 -- "box7"
+#eval (counterLabel "box").run 7               -- ("box7", 8)
+#eval (counterLabel "box").run' 7              -- "box7"
 #eval (modify (· * 2) : StateM Nat Unit).run 4 -- ((), 8)
 ```
 

@@ -26,9 +26,9 @@ Each class gives the type something new:
 | `Inhabited`    | a `default` value, built from the defaults of the fields             |
 
 ```lean
-#eval ({ x := 1, y := 2 } : Point) == { x := 1, y := 2 }  -- true
+#eval ({ x := 1, y := 2 } : Point) == { x := 1, y := 2 }      -- true
 #eval compare ({ x := 1, y := 2 } : Point) { x := 1, y := 3 } -- Ordering.lt
-#eval (default : Point)                                    -- { x := 0, y := 0 }
+#eval (default : Point)                                       -- { x := 0, y := 0 }
 ```
 
 For an enumeration, a derived `Ord` puts the constructors in the order in which they are written.

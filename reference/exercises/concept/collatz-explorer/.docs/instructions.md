@@ -15,7 +15,7 @@ It returns the sum of its decimal digits.
 ## 2. Write a number in binary
 
 Define `toBinary`, a function that takes a number.
-It returns the binary digits of the number, most significant first, as a list of `0`s and `1`s.
+It returns the binary digits of the number, starting with the leftmost digit, as a list of `0`s and `1`s.
 The binary digits of `0` are `[0]`.
 
 ```lean

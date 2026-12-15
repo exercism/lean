@@ -14,7 +14,7 @@ structure Runner where
 The faster runner is ahead.
 When two runners have the same time, they are listed in alphabetical order of their names.
 
-Define `compareRunners`, a function with two parameters, two runners.
+Define `compareRunners`, a function that takes two runners.
 It returns `Ordering.lt` when the first runner is ahead of the second, `Ordering.gt` when the second is ahead, and `Ordering.eq` when both have the same time and name.
 
 ```lean

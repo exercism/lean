@@ -10,7 +10,7 @@
 
 ## 2. Three is small
 
-- `rfl` or `by decide` both work.
+- Both `rfl` and `by decide` work.
 
 ## 3. Two facts at once
 

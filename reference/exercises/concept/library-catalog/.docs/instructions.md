@@ -45,7 +45,7 @@ It returns the books shown as in task 2, in the order of task 1.
 
 The library often gets new editions of a book it already has, and the titles and names are not always written with the same capital letters.
 
-Define `sameBook`, a function with two parameters, two books.
+Define `sameBook`, a function that takes two books.
 It returns whether the books have the same title and the same author, ignoring upper and lower case.
 The year does not matter.
 

@@ -67,6 +67,7 @@ Strings can be compared with `==`, `!=`, `<`, `<=`, `>` and `>=`.
 ```
 
 `capitalize` only changes the first character.
+Like the `Char` functions, these only change the letters `a` to `z` and `A` to `Z`.
 
 ## Numbers as strings
 

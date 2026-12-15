@@ -10,7 +10,7 @@ def pack (part : Nat) : Nat := part + 1
 def polishAndPaint : Nat → Nat :=
   sorry -- replace `sorry` with your implementation
 
-/- Returns the serial number of `part` after all four stations. -/
+/- Returns the score of `part` after all four stations. -/
 def fullLine (part : Nat) : Nat :=
   sorry -- replace `sorry` with your implementation
 
@@ -18,7 +18,7 @@ def fullLine (part : Nat) : Nat :=
 def customLine (extra : Nat → Nat) : Nat → Nat :=
   sorry -- replace `sorry` with your implementation
 
-/- Returns whether `part`, after the full line, has a serial number divisible by 3. -/
+/- Returns whether `part`, after the full line, has a score divisible by 3. -/
 def passesInspection (part : Nat) : Bool :=
   sorry -- replace `sorry` with your implementation
 

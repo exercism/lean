@@ -49,7 +49,7 @@ It returns the gold found in that room with a lucky charm, or `none` for an empt
 ## 4. Open a locked door
 
 Some doors are locked, and their key is hidden in a room.
-The stub defines `keyRoom`, a function that takes a door number and returns the room where its key is, or `none` when nobody knows.
+The exercise file already defines `keyRoom`, a function that takes a door number and returns the room where its key is, or `none` when nobody knows.
 
 Behind a door, you find the gold of the room where its key was.
 

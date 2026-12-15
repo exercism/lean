@@ -51,11 +51,11 @@ These literals work for every number type, including `Nat`.
 Conversions to a smaller type wrap around.
 
 ```lean
-#eval (200 : UInt8).toNat      -- 200
-#eval (300 : Nat).toUInt8      -- 44
+#eval (200 : UInt8).toNat          -- 200
+#eval (300 : Nat).toUInt8          -- 44
 #eval (200 : UInt8).toUInt16 + 100 -- 300
-#eval (200 : UInt8).toInt8     -- -56
-#eval (-56 : Int8).toInt       -- -56
+#eval (200 : UInt8).toInt8         -- -56
+#eval (-56 : Int8).toInt           -- -56
 ```
 
 Converting a `UInt8` to an `Int8` keeps the same 8 bits, but reads them as a signed number.

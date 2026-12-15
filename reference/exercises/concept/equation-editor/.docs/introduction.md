@@ -8,7 +8,8 @@ For these, you write the proof step by step, with tactics.
 
 `by` starts a tactic proof.
 Each tactic changes the goal, the statement that is left to prove, until nothing is left.
-In an editor, the goal is shown next to the proof: reading it after each step is the best way to write tactic proofs.
+In VS Code with the Lean extension, and in the Lean web editor, the goal is shown next to the proof: reading it after each step is the best way to write tactic proofs.
+Exercism's online editor does not show it.
 
 ```lean
 theorem add_zero_again (n : Nat) : n + 0 = n := by

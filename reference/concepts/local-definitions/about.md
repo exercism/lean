@@ -50,7 +50,8 @@ Use `def` for things that are useful on their own, and `let` for intermediate st
 ## `where`
 
 `where` defines helper functions after the body of a function.
-Like a `let`, a `where` helper belongs to its function and cannot be used elsewhere.
+A `where` helper belongs to its function: elsewhere it is not available under its short name.
+Its full name is the function's name, a dot, and its own name, such as `boxesNeeded.roundUp`.
 
 ```lean
 def boxesNeeded (books : Nat) : Nat :=

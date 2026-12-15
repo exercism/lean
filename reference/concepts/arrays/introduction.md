@@ -17,7 +17,7 @@ def scores : Array Nat := #[12, 7, 30, 18]
 ## Reading elements
 
 Positions, called indices, start at `0`.
-`xs[i]?` returns `some` element, or `none` when the index is too large.
+`xs[i]?` returns the element wrapped in `some`, or `none` when the index is too large.
 
 ```lean
 #eval scores[0]? -- some 12
@@ -54,10 +54,10 @@ This makes arrays fast for code that updates values one after another.
 Many list functions also exist for arrays.
 
 ```lean
-#eval scores.map (· + 1)              -- #[13, 8, 31, 19]
-#eval scores.filter (· > 10)          -- #[12, 30, 18]
+#eval scores.map (· + 1)                -- #[13, 8, 31, 19]
+#eval scores.filter (· > 10)            -- #[12, 30, 18]
 #eval scores.foldl (fun a b => a + b) 0 -- 67
-#eval scores.contains 7               -- true
+#eval scores.contains 7                 -- true
 ```
 
 `toList` and `toArray` convert between the two.

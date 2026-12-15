@@ -28,7 +28,7 @@ It returns the role as it is shown on a badge.
 #eval roleLabel ""        -- "ATTENDEE"
 ```
 
-## 3. Print the badge line
+## 3. Build the badge line
 
 A badge line has the badge number after a `#`, then the name, then ` - `, then the role.
 
@@ -48,6 +48,6 @@ Define `fitsOnBadge`, a function with the same four parameters as `badgeLine`.
 It returns `true` when the badge line fits on a badge.
 
 ```lean
-#eval fitsOnBadge "ada" "lovelace" "speaker" 42                -- true
-#eval fitsOnBadge "alexander" "humboldt" "organizer" 1234     -- false
+#eval fitsOnBadge "ada" "lovelace" "speaker" 42           -- true
+#eval fitsOnBadge "alexander" "humboldt" "organizer" 1234 -- false
 ```

@@ -38,7 +38,7 @@ You can give the parameter a type, and a function can have several parameters.
 
 For short functions, Lean has an even shorter form.
 In `(· + 1)`, the `·` marks where the argument goes, so `(· + 1)` means `fun n => n + 1`.
-You can type `·` as `\.`.
+In an editor with Lean support you can type `·` as `\.`; otherwise write a plain dot, as in `(. + 1)`.
 
 ```lean
 #eval applyToTen (· * 3) -- 30

@@ -1,7 +1,7 @@
 # Instructions
 
 Welcome to the proof gym, where you train your proving muscles on a few small functions.
-These are given in the stub:
+These are given in the file you start with:
 
 ```lean
 def double (n : Nat) : Nat := n + n
@@ -11,7 +11,7 @@ def isSmall (n : Nat) : Bool := n < 10
 def squares : List Nat := [0, 1, 4, 9, 16]
 ```
 
-In tasks 1 to 5, the stub states a theorem, and you replace its `sorry` with a proof.
+In tasks 1 to 5, the exercise file states a theorem, and you replace its `sorry` with a proof.
 The program only compiles if every proof is correct.
 
 ## 1. Double three

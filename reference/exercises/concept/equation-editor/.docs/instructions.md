@@ -3,7 +3,7 @@
 You are building an equation editor, which simplifies formulas before showing them.
 The simplifications rely on a few facts about its functions, and you will prove them.
 
-These definitions are given in the stub:
+These definitions are given in the file you start with:
 
 ```lean
 def double (n : Nat) : Nat := n + n
@@ -23,7 +23,7 @@ def count : List α → Nat
   | _ :: rest => 1 + count rest
 ```
 
-The stub states each theorem, and you replace its `sorry` with a tactic proof.
+The exercise file states each theorem, and you replace its `sorry` with a tactic proof.
 The program only compiles if every proof is correct.
 
 ## 1. Double is times two

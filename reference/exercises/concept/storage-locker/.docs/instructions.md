@@ -29,7 +29,7 @@ It returns the locker with the item added after the items already inside.
 
 ## 2. Swap the contents of two lockers
 
-Define `swapContents`, a function with two parameters, two lockers holding the same kind of item.
+Define `swapContents`, a function that takes two lockers holding the same kind of item.
 It returns the two lockers with their items swapped.
 Each locker keeps its own number.
 
@@ -50,7 +50,7 @@ The function may change the type of the items.
 
 ```lean
 #eval mapLocker String.length { number := 3, items := ["tent", "kayak"] } -- { number := 3, items := [4, 5] }
-#eval mapLocker (· * 2) { number := 4, items := [1, 2, 3] }              -- { number := 4, items := [2, 4, 6] }
+#eval mapLocker (· * 2) { number := 4, items := [1, 2, 3] }               -- { number := 4, items := [2, 4, 6] }
 ```
 
 ## 4. Take an item out
@@ -61,5 +61,5 @@ If the locker is empty, it returns `none`.
 
 ```lean
 #eval takeOut { number := 7, items := ["tent", "bicycle"] } -- some ("tent", { number := 7, items := ["bicycle"] })
-#eval takeOut ({ number := 2, items := [] } : Locker Nat)  -- none
+#eval takeOut ({ number := 2, items := [] } : Locker Nat)   -- none
 ```

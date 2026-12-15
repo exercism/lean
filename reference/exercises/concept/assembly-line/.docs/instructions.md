@@ -1,11 +1,11 @@
 # Instructions
 
 You maintain the software of a toy factory.
-Every toy part has a serial number, and every station on the assembly line changes it.
+Every toy part gets a quality score, and every station on the assembly line changes it.
 
-The stub already defines the four stations, as functions from the old serial number to the new one:
+The exercise file already defines the four stations, as functions from the old score to the new one:
 
-- `cut` doubles the serial number,
+- `cut` doubles the score,
 - `polish` adds `3`,
 - `paint` multiplies it by `10`,
 - `pack` adds `1`.
@@ -16,7 +16,7 @@ On the factory floor, the stations always come in this order: cut, polish, paint
 
 Some parts arrive already cut, and only need polishing and painting.
 
-Define `polishAndPaint`, a function from a serial number to a serial number.
+Define `polishAndPaint`, a function from a score to a score.
 It polishes the part, and then paints it.
 Use composition, without naming the part.
 
@@ -27,8 +27,8 @@ Use composition, without naming the part.
 
 ## 2. Run the full line
 
-Define `fullLine`, a function that takes a serial number.
-It returns the serial number after the part has gone through all four stations, in order.
+Define `fullLine`, a function that takes a score.
+It returns the score after the part has gone through all four stations, in order.
 
 ```lean
 #eval fullLine 4 -- 111
@@ -40,7 +40,7 @@ It returns the serial number after the part has gone through all four stations, 
 For special orders, the factory adds one extra station to the line, between painting and packing.
 
 Define `customLine`, a function that takes the extra station.
-It returns the whole line with the extra station in place, as a single function from a serial number to a serial number.
+It returns the whole line with the extra station in place, as a single function from a score to a score.
 
 ```lean
 #eval customLine (· + 5) 4 -- 116
@@ -49,9 +49,9 @@ It returns the whole line with the extra station in place, as a single function 
 
 ## 4. Inspect the parts
 
-The inspector accepts a finished part when its final serial number is divisible by `3`.
+The inspector accepts a finished part when its final score is divisible by `3`.
 
-Define `passesInspection`, a function that takes a serial number.
+Define `passesInspection`, a function that takes a score.
 It returns `true` when the part, after the full line, is accepted.
 
 ```lean

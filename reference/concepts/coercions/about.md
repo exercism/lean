@@ -28,7 +28,9 @@ When Lean shows code with a coercion, it marks the conversion with an arrow, `�
 #check steps + change -- ↑steps + change : Int
 ```
 
-You can write the arrow yourself, or a type ascription, to ask for a coercion where Lean would not guess it.
+To ask for a coercion where Lean would not guess it, write the type you want after the value, in parentheses: `(steps : Int)`.
+This is called a type ascription.
+You do not need to write `↑` yourself: it is how Lean shows a coercion it inserted.
 
 ```lean
 #eval (steps : Int) - 8 -- -3
@@ -77,7 +79,7 @@ Lean only uses a coercion when the types do not match.
 If you want the converted value directly, write the target type as an ascription:
 
 ```lean
-#eval ((({ value := 2 } : Kilometers) : Meters)) -- { value := 2000 }
+#eval (({ value := 2 } : Kilometers) : Meters) -- { value := 2000 }
 ```
 
 Use coercions only for conversions that are always safe and unsurprising, like these.

@@ -14,7 +14,7 @@ inductive Weather where
 This defines a new type, `Weather`, with exactly three values.
 Each value is called a constructor.
 
-The last line, `deriving Repr, BEq`, lets Lean show the values with `#eval`, and compare them with `==`.
+The last line, `deriving Repr, BEq`, lets the tests show the values, and lets you compare them with `==`.
 You will learn what it does in detail later.
 For now, add it to every type you define.
 

@@ -6,7 +6,8 @@ The values can have different types.
 ## Pairs
 
 A pair is written with parentheses and a comma.
-Its type is written with `×`, which you can type as `\x` or `\times`.
+Its type is written with `×`, which you can type as `\x` or `\times` in an editor with Lean support.
+Otherwise, copy the character, or write `Prod Nat String` for `Nat × String`.
 
 ```lean
 def location : Nat × Nat := (3, 7)
@@ -17,8 +18,8 @@ def player : String × Nat := ("Ana", 12)
 `.fst` and `.snd` do the same.
 
 ```lean
-#eval player.1    -- "Ana"
-#eval player.2    -- 12
+#eval player.1     -- "Ana"
+#eval player.2     -- 12
 #eval location.snd -- 7
 ```
 

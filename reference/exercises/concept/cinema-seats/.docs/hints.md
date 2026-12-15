@@ -2,7 +2,7 @@
 
 ## General
 
-- The [`Array` API][array] in the Lean reference lists every array function.
+- The [`Array` API][array] in the Lean reference describes the functions on arrays.
 
 ## 1. Look up a seat
 

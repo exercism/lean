@@ -1,5 +1,5 @@
 {
-  "blurb": "Learn about numbers with a fixed number of bits, such as UInt8, and how they wrap around.",
+  "blurb": "Learn how to use numbers with a fixed number of bits, such as UInt8, and how they wrap around.",
   "authors": [
     "oxe-i"
   ]

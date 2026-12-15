@@ -2,7 +2,7 @@
 
 ## General
 
-- The [Fixed-Precision Integers][fixed] section of the Lean reference lists every type and conversion.
+- The [Fixed-Precision Integers][fixed] section of the Lean reference describes these types and their conversions.
 
 ## 1. Increment a register
 

@@ -17,7 +17,7 @@ It returns the value after adding one, as the console would.
 
 When an addition goes past `255`, the console sets its carry flag.
 
-Define `addWithCarry`, a function with two parameters, two register values.
+Define `addWithCarry`, a function that takes two register values.
 It returns their sum as the console computes it, and whether the true sum was larger than `255`.
 
 ```lean

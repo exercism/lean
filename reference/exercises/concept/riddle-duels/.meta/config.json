@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RiddleDuels.lean"
+    ],
+    "test": [
+      "RiddleDuelsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about hash maps by keeping the tally of the riddle duels between two rival crews."
+}

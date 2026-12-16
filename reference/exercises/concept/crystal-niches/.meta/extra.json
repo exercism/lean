@@ -1,0 +1,121 @@
+[
+  {
+    "property": "nicheAt",
+    "description": "an empty niche",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 1 },
+    "expected": "empty",
+    "task": 1
+  },
+  {
+    "property": "nicheAt",
+    "description": "a full niche",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 2 },
+    "expected": "full",
+    "task": 1
+  },
+  {
+    "property": "nicheAt",
+    "description": "a niche beyond the row",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 7 },
+    "expected": "no such niche",
+    "task": 1
+  },
+  {
+    "property": "nicheAt",
+    "description": "a row without niches",
+    "input": { "row": {"lean": "(#[] : Array Bool)"}, "i": 0 },
+    "expected": "no such niche",
+    "task": 1
+  },
+  {
+    "property": "fill",
+    "description": "filling an empty niche",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 1 },
+    "expected": {"lean": "#[true, true, true]"},
+    "task": 2
+  },
+  {
+    "property": "fill",
+    "description": "filling a niche beyond the row",
+    "input": { "row": {"lean": "#[true, false, true]"}, "i": 5 },
+    "expected": {"lean": "#[true, false, true]"},
+    "task": 2
+  },
+  {
+    "property": "fill",
+    "description": "a niche that is already full",
+    "input": { "row": {"lean": "#[true, false]"}, "i": 0 },
+    "expected": {"lean": "#[true, false]"},
+    "task": 2
+  },
+  {
+    "property": "fill",
+    "description": "the last niche",
+    "input": { "row": {"lean": "#[false, false, false]"}, "i": 2 },
+    "expected": {"lean": "#[false, false, true]"},
+    "task": 2
+  },
+  {
+    "property": "emptyNiches",
+    "description": "two empty niches",
+    "input": { "row": {"lean": "#[true, false, false, true]"} },
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "emptyNiches",
+    "description": "no empty niches in a row without niches",
+    "input": { "row": {"lean": "(#[] : Array Bool)"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "emptyNiches",
+    "description": "a full row",
+    "input": { "row": {"lean": "#[true, true, true]"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "the middle niche is empty",
+    "input": { "row": {"lean": "#[true, false, false, true, false]"} },
+    "expected": {"lean": "some 2"},
+    "task": 4
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "a tie goes to the lower number",
+    "input": { "row": {"lean": "#[false, true, true, true, false]"} },
+    "expected": {"lean": "some 0"},
+    "task": 4
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "no best niche in a full row",
+    "input": { "row": {"lean": "#[true, true]"} },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 4
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "no best niche in a row without niches",
+    "input": { "row": {"lean": "(#[] : Array Bool)"} },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 4
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "an even number of niches",
+    "input": { "row": {"lean": "#[false, false, true, false]"} },
+    "expected": {"lean": "some 1"},
+    "task": 4
+  },
+  {
+    "property": "bestEmptyNiche",
+    "description": "a niche after the middle",
+    "input": { "row": {"lean": "#[false, true, true, false, true, true]"} },
+    "expected": {"lean": "some 3"},
+    "task": 4
+  }
+]

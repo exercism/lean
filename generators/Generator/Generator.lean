@@ -19,10 +19,10 @@ import Generator.LibraryCatalogGenerator
 import Generator.UniversalRemoteGenerator
 import Generator.OrgChartGenerator
 import Generator.StorageLockerGenerator
-import Generator.RaceResultsGenerator
-import Generator.ScoreBoardGenerator
-import Generator.LogParserGenerator
-import Generator.CinemaSeatsGenerator
+import Generator.RaceToTheGateGenerator
+import Generator.RiddleDuelsGenerator
+import Generator.CaptainsLogGenerator
+import Generator.CrystalNichesGenerator
 import Generator.DeepDigGenerator
 import Generator.QuartermasterGenerator
 import Generator.BottomlessStairGenerator
@@ -180,10 +180,10 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("UniversalRemote", (UniversalRemoteGenerator.genIntro, UniversalRemoteGenerator.genTestCase, UniversalRemoteGenerator.genEnd)),
     ("OrgChart", (OrgChartGenerator.genIntro, OrgChartGenerator.genTestCase, OrgChartGenerator.genEnd)),
     ("StorageLocker", (StorageLockerGenerator.genIntro, StorageLockerGenerator.genTestCase, StorageLockerGenerator.genEnd)),
-    ("RaceResults", (RaceResultsGenerator.genIntro, RaceResultsGenerator.genTestCase, RaceResultsGenerator.genEnd)),
-    ("ScoreBoard", (ScoreBoardGenerator.genIntro, ScoreBoardGenerator.genTestCase, ScoreBoardGenerator.genEnd)),
-    ("LogParser", (LogParserGenerator.genIntro, LogParserGenerator.genTestCase, LogParserGenerator.genEnd)),
-    ("CinemaSeats", (CinemaSeatsGenerator.genIntro, CinemaSeatsGenerator.genTestCase, CinemaSeatsGenerator.genEnd)),
+    ("RaceToTheGate", (RaceToTheGateGenerator.genIntro, RaceToTheGateGenerator.genTestCase, RaceToTheGateGenerator.genEnd)),
+    ("RiddleDuels", (RiddleDuelsGenerator.genIntro, RiddleDuelsGenerator.genTestCase, RiddleDuelsGenerator.genEnd)),
+    ("CaptainsLog", (CaptainsLogGenerator.genIntro, CaptainsLogGenerator.genTestCase, CaptainsLogGenerator.genEnd)),
+    ("CrystalNiches", (CrystalNichesGenerator.genIntro, CrystalNichesGenerator.genTestCase, CrystalNichesGenerator.genEnd)),
     ("DeepDig", (DeepDigGenerator.genIntro, DeepDigGenerator.genTestCase, DeepDigGenerator.genEnd)),
     ("Quartermaster", (QuartermasterGenerator.genIntro, QuartermasterGenerator.genTestCase, QuartermasterGenerator.genEnd)),
     ("BottomlessStair", (BottomlessStairGenerator.genIntro, BottomlessStairGenerator.genTestCase, BottomlessStairGenerator.genEnd)),

@@ -18,7 +18,7 @@ The goal of this exercise is to teach the basics of the `List` type in Lean.
 - `map`, `filter` and folds (see the `list-functions` concept).
 - Sorting (see the `ordering` concept).
 - `List.get` with a proof.
-- Practice with `++`, `reverse` and `getLast?`: the concept shows them, but no task needs them.
+- Practice with `++`, `reverse`, `getLast?` and `idxOf?`: the concept shows them, but no task needs them.
 
 ## Concepts
 

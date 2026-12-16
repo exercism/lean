@@ -608,7 +608,7 @@
   "status": "beta"
 }
 
-// ---- arrays / cinema-seats ----
+// ---- arrays / crystal-niches ----
 
 // Append to the top-level "concepts" array:
 {
@@ -619,8 +619,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "cinema-seats",
-  "name": "Cinema Seats",
+  "slug": "crystal-niches",
+  "name": "Crystal Niches",
   "uuid": "ee053ba5-c9bd-47bf-aa96-6dd40004e68a",
   "concepts": [
     "arrays"
@@ -632,7 +632,7 @@
   "status": "beta"
 }
 
-// ---- string-processing / log-parser ----
+// ---- string-processing / captains-log ----
 
 // Append to the top-level "concepts" array:
 {
@@ -643,8 +643,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "log-parser",
-  "name": "Log Parser",
+  "slug": "captains-log",
+  "name": "Captain's Log",
   "uuid": "89c1ead8-faae-4459-a12a-f58b8a5830bb",
   "concepts": [
     "string-processing"
@@ -703,7 +703,7 @@
   "status": "beta"
 }
 
-// ---- hash-maps / score-board ----
+// ---- hash-maps / riddle-duels ----
 
 // Append to the top-level "concepts" array:
 {
@@ -714,8 +714,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "score-board",
-  "name": "Score Board",
+  "slug": "riddle-duels",
+  "name": "Riddle Duels",
   "uuid": "495cd1ff-892a-4027-bbf6-acd9892a95f4",
   "concepts": [
     "hash-maps"
@@ -727,7 +727,7 @@
   "status": "beta"
 }
 
-// ---- ordering / race-results ----
+// ---- ordering / race-to-the-gate ----
 
 // Append to the top-level "concepts" array:
 {
@@ -738,8 +738,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "race-results",
-  "name": "Race Results",
+  "slug": "race-to-the-gate",
+  "name": "Race to the Gate",
   "uuid": "3a4b6d28-845e-4aca-a060-52113c99a9bc",
   "concepts": [
     "ordering"

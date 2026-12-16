@@ -69,10 +69,10 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 23 | `list-functions` | `quartermaster` | `lists`, `function-composition` | written |
 | 24 | `loops` | `deep-dig` | `lists` | written |
 | | **5. Collections** | | | |
-| 25 | `arrays` | `cinema-seats` | `loops`, `list-functions` | written |
-| 26 | `string-processing` | `log-parser` | `list-functions`, `loops` | written |
-| 27 | `hash-maps` | `score-board` | `arrays`, `namespaces` | written |
-| 28 | `ordering` | `race-results` | `arrays` | written |
+| 25 | `arrays` | `crystal-niches` | `loops`, `list-functions` | written |
+| 26 | `string-processing` | `captains-log` | `list-functions`, `loops` | written |
+| 27 | `hash-maps` | `riddle-duels` | `arrays`, `namespaces` | written |
+| 28 | `ordering` | `race-to-the-gate` | `arrays` | written |
 | | **6. Types and abstraction** | | | |
 | 29 | `generics` | `storage-locker` | `namespaces`, `list-functions` | written |
 | 30 | `recursive-types` | `org-chart` | `generics`, `recursion` | written |
@@ -329,7 +329,7 @@ Each brief has the same parts.
 
 ### 19. `lists` — Lists
 
-- **Teaches:** `[1, 2, 3]` and `List Nat`, `[]`, `::`, `++`, `length`, `isEmpty`, `head?`, `getLast?`, `xs[i]?`, `reverse`, `take`, `drop`, `contains`, `sum`, list patterns (`[]`, `[x]`, `x :: rest`).
+- **Teaches:** `[1, 2, 3]` and `List Nat`, `[]`, `::`, `++`, `length`, `isEmpty`, `head?`, `getLast?`, `xs[i]?`, `idxOf?`, `reverse`, `take`, `drop`, `contains`, `sum`, list patterns (`[]`, `[x]`, `x :: rest`).
 - **Exercise:** `clue-list`. At the mouth of the mines under the Ember Hills, the crew keeps a list of the places that Ilva's journal names, and follows them in order.
   1. `addLead lead leads`: add an lead.
   2. `nextLead leads`: find the next lead.
@@ -409,11 +409,11 @@ Each brief has the same parts.
 ### 25. `arrays` — Arrays
 
 - **Teaches:** `#[1, 2, 3]` and `Array Nat`, `size`, `xs[i]?`, `xs[i]!` (and that it panics), `push`, `pop`, `set!`, `modify`, `map`, `foldl`, `toList`, `List.toArray`, looping over arrays, when to prefer `Array` (fast indexing, in-place updates when not shared) over `List`.
-- **Exercise:** `cinema-seats`. Manage a row of seats.
-  1. `seatAt row i`: look up a seat.
-  2. `book row i`: book a seat.
-  3. `freeSeats row`: count the free seats.
-  4. `bestFreeSeat row`: find the best seat.
+- **Exercise:** `crystal-niches`. Behind the rockfall, a gallery is lit by crystals that stand in a row of niches, and the student keeps track of which niches are full.
+  1. `nicheAt row i`: look up a seat.
+  2. `fill row i`: fill a seat.
+  3. `emptyNiches row`: count the free seats.
+  4. `bestEmptyNiche row`: find the best seat.
 - **Left to later concepts:** indexing with a proof (`xs[i]` with `h : i < xs.size`) → `dependent-types`. Sorting → `ordering`. `Vector` → `dependent-types`.
 - **Not covered:** `Array.get?` (gone), `Subarray`, `ByteArray`, `FloatArray`, performance internals.
 - **Lean 4.36 notes:** `Array.set` needs a proof, so the track uses `set!` until `dependent-types`.
@@ -421,12 +421,12 @@ Each brief has the same parts.
 ### 26. `string-processing` — String Processing
 
 - **Teaches:** `for c in s do`, `toList` and `String.ofList`, `any`, `all`, `map`, `foldl` on strings, `splitOn`, `intercalate`, `String.join`, `replace`, `toNat?` and `toInt?`, slices: `trimAscii`, `drop` and `take` return a `String.Slice`, and `.copy` turns it back into a `String`.
-- **Exercise:** `log-parser`. Clean up and read log lines.
-  1. `level line`: read the level.
-  2. `message line`: read the message.
-  3. `errorCode line`: read the error code.
-  4. `reformat line`: rewrite the line.
-  5. `hideNumbers line`: hide the numbers.
+- **Exercise:** `captains-log`. Past the gallery lies the abandoned camp of the Gilded Compass, and in it Captain Varro's log, written in a hurried and messy hand.
+  1. `kind entry`: read the kind.
+  2. `note entry`: read the note.
+  3. `amount entry`: read the error code.
+  4. `reformat entry`: rewrite the entry.
+  5. `hideNumbers entry`: hide the numbers.
 - **Left to later concepts:** reading lines from input → `io`.
 - **Not covered:** `String.Pos`, `String.split` with iterators (mentioned only), regular expressions, Unicode normalization.
 - **Lean 4.36 notes:** `String.mk` is deprecated, use `String.ofList`.
@@ -435,11 +435,11 @@ Each brief has the same parts.
 ### 27. `hash-maps` — Hash Maps
 
 - **Teaches:** `import Std.Data.HashMap`, `Std.HashMap String Nat`, the empty map `{}`, `insert`, `m[k]?`, `getD`, `contains`, `erase`, `alter`, `modify`, `fold`, `toList`, `ofList`, `size`, and `Std.HashSet` briefly.
-- **Exercise:** `score-board`. Keep scores for a tournament.
-  1. `addTeam board name`: add a team.
-  2. `scoreLine board name`: show a team's score.
-  3. `recordMatch board home away homeGoals awayGoals`: record a match.
-  4. `totalPoints board`: count all points.
+- **Exercise:** `riddle-duels`. Varro's crew returns to its camp, and since the guild forbids blades below ground, the two crews settle their dispute with riddle duels, of which the student keeps the tally.
+  1. `addDuelist tally name`: add a team.
+  2. `tallyLine tally name`: show a team's score.
+  3. `recordDuel tally challenger defender challengerRiddles defenderRiddles`: record a match.
+  4. `totalPoints tally`: count all points.
 - **Left to later concepts:** using your own type as a key (`Hashable`) → `deriving`.
 - **Not covered:** `Std.TreeMap` and `Std.DHashMap`, hashing internals, iteration order (unspecified).
 - **Lean 4.36 notes:** there is no `HashMap.empty`; use `{}`, `∅` or `ofList`.
@@ -447,7 +447,7 @@ Each brief has the same parts.
 ### 28. `ordering` — Ordering
 
 - **Teaches:** `compare` and the `Ordering` type (`.lt`, `.eq`, `.gt`), `max` and `min`, `Ordering.then` for tie-breaks, `List.mergeSort` with the default order and with a custom comparison, `Array.qsort`, sorting by a field.
-- **Exercise:** `race-results`. Rank runners in a race.
+- **Exercise:** `race-to-the-gate`. The duels end level, so the crews race: one runner at a time down the long gallery to the inner gate, and the student ranks the runners.
   1. `compareRunners a b`: compare two runners.
   2. `podium times`: find the podium times.
   3. `rankRunners runners`: rank the runners.

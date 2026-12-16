@@ -1,0 +1,135 @@
+[
+  {
+    "property": "kind",
+    "description": "a loss",
+    "input": { "entry": "LOSS: candles spoiled 28" },
+    "expected": "LOSS",
+    "task": 1
+  },
+  {
+    "property": "kind",
+    "description": "spaces and lower case",
+    "input": { "entry": "  danger : loose rock" },
+    "expected": "DANGER",
+    "task": 1
+  },
+  {
+    "property": "kind",
+    "description": "mixed case",
+    "input": { "entry": "Camp:ok" },
+    "expected": "CAMP",
+    "task": 1
+  },
+  {
+    "property": "kind",
+    "description": "a colon in the note",
+    "input": { "entry": "rumor: lights at 10:15" },
+    "expected": "RUMOR",
+    "task": 1
+  },
+  {
+    "property": "note",
+    "description": "the note of a loss",
+    "input": { "entry": "LOSS: candles spoiled 28" },
+    "expected": "candles spoiled 28",
+    "task": 2
+  },
+  {
+    "property": "note",
+    "description": "the note keeps its colons",
+    "input": { "entry": "camp:  set out at 12:30 " },
+    "expected": "set out at 12:30",
+    "task": 2
+  },
+  {
+    "property": "note",
+    "description": "no space after the colon",
+    "input": { "entry": "Camp:ok" },
+    "expected": "ok",
+    "task": 2
+  },
+  {
+    "property": "note",
+    "description": "an empty note",
+    "input": { "entry": "DANGER:   " },
+    "expected": "",
+    "task": 2
+  },
+  {
+    "property": "amount",
+    "description": "an amount",
+    "input": { "entry": "LOSS: candles spoiled 28" },
+    "expected": {"lean": "some 28"},
+    "task": 3
+  },
+  {
+    "property": "amount",
+    "description": "no amount",
+    "input": { "entry": "CAMP: all quiet" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "amount",
+    "description": "a number that is not at the end",
+    "input": { "entry": "LOSS: 3 lamps failed" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "amount",
+    "description": "an amount and extra spaces",
+    "input": { "entry": "loss :  coins 504  " },
+    "expected": {"lean": "some 504"},
+    "task": 3
+  },
+  {
+    "property": "amount",
+    "description": "no amount in an empty note",
+    "input": { "entry": "DANGER:" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "reformat",
+    "description": "rewriting a loss",
+    "input": { "entry": "LOSS: candles spoiled 28" },
+    "expected": "candles spoiled 28 (loss)",
+    "task": 4
+  },
+  {
+    "property": "reformat",
+    "description": "a messy danger entry",
+    "input": { "entry": " Danger :loose rock  " },
+    "expected": "loose rock (danger)",
+    "task": 4
+  },
+  {
+    "property": "reformat",
+    "description": "rewriting a note with a colon",
+    "input": { "entry": "CAMP: set out at 12:30" },
+    "expected": "set out at 12:30 (camp)",
+    "task": 4
+  },
+  {
+    "property": "hideNumbers",
+    "description": "hiding an amount",
+    "input": { "entry": "LOSS: candles spoiled 28" },
+    "expected": "LOSS: candles spoiled ##",
+    "task": 5
+  },
+  {
+    "property": "hideNumbers",
+    "description": "no digits",
+    "input": { "entry": "CAMP: all quiet" },
+    "expected": "CAMP: all quiet",
+    "task": 5
+  },
+  {
+    "property": "hideNumbers",
+    "description": "a time",
+    "input": { "entry": "CAMP: set out at 12:30" },
+    "expected": "CAMP: set out at ##:##",
+    "task": 5
+  }
+]

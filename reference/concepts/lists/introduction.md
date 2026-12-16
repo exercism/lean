@@ -48,6 +48,12 @@ So these functions return an `Option`.
 ```
 
 `xs[i]?` gets the value at position `i`, counting from `0`.
+`idxOf?` goes the other way: it returns the position of the first value equal to the one you give it.
+
+```lean
+#eval primes.idxOf? 5 -- some 2
+#eval primes.idxOf? 4 -- none
+```
 
 ## Pattern matching on lists
 

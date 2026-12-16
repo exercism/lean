@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CrystalNiches.lean"
+    ],
+    "test": [
+      "CrystalNichesTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about arrays by filling a row of niches with the crystals that light a Builders' gallery."
+}

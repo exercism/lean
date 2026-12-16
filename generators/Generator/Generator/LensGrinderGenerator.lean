@@ -6,14 +6,14 @@ open Lean
 open Std
 open Helper
 
-namespace AssemblyLineGenerator
+namespace LensGrinderGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "polishAndPaint" => ["part"]
-  | "fullLine" => ["part"]
-  | "customLine" => ["extra", "part"]
-  | "passesInspection" => ["part"]
+  | "polishAndTint" => ["blank"]
+  | "fullBench" => ["blank"]
+  | "customBench" => ["extra", "blank"]
+  | "showsInk" => ["blank"]
   | _ => []
 
 def genIntro (exercise : String) : String :=
@@ -25,4 +25,4 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
 def genEnd (exercise : String) : String :=
   conceptEnd exercise
 
-end AssemblyLineGenerator
+end LensGrinderGenerator

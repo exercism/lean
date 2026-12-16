@@ -50,9 +50,9 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 7 | `local-definitions` | `expedition-rations` | `conditionals` | written |
 | 8 | `floats` | `steam-launch` | `local-definitions` | written |
 | | **2. Functions** | | | |
-| 9 | `function-arguments` | `coffee-order` | `local-definitions` | written |
+| 9 | `function-arguments` | `sleeping-griffin` | `local-definitions` | written |
 | 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | written |
-| 11 | `function-composition` | `assembly-line` | `higher-order-functions` | written |
+| 11 | `function-composition` | `lens-grinder` | `higher-order-functions` | written |
 | | **3. Modeling data** | | | |
 | 12 | `pattern-matching` | `vending-machine` | `strings`, `local-definitions` | written |
 | 13 | `tuples` | `star-chart` | `pattern-matching` | written |
@@ -210,19 +210,19 @@ Each brief has the same parts.
 
 ### 9. `function-arguments` — Default and Named Arguments
 
-- **Teaches:** default values for parameters (`(shots : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(shots := 2)`), named arguments in any order.
-- **Exercise:** `coffee-order`. Price coffee orders.
-  1. `drinkPrice shots milk`: price a drink.
-  2. `orderPrice drinks shots milk`: price an order.
+- **Teaches:** default values for parameters (`(ladles : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(ladles := 2)`), named arguments in any order.
+- **Exercise:** `sleeping-griffin`. At the Sleeping Griffin, the inn at the crossroads, everyone orders "the usual", and the student prices the suppers.
+  1. `mealPrice ladles bread`: price a drink.
+  2. `tablePrice meals ladles bread`: price an order.
   3. `withDiscount price percent`: apply a discount.
-  4. `officeOrder people`: price the office order.
+  4. `crewSupper crew`: price the office order.
 - **Left to later concepts:** implicit arguments `{α : Type}` → `generics`. Instance arguments `[…]` → `type-classes`.
 - **Not covered:** `optParam` and `autoParam` by name.
 
 ### 10. `higher-order-functions` — Higher-Order Functions
 
 - **Teaches:** function types (`Nat → Nat`), `fun x => e`, the `·` shorthand (`(· + 1)`), passing functions as arguments, returning functions, currying (every function takes one argument at a time), partial application.
-- **Exercise:** `potion-brewer`. Combine magical effects.
+- **Exercise:** `potion-brewer`. Tobin's price for guiding the expedition is a marsh-fever remedy, and each ingredient is a function on the potion's potency.
   1. `applyTwice effect potency`: add an ingredient twice.
   2. `boost amount`: make a booster.
   3. `brew first second potency`: brew with two ingredients.
@@ -233,11 +233,11 @@ Each brief has the same parts.
 ### 11. `function-composition` — Pipelines and Composition
 
 - **Teaches:** `x |> f`, `f <| x`, `f ∘ g`, reading long pipelines top to bottom, why `<|` avoids parentheses.
-- **Exercise:** `assembly-line`. Each station transforms a part number.
-  1. `polishAndPaint`: combine two stations.
-  2. `fullLine part`: run the full line.
-  3. `customLine extra`: add a special station.
-  4. `passesInspection part`: inspect the parts.
+- **Exercise:** `lens-grinder`. Brann grinds the lens that shows Ilva's hidden ink, and each step at his bench is a function on the glass's clarity.
+  1. `polishAndTint`: combine two stations.
+  2. `fullBench blank`: run the full line.
+  3. `customBench extra`: add a special station.
+  4. `showsInk blank`: inspect the parts.
 - **Left to later concepts:** `|>.method` → `list-functions` (for list functions in pipelines) and `namespaces` (for your own functions).
 - **Not covered:** `>>=` (`monads`), point-free style as a goal in itself.
 

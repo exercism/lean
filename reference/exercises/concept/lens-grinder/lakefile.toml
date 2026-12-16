@@ -1,7 +1,7 @@
-name = "assembly-line"
+name = "lens-grinder"
 version = "0.1.0"
-defaultTargets = ["AssemblyLineTest"]
-testDriver = "AssemblyLineTest"
+defaultTargets = ["LensGrinderTest"]
+testDriver = "LensGrinderTest"
 moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
@@ -9,11 +9,11 @@ name = "LeanTest"
 srcDir = "vendor/LeanTest"
 
 [[lean_lib]]
-name = "AssemblyLine"
+name = "LensGrinder"
 
 [[lean_lib]]
 name = "Extra"
 
 [[lean_exe]]
-name = "AssemblyLineTest"
-root = "AssemblyLineTest"
+name = "LensGrinderTest"
+root = "LensGrinderTest"

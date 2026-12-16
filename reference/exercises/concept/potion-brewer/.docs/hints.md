@@ -7,20 +7,19 @@
 
 ## 1. Add an ingredient twice
 
-- Apply the effect to the potency, and then apply it again to the result.
+- A parameter whose type is `Nat → Nat` is called like any other function.
 
 ## 2. Make a booster
 
-- The return type of `boost` is a function type, `Nat → Nat`.
-- You can return an anonymous function made with `fun`.
+- `boost` takes one argument and returns a function, so its body is itself a function.
 
 ## 3. Brew with two ingredients
 
-- The second effect is applied to the result of the first one.
+- The order matters: in the examples, swapping the two ingredients changes the result.
 
 ## 4. Stabilize a potion
 
-- Name the new potency with `let`, then compare it with the limit.
+- Partial application fills in parameters from the left, which is why the potency comes last.
 
 [functions]: https://lean-lang.org/doc/reference/latest/Terms/Functions/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Additional-Conveniences/#anonymous-functions

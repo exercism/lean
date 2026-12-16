@@ -4,14 +4,14 @@
   ],
   "files": {
     "solution": [
-      "CoffeeOrder.lean"
+      "LensGrinder.lean"
     ],
     "test": [
-      "CoffeeOrderTest.lean"
+      "LensGrinderTest.lean"
     ],
     "exemplar": [
       ".meta/Exemplar.lean"
     ]
   },
-  "blurb": "Learn about default and named arguments by pricing orders at a coffee shop."
+  "blurb": "Learn about pipelines and composition at the bench of a lens grinder."
 }

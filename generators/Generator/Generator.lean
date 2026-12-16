@@ -36,9 +36,9 @@ import Generator.CharacterSheetGenerator
 import Generator.TrafficLightsGenerator
 import Generator.StarChartGenerator
 import Generator.VendingMachineGenerator
-import Generator.AssemblyLineGenerator
+import Generator.LensGrinderGenerator
 import Generator.PotionBrewerGenerator
-import Generator.CoffeeOrderGenerator
+import Generator.SleepingGriffinGenerator
 import Generator.SteamLaunchGenerator
 import Generator.ExpeditionRationsGenerator
 import Generator.TravelPapersGenerator
@@ -197,9 +197,9 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("TrafficLights", (TrafficLightsGenerator.genIntro, TrafficLightsGenerator.genTestCase, TrafficLightsGenerator.genEnd)),
     ("StarChart", (StarChartGenerator.genIntro, StarChartGenerator.genTestCase, StarChartGenerator.genEnd)),
     ("VendingMachine", (VendingMachineGenerator.genIntro, VendingMachineGenerator.genTestCase, VendingMachineGenerator.genEnd)),
-    ("AssemblyLine", (AssemblyLineGenerator.genIntro, AssemblyLineGenerator.genTestCase, AssemblyLineGenerator.genEnd)),
+    ("LensGrinder", (LensGrinderGenerator.genIntro, LensGrinderGenerator.genTestCase, LensGrinderGenerator.genEnd)),
     ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
-    ("CoffeeOrder", (CoffeeOrderGenerator.genIntro, CoffeeOrderGenerator.genTestCase, CoffeeOrderGenerator.genEnd)),
+    ("SleepingGriffin", (SleepingGriffinGenerator.genIntro, SleepingGriffinGenerator.genTestCase, SleepingGriffinGenerator.genEnd)),
     ("SteamLaunch", (SteamLaunchGenerator.genIntro, SteamLaunchGenerator.genTestCase, SteamLaunchGenerator.genEnd)),
     ("ExpeditionRations", (ExpeditionRationsGenerator.genIntro, ExpeditionRationsGenerator.genTestCase, ExpeditionRationsGenerator.genEnd)),
     ("TravelPapers", (TravelPapersGenerator.genIntro, TravelPapersGenerator.genTestCase, TravelPapersGenerator.genEnd)),

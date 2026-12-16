@@ -189,7 +189,7 @@
   "status": "beta"
 }
 
-// ---- function-arguments / coffee-order ----
+// ---- function-arguments / sleeping-griffin ----
 
 // Append to the top-level "concepts" array:
 {
@@ -200,8 +200,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "coffee-order",
-  "name": "Coffee Order",
+  "slug": "sleeping-griffin",
+  "name": "Sleeping Griffin",
   "uuid": "00e0b172-36ed-4f19-8b7d-4b66c285b709",
   "concepts": [
     "function-arguments"
@@ -259,7 +259,7 @@
   "status": "beta"
 }
 
-// ---- function-composition / assembly-line ----
+// ---- function-composition / lens-grinder ----
 
 // Append to the top-level "concepts" array:
 {
@@ -270,8 +270,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "assembly-line",
-  "name": "Assembly Line",
+  "slug": "lens-grinder",
+  "name": "Lens Grinder",
   "uuid": "8b6af25e-f347-4f9e-8fb4-5ff6fdebbdc2",
   "concepts": [
     "function-composition"

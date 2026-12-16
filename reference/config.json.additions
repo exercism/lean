@@ -469,7 +469,7 @@
   "status": "beta"
 }
 
-// ---- lists / grocery-list ----
+// ---- lists / clue-list ----
 
 // Append to the top-level "concepts" array:
 {
@@ -480,8 +480,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "grocery-list",
-  "name": "Grocery List",
+  "slug": "clue-list",
+  "name": "Clue List",
   "uuid": "81647cbc-65f7-47a3-9698-77b55b0a90f8",
   "concepts": [
     "lists"
@@ -492,7 +492,7 @@
   "status": "beta"
 }
 
-// ---- recursion / freight-train ----
+// ---- recursion / mine-carts ----
 
 // Append to the top-level "concepts" array:
 {
@@ -503,8 +503,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "freight-train",
-  "name": "Freight Train",
+  "slug": "mine-carts",
+  "name": "Mine Carts",
   "uuid": "8133f3c9-f574-4c69-b18a-57567f3546ce",
   "concepts": [
     "recursion"
@@ -515,7 +515,7 @@
   "status": "beta"
 }
 
-// ---- list-functions / farmers-market ----
+// ---- list-functions / quartermaster ----
 
 // Append to the top-level "concepts" array:
 {
@@ -526,8 +526,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "farmers-market",
-  "name": "Farmers Market",
+  "slug": "quartermaster",
+  "name": "Quartermaster",
   "uuid": "8cc4ff09-cc80-4607-a865-7696975bdb34",
   "concepts": [
     "list-functions"
@@ -539,7 +539,7 @@
   "status": "beta"
 }
 
-// ---- loops / marathon-training ----
+// ---- loops / deep-dig ----
 
 // Append to the top-level "concepts" array:
 {
@@ -550,8 +550,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "marathon-training",
-  "name": "Marathon Training",
+  "slug": "deep-dig",
+  "name": "Deep Dig",
   "uuid": "7a0ea432-91a4-4dc7-a89c-0355e24694fc",
   "concepts": [
     "loops"
@@ -562,7 +562,7 @@
   "status": "beta"
 }
 
-// ---- tail-recursion / pedometer ----
+// ---- tail-recursion / long-march ----
 
 // Append to the top-level "concepts" array:
 {
@@ -573,8 +573,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "pedometer",
-  "name": "Pedometer",
+  "slug": "long-march",
+  "name": "Long March",
   "uuid": "57e6b5ca-085e-4f24-9c53-c9917bab843a",
   "concepts": [
     "tail-recursion"
@@ -585,7 +585,7 @@
   "status": "beta"
 }
 
-// ---- termination / collatz-explorer ----
+// ---- termination / bottomless-stair ----
 
 // Append to the top-level "concepts" array:
 {
@@ -596,8 +596,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "collatz-explorer",
-  "name": "Collatz Explorer",
+  "slug": "bottomless-stair",
+  "name": "Bottomless Stair",
   "uuid": "9499a651-b64e-42f2-80ad-b2c17f529768",
   "concepts": [
     "termination"

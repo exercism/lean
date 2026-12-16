@@ -23,12 +23,12 @@ import Generator.RaceResultsGenerator
 import Generator.ScoreBoardGenerator
 import Generator.LogParserGenerator
 import Generator.CinemaSeatsGenerator
-import Generator.MarathonTrainingGenerator
-import Generator.FarmersMarketGenerator
-import Generator.CollatzExplorerGenerator
-import Generator.PedometerGenerator
-import Generator.FreightTrainGenerator
-import Generator.GroceryListGenerator
+import Generator.DeepDigGenerator
+import Generator.QuartermasterGenerator
+import Generator.BottomlessStairGenerator
+import Generator.LongMarchGenerator
+import Generator.MineCartsGenerator
+import Generator.ClueListGenerator
 import Generator.DungeonDelverGenerator
 import Generator.ClockworkScoutGenerator
 import Generator.RuinChambersGenerator
@@ -184,12 +184,12 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("ScoreBoard", (ScoreBoardGenerator.genIntro, ScoreBoardGenerator.genTestCase, ScoreBoardGenerator.genEnd)),
     ("LogParser", (LogParserGenerator.genIntro, LogParserGenerator.genTestCase, LogParserGenerator.genEnd)),
     ("CinemaSeats", (CinemaSeatsGenerator.genIntro, CinemaSeatsGenerator.genTestCase, CinemaSeatsGenerator.genEnd)),
-    ("MarathonTraining", (MarathonTrainingGenerator.genIntro, MarathonTrainingGenerator.genTestCase, MarathonTrainingGenerator.genEnd)),
-    ("FarmersMarket", (FarmersMarketGenerator.genIntro, FarmersMarketGenerator.genTestCase, FarmersMarketGenerator.genEnd)),
-    ("CollatzExplorer", (CollatzExplorerGenerator.genIntro, CollatzExplorerGenerator.genTestCase, CollatzExplorerGenerator.genEnd)),
-    ("Pedometer", (PedometerGenerator.genIntro, PedometerGenerator.genTestCase, PedometerGenerator.genEnd)),
-    ("FreightTrain", (FreightTrainGenerator.genIntro, FreightTrainGenerator.genTestCase, FreightTrainGenerator.genEnd)),
-    ("GroceryList", (GroceryListGenerator.genIntro, GroceryListGenerator.genTestCase, GroceryListGenerator.genEnd)),
+    ("DeepDig", (DeepDigGenerator.genIntro, DeepDigGenerator.genTestCase, DeepDigGenerator.genEnd)),
+    ("Quartermaster", (QuartermasterGenerator.genIntro, QuartermasterGenerator.genTestCase, QuartermasterGenerator.genEnd)),
+    ("BottomlessStair", (BottomlessStairGenerator.genIntro, BottomlessStairGenerator.genTestCase, BottomlessStairGenerator.genEnd)),
+    ("LongMarch", (LongMarchGenerator.genIntro, LongMarchGenerator.genTestCase, LongMarchGenerator.genEnd)),
+    ("MineCarts", (MineCartsGenerator.genIntro, MineCartsGenerator.genTestCase, MineCartsGenerator.genEnd)),
+    ("ClueList", (ClueListGenerator.genIntro, ClueListGenerator.genTestCase, ClueListGenerator.genEnd)),
     ("DungeonDelver", (DungeonDelverGenerator.genIntro, DungeonDelverGenerator.genTestCase, DungeonDelverGenerator.genEnd)),
     ("ClockworkScout", (ClockworkScoutGenerator.genIntro, ClockworkScoutGenerator.genTestCase, ClockworkScoutGenerator.genEnd)),
     ("RuinChambers", (RuinChambersGenerator.genIntro, RuinChambersGenerator.genTestCase, RuinChambersGenerator.genEnd)),

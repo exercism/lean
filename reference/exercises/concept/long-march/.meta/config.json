@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "LongMarch.lean"
+    ],
+    "test": [
+      "LongMarchTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about tail recursion by reading the tally of paces from many days of marching through tunnels."
+}

@@ -1,0 +1,19 @@
+name = "bottomless-stair"
+version = "0.1.0"
+defaultTargets = ["BottomlessStairTest"]
+testDriver = "BottomlessStairTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "BottomlessStair"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "BottomlessStairTest"
+root = "BottomlessStairTest"

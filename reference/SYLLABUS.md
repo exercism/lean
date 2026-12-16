@@ -62,12 +62,12 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 17 | `namespaces` | `clockwork-scout` | `inductive-types`, `function-composition` | written |
 | 18 | `option` | `dungeon-delver` | `inductive-types`, `higher-order-functions` | written |
 | | **4. Lists, recursion and loops** | | | |
-| 19 | `lists` | `grocery-list` | `option` | written |
-| 20 | `recursion` | `freight-train` | `lists` | written |
-| 21 | `tail-recursion` | `pedometer` | `recursion` | written |
-| 22 | `termination` | `collatz-explorer` | `recursion` | written |
-| 23 | `list-functions` | `farmers-market` | `lists`, `function-composition` | written |
-| 24 | `loops` | `marathon-training` | `lists` | written |
+| 19 | `lists` | `clue-list` | `option` | written |
+| 20 | `recursion` | `mine-carts` | `lists` | written |
+| 21 | `tail-recursion` | `long-march` | `recursion` | written |
+| 22 | `termination` | `bottomless-stair` | `recursion` | written |
+| 23 | `list-functions` | `quartermaster` | `lists`, `function-composition` | written |
+| 24 | `loops` | `deep-dig` | `lists` | written |
 | | **5. Collections** | | | |
 | 25 | `arrays` | `cinema-seats` | `loops`, `list-functions` | written |
 | 26 | `string-processing` | `log-parser` | `list-functions`, `loops` | written |
@@ -210,7 +210,7 @@ Each brief has the same parts.
 
 ### 9. `function-arguments` — Default and Named Arguments
 
-- **Teaches:** default values for parameters (`(ladles : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(ladles := 2)`), named arguments in any order.
+- **Teaches:** default values for parameters (`(shots : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(shots := 2)`), named arguments in any order.
 - **Exercise:** `sleeping-griffin`. At the Sleeping Griffin, the inn at the crossroads, everyone orders "the usual", and the student prices the suppers.
   1. `mealPrice ladles bread`: price a drink.
   2. `tablePrice meals ladles bread`: price an order.
@@ -267,7 +267,7 @@ Each brief has the same parts.
 
 ### 14. `enumerations` — Enumerations
 
-- **Teaches:** `inductive T where | a | b | c`, constructors with qualified names (`Lantern.red`) and the `.red` shorthand when the type is known, matching on enumerations, exhaustiveness, `deriving Repr, BEq` as a recipe to print and compare values.
+- **Teaches:** `inductive T where | a | b | c`, constructors with qualified names (`Light.red`) and the `.red` shorthand when the type is known, matching on enumerations, exhaustiveness, `deriving Repr, BEq` as a recipe to print and compare values.
 - **Exercise:** `tide-gate`. The tide floods the passage under the observatory, and the lantern of its gate shows red, amber or green.
   1. `Lantern`: define the colors.
   2. `next lantern`: change the lantern.
@@ -286,7 +286,7 @@ Each brief has the same parts.
   3. `tire member amount`: take damage.
   4. `promote member`: rank up.
   5. `buyTonic member`: buy a potion.
-- **Left to later concepts:** functions in the structure's namespace and dot calls like `c.promote` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
+- **Left to later concepts:** functions in the structure's namespace and dot calls like `c.levelUp` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
 - **Not covered:** inheritance with `extends`, structure eta, `@[ext]`.
 
 ### 16. `inductive-types` — Inductive Types
@@ -303,7 +303,7 @@ Each brief has the same parts.
 
 ### 17. `namespaces` — Namespaces and Dot Notation
 
-- **Teaches:** `namespace X … end X`, qualified names, `open X` and `open X in`, defining `def Scout.wind` to put a function in a type's namespace, calling it with dot notation (`r.wind`), `|>.wind` in pipelines, `private def`.
+- **Teaches:** `namespace X … end X`, qualified names, `open X` and `open X in`, defining `def Robot.charge` to put a function in a type's namespace, calling it with dot notation (`r.charge`), `|>.charge` in pipelines, `private def`.
 - **Exercise:** `clockwork-scout`. Brann's wind-up scout walks the passages that are too narrow for a person, on a spring that runs down.
   1. `Scout.wind scout`: wind the spring.
   2. `Direction.opposite direction`: turn around.
@@ -330,32 +330,32 @@ Each brief has the same parts.
 ### 19. `lists` — Lists
 
 - **Teaches:** `[1, 2, 3]` and `List Nat`, `[]`, `::`, `++`, `length`, `isEmpty`, `head?`, `getLast?`, `xs[i]?`, `reverse`, `take`, `drop`, `contains`, `sum`, list patterns (`[]`, `[x]`, `x :: rest`).
-- **Exercise:** `grocery-list`. Manage a shopping list.
-  1. `addItem item list`: add an item.
-  2. `nextItem list`: find the next item.
-  3. `describe list`: describe the list.
-  4. `splitForBasket list basketSize`: fill the basket.
-  5. `itemAt list number`: read out an item, with `xs[i]?`.
+- **Exercise:** `clue-list`. At the mouth of the mines under the Ember Hills, the crew keeps a list of the places that Ilva's journal names, and follows them in order.
+  1. `addLead lead leads`: add an lead.
+  2. `nextLead leads`: find the next lead.
+  3. `describe leads`: describe the leads.
+  4. `splitForParty leads partySize`: fill the basket.
+  5. `leadAt leads number`: read out an lead, with `xs[i]?`.
 - **Left to later concepts:** writing recursive list functions → `recursion`. `map`, `filter`, folds → `list-functions`. Sorting → `ordering`.
 - **Not covered:** `List.get` with a proof, `List.iota` and `List.enum` (removed), lazy lists.
 
 ### 20. `recursion` — Recursion
 
 - **Teaches:** functions that call themselves, base cases, recursion on `Nat` with `n + 1` patterns and on lists with `x :: xs`, how Lean accepts a recursive function when an argument gets structurally smaller.
-- **Exercise:** `freight-train`. A train is a list of wagons.
-  1. `wagonCount train`: count the wagons.
+- **Exercise:** `mine-carts`. The Builders' mine railway still runs, and before the crew rides a train of ore carts into the hill, the student counts it, weighs it and looks for blasting powder.
+  1. `cartCount train`: count the wagons.
   2. `totalWeight train`: weigh the train.
   3. `hasHazard train`: check for dangerous cargo.
-  4. `heaviest train`: find the heaviest wagon.
-  5. `addWagons count wagon train`: add wagons.
+  4. `heaviest train`: find the heaviest cart.
+  5. `addCarts count cart train`: add wagons.
 - **Left to later concepts:** accumulators → `tail-recursion`. When Lean cannot see the recursion ends → `termination`. Recursion over trees → `recursive-types`.
 - **Not covered:** `mutual` blocks, `Nat.rec` and recursors.
 
 ### 21. `tail-recursion` — Tail Recursion
 
 - **Teaches:** threading an accumulator, a helper `go` defined with `where`, why compiled tail calls do not grow the stack, reversing as a side effect of accumulating.
-- **Exercise:** `pedometer`. Summarize a list of daily step counts.
-  1. `totalSteps days`: count all steps.
+- **Exercise:** `long-march`. The tunnels under the Ember Hills take days to cross, and Tobin counts the paces walked each day on a brass tally.
+  1. `totalPaces days`: count all steps.
   2. `bestDay days`: find the best day.
   3. `daysToGoal days goal`: reach a goal.
   4. `longestStreak days goal`: find the longest streak.
@@ -365,11 +365,11 @@ Each brief has the same parts.
 ### 22. `termination` — Termination
 
 - **Teaches:** why Lean requires every function to finish, that Lean often proves this itself (for example recursion on `n / 10`), reading a "failed to prove termination" error, `termination_by` to name the decreasing measure, `decreasing_by` with a hint, `partial def` as an escape hatch and what it costs (no reasoning about the function, the return type must be inhabited).
-- **Exercise:** `collatz-explorer`. A math club's number puzzles.
+- **Exercise:** `bottomless-stair`. A number gate asks three riddles before it opens onto a stair of numbered landings, which nobody has proved to reach the floor from every landing.
   1. `digitSum n`: add the digits.
   2. `toBinary n`: write a number in binary.
   3. `gcd a b`: find the greatest common divisor.
-  4. `collatzPeak n`: find the highest point of a Collatz sequence, which needs `partial`.
+  4. `highestLanding n`: find the highest point of a Collatz sequence, which needs `partial`.
 - **Left to later concepts:** what a proof is → `propositions`. `omega` → `tactics`.
 - **Not covered:** well-founded relations, lexicographic measures, `WellFounded.fix`, `unsafe`, `implemented_by`.
 - **Lean 4.36 notes:** verified: `n / 10` recursion and a `hi - lo` binary search are accepted with no annotation.
@@ -381,12 +381,12 @@ Each brief has the same parts.
 ### 23. `list-functions` — List Functions
 
 - **Teaches:** `map`, `filter`, `foldl`, `foldr`, `any`, `all`, `find?`, `filterMap`, `zip`, `zipWith`, `partition`, chaining them with `|>` and `|>.map`.
-- **Exercise:** `farmers-market`. Analyze a day of sales.
-  1. `earnings items`: find what each product earned.
-  2. `soldOut items`: find what sold out.
-  3. `revenue items`: count the day's revenue.
-  4. `firstUnsold items`: find a product nobody bought.
-  5. `restockList items minimum`: write the restock list.
+- **Exercise:** `quartermaster`. After a week below ground, the student takes stock of the supplies: what was used, what ran out, and what to send for.
+  1. `costs supplies`: find what each product earned.
+  2. `ranOut supplies`: find what used out.
+  3. `totalCost supplies`: count the day's totalCost.
+  4. `firstUnused supplies`: find a product nobody bought.
+  5. `restockList supplies minimum`: write the restock list.
 - **Left to later concepts:** `mergeSort` → `ordering`. Functions on any element type → `generics`. `mapM` → `do-notation`.
 - **Not covered:** `List.enum` (removed, use `zipIdx`), `List.bind`/`flatMap`, laziness.
 
@@ -394,11 +394,11 @@ Each brief has the same parts.
 
 - **Teaches:** imperative-style code in pure functions with `Id.run do`, `let mut` and reassignment with `:=`, `for x in xs do`, ranges `0...n` and `1...=n`, `while`, `break`, `continue`, early `return`, `if` without `else` inside `do`.
   The text stresses that values are still immutable: `let mut` only rebinds a local name.
-- **Exercise:** `marathon-training`. Plan weekly runs.
-  1. `firstWeekDistance runs`: add up your first week.
-  2. `weeksToGoal start increase goal`: count the weeks to your goal.
-  3. `firstLongRun runs threshold`: find your first long run.
-  4. `trainingPlan start weeks`: plan your weeks.
+- **Exercise:** `deep-dig`. A rockfall blocks the passage, and the crew digs through it: the student reads the dig log, plans the shifts, and works out when Brann's winch can lift the last slab.
+  1. `firstWeekDug log`: add up your first week.
+  2. `daysToLift start increase goal`: count the shifts to your goal.
+  3. `firstGoodDay log threshold`: find your first long run.
+  4. `digPlan start shifts`: plan your shifts.
 - **Left to later concepts:** `do` with `Option`, `Except` and `IO` → `do-notation` and `io`. What `Id` is → `monads`.
 - **Not covered:** `repeat`, nested-action rules in detail, `ForIn` instances for custom types.
 - **Lean 4.36 notes:** `0...5`, `1...=5`, and `[0:5]` all work in `for`.

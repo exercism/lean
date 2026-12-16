@@ -1,0 +1,121 @@
+[
+  {
+    "property": "firstWeekDug",
+    "description": "a log longer than a week",
+    "input": { "log": [5, 0, 3, 4, 6, 0, 8, 10] },
+    "expected": 26,
+    "task": 1
+  },
+  {
+    "property": "firstWeekDug",
+    "description": "a log shorter than a week",
+    "input": { "log": [4, 0, 4] },
+    "expected": 8,
+    "task": 1
+  },
+  {
+    "property": "firstWeekDug",
+    "description": "an empty log",
+    "input": { "log": {"lean": "([] : List Nat)"} },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "firstWeekDug",
+    "description": "exactly one week",
+    "input": { "log": [1, 2, 3, 4, 5, 6, 7] },
+    "expected": 28,
+    "task": 1
+  },
+  {
+    "property": "firstWeekDug",
+    "description": "a week without digging",
+    "input": { "log": [0, 0, 0, 0, 0, 0, 0, 9] },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "daysToLift",
+    "description": "several days",
+    "input": { "start": 10, "increase": 2, "goal": 21 },
+    "expected": 6,
+    "task": 2
+  },
+  {
+    "property": "daysToLift",
+    "description": "the winch is already strong enough",
+    "input": { "start": 25, "increase": 3, "goal": 20 },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "daysToLift",
+    "description": "reaching the weight exactly",
+    "input": { "start": 10, "increase": 5, "goal": 20 },
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "daysToLift",
+    "description": "a winch that grows slowly",
+    "input": { "start": 30, "increase": 1, "goal": 42 },
+    "expected": 12,
+    "task": 2
+  },
+  {
+    "property": "firstGoodDay",
+    "description": "a good day on day 3",
+    "input": { "log": [5, 0, 12, 15], "threshold": 10 },
+    "expected": {"lean": "some 3"},
+    "task": 3
+  },
+  {
+    "property": "firstGoodDay",
+    "description": "no good day",
+    "input": { "log": [5, 8], "threshold": 10 },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "firstGoodDay",
+    "description": "no good day in an empty log",
+    "input": { "log": {"lean": "([] : List Nat)"}, "threshold": 10 },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 3
+  },
+  {
+    "property": "firstGoodDay",
+    "description": "a day of exactly the threshold on day 1",
+    "input": { "log": [10, 20], "threshold": 10 },
+    "expected": {"lean": "some 1"},
+    "task": 3
+  },
+  {
+    "property": "digPlan",
+    "description": "five shifts",
+    "input": { "start": 10, "shifts": 5 },
+    "expected": [10, 12, 14, 8, 18],
+    "task": 4
+  },
+  {
+    "property": "digPlan",
+    "description": "no shifts",
+    "input": { "start": 10, "shifts": 0 },
+    "expected": {"lean": "([] : List Nat)"},
+    "task": 4
+  },
+  {
+    "property": "digPlan",
+    "description": "two shoring shifts",
+    "input": { "start": 20, "shifts": 8 },
+    "expected": [20, 22, 24, 13, 28, 30, 32, 17],
+    "task": 4
+  },
+  {
+    "property": "digPlan",
+    "description": "a single shift",
+    "input": { "start": 15, "shifts": 1 },
+    "expected": [15],
+    "task": 4
+  }
+]

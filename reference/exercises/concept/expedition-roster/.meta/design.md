@@ -15,7 +15,7 @@ The goal of this exercise is to teach how to define and use structures in Lean.
 
 ## Out of scope
 
-- Functions in the structure's namespace, and calls like `c.promote` (see the `namespaces` concept).
+- Functions in the structure's namespace, and calls like `c.levelUp` (see the `namespaces` concept).
 - Type parameters (see the `generics` concept).
 - Comparing and sorting (see the `ordering` concept).
 - Inheritance with `extends`.

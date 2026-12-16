@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "GolemWorkshop.lean"
+    ],
+    "test": [
+      "GolemWorkshopTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about monad transformers by assembling golems from a stock of parts that can run out."
+}

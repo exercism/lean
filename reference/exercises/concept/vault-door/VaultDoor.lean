@@ -1,9 +1,9 @@
 namespace VaultDoor
 
-/-- Throws an error if the typed code is wrong.
+/-- Throws an error if the entered code is wrong.
    Arguments:
    1. `secret`: the secret code
-   2. `code`: the code that was typed
+   2. `code`: the code that was entered
 -/
 def checkCode (secret code : String) : IO Unit :=
   sorry --remove this line and implement the function
@@ -11,7 +11,7 @@ def checkCode (secret code : String) : IO Unit :=
 /-- Returns the message that the vault shows.
    Arguments:
    1. `secret`: the secret code
-   2. `code`: the code that was typed
+   2. `code`: the code that was entered
 -/
 def openVault (secret code : String) : IO String :=
   sorry --remove this line and implement the function
@@ -28,7 +28,7 @@ def attempt (secret : String) (codes : List String) : IO Bool :=
 def validateCode (input : String) : Except String String :=
   sorry --remove this line and implement the function
 
-/-- Reads a code from the keypad, and tries to open the vault with `secret`. -/
+/-- Reads a code from the studs, and tries to open the vault with `secret`. -/
 def enterCode (secret : String) : IO String :=
   sorry --remove this line and implement the function
 

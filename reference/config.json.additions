@@ -797,7 +797,7 @@
   "status": "beta"
 }
 
-// ---- except / cash-machine ----
+// ---- except / counting-house ----
 
 // Append to the top-level "concepts" array:
 {
@@ -808,8 +808,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "cash-machine",
-  "name": "Cash Machine",
+  "slug": "counting-house",
+  "name": "Counting House",
   "uuid": "780f4b3c-fe1e-4079-b915-5c36563a55e4",
   "concepts": [
     "except"
@@ -916,7 +916,7 @@
   "status": "beta"
 }
 
-// ---- do-notation / signup-form ----
+// ---- do-notation / archive-pass ----
 
 // Append to the top-level "concepts" array:
 {
@@ -927,8 +927,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "signup-form",
-  "name": "Signup Form",
+  "slug": "archive-pass",
+  "name": "Archive Pass",
   "uuid": "9bfded55-d829-4e60-997f-54203d4c9203",
   "concepts": [
     "do-notation"
@@ -986,7 +986,7 @@
   "status": "beta"
 }
 
-// ---- io / quiz-master ----
+// ---- io / riddle-guardian ----
 
 // Append to the top-level "concepts" array:
 {
@@ -997,8 +997,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "quiz-master",
-  "name": "Quiz Master",
+  "slug": "riddle-guardian",
+  "name": "Riddle Guardian",
   "uuid": "2532dace-5ebe-4ce2-b980-e4e0000900e9",
   "concepts": [
     "io"
@@ -1055,7 +1055,7 @@
   "status": "beta"
 }
 
-// ---- monads / flight-recorder ----
+// ---- monads / expedition-journal ----
 
 // Append to the top-level "concepts" array:
 {
@@ -1066,8 +1066,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "flight-recorder",
-  "name": "Flight Recorder",
+  "slug": "expedition-journal",
+  "name": "Expedition Journal",
   "uuid": "9f067d76-b275-4717-b189-77a6ab87e7bc",
   "concepts": [
     "monads"
@@ -1102,7 +1102,7 @@
   ],
   "status": "beta"
 }
-// ---- state / ticket-machine ----
+// ---- state / relic-tags ----
 
 // Append to the top-level "concepts" array:
 {
@@ -1113,8 +1113,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "ticket-machine",
-  "name": "Ticket Machine",
+  "slug": "relic-tags",
+  "name": "Relic Tags",
   "uuid": "c83fac1a-bf1c-4b17-b8fc-d711366e6036",
   "concepts": [
     "state"
@@ -1125,7 +1125,7 @@
   "status": "beta"
 }
 
-// ---- monad-transformers / robot-factory ----
+// ---- monad-transformers / golem-workshop ----
 
 // Append to the top-level "concepts" array:
 {
@@ -1136,8 +1136,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "robot-factory",
-  "name": "Robot Factory",
+  "slug": "golem-workshop",
+  "name": "Golem Workshop",
   "uuid": "25add9ba-8539-44cd-89da-af1e27ad1421",
   "concepts": [
     "monad-transformers"

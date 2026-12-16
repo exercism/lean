@@ -6,13 +6,13 @@ import Generator.EquationEditorGenerator
 import Generator.ArbitersDoorGenerator
 import Generator.PixelPaletteGenerator
 import Generator.RetroConsoleGenerator
-import Generator.RobotFactoryGenerator
-import Generator.TicketMachineGenerator
-import Generator.FlightRecorderGenerator
+import Generator.GolemWorkshopGenerator
+import Generator.RelicTagsGenerator
+import Generator.ExpeditionJournalGenerator
 import Generator.VaultDoorGenerator
-import Generator.QuizMasterGenerator
-import Generator.SignupFormGenerator
-import Generator.CashMachineGenerator
+import Generator.RiddleGuardianGenerator
+import Generator.ArchivePassGenerator
+import Generator.CountingHouseGenerator
 import Generator.ForeignCoinsGenerator
 import Generator.DeadReckoningGenerator
 import Generator.ScrollCatalogGenerator
@@ -167,13 +167,13 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("ArbitersDoor", (ArbitersDoorGenerator.genIntro, ArbitersDoorGenerator.genTestCase, ArbitersDoorGenerator.genEnd)),
     ("PixelPalette", (PixelPaletteGenerator.genIntro, PixelPaletteGenerator.genTestCase, PixelPaletteGenerator.genEnd)),
     ("RetroConsole", (RetroConsoleGenerator.genIntro, RetroConsoleGenerator.genTestCase, RetroConsoleGenerator.genEnd)),
-    ("RobotFactory", (RobotFactoryGenerator.genIntro, RobotFactoryGenerator.genTestCase, RobotFactoryGenerator.genEnd)),
-    ("TicketMachine", (TicketMachineGenerator.genIntro, TicketMachineGenerator.genTestCase, TicketMachineGenerator.genEnd)),
-    ("FlightRecorder", (FlightRecorderGenerator.genIntro, FlightRecorderGenerator.genTestCase, FlightRecorderGenerator.genEnd)),
+    ("GolemWorkshop", (GolemWorkshopGenerator.genIntro, GolemWorkshopGenerator.genTestCase, GolemWorkshopGenerator.genEnd)),
+    ("RelicTags", (RelicTagsGenerator.genIntro, RelicTagsGenerator.genTestCase, RelicTagsGenerator.genEnd)),
+    ("ExpeditionJournal", (ExpeditionJournalGenerator.genIntro, ExpeditionJournalGenerator.genTestCase, ExpeditionJournalGenerator.genEnd)),
     ("VaultDoor", (VaultDoorGenerator.genIntro, VaultDoorGenerator.genTestCase, VaultDoorGenerator.genEnd)),
-    ("QuizMaster", (QuizMasterGenerator.genIntro, QuizMasterGenerator.genTestCase, QuizMasterGenerator.genEnd)),
-    ("SignupForm", (SignupFormGenerator.genIntro, SignupFormGenerator.genTestCase, SignupFormGenerator.genEnd)),
-    ("CashMachine", (CashMachineGenerator.genIntro, CashMachineGenerator.genTestCase, CashMachineGenerator.genEnd)),
+    ("RiddleGuardian", (RiddleGuardianGenerator.genIntro, RiddleGuardianGenerator.genTestCase, RiddleGuardianGenerator.genEnd)),
+    ("ArchivePass", (ArchivePassGenerator.genIntro, ArchivePassGenerator.genTestCase, ArchivePassGenerator.genEnd)),
+    ("CountingHouse", (CountingHouseGenerator.genIntro, CountingHouseGenerator.genTestCase, CountingHouseGenerator.genEnd)),
     ("ForeignCoins", (ForeignCoinsGenerator.genIntro, ForeignCoinsGenerator.genTestCase, ForeignCoinsGenerator.genEnd)),
     ("DeadReckoning", (DeadReckoningGenerator.genIntro, DeadReckoningGenerator.genTestCase, DeadReckoningGenerator.genEnd)),
     ("ScrollCatalog", (ScrollCatalogGenerator.genIntro, ScrollCatalogGenerator.genTestCase, ScrollCatalogGenerator.genEnd)),

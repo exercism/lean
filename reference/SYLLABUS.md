@@ -81,13 +81,13 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 33 | `operator-overloading` | `dead-reckoning` | `type-classes` | written |
 | 34 | `coercions` | `foreign-coins` | `operator-overloading` | written |
 | | **7. Errors and effects** | | | |
-| 35 | `except` | `cash-machine` | `generics` | written |
-| 36 | `do-notation` | `signup-form` | `except`, `string-processing` | written |
-| 37 | `io` | `quiz-master` | `do-notation` | written |
+| 35 | `except` | `counting-house` | `generics` | written |
+| 36 | `do-notation` | `archive-pass` | `except`, `string-processing` | written |
+| 37 | `io` | `riddle-guardian` | `do-notation` | written |
 | 38 | `io-errors` | `vault-door` | `io` | written |
-| 39 | `monads` | `flight-recorder` | `type-classes`, `io` | written |
-| 40 | `state` | `ticket-machine` | `monads` | written |
-| 41 | `monad-transformers` | `robot-factory` | `state`, `io-errors` | written |
+| 39 | `monads` | `expedition-journal` | `type-classes`, `io` | written |
+| 40 | `state` | `relic-tags` | `monads` | written |
+| 41 | `monad-transformers` | `golem-workshop` | `state`, `io-errors` | written |
 | | **8. Working with bits** | | | |
 | 42 | `fixed-width-integers` | `retro-console` | `tuples` | written |
 | 43 | `bitwise-operations` | `pixel-palette` | `fixed-width-integers` | written |
@@ -536,7 +536,7 @@ Each brief has the same parts.
 ### 35. `except` — Except
 
 - **Teaches:** `Except ε α`, `.ok` and `.error`, matching on results, error types as enumerations, `toOption`, when to use `Option` and when to use `Except`.
-- **Exercise:** `cash-machine`. An ATM withdraws money.
+- **Exercise:** `counting-house`. The way on leads through the Builders' counting house, where a stone teller still keeps the accounts, pays out in tens, and says exactly why it refuses.
   1. `WithdrawError`: list the errors.
   2. `checkAmount amount`: check the amount.
   3. `withdraw balance amount`: withdraw money.
@@ -548,22 +548,22 @@ Each brief has the same parts.
 ### 36. `do-notation` — Do Notation
 
 - **Teaches:** `do` blocks for `Option` and `Except`, `let x ← e`, nested actions `(← e)`, `return` and `pure`, `throw` in `Except`, stopping at the first `none` or error, `try … catch` in `Except`, `List.mapM`, `for` loops inside these blocks.
-- **Exercise:** `signup-form`. Validate a sign-up form.
+- **Exercise:** `archive-pass`. A stone clerk guards the stair to the inner vault, and checks the pass of every visitor field by field.
   1. `validateAge input`: check the age.
   2. `validateName input`: check the name.
-  3. `validateForm name age email`: check the whole form.
-  4. `validateAll forms`: check many forms.
+  3. `validatePass name age mark`: check the whole form.
+  4. `validateAll passes`: check many passes.
 - **Left to later concepts:** what makes `do` work for many types → `monads`. `IO` → `io`.
 - **Not covered:** `guard`, `Alternative`, `MonadExcept` in general.
 
 ### 37. `io` — Input and Output
 
 - **Teaches:** `IO α` as a description of an action, `main : IO Unit`, `IO.println` and `IO.print`, reading a line with `(← IO.getStdin).getLine`, trimming and parsing input, loops in `IO`, keeping logic in pure functions and doing IO at the edges.
-- **Exercise:** `quiz-master`. Run a quiz at the terminal.
-  1. `ask number question`: ask a question.
+- **Exercise:** `riddle-guardian`. A guardian of brass and stone blocks the stair, asks its riddles aloud, and keeps count of the right answers.
+  1. `ask number riddle`: ask a riddle.
   2. `readAnswer`: read an answer.
   3. `checkAnswer expected answer`: check an answer.
-  4. `runQuiz questions`: run the quiz.
+  4. `runTrial riddles`: run the quiz.
   Tests capture standard output and provide standard input.
 - **Left to later concepts:** failures in `IO` → `io-errors`.
 - **Not covered:** files (`IO.FS`), processes, time, randomness, `IO.mkRef` and `ST`, tasks and concurrency.
@@ -572,7 +572,7 @@ Each brief has the same parts.
 ### 38. `io-errors` — Errors in IO
 
 - **Teaches:** `throw (IO.userError "…")`, `try … catch e => …`, `finally`, turning an `Except` into an `IO` error with `IO.ofExcept`, choosing between `Except` values and `IO` exceptions.
-- **Exercise:** `vault-door`. Open a bank vault with a code.
+- **Exercise:** `vault-door`. The door of the inner vault opens with a four-digit code, and after three wrong codes it locks for good.
   1. `checkCode secret code`: check a code.
   2. `openVault secret code`: open the vault.
   3. `attempt secret codes`: try several codes.
@@ -584,21 +584,21 @@ Each brief has the same parts.
 ### 39. `monads` — Monads
 
 - **Teaches:** that `Option`, `Except`, `IO` and `Id` share `pure` and `bind`, `>>=`, the `Monad` class, `Functor` and `<$>`, writing a `Monad` instance for a small custom type so that `do` works with it.
-- **Exercise:** `flight-recorder`. A `Logged α` value carries a result and a list of log lines.
+- **Exercise:** `expedition-journal`. From here on, every step of the expedition writes its own line in the journal, up to the check before the descent in the Builders' hoist.
   1. `Logged.pure x` and `Logged.bind m f`: write `pure` and `bind`.
   2. `instance : Monad Logged`: make `Logged` a monad.
   3. `logStep message`: log a step.
-  4. `flightCheck fuel passengers seats`: run the pre-flight check.
+  4. `descentCheck rope load limit`: run the pre-flight check.
 - **Left to later concepts:** `StateM` → `state`. Stacking monads → `monad-transformers`.
 - **Not covered:** monad laws, `Applicative` and `Seq` in detail, `LawfulMonad`.
 
 ### 40. `state` — State
 
 - **Teaches:** `StateM σ α`, `get`, `set`, `modify`, `getModify`, `run` and `run'`, loops and `mapM` inside `StateM`.
-- **Exercise:** `ticket-machine`. Hand out numbered tickets.
-  1. `nextTicket`: take a ticket.
-  2. `issueTickets count`: issue several tickets.
-  3. `labelCustomers names`: label the customers.
+- **Exercise:** `relic-tags`. Every find from the vault gets a tag from Sefa's numbering stamp, which moves on by one each time it is used.
+  1. `nextTag`: take a ticket.
+  2. `issueTags count`: issue several tickets.
+  3. `labelFinds names`: label the customers.
   4. `runDay start names`: run a day.
 - **Left to later concepts:** state with errors → `monad-transformers`.
 - **Not covered:** `ST`, `IO.Ref`, `MonadState` classes.
@@ -606,9 +606,9 @@ Each brief has the same parts.
 ### 41. `monad-transformers` — Monad Transformers
 
 - **Teaches:** combining effects with `ExceptT ε (StateM σ)` and `StateT σ IO`, `ReaderT` for configuration, running each layer (`.run`), automatic lifting of `get` and `throw` through layers.
-- **Exercise:** `robot-factory`. Assemble robots from a parts inventory that can run out.
+- **Exercise:** `golem-workshop`. The last door is a slab that no crew could lift, and beside it is a workshop where the Builders assembled golems from heads, arms and wheels.
   1. `takePart part`: take a part.
-  2. `buildRobot model`: build a robot.
+  2. `buildGolem model`: build a robot.
   3. `buildAll models stock`: build all the orders.
 - **Left to later concepts:** —
 - **Not covered:** `MonadLift` instances by hand, `liftM`, transformer laws.

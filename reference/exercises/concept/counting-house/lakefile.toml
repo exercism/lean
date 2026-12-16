@@ -1,0 +1,19 @@
+name = "counting-house"
+version = "0.1.0"
+defaultTargets = ["CountingHouseTest"]
+testDriver = "CountingHouseTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "CountingHouse"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "CountingHouseTest"
+root = "CountingHouseTest"

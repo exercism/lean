@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RiddleGuardian.lean"
+    ],
+    "test": [
+      "RiddleGuardianTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about IO by speaking for a guardian that asks its riddles aloud and counts the right answers."
+}

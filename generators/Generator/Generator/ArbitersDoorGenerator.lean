@@ -6,11 +6,11 @@ open Lean
 open Std
 open Helper
 
-namespace ProofGymGenerator
+namespace ArbitersDoorGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "allByBike" => ["orders"]
+  | "allNines" => ["numbers"]
   | _ => []
 
 def genIntro (exercise : String) : String :=
@@ -22,4 +22,4 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
 def genEnd (exercise : String) : String :=
   conceptEnd exercise
 
-end ProofGymGenerator
+end ArbitersDoorGenerator

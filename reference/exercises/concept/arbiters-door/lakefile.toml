@@ -1,7 +1,7 @@
-name = "proof-gym"
+name = "arbiters-door"
 version = "0.1.0"
-defaultTargets = ["ProofGymTest"]
-testDriver = "ProofGymTest"
+defaultTargets = ["ArbitersDoorTest"]
+testDriver = "ArbitersDoorTest"
 moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
@@ -9,11 +9,11 @@ name = "LeanTest"
 srcDir = "vendor/LeanTest"
 
 [[lean_lib]]
-name = "ProofGym"
+name = "ArbitersDoor"
 
 [[lean_lib]]
 name = "Extra"
 
 [[lean_exe]]
-name = "ProofGymTest"
-root = "ProofGymTest"
+name = "ArbitersDoorTest"
+root = "ArbitersDoorTest"

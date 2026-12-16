@@ -92,7 +92,7 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 42 | `fixed-width-integers` | `retro-console` | `tuples` | written |
 | 43 | `bitwise-operations` | `pixel-palette` | `fixed-width-integers` | written |
 | | **9. Proofs and dependent types** | | | |
-| 44 | `propositions` | `proof-gym` | `recursion` | written |
+| 44 | `propositions` | `arbiters-door` | `recursion` | written |
 | 45 | `tactics` | `equation-editor` | `propositions`, `generics` | written |
 | 46 | `dependent-types` | `weekly-planner` | `arrays`, `propositions` | written |
 | 47 | `subtypes` | `club-bouncer` | `dependent-types` | written |
@@ -641,15 +641,16 @@ Each brief has the same parts.
 
 ### 44. `propositions` — Propositions and Proofs
 
-- **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition).
-- **Exercise:** `proof-gym`. A bakery's delivery app checks facts about its own code with theorems, which Lean checks at every build.
-  1. `dozen_boxes : boxesFor 12 = 2`: a dozen cookies.
-  2. `ten_heavy : isHeavy 10 = true`: ten boxes go by van.
-  3. `round_up : boxesFor 7 = 2 ∧ boxesFor 6 = 1`: a partial box counts (with `⟨_, _⟩`).
-  4. `thirteen_cookies : boxesFor 13 = 2 ∨ boxesFor 13 = 3`: two boxes or three (with `Or.inl` or `Or.inr`).
-  5. `standard_by_bike : ∀ n ∈ standardOrders, isHeavy (boxesFor n) = false`: standard orders go by bike.
-  6. `allByBike orders`: check an order list.
-- **Left to later concepts:** statements about all numbers → `tactics`.
+- **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `axiom` for facts taken as given, using a proof of `p → q` or `∀ x, …` by applying it, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition).
+- **Exercise:** `arbiters-door`. The last door of the Hollow Observatory opens only to proved claims: the student reads the numerals on its plate, then proves from the expedition's known facts (axioms) who went through the door.
+  1. `first_numeral : numeral 1 4 4 = 144`: read the first numeral.
+  2. `two_numerals : numeral 0 8 1 = 81 ∧ numeral 2 2 5 = 225`: read two more.
+  3. `doubtful_numeral : numeral 0 3 6 = 63 ∨ numeral 0 3 6 = 36`: settle a doubtful reading.
+  4. `plate_nines : ∀ n ∈ plate, n % 9 = 0`: find the pattern.
+  5. `allNines numbers`: check any plate.
+  6. `varro_entered : Entered .varro` and `ilva_entered : Entered .ilva`: follow two trails, from the axioms.
+  7. `lensBearer` and `lensBearer_entered : HasLens lensBearer ∧ Entered lensBearer`: answer the Arbiter. The student chooses the traveler, and the claim is provable for one only.
+- **Left to later concepts:** statements about all numbers, and proofs of `→` and `¬` → `tactics`.
 - **Not covered:** `Classical`, `propext`, universes, `Sort`.
 
 ### 45. `tactics` — Tactics

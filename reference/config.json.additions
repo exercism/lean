@@ -680,7 +680,7 @@
   "status": "beta"
 }
 
-// ---- propositions / proof-gym ----
+// ---- propositions / arbiters-door ----
 
 // Append to the top-level "concepts" array:
 {
@@ -691,8 +691,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "proof-gym",
-  "name": "Proof Gym",
+  "slug": "arbiters-door",
+  "name": "Arbiter's Door",
   "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
   "concepts": [
     "propositions"

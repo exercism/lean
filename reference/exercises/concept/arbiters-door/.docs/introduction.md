@@ -76,6 +76,38 @@ def triple (n : Nat) : Nat := 3 * n
 theorem triple_two : triple 2 = 6 := rfl
 ```
 
+## Known facts
+
+`axiom` states a fact without a proof, and Lean accepts it as it is.
+An axiom is the way to write down something you know about the world outside your program, which no computation could check.
+
+```lean
+inductive Day where
+  | monday
+  | tuesday
+
+axiom Rained : Day → Prop
+axiom Flooded : Day → Prop
+
+axiom gauge : Rained .monday
+axiom lowStreet : ∀ d, Rained d → Flooded d
+```
+
+`Rained` and `Flooded` have no definition, so `rfl` and `by decide` cannot prove anything about them.
+What you know about them is exactly what the other two axioms say.
+
+## Using a fact
+
+A proof of `p → q` works like a function: applied to a proof of `p`, it returns a proof of `q`.
+A proof of `∀ x, …` works like a function too: applied to a value, it returns the proof for that value.
+
+```lean
+theorem monday_flood : Flooded .monday := lowStreet .monday gauge
+```
+
+`lowStreet .monday` is a proof of `Rained .monday → Flooded .monday`, and `gauge` is the proof of `Rained .monday` that it needs.
+A theorem, once proved, is a known fact as well, and can be used in the same way.
+
 ## From propositions to `Bool`
 
 `decide` also works as a function: it turns a proposition that Lean can check into a `Bool`.

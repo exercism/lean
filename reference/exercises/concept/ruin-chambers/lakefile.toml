@@ -1,0 +1,19 @@
+name = "ruin-chambers"
+version = "0.1.0"
+defaultTargets = ["RuinChambersTest"]
+testDriver = "RuinChambersTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RuinChambers"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RuinChambersTest"
+root = "RuinChambersTest"

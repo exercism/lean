@@ -1,0 +1,87 @@
+[
+  {
+    "property": "Member",
+    "description": "a member built from a name",
+    "input": {},
+    "call": "({ name := \"Sefa\" } : ExpeditionRoster.Member)",
+    "expected": {"lean": "ExpeditionRoster.Member.mk \"Sefa\" 1 100 0"},
+    "task": 1
+  },
+  {
+    "property": "enlist",
+    "description": "a new member has default values",
+    "input": { "name": "Tobin" },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 100, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 2
+  },
+  {
+    "property": "enlist",
+    "description": "a new member keeps their name",
+    "input": { "name": "Brann" },
+    "expected": {"lean": "{ name := \"Brann\", rank := 1, stamina := 100, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 2
+  },
+  {
+    "property": "tire",
+    "description": "a hard day",
+    "input": { "member": {"lean": "{ name := \"Tobin\" } : ExpeditionRoster.Member"}, "amount": 30 },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 70, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 3
+  },
+  {
+    "property": "tire",
+    "description": "a day harder than the stamina left",
+    "input": { "member": {"lean": "{ name := \"Tobin\", stamina := 40 } : ExpeditionRoster.Member"}, "amount": 150 },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 0, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 3
+  },
+  {
+    "property": "tire",
+    "description": "other fields are unchanged",
+    "input": { "member": {"lean": "{ name := \"Brann\", rank := 4, stamina := 120, coins := 33 } : ExpeditionRoster.Member"}, "amount": 20 },
+    "expected": {"lean": "{ name := \"Brann\", rank := 4, stamina := 100, coins := 33 } : ExpeditionRoster.Member"},
+    "task": 3
+  },
+  {
+    "property": "promote",
+    "description": "from rank 1 to rank 2",
+    "input": { "member": {"lean": "{ name := \"Tobin\" } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 2, stamina := 110, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 4
+  },
+  {
+    "property": "promote",
+    "description": "a promotion restores a tired member",
+    "input": { "member": {"lean": "{ name := \"Brann\", rank := 3, stamina := 12, coins := 7 } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Brann\", rank := 4, stamina := 130, coins := 7 } : ExpeditionRoster.Member"},
+    "task": 4
+  },
+  {
+    "property": "buyTonic",
+    "description": "a tonic restores 25",
+    "input": { "member": {"lean": "{ name := \"Tobin\", stamina := 50, coins := 15 } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 75, coins := 5 } : ExpeditionRoster.Member"},
+    "task": 5
+  },
+  {
+    "property": "buyTonic",
+    "description": "a tonic does not restore above the highest stamina",
+    "input": { "member": {"lean": "{ name := \"Tobin\", stamina := 90, coins := 15 } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 100, coins := 5 } : ExpeditionRoster.Member"},
+    "task": 5
+  },
+  {
+    "property": "buyTonic",
+    "description": "not enough coins",
+    "input": { "member": {"lean": "{ name := \"Tobin\", stamina := 50, coins := 5 } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Tobin\", rank := 1, stamina := 50, coins := 5 } : ExpeditionRoster.Member"},
+    "task": 5
+  },
+  {
+    "property": "buyTonic",
+    "description": "exactly enough coins",
+    "input": { "member": {"lean": "{ name := \"Brann\", rank := 3, stamina := 10, coins := 10 } : ExpeditionRoster.Member"} },
+    "expected": {"lean": "{ name := \"Brann\", rank := 3, stamina := 35, coins := 0 } : ExpeditionRoster.Member"},
+    "task": 5
+  }
+]

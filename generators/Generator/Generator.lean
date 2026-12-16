@@ -30,12 +30,12 @@ import Generator.PedometerGenerator
 import Generator.FreightTrainGenerator
 import Generator.GroceryListGenerator
 import Generator.DungeonDelverGenerator
-import Generator.RobotVacuumGenerator
-import Generator.GardenPlotsGenerator
-import Generator.CharacterSheetGenerator
-import Generator.TrafficLightsGenerator
+import Generator.ClockworkScoutGenerator
+import Generator.RuinChambersGenerator
+import Generator.ExpeditionRosterGenerator
+import Generator.TideGateGenerator
 import Generator.StarChartGenerator
-import Generator.VendingMachineGenerator
+import Generator.BrassPeddlerGenerator
 import Generator.LensGrinderGenerator
 import Generator.PotionBrewerGenerator
 import Generator.SleepingGriffinGenerator
@@ -191,12 +191,12 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("FreightTrain", (FreightTrainGenerator.genIntro, FreightTrainGenerator.genTestCase, FreightTrainGenerator.genEnd)),
     ("GroceryList", (GroceryListGenerator.genIntro, GroceryListGenerator.genTestCase, GroceryListGenerator.genEnd)),
     ("DungeonDelver", (DungeonDelverGenerator.genIntro, DungeonDelverGenerator.genTestCase, DungeonDelverGenerator.genEnd)),
-    ("RobotVacuum", (RobotVacuumGenerator.genIntro, RobotVacuumGenerator.genTestCase, RobotVacuumGenerator.genEnd)),
-    ("GardenPlots", (GardenPlotsGenerator.genIntro, GardenPlotsGenerator.genTestCase, GardenPlotsGenerator.genEnd)),
-    ("CharacterSheet", (CharacterSheetGenerator.genIntro, CharacterSheetGenerator.genTestCase, CharacterSheetGenerator.genEnd)),
-    ("TrafficLights", (TrafficLightsGenerator.genIntro, TrafficLightsGenerator.genTestCase, TrafficLightsGenerator.genEnd)),
+    ("ClockworkScout", (ClockworkScoutGenerator.genIntro, ClockworkScoutGenerator.genTestCase, ClockworkScoutGenerator.genEnd)),
+    ("RuinChambers", (RuinChambersGenerator.genIntro, RuinChambersGenerator.genTestCase, RuinChambersGenerator.genEnd)),
+    ("ExpeditionRoster", (ExpeditionRosterGenerator.genIntro, ExpeditionRosterGenerator.genTestCase, ExpeditionRosterGenerator.genEnd)),
+    ("TideGate", (TideGateGenerator.genIntro, TideGateGenerator.genTestCase, TideGateGenerator.genEnd)),
     ("StarChart", (StarChartGenerator.genIntro, StarChartGenerator.genTestCase, StarChartGenerator.genEnd)),
-    ("VendingMachine", (VendingMachineGenerator.genIntro, VendingMachineGenerator.genTestCase, VendingMachineGenerator.genEnd)),
+    ("BrassPeddler", (BrassPeddlerGenerator.genIntro, BrassPeddlerGenerator.genTestCase, BrassPeddlerGenerator.genEnd)),
     ("LensGrinder", (LensGrinderGenerator.genIntro, LensGrinderGenerator.genTestCase, LensGrinderGenerator.genEnd)),
     ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
     ("SleepingGriffin", (SleepingGriffinGenerator.genIntro, SleepingGriffinGenerator.genTestCase, SleepingGriffinGenerator.genEnd)),

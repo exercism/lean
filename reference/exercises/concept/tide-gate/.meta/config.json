@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "TideGate.lean"
+    ],
+    "test": [
+      "TideGateTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about enumerations by reading the lantern of a gate that opens with the tide."
+}

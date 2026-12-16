@@ -7,21 +7,19 @@
 
 ## 1. Move a point
 
-- `let (x, y) := point` gives names to both coordinates.
+- The introduction shows more than one way to take a pair apart: all of them work here.
 
 ## 2. Measure the distance
 
-- Name the two differences with `let` before squaring them.
+- A difference of two `Int`s can be negative, and its square is positive all the same.
 
 ## 3. Find the axis
 
-- You can match on a position with tuple patterns such as `(0, _)`.
-- The order of the patterns matters: the origin is on both axes.
+- The origin lies on both axes, so the order of your patterns decides what it is called.
 
 ## 4. Find the closer star
 
-- `let (name, x, y) := star` takes a star apart.
-- You can call `distanceSquared` with the star's position.
+- `String × Int × Int` is a pair whose second part is itself a pair, so a star's position is already one value.
 
 [tuples]: https://lean-lang.org/doc/reference/latest/Basic-Types/Tuples/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#prod

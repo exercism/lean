@@ -7,28 +7,28 @@
 
 ## 1. Find the treasure
 
-- Match on the room number, and return `some` for the three rooms with gold.
+- A value of type `Option Nat` is not a bare number: a found amount has to be wrapped.
 
 ## 2. Write the map note
 
-- Match on `treasureIn room`, with one case for `some gold` and one for `none`.
-- `if let some gold := treasureIn room then … else …` works too.
+- An `Option Nat` cannot go into a string as a number until you have taken it apart.
 
 ## 3. Count the gold
 
-- `getD` gives a default value when there is no gold.
+- A `match` works, and the introduction also has a function that swaps `none` for a default value.
 
 ## 4. Use a lucky charm
 
-- `map` changes the value inside an option, and leaves `none` alone.
+- A `match` works, and the introduction also has a shorter way to change a value that may be missing.
 
 ## 5. Open a door
 
-- `roomBehind` and `treasureIn` can both fail, and `bind` chains them.
+- Both steps can fail, and the second needs the result of the first.
+  Changing the room number inside the first `Option` would leave you with an `Option (Option Nat)`.
 
 ## 6. Search two rooms
 
-- `<|>` keeps the first option that holds a value.
+- The second room matters only when the first search gives `none`: the introduction has an operator that means "or else".
 
 [option]: https://lean-lang.org/doc/reference/latest/Basic-Types/Optional-Values/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#Option

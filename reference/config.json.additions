@@ -235,7 +235,7 @@
   "status": "beta"
 }
 
-// ---- pattern-matching / vending-machine ----
+// ---- pattern-matching / brass-peddler ----
 
 // Append to the top-level "concepts" array:
 {
@@ -246,8 +246,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "vending-machine",
-  "name": "Vending Machine",
+  "slug": "brass-peddler",
+  "name": "Brass Peddler",
   "uuid": "1ac7b558-3b2f-4edc-b370-96bef43e1edc",
   "concepts": [
     "pattern-matching"
@@ -305,7 +305,7 @@
   "status": "beta"
 }
 
-// ---- enumerations / traffic-lights ----
+// ---- enumerations / tide-gate ----
 
 // Append to the top-level "concepts" array:
 {
@@ -316,8 +316,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "traffic-lights",
-  "name": "Traffic Lights",
+  "slug": "tide-gate",
+  "name": "Tide Gate",
   "uuid": "ae0260e2-0d6b-425c-91ac-b702163aac0d",
   "concepts": [
     "enumerations"
@@ -328,7 +328,7 @@
   "status": "beta"
 }
 
-// ---- structures / character-sheet ----
+// ---- structures / expedition-roster ----
 
 // Append to the top-level "concepts" array:
 {
@@ -339,8 +339,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "character-sheet",
-  "name": "Character Sheet",
+  "slug": "expedition-roster",
+  "name": "Expedition Roster",
   "uuid": "dd4b5d13-f633-4a53-9a8a-40aecfbe0521",
   "concepts": [
     "structures"
@@ -375,7 +375,7 @@
   "status": "beta"
 }
 
-// ---- inductive-types / garden-plots ----
+// ---- inductive-types / ruin-chambers ----
 
 // Append to the top-level "concepts" array:
 {
@@ -386,8 +386,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "garden-plots",
-  "name": "Garden Plots",
+  "slug": "ruin-chambers",
+  "name": "Ruin Chambers",
   "uuid": "b459186a-c18c-4197-ab69-c3271b7e73d6",
   "concepts": [
     "inductive-types"
@@ -421,7 +421,7 @@
   "status": "beta"
 }
 
-// ---- namespaces / robot-vacuum ----
+// ---- namespaces / clockwork-scout ----
 
 // Append to the top-level "concepts" array:
 {
@@ -432,8 +432,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "robot-vacuum",
-  "name": "Robot Vacuum",
+  "slug": "clockwork-scout",
+  "name": "Clockwork Scout",
   "uuid": "977fb419-bca0-41c9-a327-adfa368e2874",
   "concepts": [
     "namespaces"

@@ -54,12 +54,12 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | written |
 | 11 | `function-composition` | `lens-grinder` | `higher-order-functions` | written |
 | | **3. Modeling data** | | | |
-| 12 | `pattern-matching` | `vending-machine` | `strings`, `local-definitions` | written |
+| 12 | `pattern-matching` | `brass-peddler` | `strings`, `local-definitions` | written |
 | 13 | `tuples` | `star-chart` | `pattern-matching` | written |
-| 14 | `enumerations` | `traffic-lights` | `pattern-matching` | written |
-| 15 | `structures` | `character-sheet` | `tuples`, `enumerations` | written |
-| 16 | `inductive-types` | `garden-plots` | `structures` | written |
-| 17 | `namespaces` | `robot-vacuum` | `inductive-types`, `function-composition` | written |
+| 14 | `enumerations` | `tide-gate` | `pattern-matching` | written |
+| 15 | `structures` | `expedition-roster` | `tuples`, `enumerations` | written |
+| 16 | `inductive-types` | `ruin-chambers` | `structures` | written |
+| 17 | `namespaces` | `clockwork-scout` | `inductive-types`, `function-composition` | written |
 | 18 | `option` | `dungeon-delver` | `inductive-types`, `higher-order-functions` | written |
 | | **4. Lists, recursion and loops** | | | |
 | 19 | `lists` | `grocery-list` | `option` | written |
@@ -246,10 +246,10 @@ Each brief has the same parts.
 ### 12. `pattern-matching` — Pattern Matching
 
 - **Teaches:** `match e with | p => …`, literal patterns on `Nat`, `Int`, `Char`, `String` and `Bool`, wildcard `_`, variable patterns, alternatives (`| 1 | 2 => …`), `n + 1` patterns, matching several values at once (`match a, b with`), defining functions by equations (`def f : Nat → String | 0 => … | n + 1 => …`), exhaustiveness and the error for a missing case.
-- **Exercise:** `vending-machine`. Map button codes to snacks and prices.
-  1. `snackName code`: name the snack.
-  2. `rowOf button`: read the keypad.
-  3. `price row isMember`: find the price.
+- **Exercise:** `brass-peddler`. A coin-fed brass automaton at the gate of the Hollow Observatory still sells supplies, and Sefa shows the student how it works.
+  1. `wareName code`: name the snack.
+  2. `shelfOf lever`: read the keypad.
+  3. `price shelf hasToken`: find the price.
   4. `changeMessage change`: report the change.
 - **Left to later concepts:** tuple patterns → `tuples`. Constructor patterns → `enumerations` and `inductive-types`. List patterns → `lists`.
 - **Not covered:** guards on match arms, because **Lean 4 has no match guards** (use `if` inside the arm). As-patterns (`n@…`), inaccessible patterns, `match h : e with`.
@@ -257,7 +257,7 @@ Each brief has the same parts.
 ### 13. `tuples` — Tuples
 
 - **Teaches:** pairs `(a, b)` and their type `α × β`, `.1`, `.2`, `.fst`, `.snd`, triples as nested pairs, destructuring with `let (x, y) := p`, tuple patterns in `match`, returning several values.
-- **Exercise:** `star-chart`. Work with star coordinates.
+- **Exercise:** `star-chart`. The first hall of the observatory has a star chart for a ceiling, and Ilva left a chalk mark on its floor grid.
   1. `moveBy point dx dy`: move a point.
   2. `distanceSquared a b`: measure the distance.
   3. `axisName point`: find the axis.
@@ -267,55 +267,55 @@ Each brief has the same parts.
 
 ### 14. `enumerations` — Enumerations
 
-- **Teaches:** `inductive T where | a | b | c`, constructors with qualified names (`Light.red`) and the `.red` shorthand when the type is known, matching on enumerations, exhaustiveness, `deriving Repr, BEq` as a recipe to print and compare values.
-- **Exercise:** `traffic-lights`. Program a traffic light.
-  1. `Light`: define the colors.
-  2. `next light`: change the light.
-  3. `canGo light isEmergency`: decide who can go.
-  4. `duration light isRushHour`: time each color.
-  5. `cycleTime isRushHour`: time a full cycle.
+- **Teaches:** `inductive T where | a | b | c`, constructors with qualified names (`Lantern.red`) and the `.red` shorthand when the type is known, matching on enumerations, exhaustiveness, `deriving Repr, BEq` as a recipe to print and compare values.
+- **Exercise:** `tide-gate`. The tide floods the passage under the observatory, and the lantern of its gate shows red, amber or green.
+  1. `Lantern`: define the colors.
+  2. `next lantern`: change the lantern.
+  3. `canPass lantern hasToken`: decide who can go.
+  4. `duration lantern isStorm`: time each color.
+  5. `cycleTime isStorm`: time a full cycle.
 - **Left to later concepts:** constructors with data → `inductive-types`. What `deriving` does → `deriving`. `open` → `namespaces`.
 - **Not covered:** `Fin`-based encodings, `toCtorIdx`.
 
 ### 15. `structures` — Structures
 
 - **Teaches:** `structure` with named fields, building values with `{ x := 1, y := 2 }`, `Point.mk`, the anonymous constructor `⟨1, 2⟩`, field access `p.x`, functional update `{ p with x := 3 }`, default field values, `deriving Repr, BEq`, matching on structures.
-- **Exercise:** `character-sheet`. Manage a role-playing game character.
-  1. `Character`: define the character sheet.
-  2. `newCharacter name`: create a new character.
-  3. `takeDamage character amount`: take damage.
-  4. `levelUp character`: level up.
-  5. `buyPotion character`: buy a potion.
-- **Left to later concepts:** functions in the structure's namespace and dot calls like `c.levelUp` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
+- **Exercise:** `expedition-roster`. The expedition now has a crew, and the student keeps its roster: rank, stamina and coins.
+  1. `Member`: define the member sheet.
+  2. `enlist name`: create a new member.
+  3. `tire member amount`: take damage.
+  4. `promote member`: rank up.
+  5. `buyTonic member`: buy a potion.
+- **Left to later concepts:** functions in the structure's namespace and dot calls like `c.promote` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
 - **Not covered:** inheritance with `extends`, structure eta, `@[ext]`.
 
 ### 16. `inductive-types` — Inductive Types
 
 - **Teaches:** constructors that carry values (`| square (side : Nat)`), several fields per constructor, building values, extracting data by matching, modeling "one of several shapes" (sum types), combining structures and inductives.
-- **Exercise:** `garden-plots`. Plots are rectangles, squares or L-shapes.
-  1. `Plot`: define the plots.
-  2. `area plot`: calculate the area.
-  3. `fenceLength plot`: calculate the fence length.
-  4. `resize plot factor`: resize a plot.
-  5. `largerPlot a b`: pick the larger plot.
+- **Exercise:** `ruin-chambers`. The student draws the floor plan of the outer ruins: rectangular halls, square cells and L-shaped galleries.
+  1. `Chamber`: define the plots.
+  2. `area chamber`: calculate the area.
+  3. `wallLength chamber`: calculate the fence length.
+  4. `rescale chamber factor`: rescale a chamber.
+  5. `largerChamber a b`: pick the larger chamber.
 - **Left to later concepts:** types that contain themselves → `recursive-types`. Type parameters → `generics`.
 - **Not covered:** indexed families, mutual inductive types, structural eta.
 
 ### 17. `namespaces` — Namespaces and Dot Notation
 
-- **Teaches:** `namespace X … end X`, qualified names, `open X` and `open X in`, defining `def Robot.charge` to put a function in a type's namespace, calling it with dot notation (`r.charge`), `|>.charge` in pipelines, `private def`.
-- **Exercise:** `robot-vacuum`. A robot vacuum moves around a room.
-  1. `Robot.charge robot`: charge the battery.
+- **Teaches:** `namespace X … end X`, qualified names, `open X` and `open X in`, defining `def Scout.wind` to put a function in a type's namespace, calling it with dot notation (`r.wind`), `|>.wind` in pipelines, `private def`.
+- **Exercise:** `clockwork-scout`. Brann's wind-up scout walks the passages that are too narrow for a person, on a spring that runs down.
+  1. `Scout.wind scout`: wind the spring.
   2. `Direction.opposite direction`: turn around.
-  3. `Robot.move robot direction`: move.
-  4. `Robot.cleanSquare robot`: clean a square.
+  3. `Scout.move scout direction`: move.
+  4. `Scout.circlePillar scout`: clean a square.
 - **Left to later concepts:** `Std` namespaces → `hash-maps`.
 - **Not covered:** `section` and `variable`, `export`, `protected`, `_root_`.
 
 ### 18. `option` — Option
 
 - **Teaches:** `Option α` as "maybe a value", `some x` and `none`, matching on options, `if let some x := o then … else …`, `getD`, `isSome`, `isNone`, `map`, `bind`, `<|>` (first value that is present).
-- **Exercise:** `dungeon-delver`. Look up rooms and treasure.
+- **Exercise:** `dungeon-delver`. The scout's map shows numbered rooms under the star hall; some hold Builders' gold, and some doors will not open.
   1. `treasureIn room`: find the treasure.
   2. `mapNote room`: write the map note, by matching on an option.
   3. `goldOrZero room`: count the gold.

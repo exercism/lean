@@ -1,0 +1,19 @@
+name = "clockwork-scout"
+version = "0.1.0"
+defaultTargets = ["ClockworkScoutTest"]
+testDriver = "ClockworkScoutTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ClockworkScout"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ClockworkScoutTest"
+root = "ClockworkScoutTest"

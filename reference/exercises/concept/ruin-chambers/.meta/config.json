@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RuinChambers.lean"
+    ],
+    "test": [
+      "RuinChambersTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about inductive types by drawing the floor plan of a ruin."
+}

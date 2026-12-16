@@ -1,7 +1,8 @@
 # Instructions
 
-You are writing a game where the player explores a dungeon.
-The rooms of the dungeon are numbered, and some of them hold a pile of gold.
+The scout comes back with a map of what lies under the star hall: a row of small numbered rooms.
+The Builders kept their gold in rooms like these, and someone has been through them not long ago.
+Some rooms still hold a pile of coins, some are empty, and some doors will not open at all.
 
 ## 1. Find the treasure
 
@@ -23,7 +24,7 @@ It returns the gold in that room, or `none` for an empty room.
 
 ## 2. Write the map note
 
-The player's map has a note for every room they have searched.
+You add a note to the map for every room you have searched.
 
 Define `mapNote`, a function that takes a room number.
 It returns `"room <room>: <gold> gold"`, or `"room <room>: empty"` for an empty room.
@@ -35,7 +36,7 @@ It returns `"room <room>: <gold> gold"`, or `"room <room>: empty"` for an empty 
 
 ## 3. Count the gold
 
-The score board shows how much gold a room holds, with `0` for an empty room.
+The expedition's ledger has a line for every room, with `0` for an empty one.
 
 Define `goldOrZero`, a function that takes a room number.
 It returns the gold in that room, or `0` for an empty room.
@@ -47,11 +48,11 @@ It returns the gold in that room, or `0` for an empty room.
 
 ## 4. Use a lucky charm
 
-A lucky charm doubles any gold found in a room.
-It cannot create gold in an empty room.
+Tobin swears by a charm from the marsh that doubles any gold its bearer finds.
+Even Tobin admits that it cannot create gold in an empty room.
 
 Define `withCharm`, a function that takes a room number.
-It returns the gold found in that room with a lucky charm, or `none` for an empty room.
+It returns the gold found in that room with the charm, or `none` for an empty room.
 
 ```lean
 #eval withCharm 7 -- some 10
@@ -74,7 +75,7 @@ It returns the gold in the room behind that door, or `none` when the door will n
 
 ## 6. Search two rooms
 
-The player searches one room, and only searches a second room if the first one is empty.
+You search one room, and only search a second room if the first one is empty.
 
 Define `firstTreasure`, a function that takes two rooms: the room searched first, and the room searched second.
 It returns the gold found by this search, or `none` when both rooms are empty.

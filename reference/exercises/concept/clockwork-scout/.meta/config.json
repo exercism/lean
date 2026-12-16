@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ClockworkScout.lean"
+    ],
+    "test": [
+      "ClockworkScoutTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about namespaces and dot notation by steering a clockwork scout through a ruin."
+}

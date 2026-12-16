@@ -1,0 +1,156 @@
+[
+  {
+    "property": "wareName",
+    "description": "code 1 is rope",
+    "input": { "code": 1 },
+    "expected": "rope",
+    "task": 1
+  },
+  {
+    "property": "wareName",
+    "description": "code 2 is candles",
+    "input": { "code": 2 },
+    "expected": "candles",
+    "task": 1
+  },
+  {
+    "property": "wareName",
+    "description": "code 3 is chalk",
+    "input": { "code": 3 },
+    "expected": "chalk",
+    "task": 1
+  },
+  {
+    "property": "wareName",
+    "description": "code 0 is unknown",
+    "input": { "code": 0 },
+    "expected": "unknown",
+    "task": 1
+  },
+  {
+    "property": "wareName",
+    "description": "code 7 is unknown",
+    "input": { "code": 7 },
+    "expected": "unknown",
+    "task": 1
+  },
+  {
+    "property": "shelfOf",
+    "description": "an uppercase A",
+    "input": { "lever": {"lean": "'A'"} },
+    "expected": 1,
+    "task": 2
+  },
+  {
+    "property": "shelfOf",
+    "description": "an uppercase B",
+    "input": { "lever": {"lean": "'B'"} },
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "shelfOf",
+    "description": "a lowercase c",
+    "input": { "lever": {"lean": "'c'"} },
+    "expected": 3,
+    "task": 2
+  },
+  {
+    "property": "shelfOf",
+    "description": "a lowercase a",
+    "input": { "lever": {"lean": "'a'"} },
+    "expected": 1,
+    "task": 2
+  },
+  {
+    "property": "shelfOf",
+    "description": "another letter",
+    "input": { "lever": {"lean": "'D'"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "shelfOf",
+    "description": "a symbol",
+    "input": { "lever": {"lean": "'?'"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "price",
+    "description": "shelf 1 without a token",
+    "input": { "shelf": 1, "hasToken": false },
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "shelf 1 with a token",
+    "input": { "shelf": 1, "hasToken": true },
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "shelf 2 without a token",
+    "input": { "shelf": 2, "hasToken": false },
+    "expected": 3,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "shelf 2 with a token",
+    "input": { "shelf": 2, "hasToken": true },
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "shelf 3 without a token",
+    "input": { "shelf": 3, "hasToken": false },
+    "expected": 4,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "shelf 3 with a token",
+    "input": { "shelf": 3, "hasToken": true },
+    "expected": 3,
+    "task": 3
+  },
+  {
+    "property": "price",
+    "description": "a shelf that does not exist",
+    "input": { "shelf": 5, "hasToken": true },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "changeMessage",
+    "description": "no coins",
+    "input": { "coins": 0 },
+    "expected": "No change",
+    "task": 4
+  },
+  {
+    "property": "changeMessage",
+    "description": "one coin",
+    "input": { "coins": 1 },
+    "expected": "1 coin returned",
+    "task": 4
+  },
+  {
+    "property": "changeMessage",
+    "description": "two coins",
+    "input": { "coins": 2 },
+    "expected": "2 coins returned",
+    "task": 4
+  },
+  {
+    "property": "changeMessage",
+    "description": "many coins",
+    "input": { "coins": 12 },
+    "expected": "12 coins returned",
+    "task": 4
+  }
+]

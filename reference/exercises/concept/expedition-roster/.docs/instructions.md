@@ -14,7 +14,6 @@ Define a structure `Member`, with these four fields, in this order:
 - `coins`, a `Nat`, which is `0` by default.
 
 The tests show values of the structure and compare them with `==`, so the structure needs `deriving Repr, BEq`.
-Name it exactly `Member`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 ```lean
 #eval ({ name := "Tobin" } : Member).stamina -- 100

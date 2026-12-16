@@ -9,6 +9,8 @@
 ## 1. Define the colors
 
 - The `deriving` clause belongs to the type, and comes after its last constructor.
+- Lean does not report a misspelled or misplaced type name in a signature as unknown: it quietly treats the name as a type parameter, and the errors then appear in other places.
+  So the type has to be called exactly `Lantern`, and stand above the functions that use it.
 
 ## 2. Change the lantern
 

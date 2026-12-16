@@ -11,7 +11,6 @@
 
 ## 4. Count the coaling stops
 
-- Work out how far one bunker takes the Heron before you count bunkers.
 - A trip that ends exactly on an empty bunker is the case to test your rounding on.
 - There is no direct conversion from `Float` to `Nat`: the introduction shows the way through a fixed-size integer.
 

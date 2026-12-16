@@ -8,7 +8,7 @@
 ## 1. Draw the cave
 
 - Lean does not report a misspelled or misplaced type name in a signature as unknown: it quietly treats the name as a type parameter, and the errors then appear in other places.
-- So the type has to be called exactly `Cave`, and stand above the functions that use it.
+  So the type has to be called exactly `Cave`, and stand above the functions that use it.
 
 ## 2. Count the chambers
 

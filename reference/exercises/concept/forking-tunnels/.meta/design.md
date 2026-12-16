@@ -40,4 +40,4 @@ This track has no analyzer.
 ## Notes
 
 The chart uses a binary tree, so that the exercise does not need nested inductive types.
-The stub only names `Team` in its signatures, so it compiles before the student defines the type.
+The stub only names `Cave` in its signatures, so it compiles before the student defines the type.

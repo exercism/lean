@@ -10,7 +10,7 @@ The goal of this exercise is to teach how to read and write generic functions an
 - Know how to write explicit and implicit type parameters.
 - Know that Lean adds unbound type variables as implicit parameters.
 - Know how to define generic structures and inductive types.
-- Know how to write functions that change the type parameter, such as `Locker α → Locker β`.
+- Know how to write functions that change the type parameter, such as `Chest α → Chest β`.
 
 ## Out of scope
 

@@ -10,7 +10,7 @@ The goal of this exercise is to teach how to declare classes, write instances, a
 - Know how to declare a class with methods.
 - Know how to write an instance for a type.
 - Know how to call methods, and how Lean picks the instance.
-- Know how to write functions with instance constraints such as `[Device α]`.
+- Know how to write functions with instance constraints such as `[Relic α]`.
 - Know that `toString`, `==`, `<` and `compare` are methods of standard classes.
 
 ## Out of scope
@@ -42,4 +42,4 @@ This track has no analyzer.
 
 ## Notes
 
-The `Device` class is given in the stub, because the functions in the stub need it to compile.
+The `Relic` class is given in the stub, because the functions in the stub need it to compile.

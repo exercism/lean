@@ -8,7 +8,6 @@ Sefa has watched it for weeks, and has worked out its rules.
 
 Define a type `Lantern`, with the constructors `red`, `amber` and `green`.
 The tests show values of the type and compare them with `==`, so the type needs `deriving Repr, BEq`.
-Name it exactly `Lantern`, and define it above the functions that use it: Lean does not report a misspelled or misplaced type name as unknown, but quietly treats it as a type variable, and the errors then appear in other places.
 
 ```lean
 #eval Lantern.red                  -- TideGate.Lantern.red

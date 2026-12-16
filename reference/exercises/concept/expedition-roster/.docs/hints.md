@@ -8,6 +8,8 @@
 ## 1. Define the roster entry
 
 - A default value is part of the declaration of its field.
+- Lean does not report a misspelled or misplaced type name in a signature as unknown: it quietly treats the name as a type parameter, and the errors then appear in other places.
+  So the type has to be called exactly `Member`, and stand above the functions that use it.
 
 ## 2. Enlist a member
 

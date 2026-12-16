@@ -8,6 +8,8 @@
 ## 1. Define the chambers
 
 - The data of a constructor is declared like the parameters of a function.
+- Lean does not report a misspelled or misplaced type name in a signature as unknown: it quietly treats the name as a type parameter, and the errors then appear in other places.
+  So the type has to be called exactly `Chamber`, and stand above the functions that use it.
 
 ## 2. Calculate the area
 

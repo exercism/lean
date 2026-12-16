@@ -42,4 +42,4 @@ This track has no analyzer.
 
 ## Notes
 
-`weeksToGoal` states that the weekly increase is at least `1`, so that a `while` loop always finishes.
+`daysToLift` states that the daily increase is at least `1`, so that a `while` loop always finishes.

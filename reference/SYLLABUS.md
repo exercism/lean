@@ -41,14 +41,14 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | # | Concept | Exercise | Prerequisites | Status |
 |---|---|---|---|---|
 | | **1. Foundations** | | | |
-| 1 | `basics` | `fruit-stand` | — | drafted |
+| 1 | `basics` | `cartographers-ledger` | — | drafted |
 | 2 | `numbers` | `mountain-hike` | `basics` | drafted |
-| 3 | `booleans` | `game-night` | `basics` | drafted |
-| 4 | `conditionals` | `parking-garage` | `booleans`, `numbers` | written |
+| 3 | `booleans` | `two-witnesses` | `basics` | drafted |
+| 4 | `conditionals` | `ferry-toll` | `booleans`, `numbers` | written |
 | 5 | `chars` | `cipher-wheel` | `conditionals` | written |
-| 6 | `strings` | `badge-maker` | `chars` | written |
-| 7 | `local-definitions` | `pizza-party` | `conditionals` | written |
-| 8 | `floats` | `road-trip` | `local-definitions` | written |
+| 6 | `strings` | `travel-papers` | `chars` | written |
+| 7 | `local-definitions` | `expedition-rations` | `conditionals` | written |
+| 8 | `floats` | `steam-launch` | `local-definitions` | written |
 | | **2. Functions** | | | |
 | 9 | `function-arguments` | `coffee-order` | `local-definitions` | written |
 | 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | written |
@@ -124,16 +124,16 @@ Each brief has the same parts.
 ### 1. `basics` — Basics (drafted)
 
 - **Teaches:** `def` for values and functions, explicit parameter and return types, grouping parameters of the same type (`(a b : Nat)`), calling functions with space-separated arguments, `#eval` for exploring, line and block comments, the `namespace` wrapper of every exercise file.
-- **Exercise:** `fruit-stand`. Price apples, compute revenue and profit.
+- **Exercise:** `cartographers-ledger`. Ilva Quill is missing, and the student works out from her ledger what the strongbox should hold.
 - **Left to later concepts:** `Nat` and `Int` details → `numbers`. Local names → `local-definitions`. Default and named arguments → `function-arguments`. Namespaces beyond the wrapper → `namespaces`. `#check` → `coercions` and `propositions`, which each explain it in one sentence where they first use it.
 - **Not covered:** type inference details (the track always writes types), `#print`.
 - **Lean 4.36 notes:** the drafted exemplar compiles as written.
-  Tests should not have expenses above revenue, which would expose `Nat` subtraction before `numbers` teaches it.
+  Tests should not have expenses above takings, which would expose `Nat` subtraction before `numbers` teaches it.
 
 ### 2. `numbers` — Numbers (drafted)
 
 - **Teaches:** `Nat` and `Int`, unbounded size, `+ - * / %`, truncated `Nat` subtraction, negative literals and their parentheses, Euclidean `Int` division and remainder.
-- **Exercise:** `mountain-hike`. Convert times, track water and elevation.
+- **Exercise:** `mountain-hike`. The student walks the hill road out of Saltmere and checks Ilva's notes against their own log.
 - **Left to later concepts:** comparison operators are shown but only used from `conditionals`. Converting between `Nat` and `Int` → `coercions`. `Float` → `floats`. Fixed-size integers → `fixed-width-integers`.
 - **Not covered:** `Int.tdiv`, `Int.fdiv` and other division conventions, `Nat.pow` details, `Nat.gcd` and friends (practice exercises can introduce them).
 - **Lean 4.36 notes:** verified: `(-7 : Int) / 3 = -3`, `(-7 : Int) % 3 = 2`, `7 / (-3 : Int) = -2`, `7 % (-3 : Int) = 1`, `(8 : Nat) - 20 = 0`.
@@ -141,7 +141,7 @@ Each brief has the same parts.
 ### 3. `booleans` — Booleans (drafted)
 
 - **Teaches:** `Bool`, `true`, `false`, `&&`, `||`, `!`, `^^`, short-circuit evaluation, `==` and `!=` on `Bool`.
-- **Exercise:** `game-night`. Decide who joins, brings snacks, or keeps score.
+- **Exercise:** `two-witnesses`. Two people saw Ilva leave, and the student decides what their accounts are worth.
 - **Left to later concepts:** `if` expressions and comparisons → `conditionals`. `Prop` versus `Bool` → `propositions`.
 - **Not covered:** `Bool` functions such as `Bool.toNat`, `xor` as a function name.
 
@@ -149,18 +149,18 @@ Each brief has the same parts.
 
 - **Teaches:** comparison operators `< <= > >= == !=` on numbers, `if … then … else …` as an expression with a value, both branches having the same type, `else if` chains, combining conditions with `&&` and `||`.
   The text calls the part after `if` a "condition", without claiming it must be a `Bool`.
-- **Exercise:** `parking-garage`. A garage charges by the hour.
-  1. `isLongStay hours`: find long stays.
+- **Exercise:** `ferry-toll`. The ferry across the Wend charges by the hour, with a night surcharge and a cap.
+  1. `isLongCrossing hours`: find long stays.
   2. `hourlyRate hours`: find the hourly rate.
-  3. `fee hours isWeekend`: calculate the fee.
-  4. `cappedFee hours isWeekend`: cap the fee.
+  3. `toll hours atNight`: calculate the toll.
+  4. `cappedToll hours atNight`: cap the toll.
 - **Left to later concepts:** `if let` → `option`. `match` → `pattern-matching`. `if h : …` → `dependent-types`. Why conditions can be propositions → `propositions`. `max` and `min` → `ordering`.
 - **Not covered:** `decide`, `Decidable` (named only in `propositions`).
 
 ### 5. `chars` — Characters
 
 - **Teaches:** `Char` and literals like `'a'`, `'\n'`, comparing characters, `isAlpha`, `isDigit`, `isUpper`, `isLower`, `isAlphanum`, `isWhitespace`, `toUpper`, `toLower`, `toNat`, `Char.ofNat`.
-- **Exercise:** `cipher-wheel`. Build a letter-shifting cipher one character at a time.
+- **Exercise:** `cipher-wheel`. The student rebuilds the cipher wheel that Ilva's journal is written with.
   1. `alphabetIndex letter`: find a letter's position.
   2. `letterAt position`: find the letter at a position.
   3. `shiftLetter letter steps`: shift a letter.
@@ -172,11 +172,11 @@ Each brief has the same parts.
 ### 6. `strings` — Strings
 
 - **Teaches:** string literals and escapes, `++` (and `append`), `length`, `isEmpty`, `==` and `<` on strings, `toUpper`, `toLower`, `capitalize`, `startsWith`, `endsWith`, `contains` (with a `Char`), `push`, `toString` on numbers, string interpolation `s!"…{e}…"`.
-- **Exercise:** `badge-maker`. Print conference badges.
+- **Exercise:** `travel-papers`. The clerk at the pass gate seals travel papers: a number, a name and a trade.
   1. `displayName first last`: format the name.
-  2. `roleLabel role`: format the role.
-  3. `badgeLine first last role number`: print the badge line.
-  4. `fitsOnBadge first last role number`: check the length.
+  2. `tradeLabel trade`: format the trade.
+  3. `passLine first last trade number`: print the badge line.
+  4. `fitsOnSeal first last trade number`: check the length.
 - **Left to later concepts:** splitting, trimming, character iteration, `toList`, parsing numbers → `string-processing`.
 - **Not covered:** `String.Pos` and byte positions, raw string literals, `Substring`.
 - **Lean 4.36 notes:** `String.get?`, `String.get` and `String.iter` are deprecated (build failure), and `String.trim`, `String.reverse` no longer exist.
@@ -185,22 +185,22 @@ Each brief has the same parts.
 ### 7. `local-definitions` — Local Definitions
 
 - **Teaches:** `let x := e` (optionally with a type) to name intermediate values, several `let`s on their own lines, shadowing, helper functions defined after the body with `where`, the difference between a top-level `def` and a local name.
-- **Exercise:** `pizza-party`. Plan pizzas for a party.
-  1. `pizzasToOrder guests slicesPerGuest`: order enough pizza.
-  2. `leftoverSlices guests slicesPerGuest`: count the leftovers.
-  3. `partyCost guests slicesPerGuest`: calculate the cost.
-  4. `costPerGuest guests slicesPerGuest`: share the cost.
+- **Exercise:** `expedition-rations`. Rations for the road inland come in crates of 8: how many to buy, what is left over, and what each traveler pays.
+  1. `cratesToBuy travelers rationsEach`: order enough pizza.
+  2. `spareRations travelers rationsEach`: count the leftovers.
+  3. `supplyCost travelers rationsEach`: calculate the cost.
+  4. `costPerTraveler travelers rationsEach`: share the cost.
 - **Left to later concepts:** `let mut` → `loops`. Destructuring `let (a, b) := …` → `tuples`. Recursive helpers in `where` → `tail-recursion`.
 - **Not covered:** `let rec` (the track uses `where`), `have` (only in `tactics`).
 
 ### 8. `floats` — Floating-Point Numbers
 
 - **Teaches:** `Float` literals (`2.5`, `1e3`), arithmetic, `/` as true division, `Nat.toFloat` and `Int.toFloat`, `floor`, `ceil`, `round`, `sqrt`, converting back with `toUInt64` and `toNat`, why `0.1 + 0.2 == 0.3` is `false`.
-- **Exercise:** `road-trip`. Plan fuel and time for a drive.
-  1. `fuelNeeded km litersPer100Km`: calculate the fuel needed.
-  2. `fuelCost km litersPer100Km pricePerLiter`: calculate the fuel cost.
+- **Exercise:** `steam-launch`. The steam launch Heron goes upriver: the coal it needs, its cost, the hours under way and the stops to take on coal.
+  1. `coalNeeded km sacksPer100Km`: calculate the fuel needed.
+  2. `coalCost km sacksPer100Km pricePerSack`: calculate the fuel cost.
   3. `travelHours km speed`: calculate the driving time.
-  4. `refuelStops km tankLiters litersPer100Km`: count the refueling stops.
+  4. `coalingStops km bunkerSacks sacksPer100Km`: count the refueling stops.
 - **Left to later concepts:** `UInt64` as a type → `fixed-width-integers`.
 - **Not covered:** `Float32`, NaN and infinity, formatting with a chosen number of decimals, `OfScientific`.
 - **Lean 4.36 notes:** `Float` prints with six decimals (`2.500000`).

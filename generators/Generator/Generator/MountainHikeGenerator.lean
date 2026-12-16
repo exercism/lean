@@ -8,38 +8,22 @@ open Helper
 
 namespace MountainHikeGenerator
 
-def genIntro (exercise : String) : String := s!"import LeanTest
-import {exercise}
+/-- The keys of each function's `input`, in the order of the function's parameters. -/
+def argOrder : String → List String
+  | "totalMinutes" => ["hours", "minutes"]
+  | "fullHours" => ["totalMinutes"]
+  | "remainingMinutes" => ["totalMinutes"]
+  | "waterLeft" => ["capacity", "used"]
+  | "elevationChange" => ["beginAlt", "endAlt"]
+  | _ => []
 
-open LeanTest
-
-def {exercise.decapitalize}Tests : TestSuite :=
-  (TestSuite.empty \"{exercise}\")"
+def genIntro (exercise : String) : String :=
+  conceptIntro exercise
 
 def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
-  let input := case.get! "input"
-  let expected := case.get! "expected"
-  let description := case.get! "description"
-              |> (·.compress)
-  let funName := getFunName (case.get! "property")
-  let call := s!"({exercise}.{funName} {insertAllInputs input})"
-  -- `expected` may be a negative Int (e.g. elevationChange going downhill), which needs
-  -- parentheses: `assertEqual -250 (...)` parses as subtraction, not a negative literal.
-  let expectedLiteral := match expected.getInt? with
-    | .ok n => intLiteral n
-    | .error _ => s!"{expected}"
-  let taskArg := match case.get? "task" with
-    | some task => s!" (taskId := some {task})"
-    | none => ""
-  s!"
-  |>.addTest {description} (do
-      return assertEqual {expectedLiteral} {call}){taskArg}"
+  conceptTestCase exercise case argOrder
 
 def genEnd (exercise : String) : String :=
-  s!"
-
-def main : IO UInt32 := do
-  runTestSuitesWithExitCode [{exercise.decapitalize}Tests]
-"
+  conceptEnd exercise
 
 end MountainHikeGenerator

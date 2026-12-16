@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SteamLaunch.lean"
+    ],
+    "test": [
+      "SteamLaunchTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about floating-point numbers by reckoning the coal for a steam launch."
+}

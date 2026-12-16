@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CartographersLedger.lean"
+    ],
+    "test": [
+      "CartographersLedgerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn the basics of Lean by checking the ledger of a mapmaker who has gone missing."
+}

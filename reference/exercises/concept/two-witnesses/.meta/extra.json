@@ -1,0 +1,100 @@
+[
+  {
+    "property": "isCredible",
+    "description": "at the gate and saw clearly is credible",
+    "input": { "wasAtGate": true, "sawClearly": true },
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "isCredible",
+    "description": "at the gate but did not see clearly is not credible",
+    "input": { "wasAtGate": true, "sawClearly": false },
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "isCredible",
+    "description": "saw clearly but was not at the gate is not credible",
+    "input": { "wasAtGate": false, "sawClearly": true },
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "worthAsking",
+    "description": "knew Ilva is worth asking",
+    "input": { "knewIlva": true, "livesNearby": false },
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "worthAsking",
+    "description": "lives nearby is worth asking",
+    "input": { "knewIlva": false, "livesNearby": true },
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "worthAsking",
+    "description": "neither knew Ilva nor lives nearby is not worth asking",
+    "input": { "knewIlva": false, "livesNearby": false },
+    "expected": false,
+    "task": 2
+  },
+  {
+    "property": "leftAlone",
+    "description": "had company means she did not leave alone",
+    "input": { "hadCompany": true },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "leftAlone",
+    "description": "no company means she left alone",
+    "input": { "hadCompany": false },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "accountsAgree",
+    "description": "both answered yes",
+    "input": { "firstAnswer": true, "secondAnswer": true },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "accountsAgree",
+    "description": "the answers differ",
+    "input": { "firstAnswer": true, "secondAnswer": false },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "accountsAgree",
+    "description": "both answered no",
+    "input": { "firstAnswer": false, "secondAnswer": false },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "onlyOneSawHer",
+    "description": "only the lamplighter saw her",
+    "input": { "lamplighterSaw": true, "fishmongerSaw": false },
+    "expected": true,
+    "task": 5
+  },
+  {
+    "property": "onlyOneSawHer",
+    "description": "both claim to have seen her",
+    "input": { "lamplighterSaw": true, "fishmongerSaw": true },
+    "expected": false,
+    "task": 5
+  },
+  {
+    "property": "onlyOneSawHer",
+    "description": "neither saw her",
+    "input": { "lamplighterSaw": false, "fishmongerSaw": false },
+    "expected": false,
+    "task": 5
+  }
+]

@@ -39,13 +39,13 @@ import Generator.VendingMachineGenerator
 import Generator.AssemblyLineGenerator
 import Generator.PotionBrewerGenerator
 import Generator.CoffeeOrderGenerator
-import Generator.RoadTripGenerator
-import Generator.PizzaPartyGenerator
-import Generator.BadgeMakerGenerator
+import Generator.SteamLaunchGenerator
+import Generator.ExpeditionRationsGenerator
+import Generator.TravelPapersGenerator
 import Generator.CipherWheelGenerator
-import Generator.ParkingGarageGenerator
+import Generator.FerryTollGenerator
 import Generator.MountainHikeGenerator
-import Generator.FruitStandGenerator
+import Generator.CartographersLedgerGenerator
 import Generator.DotDslGenerator
 import Generator.ResistorColorTrioGenerator
 import Generator.AssembleGenerator
@@ -146,7 +146,7 @@ import Generator.AnagramGenerator
 import Generator.BobGenerator
 import Generator.MatchingBracketsGenerator
 import Generator.ReverseStringGenerator
-import Generator.GameNightGenerator
+import Generator.TwoWitnessesGenerator
 
 import Std
 import Lean.Data.Json
@@ -200,14 +200,14 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("AssemblyLine", (AssemblyLineGenerator.genIntro, AssemblyLineGenerator.genTestCase, AssemblyLineGenerator.genEnd)),
     ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
     ("CoffeeOrder", (CoffeeOrderGenerator.genIntro, CoffeeOrderGenerator.genTestCase, CoffeeOrderGenerator.genEnd)),
-    ("RoadTrip", (RoadTripGenerator.genIntro, RoadTripGenerator.genTestCase, RoadTripGenerator.genEnd)),
-    ("PizzaParty", (PizzaPartyGenerator.genIntro, PizzaPartyGenerator.genTestCase, PizzaPartyGenerator.genEnd)),
-    ("BadgeMaker", (BadgeMakerGenerator.genIntro, BadgeMakerGenerator.genTestCase, BadgeMakerGenerator.genEnd)),
+    ("SteamLaunch", (SteamLaunchGenerator.genIntro, SteamLaunchGenerator.genTestCase, SteamLaunchGenerator.genEnd)),
+    ("ExpeditionRations", (ExpeditionRationsGenerator.genIntro, ExpeditionRationsGenerator.genTestCase, ExpeditionRationsGenerator.genEnd)),
+    ("TravelPapers", (TravelPapersGenerator.genIntro, TravelPapersGenerator.genTestCase, TravelPapersGenerator.genEnd)),
     ("CipherWheel", (CipherWheelGenerator.genIntro, CipherWheelGenerator.genTestCase, CipherWheelGenerator.genEnd)),
-    ("ParkingGarage", (ParkingGarageGenerator.genIntro, ParkingGarageGenerator.genTestCase, ParkingGarageGenerator.genEnd)),
-    ("GameNight", (GameNightGenerator.genIntro, GameNightGenerator.genTestCase, GameNightGenerator.genEnd)),
+    ("FerryToll", (FerryTollGenerator.genIntro, FerryTollGenerator.genTestCase, FerryTollGenerator.genEnd)),
+    ("TwoWitnesses", (TwoWitnessesGenerator.genIntro, TwoWitnessesGenerator.genTestCase, TwoWitnessesGenerator.genEnd)),
     ("MountainHike", (MountainHikeGenerator.genIntro, MountainHikeGenerator.genTestCase, MountainHikeGenerator.genEnd)),
-    ("FruitStand", (FruitStandGenerator.genIntro, FruitStandGenerator.genTestCase, FruitStandGenerator.genEnd)),
+    ("CartographersLedger", (CartographersLedgerGenerator.genIntro, CartographersLedgerGenerator.genTestCase, CartographersLedgerGenerator.genEnd)),
     ("DotDsl", (DotDslGenerator.genIntro, DotDslGenerator.genTestCase, DotDslGenerator.genEnd)),
     ("ResistorColorTrio", (ResistorColorTrioGenerator.genIntro, ResistorColorTrioGenerator.genTestCase, ResistorColorTrioGenerator.genEnd)),
     ("Assemble", (AssembleGenerator.genIntro, AssembleGenerator.genTestCase, AssembleGenerator.genEnd)),

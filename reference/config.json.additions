@@ -6,7 +6,7 @@
 //
 // After copying entries in, run `bin/sort-concepts` and `bin/configlet fmt --update --yes`.
 
-// ---- basics / fruit-stand ----
+// ---- basics / cartographers-ledger ----
 
 // Append to the top-level "concepts" array:
 {
@@ -17,8 +17,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "fruit-stand",
-  "name": "Fruit Stand",
+  "slug": "cartographers-ledger",
+  "name": "Cartographer's Ledger",
   "uuid": "b12ed283-7ebc-4db3-bf42-f4b9d9e0a165",
   "concepts": [
     "basics"
@@ -50,7 +50,7 @@
   "status": "beta"
 }
 
-// ---- booleans / game-night ----
+// ---- booleans / two-witnesses ----
 
 // Append to the top-level "concepts" array:
 {
@@ -61,8 +61,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "game-night",
-  "name": "Game Night",
+  "slug": "two-witnesses",
+  "name": "Two Witnesses",
   "uuid": "13718a3a-ad48-492a-951f-75e325c0537b",
   "concepts": [
     "booleans"
@@ -73,7 +73,7 @@
   "status": "beta"
 }
 
-// ---- conditionals / parking-garage ----
+// ---- conditionals / ferry-toll ----
 
 // Append to the top-level "concepts" array:
 {
@@ -84,8 +84,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "parking-garage",
-  "name": "Parking Garage",
+  "slug": "ferry-toll",
+  "name": "Ferry Toll",
   "uuid": "a4fb6521-e804-4347-a510-291ca05a4764",
   "concepts": [
     "conditionals"
@@ -120,7 +120,7 @@
   "status": "beta"
 }
 
-// ---- local-definitions / pizza-party ----
+// ---- local-definitions / expedition-rations ----
 
 // Append to the top-level "concepts" array:
 {
@@ -131,8 +131,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "pizza-party",
-  "name": "Pizza Party",
+  "slug": "expedition-rations",
+  "name": "Expedition Rations",
   "uuid": "00a2d4fe-a72f-453d-a58e-e0e19dc60e51",
   "concepts": [
     "local-definitions"
@@ -143,7 +143,7 @@
   "status": "beta"
 }
 
-// ---- strings / badge-maker ----
+// ---- strings / travel-papers ----
 
 // Append to the top-level "concepts" array:
 {
@@ -154,8 +154,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "badge-maker",
-  "name": "Badge Maker",
+  "slug": "travel-papers",
+  "name": "Travel Papers",
   "uuid": "c62a8cbe-0830-40a6-b5f6-e8d816bb24a0",
   "concepts": [
     "strings"
@@ -166,7 +166,7 @@
   "status": "beta"
 }
 
-// ---- floats / road-trip ----
+// ---- floats / steam-launch ----
 
 // Append to the top-level "concepts" array:
 {
@@ -177,8 +177,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "road-trip",
-  "name": "Road Trip",
+  "slug": "steam-launch",
+  "name": "Steam Launch",
   "uuid": "168d97fd-110f-4a42-a66a-e2e8d9955181",
   "concepts": [
     "floats"

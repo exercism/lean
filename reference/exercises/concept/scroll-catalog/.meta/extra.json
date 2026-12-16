@@ -1,0 +1,136 @@
+[
+  {
+    "property": "compare",
+    "description": "scrolls are ordered by title",
+    "input": {},
+    "call": "compare ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll) { title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 }",
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "compare",
+    "description": "then by scribe",
+    "input": {},
+    "call": "compare ({ title := \"Tides\", scribe := \"Wren of Saltmere\", year := 1900 } : ScrollCatalog.Scroll) { title := \"Tides\", scribe := \"Edda the Elder\", year := 1890 }",
+    "expected": {"lean": "Ordering.gt"},
+    "task": 1
+  },
+  {
+    "property": "compare",
+    "description": "then by year",
+    "input": {},
+    "call": "compare ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll) { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 2021 }",
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "==",
+    "description": "equal scrolls",
+    "input": {},
+    "call": "({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll) == { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "==",
+    "description": "scrolls from different years",
+    "input": {},
+    "call": "({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll) == { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 2021 }",
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "hash",
+    "description": "equal scrolls have equal hashes",
+    "input": {},
+    "call": "hash ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll) == hash ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll)",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "toString",
+    "description": "a scroll",
+    "input": {},
+    "call": "toString ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll)",
+    "expected": "Deeps by Fenn the Younger (1965)",
+    "task": 2
+  },
+  {
+    "property": "toString",
+    "description": "a scroll in interpolation",
+    "input": {},
+    "call": "s!\"Found: {({ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 } : ScrollCatalog.Scroll)}\"",
+    "expected": "Found: Embers by Juna of the Wend (1815)",
+    "task": 2
+  },
+  {
+    "property": "catalog",
+    "description": "two scrolls",
+    "input": { "scrolls": {"lean": "[{ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 }, { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }] : List ScrollCatalog.Scroll"} },
+    "expected": ["Deeps by Fenn the Younger (1965)", "Embers by Juna of the Wend (1815)"],
+    "task": 3
+  },
+  {
+    "property": "catalog",
+    "description": "no scrolls",
+    "input": { "scrolls": {"lean": "([] : List ScrollCatalog.Scroll)"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 3
+  },
+  {
+    "property": "catalog",
+    "description": "two copies of different years",
+    "input": { "scrolls": {"lean": "[{ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 2021 }, { title := \"Tides\", scribe := \"Edda the Elder\", year := 1890 }, { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }] : List ScrollCatalog.Scroll"} },
+    "expected": ["Deeps by Fenn the Younger (1965)", "Deeps by Fenn the Younger (2021)", "Tides by Edda the Elder (1890)"],
+    "task": 3
+  },
+  {
+    "property": "sameScroll",
+    "description": "a later copy in other case",
+    "input": { "a": {"lean": "{ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll"}, "b": {"lean": "{ title := \"DEEPS\", scribe := \"fenn the younger\", year := 2021 } : ScrollCatalog.Scroll"} },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "sameScroll",
+    "description": "different scrolls",
+    "input": { "a": {"lean": "{ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll"}, "b": {"lean": "{ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 } : ScrollCatalog.Scroll"} },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "sameScroll",
+    "description": "the same title by another scribe",
+    "input": { "a": {"lean": "{ title := \"Tides\", scribe := \"Wren of Saltmere\", year := 1900 } : ScrollCatalog.Scroll"}, "b": {"lean": "{ title := \"tides\", scribe := \"Edda the Elder\", year := 1900 } : ScrollCatalog.Scroll"} },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "mostCopies",
+    "description": "two copies of one scroll",
+    "input": { "scrolls": {"lean": "[{ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 }, { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }, { title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 }] : List ScrollCatalog.Scroll"} },
+    "expected": {"lean": "some ({ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 } : ScrollCatalog.Scroll)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "no most-copied scroll without scrolls",
+    "input": { "scrolls": {"lean": "([] : List ScrollCatalog.Scroll)"} },
+    "expected": {"lean": "(none : Option ScrollCatalog.Scroll)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "a tie goes to the first scroll in order",
+    "input": { "scrolls": {"lean": "[{ title := \"Embers\", scribe := \"Juna of the Wend\", year := 1815 }, { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }] : List ScrollCatalog.Scroll"} },
+    "expected": {"lean": "some ({ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 } : ScrollCatalog.Scroll)"},
+    "task": 5
+  },
+  {
+    "property": "mostCopies",
+    "description": "copies of different years are different scrolls",
+    "input": { "scrolls": {"lean": "[{ title := \"Deeps\", scribe := \"Fenn the Younger\", year := 1965 }, { title := \"Deeps\", scribe := \"Fenn the Younger\", year := 2021 }, { title := \"Tides\", scribe := \"Edda the Elder\", year := 1890 }, { title := \"Tides\", scribe := \"Edda the Elder\", year := 1890 }] : List ScrollCatalog.Scroll"} },
+    "expected": {"lean": "some ({ title := \"Tides\", scribe := \"Edda the Elder\", year := 1890 } : ScrollCatalog.Scroll)"},
+    "task": 5
+  }
+]

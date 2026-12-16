@@ -1,0 +1,122 @@
+[
+  {
+    "property": "Cave",
+    "description": "a cave of one chamber",
+    "input": {},
+    "call": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd .deadEnd",
+    "expected": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 ForkingTunnels.Cave.deadEnd ForkingTunnels.Cave.deadEnd"},
+    "task": 1
+  },
+  {
+    "property": "chamberCount",
+    "description": "the example cave",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 (.chamber \"Cellar\" 30 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": 4,
+    "task": 2
+  },
+  {
+    "property": "chamberCount",
+    "description": "a dead end",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.deadEnd"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "chamberCount",
+    "description": "a single chamber",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd .deadEnd"} },
+    "expected": 1,
+    "task": 2
+  },
+  {
+    "property": "depth",
+    "description": "the depth of the example cave",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 (.chamber \"Cellar\" 30 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": 3,
+    "task": 3
+  },
+  {
+    "property": "depth",
+    "description": "a depth of one for a single chamber",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd .deadEnd"} },
+    "expected": 1,
+    "task": 3
+  },
+  {
+    "property": "depth",
+    "description": "no depth for a dead end",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.deadEnd"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "depth",
+    "description": "the longest way is on the right",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd (.chamber \"Dome\" 55 .deadEnd (.chamber \"Engine\" 40 .deadEnd (.chamber \"Furnace\" 25 .deadEnd .deadEnd)))"} },
+    "expected": 4,
+    "task": 3
+  },
+  {
+    "property": "totalOil",
+    "description": "the oil in the example cave",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 (.chamber \"Cellar\" 30 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": 225,
+    "task": 4
+  },
+  {
+    "property": "totalOil",
+    "description": "no oil in a dead end",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.deadEnd"} },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "totalOil",
+    "description": "the oil of a single chamber",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd .deadEnd"} },
+    "expected": 90,
+    "task": 4
+  },
+  {
+    "property": "route",
+    "description": "the route through the example cave",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 (.chamber \"Cellar\" 30 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": ["Atrium", "Bindery", "Cellar", "Dome"],
+    "task": 5
+  },
+  {
+    "property": "route",
+    "description": "no route through a dead end",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.deadEnd"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 5
+  },
+  {
+    "property": "route",
+    "description": "the left passage comes first",
+    "input": { "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 .deadEnd .deadEnd) (.chamber \"Dome\" 55 (.chamber \"Engine\" 40 .deadEnd .deadEnd) (.chamber \"Furnace\" 25 .deadEnd .deadEnd))"} },
+    "expected": ["Atrium", "Bindery", "Dome", "Engine", "Furnace"],
+    "task": 5
+  },
+  {
+    "property": "refill",
+    "description": "two chambers",
+    "input": { "hours": 1, "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 .deadEnd (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 91 .deadEnd (.chamber \"Dome\" 56 .deadEnd .deadEnd)"},
+    "task": 6
+  },
+  {
+    "property": "refill",
+    "description": "refilling a dead end",
+    "input": { "hours": 1, "cave": {"lean": "ForkingTunnels.Cave.deadEnd"} },
+    "expected": {"lean": "ForkingTunnels.Cave.deadEnd"},
+    "task": 6
+  },
+  {
+    "property": "refill",
+    "description": "refilling the example cave",
+    "input": { "hours": 5, "cave": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 90 (.chamber \"Bindery\" 50 (.chamber \"Cellar\" 30 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 55 .deadEnd .deadEnd)"} },
+    "expected": {"lean": "ForkingTunnels.Cave.chamber \"Atrium\" 95 (.chamber \"Bindery\" 55 (.chamber \"Cellar\" 35 .deadEnd .deadEnd) .deadEnd) (.chamber \"Dome\" 60 .deadEnd .deadEnd)"},
+    "task": 6
+  }
+]

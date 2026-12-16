@@ -656,7 +656,7 @@
   "status": "beta"
 }
 
-// ---- generics / storage-locker ----
+// ---- generics / sealed-chests ----
 
 // Append to the top-level "concepts" array:
 {
@@ -667,8 +667,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "storage-locker",
-  "name": "Storage Locker",
+  "slug": "sealed-chests",
+  "name": "Sealed Chests",
   "uuid": "58f5bc0f-6156-4083-a09f-e64989dd8ba9",
   "concepts": [
     "generics"
@@ -750,7 +750,7 @@
   "status": "beta"
 }
 
-// ---- recursive-types / org-chart ----
+// ---- recursive-types / forking-tunnels ----
 
 // Append to the top-level "concepts" array:
 {
@@ -761,8 +761,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "org-chart",
-  "name": "Org Chart",
+  "slug": "forking-tunnels",
+  "name": "Forking Tunnels",
   "uuid": "e89f85d6-286b-4e7b-859c-a8578dfd1400",
   "concepts": [
     "recursive-types"
@@ -774,7 +774,7 @@
   "status": "beta"
 }
 
-// ---- type-classes / universal-remote ----
+// ---- type-classes / relic-keeper ----
 
 // Append to the top-level "concepts" array:
 {
@@ -785,8 +785,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "universal-remote",
-  "name": "Universal Remote",
+  "slug": "relic-keeper",
+  "name": "Relic Keeper",
   "uuid": "452be80a-c81e-4657-a581-995298bba85d",
   "concepts": [
     "type-classes"
@@ -868,7 +868,7 @@
   "status": "beta"
 }
 
-// ---- deriving / library-catalog ----
+// ---- deriving / scroll-catalog ----
 
 // Append to the top-level "concepts" array:
 {
@@ -879,8 +879,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "library-catalog",
-  "name": "Library Catalog",
+  "slug": "scroll-catalog",
+  "name": "Scroll Catalog",
   "uuid": "b6ad0c31-3d41-4899-9bcb-2eb72f1a74b1",
   "concepts": [
     "deriving"
@@ -893,7 +893,7 @@
   "status": "beta"
 }
 
-// ---- operator-overloading / vector-arcade ----
+// ---- operator-overloading / dead-reckoning ----
 
 // Append to the top-level "concepts" array:
 {
@@ -904,8 +904,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "vector-arcade",
-  "name": "Vector Arcade",
+  "slug": "dead-reckoning",
+  "name": "Dead Reckoning",
   "uuid": "77a3788d-96f5-4c81-8942-120b808608b4",
   "concepts": [
     "operator-overloading"
@@ -963,7 +963,7 @@
   "status": "beta"
 }
 
-// ---- coercions / pocket-money ----
+// ---- coercions / foreign-coins ----
 
 // Append to the top-level "concepts" array:
 {
@@ -974,8 +974,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "pocket-money",
-  "name": "Pocket Money",
+  "slug": "foreign-coins",
+  "name": "Foreign Coins",
   "uuid": "d97d921f-8ddf-4caa-877b-0b6216cd6e64",
   "concepts": [
     "coercions"

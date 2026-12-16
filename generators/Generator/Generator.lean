@@ -13,12 +13,12 @@ import Generator.VaultDoorGenerator
 import Generator.QuizMasterGenerator
 import Generator.SignupFormGenerator
 import Generator.CashMachineGenerator
-import Generator.PocketMoneyGenerator
-import Generator.VectorArcadeGenerator
-import Generator.LibraryCatalogGenerator
-import Generator.UniversalRemoteGenerator
-import Generator.OrgChartGenerator
-import Generator.StorageLockerGenerator
+import Generator.ForeignCoinsGenerator
+import Generator.DeadReckoningGenerator
+import Generator.ScrollCatalogGenerator
+import Generator.RelicKeeperGenerator
+import Generator.ForkingTunnelsGenerator
+import Generator.SealedChestsGenerator
 import Generator.RaceToTheGateGenerator
 import Generator.RiddleDuelsGenerator
 import Generator.CaptainsLogGenerator
@@ -174,12 +174,12 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("QuizMaster", (QuizMasterGenerator.genIntro, QuizMasterGenerator.genTestCase, QuizMasterGenerator.genEnd)),
     ("SignupForm", (SignupFormGenerator.genIntro, SignupFormGenerator.genTestCase, SignupFormGenerator.genEnd)),
     ("CashMachine", (CashMachineGenerator.genIntro, CashMachineGenerator.genTestCase, CashMachineGenerator.genEnd)),
-    ("PocketMoney", (PocketMoneyGenerator.genIntro, PocketMoneyGenerator.genTestCase, PocketMoneyGenerator.genEnd)),
-    ("VectorArcade", (VectorArcadeGenerator.genIntro, VectorArcadeGenerator.genTestCase, VectorArcadeGenerator.genEnd)),
-    ("LibraryCatalog", (LibraryCatalogGenerator.genIntro, LibraryCatalogGenerator.genTestCase, LibraryCatalogGenerator.genEnd)),
-    ("UniversalRemote", (UniversalRemoteGenerator.genIntro, UniversalRemoteGenerator.genTestCase, UniversalRemoteGenerator.genEnd)),
-    ("OrgChart", (OrgChartGenerator.genIntro, OrgChartGenerator.genTestCase, OrgChartGenerator.genEnd)),
-    ("StorageLocker", (StorageLockerGenerator.genIntro, StorageLockerGenerator.genTestCase, StorageLockerGenerator.genEnd)),
+    ("ForeignCoins", (ForeignCoinsGenerator.genIntro, ForeignCoinsGenerator.genTestCase, ForeignCoinsGenerator.genEnd)),
+    ("DeadReckoning", (DeadReckoningGenerator.genIntro, DeadReckoningGenerator.genTestCase, DeadReckoningGenerator.genEnd)),
+    ("ScrollCatalog", (ScrollCatalogGenerator.genIntro, ScrollCatalogGenerator.genTestCase, ScrollCatalogGenerator.genEnd)),
+    ("RelicKeeper", (RelicKeeperGenerator.genIntro, RelicKeeperGenerator.genTestCase, RelicKeeperGenerator.genEnd)),
+    ("ForkingTunnels", (ForkingTunnelsGenerator.genIntro, ForkingTunnelsGenerator.genTestCase, ForkingTunnelsGenerator.genEnd)),
+    ("SealedChests", (SealedChestsGenerator.genIntro, SealedChestsGenerator.genTestCase, SealedChestsGenerator.genEnd)),
     ("RaceToTheGate", (RaceToTheGateGenerator.genIntro, RaceToTheGateGenerator.genTestCase, RaceToTheGateGenerator.genEnd)),
     ("RiddleDuels", (RiddleDuelsGenerator.genIntro, RiddleDuelsGenerator.genTestCase, RiddleDuelsGenerator.genEnd)),
     ("CaptainsLog", (CaptainsLogGenerator.genIntro, CaptainsLogGenerator.genTestCase, CaptainsLogGenerator.genEnd)),

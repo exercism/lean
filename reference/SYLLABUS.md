@@ -74,12 +74,12 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 27 | `hash-maps` | `riddle-duels` | `arrays`, `namespaces` | written |
 | 28 | `ordering` | `race-to-the-gate` | `arrays` | written |
 | | **6. Types and abstraction** | | | |
-| 29 | `generics` | `storage-locker` | `namespaces`, `list-functions` | written |
-| 30 | `recursive-types` | `org-chart` | `generics`, `recursion` | written |
-| 31 | `type-classes` | `universal-remote` | `generics` | written |
-| 32 | `deriving` | `library-catalog` | `type-classes`, `hash-maps`, `ordering` | written |
-| 33 | `operator-overloading` | `vector-arcade` | `type-classes` | written |
-| 34 | `coercions` | `pocket-money` | `operator-overloading` | written |
+| 29 | `generics` | `sealed-chests` | `namespaces`, `list-functions` | written |
+| 30 | `recursive-types` | `forking-tunnels` | `generics`, `recursion` | written |
+| 31 | `type-classes` | `relic-keeper` | `generics` | written |
+| 32 | `deriving` | `scroll-catalog` | `type-classes`, `hash-maps`, `ordering` | written |
+| 33 | `operator-overloading` | `dead-reckoning` | `type-classes` | written |
+| 34 | `coercions` | `foreign-coins` | `operator-overloading` | written |
 | | **7. Errors and effects** | | | |
 | 35 | `except` | `cash-machine` | `generics` | written |
 | 36 | `do-notation` | `signup-form` | `except`, `string-processing` | written |
@@ -132,7 +132,7 @@ Each brief has the same parts.
 
 ### 2. `numbers` — Numbers (drafted)
 
-- **Teaches:** `Nat` and `Int`, unbounded size, `+ - * / %`, truncated `Nat` subtraction, negative literals and their parentheses, Euclidean `Int` division and remainder.
+- **Teaches:** `Nat` and `Int`, unbounded size, `+ - * / %`, truncated `Nat` subtraction, negative literals and their parentheses, Euclidean `Int` division and remainder, `Int.natAbs`.
 - **Exercise:** `mountain-hike`. The student walks the hill road out of Saltmere and checks Ilva's notes against their own log.
 - **Left to later concepts:** comparison operators are shown but only used from `conditionals`. Converting between `Nat` and `Int` → `coercions`. `Float` → `floats`. Fixed-size integers → `fixed-width-integers`.
 - **Not covered:** `Int.tdiv`, `Int.fdiv` and other division conventions, `Nat.pow` details, `Nat.gcd` and friends (practice exercises can introduce them).
@@ -460,48 +460,48 @@ Each brief has the same parts.
 ### 29. `generics` — Generics
 
 - **Teaches:** reading types like `List α → Option α`, explicit type parameters `(α : Type)`, implicit parameters `{α : Type}`, automatically bound type variables, writing polymorphic functions, `structure Pair (α β : Type)` and `inductive Box (α : Type)`, `id` as the simplest example.
-- **Exercise:** `storage-locker`. A locker can hold any kind of item.
-  1. `store locker item`: store an item.
+- **Exercise:** `sealed-chests`. Behind the inner gate lies the Builders' archive, whose numbered chests hold whatever was put in them: lenses, charts, coins.
+  1. `store chest item`: store an item.
   2. `swapContents a b`: swap the contents of two lockers.
-  3. `mapLocker f locker`: change what is inside.
-  4. `takeOut locker`: take an item out.
+  3. `mapChest f chest`: change what is inside.
+  4. `takeOut chest`: take an item out.
 - **Left to later concepts:** constraints such as "`α` can be printed" → `type-classes`.
 - **Not covered:** universe levels (`Type u`), `Sort`, explicit `@` application.
 
 ### 30. `recursive-types` — Recursive Types
 
 - **Teaches:** inductive types that refer to themselves, a binary `Tree α` with `leaf` and `node`, recursion over trees, an expression tree with an evaluator.
-- **Exercise:** `org-chart`. A company's reporting structure is a tree.
-  1. `Team`: define the chart.
-  2. `headcount team`: count the people.
-  3. `levels team`: count the levels.
-  4. `payroll team`: add up the salaries.
-  5. `names team`: list the names.
-  6. `giveRaise amount team`: give everyone a raise.
+- **Exercise:** `forking-tunnels`. Under the archive, a cave forks in two again and again, and every chamber has a Builders' lamp with some hours of oil left.
+  1. `Cave`: define the chart.
+  2. `chamberCount cave`: count the people.
+  3. `depth cave`: count the depth.
+  4. `totalOil cave`: add up the salaries.
+  5. `route cave`: list the route.
+  6. `refill hours cave`: give everyone a raise.
 - **Left to later concepts:** proofs by induction over such types → `tactics`.
 - **Not covered:** nested and mutual inductives, `Nat` and `List` as inductive types (mentioned in one sentence).
 
 ### 31. `type-classes` — Type Classes
 
 - **Teaches:** a class as an interface for many types, `class Describe (α : Type) where describe : α → String`, `instance : Describe Dog where …`, calling class methods, constrained functions with `[Describe α]`, how standard operations like `toString` and `==` are classes.
-- **Exercise:** `universal-remote`. One remote controls several kinds of devices.
-  1. `instance : Device TV`: control a TV.
-  2. `instance : Device Speaker`: control a speaker.
-  3. `totalPower devices`: add up the power.
-  4. `statusLine device`: show a status line.
-  5. `mostPower devices`: find the device that uses the most power.
+- **Exercise:** `relic-keeper`. The archive is full of working relics, lanterns and chimes, which all draw on the same store of sparks, and the student keeps account of them.
+  1. `instance : Relic Lantern`: control a Lantern.
+  2. `instance : Relic Chime`: control a speaker.
+  3. `totalDraw relics`: add up the power.
+  4. `statusLine relic`: show a status line.
+  5. `mostDraw relics`: find the relic that uses the most power.
 - **Left to later concepts:** standard classes and `deriving` → `deriving`. Arithmetic classes → `operator-overloading`. `Monad` → `monads`.
 - **Not covered:** default methods, instance priorities, `outParam`, class inheritance with `extends`.
 
 ### 32. `deriving` — Deriving
 
 - **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
-- **Exercise:** `library-catalog`. Catalog books.
-  1. a `deriving` clause for `Book`: make books comparable.
-  2. `instance : ToString Book`: show a book.
-  3. `catalog books`: print the catalog.
-  4. `sameBook a b`: spot the same book.
-  5. `mostCopies books`: find the most common book.
+- **Exercise:** `scroll-catalog`. Sefa has waited her whole life for the scrolls of the Builders' archive, and the student helps her catalogue them.
+  1. a `deriving` clause for `Scroll`: make scrolls comparable.
+  2. `instance : ToString Scroll`: show a book.
+  3. `catalog scrolls`: print the catalog.
+  4. `sameScroll a b`: spot the same book.
+  5. `mostCopies scrolls`: find the most common book.
 - **Left to later concepts:** —
 - **Not covered:** `LawfulBEq`, `Nonempty`, `SizeOf`, deriving handlers, `ToJson`.
 - **Lean 4.36 notes:** verified: core derives `Repr`, `BEq`, `DecidableEq`, `Hashable`, `Ord`, `Inhabited`, `Nonempty`; `deriving ToString` is an error.
@@ -510,12 +510,12 @@ Each brief has the same parts.
 ### 33. `operator-overloading` — Operator Overloading
 
 - **Teaches:** `Add`, `Sub`, `Mul`, `Neg`, `HMul` for mixing types (vector times number), `OfNat` so that literals like `0` work for your type, which class each operator uses.
-- **Exercise:** `vector-arcade`. Move sprites in a 2D game.
+- **Exercise:** `dead-reckoning`. The stacks of the archive are a maze on a grid floor, and the only way to keep track of a position is dead reckoning with vectors.
   1. `instance : Add Vec2` and `instance : Sub Vec2`: add and subtract vectors.
   2. `instance : Neg Vec2`: flip a vector.
   3. `instance : HMul Nat Vec2 Vec2`: scale a vector.
   4. `instance : OfNat Vec2 0`: write the zero vector as `0`.
-  5. `trajectory start velocity steps`: plot a trajectory.
+  5. `course start stride strides`: plot a course.
   6. `distance a b`: measure a distance.
 - **Left to later concepts:** custom operator symbols → `notation`.
 - **Not covered:** `HAdd` versus `Add` beyond one paragraph, `OfScientific`, default instances.
@@ -523,10 +523,10 @@ Each brief has the same parts.
 ### 34. `coercions` — Coercions
 
 - **Teaches:** where Lean inserts conversions automatically (`Nat` to `Int`), the `↑` arrow, `Coe` instances for your own types, when a coercion does not fire and an explicit conversion is needed.
-- **Exercise:** `pocket-money`. Pocket money is a `Nat`, a balance can go negative.
-  1. `balanceAfter balance allowance spent`: update the balance.
-  2. `instance : Coe Coins Cents`: count the coins.
-  3. `canAfford wallet price`: check a purchase.
+- **Exercise:** `foreign-coins`. The expedition keeps an account with the guild in coppers, and has found a jar of Builders' coins: suns, moons, stars and grains.
+  1. `balanceAfter balance earned spent`: update the balance.
+  2. `instance : Coe Coins Coppers`: count the coins.
+  3. `canAfford jar price`: check a purchase.
   4. `debt balance`: work out the debt.
 - **Left to later concepts:** —
 - **Not covered:** `CoeFun`, `CoeSort`, coercion chains, `Int.toNat` versus `Int.natAbs` beyond a note.

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ScrollCatalog.lean"
+    ],
+    "test": [
+      "ScrollCatalogTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about deriving by cataloguing the scrolls of a Builders' archive."
+}

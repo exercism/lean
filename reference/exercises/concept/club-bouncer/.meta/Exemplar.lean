@@ -23,6 +23,6 @@ def admit (guests : List (String × Nat)) : List String :=
     | none => none)
 
 def entryFee (age : Age) : Nat :=
-  fees[age.val]'(Nat.lt_succ_of_le age.property)
+  fees[age.val]
 
 end ClubBouncer

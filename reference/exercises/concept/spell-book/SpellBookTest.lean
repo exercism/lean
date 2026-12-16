@@ -3,6 +3,10 @@ import SpellBook
 
 open LeanTest
 
+/-- error: too much magic -/
+#guard_msgs in
+example : String := repeat! 6 "a"
+
 def spellBookTests : TestSuite :=
   (TestSuite.empty "SpellBook")
   |>.addTest "a short spell" (do

@@ -16,7 +16,7 @@ macro_rules
     let k := n.getNat
     if k == 0 then `("")
     else if k > 5 then Lean.Macro.throwError "too much magic"
-    else `($s ++ repeat! $(Lean.Syntax.mkNumLit (toString (k - 1))) $s)
+    else `($s ++ repeat! $(Lean.quote (k - 1)) $s)
 
 macro "unless! " c:term " then " a:term " else " b:term : term =>
   `(if $c then $b else $a)

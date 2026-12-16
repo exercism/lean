@@ -39,6 +39,7 @@ A `Float` can be negative, and subtraction does not stop at zero.
 
 Lean does not mix `Nat` and `Float` on its own.
 `Nat.toFloat` and `Int.toFloat` turn a whole number into a `Float`.
+When a function's name starts with the name of a value's type, you can also call it with a dot after the value: `n.toFloat` means the same as `Nat.toFloat n`.
 
 ```lean
 def halfOf (n : Nat) : Float :=

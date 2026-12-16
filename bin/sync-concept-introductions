@@ -3,7 +3,8 @@
 # Synopsis:
 # For every concept exercise's `.docs/introduction.md.tpl`, regenerate its
 # `.docs/introduction.md` as a byte-for-byte copy of the corresponding
-# `concepts/<slug>/introduction.md`.
+# `concepts/<slug>/introduction.md` (or `reference/concepts/<slug>/introduction.md`
+# for exercises staged in `reference/exercises/concept/`).
 #
 # A template file must contain exactly one placeholder, in configlet's own
 # syntax (see `bin/configlet generate`):
@@ -32,7 +33,7 @@ placeholder_re='^[[:space:]]*%\{[[:space:]]*concept[[:space:]]*:[[:space:]]*([a-
 
 status=0
 shopt -s nullglob
-for tpl in exercises/concept/*/.docs/introduction.md.tpl; do
+for tpl in exercises/concept/*/.docs/introduction.md.tpl reference/exercises/concept/*/.docs/introduction.md.tpl; do
     exercise_dir=$(dirname "$(dirname "${tpl}")")
     exercise_slug=$(basename "${exercise_dir}")
     target="${exercise_dir}/.docs/introduction.md"
@@ -44,7 +45,10 @@ for tpl in exercises/concept/*/.docs/introduction.md.tpl; do
         continue
     fi
     concept_slug="${BASH_REMATCH[1]}"
-    concept_intro="concepts/${concept_slug}/introduction.md"
+    # Exercises staged in reference/ take their introductions from reference/concepts/.
+    concepts_dir="concepts"
+    [[ "${tpl}" == reference/* ]] && concepts_dir="reference/concepts"
+    concept_intro="${concepts_dir}/${concept_slug}/introduction.md"
 
     if [[ ! -f "${concept_intro}" ]]; then
         echo "error: ${tpl} (exercise '${exercise_slug}') refers to concept '${concept_slug}', but ${concept_intro} does not exist" >&2

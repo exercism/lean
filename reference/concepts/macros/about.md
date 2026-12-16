@@ -65,6 +65,8 @@ A macro can look at its arguments.
 `num` matches a number literal, and `getNat` reads its value.
 `Lean.Macro.throwError` reports an error at compile time.
 Inside a quotation, `$(e)` inserts syntax computed by `e`, and `Lean.quote` turns a value, here a list, into the syntax that writes it.
+The case's body can be a `do` block, as in loops, but without `Id.run`: Lean runs it when it expands the macro.
+`List.range n` is the list of the numbers from `0` to `n - 1`.
 
 ```lean
 syntax "countdown!" num : term

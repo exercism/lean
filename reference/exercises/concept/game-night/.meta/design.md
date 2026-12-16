@@ -29,7 +29,7 @@ The goal of this exercise is to teach the `Bool` type and its operators in Lean.
 
 ## Prerequisites
 
-- `numbers`
+- `basics`
 
 ## Representer
 

@@ -47,7 +47,7 @@ A `StateM` computation does nothing on its own: it needs a starting state.
 #eval (modify (· * 2) : StateM Nat Unit).run 4 -- ((), 8)
 ```
 
-To use the pair in ordinary code, unwrap the result with `Id.run`.
+To use the pair in ordinary code, you can unwrap the result with `Id.run`.
 
 ```lean
 def firstLabel : String := (Id.run ((counterLabel "box").run 1)).1

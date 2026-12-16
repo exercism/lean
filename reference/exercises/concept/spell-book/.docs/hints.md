@@ -16,7 +16,7 @@
 ## 3. Repeat a spell
 
 - `syntax "repeat!" num term:max : term` declares the shape.
-- `n.getNat` reads the number, and `Lean.Syntax.mkNumLit (toString k)` builds a number literal for the next step.
+- `n.getNat` reads the number, and `Lean.quote` turns a smaller number back into syntax for the next step.
 
 ## 4. Hold a spell back
 

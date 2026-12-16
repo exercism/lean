@@ -63,7 +63,7 @@ A scribe never wrote ten of the same symbol: ten strokes became a heel, and ten 
 Define `normalize`, a function that takes a glyph.
 It returns the glyph for the same number, with fewer than ten strokes and fewer than ten heels.
 
-Then declare the prefix operator `♮` for `normalize`, with precedence `max`.
+Then declare the prefix operator `♮` for `normalize`, with precedence `100`.
 
 ```lean
 #eval ♮⟪1, 11, 12⟫        -- { coils := 2, heels := 2, strokes := 2 }

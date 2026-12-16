@@ -65,6 +65,16 @@ def safeGet (xs : Array Nat) (i : Nat) : Nat :=
 #eval safeGet #[4, 5, 6] 9 -- 0
 ```
 
+The same kind of proof builds a `Fin n` from a `Nat`: `⟨i, h⟩` is the `Fin n` for the number `i`, where `h` proves `i < n`.
+
+```lean
+def toMonth (i : Nat) : Option (Fin 12) :=
+  if h : i < 12 then some ⟨i, h⟩ else none
+
+#eval toMonth 4  -- some 4
+#eval toMonth 15 -- none
+```
+
 ## Functions that take a proof
 
 A function can ask for a proof as an argument.

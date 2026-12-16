@@ -36,22 +36,22 @@ infixr:75 " ↑↑ " => power
 ## Prefix and postfix operators
 
 `prefix` declares an operator before its argument, and `postfix` an operator after it.
-Precedence `max` is the highest standard precedence, the same as function application, so these operators bind very tightly.
+Precedence `100` makes them bind more tightly than every arithmetic operator (`*` is `70`), but less tightly than function application, so `√√ double 5` is `√√ (double 5)`.
+Lean also has a precedence `max`, which is for function application itself, so an operator should not use it.
 
 ```lean
 def double (n : Nat) : Nat := 2 * n
 
-prefix:max "√√" => double
+prefix:100 "√√" => double
 
-#eval √√5 + 1 -- 11
+#eval √√5 + 1      -- 11
+#eval √√ double 5  -- 20
 
-def factorial : Nat → Nat
-  | 0 => 1
-  | n + 1 => (n + 1) * factorial n
+def square (n : Nat) : Nat := n * n
 
-postfix:max "!" => factorial
+postfix:100 "²" => square
 
-#eval 5 ! -- 120
+#eval 3² + 1 -- 10
 ```
 
 ## `notation`

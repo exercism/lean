@@ -68,7 +68,7 @@
     "booleans"
   ],
   "prerequisites": [
-    "numbers"
+    "basics"
   ],
   "status": "beta"
 }
@@ -91,7 +91,8 @@
     "conditionals"
   ],
   "prerequisites": [
-    "booleans"
+    "booleans",
+    "numbers"
   ],
   "status": "beta"
 }
@@ -183,8 +184,7 @@
     "floats"
   ],
   "prerequisites": [
-    "local-definitions",
-    "chars"
+    "local-definitions"
   ],
   "status": "beta"
 }
@@ -230,7 +230,7 @@
     "higher-order-functions"
   ],
   "prerequisites": [
-    "function-arguments"
+    "local-definitions"
   ],
   "status": "beta"
 }

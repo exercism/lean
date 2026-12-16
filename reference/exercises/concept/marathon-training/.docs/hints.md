@@ -24,7 +24,7 @@
 ## 4. Plan your weeks
 
 - Loop over the weeks with `1...=weeks`.
-- `plan := plan ++ [distance]` adds a distance at the end of the plan.
+- Keep the plan in a mutable list, and add each week's distance at its end with `++` and a one-element list.
 
 [do]: https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/Syntax/
 [fpil]: https://lean-lang.org/functional_programming_in_lean/Monad-Transformers/More-do-Features/

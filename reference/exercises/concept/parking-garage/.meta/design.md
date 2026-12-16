@@ -31,6 +31,7 @@ The goal of this exercise is to teach comparisons and `if` expressions in Lean.
 ## Prerequisites
 
 - `booleans`
+- `numbers`
 
 ## Representer
 

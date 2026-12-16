@@ -23,6 +23,6 @@
 ## 4. Tidy up
 
 - Work out the number the glyph stands for, then split it into hundreds, tens and ones again.
-- `prefix` declares an operator written before its argument, as in the introduction; `max` is the highest precedence.
+- `prefix` declares an operator written before its argument, as in the introduction.
 
 [notations]: https://lean-lang.org/doc/reference/latest/Notations-and-Macros/

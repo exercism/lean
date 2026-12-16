@@ -28,6 +28,13 @@ def double (n : Nat) : Nat :=
 
 This defines `double`, a function that takes one `Nat` parameter and returns a `Nat`.
 
+Parameters of the same type can share one pair of parentheses: `(a b : Nat)` is short for `(a : Nat) (b : Nat)`.
+
+```lean
+def total (a b : Nat) : Nat :=
+  a + b
+```
+
 You call a function by writing its name, followed by its arguments, separated by spaces.
 
 ```lean
@@ -77,10 +84,10 @@ def applePrice : Nat := 50
 A block comment starts with `/-` and ends with `-/`, and can span several lines.
 
 ```lean
-/- This function doubles its input.
+/- This function triples its input.
    It is used in more than one place below. -/
-def double (n : Nat) : Nat :=
-  n * 2
+def triple (n : Nat) : Nat :=
+  n * 3
 ```
 
 ## The namespace wrapper

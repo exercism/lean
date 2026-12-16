@@ -43,15 +43,15 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | | **1. Foundations** | | | |
 | 1 | `basics` | `fruit-stand` | — | drafted |
 | 2 | `numbers` | `mountain-hike` | `basics` | drafted |
-| 3 | `booleans` | `game-night` | `numbers` | drafted |
-| 4 | `conditionals` | `parking-garage` | `booleans` | written |
+| 3 | `booleans` | `game-night` | `basics` | drafted |
+| 4 | `conditionals` | `parking-garage` | `booleans`, `numbers` | written |
 | 5 | `chars` | `cipher-wheel` | `conditionals` | written |
 | 6 | `strings` | `badge-maker` | `chars` | written |
 | 7 | `local-definitions` | `pizza-party` | `conditionals` | written |
-| 8 | `floats` | `road-trip` | `local-definitions`, `chars` | written |
+| 8 | `floats` | `road-trip` | `local-definitions` | written |
 | | **2. Functions** | | | |
 | 9 | `function-arguments` | `coffee-order` | `local-definitions` | written |
-| 10 | `higher-order-functions` | `potion-brewer` | `function-arguments` | written |
+| 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | written |
 | 11 | `function-composition` | `assembly-line` | `higher-order-functions` | written |
 | | **3. Modeling data** | | | |
 | 12 | `pattern-matching` | `vending-machine` | `strings`, `local-definitions` | written |
@@ -256,7 +256,7 @@ Each brief has the same parts.
 
 ### 13. `tuples` — Tuples
 
-- **Teaches:** pairs `(a, b)` and their type `α × β`, `.1`, `.2`, `.fst`, `.snd`, triples as nested pairs, destructuring with `let (x, y) := p` and with `fun (x, y) => …`, tuple patterns in `match`, returning several values.
+- **Teaches:** pairs `(a, b)` and their type `α × β`, `.1`, `.2`, `.fst`, `.snd`, triples as nested pairs, destructuring with `let (x, y) := p`, tuple patterns in `match`, returning several values.
 - **Exercise:** `star-chart`. Work with star coordinates.
   1. `moveBy point dx dy`: move a point.
   2. `distanceSquared a b`: measure the distance.
@@ -730,7 +730,9 @@ Each brief has the same parts.
 
 - **Now:** stubs use `sorry`, and both `templates/lakefile.toml` and the test runner build with warnings as errors, so the tests of one task cannot run while another task still has `sorry`.
   `LeanTest` reports results by task, but a student only sees them at the end.
-  Three exercises (`robot-vacuum`, `storage-locker`, `coffee-order`) also leave a declaration for the student to add, so their tests cannot compile before that task is done either.
+  Fifteen exercises also leave a declaration for the student to write, so their tests cannot compile before that task is done either:
+  a function or default (`robot-vacuum`, `storage-locker`, `coffee-order`), a type (`traffic-lights`, `character-sheet`, `garden-plots`, `org-chart`, `cash-machine`), an instance or `deriving` clause (`universal-remote`, `library-catalog`, `vector-arcade`, `pocket-money`, `flight-recorder`), or syntax (`hieroglyph-math`, `spell-book`).
+  No test of a task depends on a function from a later task.
 - **Options:** keep this, as the track's practice exercises do; or give concept stubs a body that compiles without a warning (for example `panic! "not implemented"` where the result type has a default value), and add every declaration to the stub.
   Proof tasks and the tasks that define a type stay all-or-nothing either way.
 - **Decision (2026-12-15):** keep `sorry` for now, as the practice exercises do; revisit when the concepts are promoted.
@@ -744,9 +746,9 @@ Each brief has the same parts.
 
 ### Promotion out of `reference/`
 
-- **Now:** the 49 concepts and exercises live in `reference/`, which `bin/verify-exercises`, `bin/update-from-templates`, `bin/sync-concept-introductions` and the `configlet` workflows do not scan, so a toolchain or template change will not reach them.
-  `bin/run-generator` does find them, so their test files can be regenerated.
-- **Plan:** move them to `concepts/` and `exercises/concept/` with `"status": "wip"`, so that CI checks them from then on, and then set them to `beta` one section at a time.
+- **Now:** the 49 concepts and exercises live in `reference/`, which the `configlet` workflows do not scan.
+  `bin/verify-exercises`, `bin/update-from-templates`, `bin/sync-concept-introductions` and `bin/run-generator` also cover `reference/exercises/concept/`, so the track's test workflow builds and tests them, and a toolchain or template update reaches them.
+- **Plan:** move them to `concepts/` and `exercises/concept/` with `"status": "wip"`, so that `configlet` checks them too, and then set them to `beta` one section at a time.
 - **Done when:** `reference/` holds only this plan.
 
 ## Deliberately left out of the syllabus

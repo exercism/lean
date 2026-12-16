@@ -31,7 +31,7 @@ The goal of this exercise is to teach anonymous functions and higher-order funct
 
 ## Prerequisites
 
-- `function-arguments`
+- `local-definitions`
 
 ## Representer
 

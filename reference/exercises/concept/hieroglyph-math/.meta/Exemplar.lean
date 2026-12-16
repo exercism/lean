@@ -22,6 +22,6 @@ def normalize (g : Glyph) : Glyph :=
   let total := 100 * g.coils + 10 * g.heels + g.strokes
   ⟪total / 100, total / 10 % 10, total % 10⟫
 
-prefix:max "♮" => normalize
+prefix:100 "♮" => normalize
 
 end HieroglyphMath

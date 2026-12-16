@@ -51,7 +51,7 @@
     "property": "count_append",
     "description": "counting joined sums",
     "input": {},
-    "call": "(fun (_ : ∀ (xs ys : List Nat), EquationEditor.count (xs ++ ys) = EquationEditor.count xs + EquationEditor.count ys) => true) EquationEditor.count_append",
+    "call": "(fun (_ : ∀ {α : Type} (xs ys : List α), EquationEditor.count (xs ++ ys) = EquationEditor.count xs + EquationEditor.count ys) => true) @EquationEditor.count_append",
     "expected": true,
     "task": 4
   },
@@ -59,7 +59,7 @@
     "property": "count_twice",
     "description": "a sum added to itself",
     "input": {},
-    "call": "(fun (_ : ∀ (xs : List Nat), EquationEditor.count (xs ++ xs) = EquationEditor.count xs + EquationEditor.count xs) => true) EquationEditor.count_twice",
+    "call": "(fun (_ : ∀ {α : Type} (xs : List α), EquationEditor.count (xs ++ xs) = EquationEditor.count xs + EquationEditor.count xs) => true) @EquationEditor.count_twice",
     "expected": true,
     "task": 5
   }

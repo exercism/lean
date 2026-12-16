@@ -85,4 +85,5 @@ def seen : HashSet String := HashSet.ofList ["owl", "fox"]
 #eval (seen.insert "owl").size -- 2
 ```
 
+Hash sets have their own module, `import Std.Data.HashSet`.
 To use both hash maps and hash sets, you can also write `import Std`, which brings in all of `Std`.

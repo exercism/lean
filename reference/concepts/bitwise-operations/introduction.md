@@ -58,4 +58,4 @@ Shifting first moves other bits into that position.
 #eval Nat.testBit 0b0101 1 -- false
 ```
 
-For a fixed-width number, convert it with `toNat` first, or test with a mask: `x &&& (1 <<< i) != 0`.
+For an unsigned fixed-width number, convert it with `toNat` first, or test with a mask: `x &&& (1 <<< i) != 0`.

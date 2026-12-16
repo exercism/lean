@@ -18,9 +18,9 @@ def equationEditorTests : TestSuite :=
   |>.addTest "three presses come back" (do
       return assertEqual true ((fun (_ : ∀ v : EquationEditor.View, v.next.next.next = v) => true) EquationEditor.next_three)) (taskId := some 3)
   |>.addTest "counting joined sums" (do
-      return assertEqual true ((fun (_ : ∀ (xs ys : List Nat), EquationEditor.count (xs ++ ys) = EquationEditor.count xs + EquationEditor.count ys) => true) EquationEditor.count_append)) (taskId := some 4)
+      return assertEqual true ((fun (_ : ∀ {α : Type} (xs ys : List α), EquationEditor.count (xs ++ ys) = EquationEditor.count xs + EquationEditor.count ys) => true) @EquationEditor.count_append)) (taskId := some 4)
   |>.addTest "a sum added to itself" (do
-      return assertEqual true ((fun (_ : ∀ (xs : List Nat), EquationEditor.count (xs ++ xs) = EquationEditor.count xs + EquationEditor.count xs) => true) EquationEditor.count_twice)) (taskId := some 5)
+      return assertEqual true ((fun (_ : ∀ {α : Type} (xs : List α), EquationEditor.count (xs ++ xs) = EquationEditor.count xs + EquationEditor.count xs) => true) @EquationEditor.count_twice)) (taskId := some 5)
 
 def main : IO UInt32 := do
   runTestSuitesWithExitCode [equationEditorTests]

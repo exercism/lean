@@ -4,7 +4,7 @@
     "description": "a glyph",
     "input": {},
     "call": "⟪1, 2, 3⟫",
-    "expected": {"lean": "({ coils := 1, heels := 2, strokes := 3 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 1, heels := 2, strokes := 3 } : BuildersNumerals.Glyph)"},
     "task": 1
   },
   {
@@ -12,14 +12,14 @@
     "description": "only strokes",
     "input": {},
     "call": "⟪0, 0, 7⟫",
-    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : BuildersNumerals.Glyph)"},
     "task": 1
   },
   {
     "property": "merge",
     "description": "merging two glyphs",
-    "input": { "a": {"lean": "({ coils := 1, heels := 2, strokes := 3 } : HieroglyphMath.Glyph)"}, "b": {"lean": "({ coils := 0, heels := 9, strokes := 9 } : HieroglyphMath.Glyph)"} },
-    "expected": {"lean": "({ coils := 1, heels := 11, strokes := 12 } : HieroglyphMath.Glyph)"},
+    "input": { "a": {"lean": "({ coils := 1, heels := 2, strokes := 3 } : BuildersNumerals.Glyph)"}, "b": {"lean": "({ coils := 0, heels := 9, strokes := 9 } : BuildersNumerals.Glyph)"} },
+    "expected": {"lean": "({ coils := 1, heels := 11, strokes := 12 } : BuildersNumerals.Glyph)"},
     "task": 2
   },
   {
@@ -27,7 +27,7 @@
     "description": "the operator",
     "input": {},
     "call": "⟪1, 2, 3⟫ ⊞ ⟪0, 9, 9⟫",
-    "expected": {"lean": "({ coils := 1, heels := 11, strokes := 12 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 1, heels := 11, strokes := 12 } : BuildersNumerals.Glyph)"},
     "task": 2
   },
   {
@@ -35,14 +35,14 @@
     "description": "chaining the operator",
     "input": {},
     "call": "⟪1, 0, 0⟫ ⊞ ⟪0, 1, 0⟫ ⊞ ⟪0, 0, 1⟫",
-    "expected": {"lean": "({ coils := 1, heels := 1, strokes := 1 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 1, heels := 1, strokes := 1 } : BuildersNumerals.Glyph)"},
     "task": 2
   },
   {
     "property": "times",
     "description": "three times",
-    "input": { "n": 3, "g": {"lean": "({ coils := 0, heels := 1, strokes := 2 } : HieroglyphMath.Glyph)"} },
-    "expected": {"lean": "({ coils := 0, heels := 3, strokes := 6 } : HieroglyphMath.Glyph)"},
+    "input": { "n": 3, "g": {"lean": "({ coils := 0, heels := 1, strokes := 2 } : BuildersNumerals.Glyph)"} },
+    "expected": {"lean": "({ coils := 0, heels := 3, strokes := 6 } : BuildersNumerals.Glyph)"},
     "task": 3
   },
   {
@@ -50,7 +50,7 @@
     "description": "the scaling operator",
     "input": {},
     "call": "3 ⊠ ⟪0, 1, 2⟫",
-    "expected": {"lean": "({ coils := 0, heels := 3, strokes := 6 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 0, heels := 3, strokes := 6 } : BuildersNumerals.Glyph)"},
     "task": 3
   },
   {
@@ -58,7 +58,7 @@
     "description": "the operator binds more tightly than ⊞",
     "input": {},
     "call": "⟪0, 0, 1⟫ ⊞ 2 ⊠ ⟪1, 2, 3⟫",
-    "expected": {"lean": "({ coils := 2, heels := 4, strokes := 7 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 2, heels := 4, strokes := 7 } : BuildersNumerals.Glyph)"},
     "task": 3
   },
   {
@@ -66,7 +66,7 @@
     "description": "the operator groups to the right",
     "input": {},
     "call": "2 ⊠ 3 ⊠ ⟪0, 1, 2⟫",
-    "expected": {"lean": "({ coils := 0, heels := 6, strokes := 12 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 0, heels := 6, strokes := 12 } : BuildersNumerals.Glyph)"},
     "task": 3
   },
   {
@@ -74,14 +74,14 @@
     "description": "zero times",
     "input": {},
     "call": "0 ⊠ ⟪4, 5, 6⟫",
-    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 0 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 0 } : BuildersNumerals.Glyph)"},
     "task": 3
   },
   {
     "property": "normalize",
     "description": "a tidy glyph",
-    "input": { "g": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : HieroglyphMath.Glyph)"} },
-    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : HieroglyphMath.Glyph)"},
+    "input": { "g": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : BuildersNumerals.Glyph)"} },
+    "expected": {"lean": "({ coils := 0, heels := 0, strokes := 7 } : BuildersNumerals.Glyph)"},
     "task": 4
   },
   {
@@ -89,7 +89,7 @@
     "description": "carrying strokes and heels",
     "input": {},
     "call": "♮⟪1, 11, 12⟫",
-    "expected": {"lean": "({ coils := 2, heels := 2, strokes := 2 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 2, heels := 2, strokes := 2 } : BuildersNumerals.Glyph)"},
     "task": 4
   },
   {
@@ -97,7 +97,7 @@
     "description": "many strokes",
     "input": {},
     "call": "♮⟪0, 0, 345⟫",
-    "expected": {"lean": "({ coils := 3, heels := 4, strokes := 5 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 3, heels := 4, strokes := 5 } : BuildersNumerals.Glyph)"},
     "task": 4
   },
   {
@@ -105,7 +105,7 @@
     "description": "the prefix operator binds more tightly than ⊠",
     "input": {},
     "call": "2 ⊠ ♮⟪0, 0, 15⟫",
-    "expected": {"lean": "({ coils := 0, heels := 2, strokes := 10 } : HieroglyphMath.Glyph)"},
+    "expected": {"lean": "({ coils := 0, heels := 2, strokes := 10 } : BuildersNumerals.Glyph)"},
     "task": 4
   }
 ]

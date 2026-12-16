@@ -1009,7 +1009,7 @@
   "status": "beta"
 }
 
-// ---- notation / hieroglyph-math ----
+// ---- notation / builders-numerals ----
 
 // Append to the top-level "concepts" array:
 {
@@ -1020,8 +1020,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "hieroglyph-math",
-  "name": "Hieroglyph Math",
+  "slug": "builders-numerals",
+  "name": "Builders' Numerals",
   "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
   "concepts": [
     "notation"

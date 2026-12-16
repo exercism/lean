@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "BuildersNumerals.lean"
+    ],
+    "test": [
+      "BuildersNumeralsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about notation by writing numbers the way the Builders did, with coils, heels and strokes."
+}

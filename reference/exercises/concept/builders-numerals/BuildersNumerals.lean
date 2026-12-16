@@ -1,4 +1,4 @@
-namespace HieroglyphMath
+namespace BuildersNumerals
 
 structure Glyph where
   coils : Nat
@@ -34,4 +34,4 @@ def normalize (g : Glyph) : Glyph :=
 
 -- Declare the `♮` operator here.
 
-end HieroglyphMath
+end BuildersNumerals

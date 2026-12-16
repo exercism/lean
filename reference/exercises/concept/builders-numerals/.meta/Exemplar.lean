@@ -1,4 +1,4 @@
-namespace HieroglyphMath
+namespace BuildersNumerals
 
 structure Glyph where
   coils : Nat
@@ -24,4 +24,4 @@ def normalize (g : Glyph) : Glyph :=
 
 prefix:100 "♮" => normalize
 
-end HieroglyphMath
+end BuildersNumerals

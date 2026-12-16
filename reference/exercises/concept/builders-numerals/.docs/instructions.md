@@ -1,8 +1,10 @@
 # Instructions
 
-The museum's new exhibition is about ancient Egypt, and you are building an interactive calculator for it.
-Egyptian scribes wrote numbers with three kinds of symbols: a coil for each hundred, a heel bone for each ten, and a stroke for each one.
-The calculator stores a number as the count of each symbol:
+On the far side of the bridge, at a desk covered in maps, sits Ilva Quill.
+She was never taken: she came here to keep the Arbiter out of Captain Varro's hands, and left a trail that only someone who can prove things could follow.
+You have a hundred questions, and she answers the first by teaching you to write numbers as the Builders did.
+The Builders wrote a number with three kinds of symbols: a coil for each hundred, a heel for each ten, and a stroke for each one.
+A glyph stores a number as the count of each symbol:
 
 ```lean
 structure Glyph where
@@ -25,7 +27,7 @@ Declare a notation `⟪c, h, s⟫` for the glyph with `c` coils, `h` heels and `
 
 ## 2. Combine glyphs
 
-Scribes added numbers by writing all their symbols together.
+The Builders added numbers by writing all their symbols together.
 
 Define `merge`, a function that takes two glyphs.
 It returns the glyph with the symbols of both: the coils added, the heels added and the strokes added.
@@ -47,7 +49,7 @@ Define `times`, a function with two parameters:
 It returns the glyph with every count multiplied by the number.
 
 Then declare the infix operator `⊠` for `times`, with the same precedence as `*`, and grouping to the right.
-Grouping to the right lets a scribe repeat a glyph several times over: `2 ⊠ 3 ⊠ g` means `2 ⊠ (3 ⊠ g)`.
+Grouping to the right lets you repeat a glyph several times over: `2 ⊠ 3 ⊠ g` means `2 ⊠ (3 ⊠ g)`.
 Grouped to the left, it would mean `(2 ⊠ 3) ⊠ g`, and `2 ⊠ 3` does not make sense, because `3` is not a glyph.
 
 ```lean
@@ -58,7 +60,7 @@ Grouped to the left, it would mean `(2 ⊠ 3) ⊠ g`, and `2 ⊠ 3` does not mak
 
 ## 4. Tidy up
 
-A scribe never wrote ten of the same symbol: ten strokes became a heel, and ten heels became a coil.
+The Builders never wrote ten of the same symbol: ten strokes became a heel, and ten heels became a coil.
 
 Define `normalize`, a function that takes a glyph.
 It returns the glyph for the same number, with fewer than ten strokes and fewer than ten heels.

@@ -1,5 +1,5 @@
 import Generator.SpellBookGenerator
-import Generator.HieroglyphMathGenerator
+import Generator.BuildersNumeralsGenerator
 import Generator.GuardiansScaleGenerator
 import Generator.SevenLanternsGenerator
 import Generator.NightWatchGenerator
@@ -160,7 +160,7 @@ abbrev endBodyGenerator := String -> String
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
     ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
-    ("HieroglyphMath", (HieroglyphMathGenerator.genIntro, HieroglyphMathGenerator.genTestCase, HieroglyphMathGenerator.genEnd)),
+    ("BuildersNumerals", (BuildersNumeralsGenerator.genIntro, BuildersNumeralsGenerator.genTestCase, BuildersNumeralsGenerator.genEnd)),
     ("GuardiansScale", (GuardiansScaleGenerator.genIntro, GuardiansScaleGenerator.genTestCase, GuardiansScaleGenerator.genEnd)),
     ("SevenLanterns", (SevenLanternsGenerator.genIntro, SevenLanternsGenerator.genTestCase, SevenLanternsGenerator.genEnd)),
     ("NightWatch", (NightWatchGenerator.genIntro, NightWatchGenerator.genTestCase, NightWatchGenerator.genEnd)),

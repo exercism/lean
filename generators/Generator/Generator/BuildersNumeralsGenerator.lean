@@ -6,7 +6,7 @@ open Lean
 open Std
 open Helper
 
-namespace HieroglyphMathGenerator
+namespace BuildersNumeralsGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
@@ -24,4 +24,4 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
 def genEnd (exercise : String) : String :=
   conceptEnd exercise
 
-end HieroglyphMathGenerator
+end BuildersNumeralsGenerator

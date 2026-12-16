@@ -2,24 +2,25 @@
 
 ## General
 
-- The [Macros][macros] section of the Lean reference describes `macro`, `syntax` and `macro_rules`.
+- [Macros][macros] in the Lean reference describes `macro`, `syntax` and `macro_rules`.
+- A macro runs while Lean reads your code, so its mistakes show up as compile errors at the place where it is used.
 
 ## 1. Double a spell
 
-- `macro "twice!" s:term:max : term => …` declares the macro.
+- An argument is inserted as syntax, not as a value: a spell that appears twice in the expansion is written out twice.
 
 ## 2. Chant several spells
 
-- Write one rule for no spells, one for a single spell, and one for a spell followed by more spells.
-- The last rule can use `chant[…]` again for the rest of the spells.
+- A rule may expand to the same syntax again, as long as each step leaves fewer spells to deal with.
+- The last spell of a chant is followed by `!`, but not by a space.
 
 ## 3. Repeat a spell
 
-- `syntax "repeat!" num term:max : term` declares the shape.
-- `n.getNat` reads the number, and `Lean.quote` turns a smaller number back into syntax for the next step.
+- A number that a macro has computed is a value, and has to become syntax again before it can go into a quotation.
+- `Nat` subtraction stops at `0`, so the rules have to say where the repetition ends.
 
 ## 4. Hold a spell back
 
-- The expansion is an ordinary `if … then … else …`.
+- `c`, `a` and `b` are plain terms, which reach as far as they can: the words between them are what ends each one.
 
 [macros]: https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Macros/

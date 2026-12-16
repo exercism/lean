@@ -97,7 +97,7 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 46 | `dependent-types` | `seven-lanterns` | `arrays`, `propositions` | written |
 | 47 | `subtypes` | `guardians-scale` | `dependent-types` | written |
 | | **10. Extending the language** | | | |
-| 48 | `notation` | `hieroglyph-math` | `operator-overloading` | written |
+| 48 | `notation` | `builders-numerals` | `operator-overloading` | written |
 | 49 | `macros` | `spell-book` | `notation`, `loops` | written |
 
 The table is in teaching order, and every concept comes after its prerequisites.
@@ -692,7 +692,7 @@ Each brief has the same parts.
 ### 48. `notation` — Notation
 
 - **Teaches:** `infixl`, `infixr`, `prefix`, `postfix` and `notation`, precedence numbers (`+` is 65, `*` is 70), giving a function an operator symbol.
-- **Exercise:** `hieroglyph-math`. Decode an ancient number system with its own symbols.
+- **Exercise:** `builders-numerals`. On the far side of the bridge, Ilva Quill teaches the student to write numbers the way the Builders did, with coils, heels and strokes.
   1. a notation `⟪c, h, s⟫`: write glyphs.
   2. `merge a b` and the operator `⊞`: combine glyphs.
   3. `times n g` and the operator `⊠`: repeat glyphs.
@@ -703,7 +703,7 @@ Each brief has the same parts.
 ### 49. `macros` — Macros
 
 - **Teaches:** `macro` rules that turn syntax into other syntax, quotations `` `(…) `` and antiquotations `$x`, `syntax` plus `macro_rules`, repetitions `$xs,*`, recursive expansions.
-- **Exercise:** `spell-book`. Write spells as a tiny language.
+- **Exercise:** `spell-book`. The Arbiter obeys phrases of command, which the Builders called spells, and the student turns Ilva's book of them into a small language.
   1. `twice! s`: double a spell.
   2. `chant[s₁, s₂, …]`: chant several spells.
   3. `repeat! n s`: repeat a spell.

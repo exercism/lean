@@ -1,8 +1,8 @@
 import Generator.SpellBookGenerator
 import Generator.HieroglyphMathGenerator
-import Generator.ClubBouncerGenerator
-import Generator.WeeklyPlannerGenerator
-import Generator.EquationEditorGenerator
+import Generator.GuardiansScaleGenerator
+import Generator.SevenLanternsGenerator
+import Generator.NightWatchGenerator
 import Generator.ArbitersDoorGenerator
 import Generator.PrismLockGenerator
 import Generator.BrassReckonerGenerator
@@ -161,9 +161,9 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
   Std.HashMap.ofList [
     ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
     ("HieroglyphMath", (HieroglyphMathGenerator.genIntro, HieroglyphMathGenerator.genTestCase, HieroglyphMathGenerator.genEnd)),
-    ("ClubBouncer", (ClubBouncerGenerator.genIntro, ClubBouncerGenerator.genTestCase, ClubBouncerGenerator.genEnd)),
-    ("WeeklyPlanner", (WeeklyPlannerGenerator.genIntro, WeeklyPlannerGenerator.genTestCase, WeeklyPlannerGenerator.genEnd)),
-    ("EquationEditor", (EquationEditorGenerator.genIntro, EquationEditorGenerator.genTestCase, EquationEditorGenerator.genEnd)),
+    ("GuardiansScale", (GuardiansScaleGenerator.genIntro, GuardiansScaleGenerator.genTestCase, GuardiansScaleGenerator.genEnd)),
+    ("SevenLanterns", (SevenLanternsGenerator.genIntro, SevenLanternsGenerator.genTestCase, SevenLanternsGenerator.genEnd)),
+    ("NightWatch", (NightWatchGenerator.genIntro, NightWatchGenerator.genTestCase, NightWatchGenerator.genEnd)),
     ("ArbitersDoor", (ArbitersDoorGenerator.genIntro, ArbitersDoorGenerator.genTestCase, ArbitersDoorGenerator.genEnd)),
     ("PrismLock", (PrismLockGenerator.genIntro, PrismLockGenerator.genTestCase, PrismLockGenerator.genEnd)),
     ("BrassReckoner", (BrassReckonerGenerator.genIntro, BrassReckonerGenerator.genTestCase, BrassReckonerGenerator.genEnd)),

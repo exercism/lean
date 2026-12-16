@@ -93,9 +93,9 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 43 | `bitwise-operations` | `prism-lock` | `fixed-width-integers` | written |
 | | **9. Proofs and dependent types** | | | |
 | 44 | `propositions` | `arbiters-door` | `recursion` | written |
-| 45 | `tactics` | `equation-editor` | `propositions`, `generics` | written |
-| 46 | `dependent-types` | `weekly-planner` | `arrays`, `propositions` | written |
-| 47 | `subtypes` | `club-bouncer` | `dependent-types` | written |
+| 45 | `tactics` | `night-watch` | `propositions`, `generics` | written |
+| 46 | `dependent-types` | `seven-lanterns` | `arrays`, `propositions` | written |
+| 47 | `subtypes` | `guardians-scale` | `dependent-types` | written |
 | | **10. Extending the language** | | | |
 | 48 | `notation` | `hieroglyph-math` | `operator-overloading` | written |
 | 49 | `macros` | `spell-book` | `notation`, `loops` | written |
@@ -656,7 +656,7 @@ Each brief has the same parts.
 ### 45. `tactics` — Tactics
 
 - **Teaches:** `by` blocks and reading the goal, `intro`, `exact`, `constructor`, `simp`, `omega`, `cases`, and simple `induction` on `Nat` and `List`.
-- **Exercise:** `equation-editor`. The editor takes shortcuts that rely on facts about its own functions; the student proves each fact for every input.
+- **Exercise:** `night-watch`. The rope of the hoist was cut during the night, and Tobin holds an inquest in which every step, from the watch list to the name of the saboteur, has to be proved.
   1. `double_eq (n : Nat) : double n = 2 * n`: writing `x + x` as `2 * x`.
   2. `keypad (n : Nat) : n < 5 → double n < 10 ∧ count [n, double n] = 2`: doubling on the keypad (with `intro` and `constructor`).
   3. `next_three (v : View) : v.next.next.next = v`: three presses come back.
@@ -668,23 +668,23 @@ Each brief has the same parts.
 ### 46. `dependent-types` — Dependent Types
 
 - **Teaches:** types that mention values, `Fin n` (a number guaranteed to be below `n`), `Vector α n` and `#v[…]` (length in the type), proof-carrying array access with `if h : i < xs.size then xs[i] else …`, functions that take a proof argument.
-- **Exercise:** `weekly-planner`. A week is a `Vector` of 7 days.
-  1. `dayName d`: name a day.
-  2. `nextDay d`: go to the next day.
-  3. `addTask plan d task`: add a task.
-  4. `toDay n`: read a day number, building a `Fin 7` from a proof.
+- **Exercise:** `seven-lanterns`. Around the Arbiter stands a ring of exactly seven lanterns, and visitors have left offerings at each of them for centuries.
+  1. `lanternName lantern`: name a day.
+  2. `nextLantern lantern`: go to the next day.
+  3. `addOffering ring lantern offering`: add a offering.
+  4. `toLantern n`: read a day number, building a `Fin 7` from a proof.
 - **Left to later concepts:** values with attached facts → `subtypes`.
 - **Not covered:** Σ- and Π-types by name, indexed inductive families, `Array.set` proofs beyond one example.
 
 ### 47. `subtypes` — Subtypes
 
 - **Teaches:** `{ x : Nat // x > 0 }`, building values with `⟨n, by decide⟩`, `.val` and `.property`, "smart constructors" that return `Option` after checking a condition.
-- **Exercise:** `club-bouncer`. Only valid guests get in.
-  1. `mkAge n`: check an age.
-  2. `isAdult age`: check for adults.
-  3. `birthday age`: have a birthday.
-  4. `admit guests`: let guests in.
-  5. `entryFee age`: read a `Vector Nat 131` with no `Option`, because the age carries its bound.
+- **Exercise:** `guardians-scale`. The last bridge bears no more than 130 stone, and its guardian weighs every traveler on a scale whose readings carry the proof that the bridge will hold.
+  1. `mkLoad n`: check an load.
+  2. `isHeavy load`: check for adults.
+  3. `addStone load`: have a addStone.
+  4. `sendAlone travelers`: let travelers in.
+  5. `toll load`: read a `Vector Nat 131` with no `Option`, because the load carries its bound.
 - **Not covered:** `Subtype.mk` details, quotients, coercions from subtypes.
 
 ## 10. Extending the language

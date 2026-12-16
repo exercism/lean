@@ -820,7 +820,7 @@
   "status": "beta"
 }
 
-// ---- tactics / equation-editor ----
+// ---- tactics / night-watch ----
 
 // Append to the top-level "concepts" array:
 {
@@ -831,8 +831,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "equation-editor",
-  "name": "Equation Editor",
+  "slug": "night-watch",
+  "name": "Night Watch",
   "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
   "concepts": [
     "tactics"
@@ -844,7 +844,7 @@
   "status": "beta"
 }
 
-// ---- dependent-types / weekly-planner ----
+// ---- dependent-types / seven-lanterns ----
 
 // Append to the top-level "concepts" array:
 {
@@ -855,8 +855,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "weekly-planner",
-  "name": "Weekly Planner",
+  "slug": "seven-lanterns",
+  "name": "Seven Lanterns",
   "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
   "concepts": [
     "dependent-types"
@@ -940,7 +940,7 @@
   "status": "beta"
 }
 
-// ---- subtypes / club-bouncer ----
+// ---- subtypes / guardians-scale ----
 
 // Append to the top-level "concepts" array:
 {
@@ -951,8 +951,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "club-bouncer",
-  "name": "Club Bouncer",
+  "slug": "guardians-scale",
+  "name": "Guardian's Scale",
   "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
   "concepts": [
     "subtypes"

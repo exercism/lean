@@ -1,0 +1,19 @@
+name = "guardians-scale"
+version = "0.1.0"
+defaultTargets = ["GuardiansScaleTest"]
+testDriver = "GuardiansScaleTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "GuardiansScale"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "GuardiansScaleTest"
+root = "GuardiansScaleTest"

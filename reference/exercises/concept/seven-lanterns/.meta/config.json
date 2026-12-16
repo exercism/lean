@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SevenLanterns.lean"
+    ],
+    "test": [
+      "SevenLanternsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about dependent types by tending a ring of exactly seven lanterns and the offerings left at each."
+}

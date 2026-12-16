@@ -55,6 +55,17 @@ theorem positive_double (n : Nat) : n > 0 → double n > 1 := by
 
 `omega` uses assumptions such as `h` on its own.
 
+`exact` also takes a known fact that is applied to its arguments, written as in the `propositions` concept.
+
+```lean
+axiom Wet : Nat → Prop
+axiom rain : ∀ n, Wet n → Wet (n + 1)
+
+theorem next_wet (n : Nat) : Wet n → Wet (n + 1) := by
+  intro h
+  exact rain n h
+```
+
 ## `constructor`
 
 `constructor` splits a goal `p ∧ q` into two goals, `p` and `q`.
@@ -76,6 +87,15 @@ theorem both (n : Nat) : n < 3 → n < 5 ∧ n ≠ 4 := by
 ```lean
 theorem not_not (b : Bool) : (!(!b)) = b := by
   cases b <;> rfl
+```
+
+Without `<;>`, each case gets its own block, in the order of the constructors.
+
+```lean
+theorem false_or_true (b : Bool) : b = false ∨ b = true := by
+  cases b
+  · exact Or.inl rfl
+  · exact Or.inr rfl
 ```
 
 ## `induction`

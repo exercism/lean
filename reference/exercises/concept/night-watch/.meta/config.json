@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "NightWatch.lean"
+    ],
+    "test": [
+      "NightWatchTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about tactics by holding an inquest: from the facts of one night, prove who cut the rope."
+}

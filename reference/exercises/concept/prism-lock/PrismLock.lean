@@ -1,4 +1,4 @@
-namespace PixelPalette
+namespace PrismLock
 
 /-- Returns the packed color.
    Arguments:
@@ -33,4 +33,4 @@ def invert (color : UInt32) : UInt32 :=
 def blend (a b : UInt32) : UInt32 :=
   sorry --remove this line and implement the function
 
-end PixelPalette
+end PrismLock

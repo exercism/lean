@@ -1,7 +1,7 @@
-name = "pixel-palette"
+name = "brass-reckoner"
 version = "0.1.0"
-defaultTargets = ["PixelPaletteTest"]
-testDriver = "PixelPaletteTest"
+defaultTargets = ["BrassReckonerTest"]
+testDriver = "BrassReckonerTest"
 moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
@@ -9,11 +9,11 @@ name = "LeanTest"
 srcDir = "vendor/LeanTest"
 
 [[lean_lib]]
-name = "PixelPalette"
+name = "BrassReckoner"
 
 [[lean_lib]]
 name = "Extra"
 
 [[lean_exe]]
-name = "PixelPaletteTest"
-root = "PixelPaletteTest"
+name = "BrassReckonerTest"
+root = "BrassReckonerTest"

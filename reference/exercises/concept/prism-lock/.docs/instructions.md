@@ -1,8 +1,8 @@
 # Instructions
 
-You are writing the color palette of a pixel-art drawing app.
-Each color has three channels, red, green and blue, from `0` to `255`.
-To save memory, the app packs a color into a single `UInt32`: red in bits 16 to 23, green in bits 8 to 15, and blue in bits 0 to 7.
+The reckoner has a door of its own, and on it a lock of light: three prisms that glow red, green and blue, and that have to show the right color together.
+Each prism is a channel of the color, from `0` to `255`.
+The reckoner keeps a color in a single `UInt32`: red in bits 16 to 23, green in bits 8 to 15, and blue in bits 0 to 7.
 The highest 8 bits are always `0`.
 
 Written in hexadecimal, a packed color reads `0x00RRGGBB`.
@@ -31,6 +31,8 @@ Each returns the value of its channel, as a `UInt8`.
 
 ## 3. Invert a color
 
+Ilva's notes say that the lock answers every color with its opposite.
+
 Define `invert`, a function that takes a packed color.
 It returns the color with every channel inverted: each channel value `v` becomes `255 - v`.
 The highest 8 bits stay `0`.
@@ -41,6 +43,8 @@ The highest 8 bits stay `0`.
 ```
 
 ## 4. Blend two colors
+
+When two colors are set one after the other, the prisms settle halfway between them.
 
 Define `blend`, a function that takes two packed colors.
 It returns the color whose channels are the averages of the channels of the two colors, rounded down.

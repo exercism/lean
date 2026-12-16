@@ -89,8 +89,8 @@ These follow from the toolchain and the test runner, and apply to every exercise
 | 40 | `state` | `relic-tags` | `monads` | written |
 | 41 | `monad-transformers` | `golem-workshop` | `state`, `io-errors` | written |
 | | **8. Working with bits** | | | |
-| 42 | `fixed-width-integers` | `retro-console` | `tuples` | written |
-| 43 | `bitwise-operations` | `pixel-palette` | `fixed-width-integers` | written |
+| 42 | `fixed-width-integers` | `brass-reckoner` | `tuples` | written |
+| 43 | `bitwise-operations` | `prism-lock` | `fixed-width-integers` | written |
 | | **9. Proofs and dependent types** | | | |
 | 44 | `propositions` | `arbiters-door` | `recursion` | written |
 | 45 | `tactics` | `equation-editor` | `propositions`, `generics` | written |
@@ -618,19 +618,19 @@ Each brief has the same parts.
 ### 42. `fixed-width-integers` — Fixed-Width Integers
 
 - **Teaches:** `UInt8`, `UInt16`, `UInt32`, `UInt64` and the signed `Int8` to `Int64`, wrap-around arithmetic, hex and binary literals (`0xFF`, `0b101`), `toNat`, `Nat.toUInt8` (which wraps), when to use them.
-- **Exercise:** `retro-console`. Emulate the 8-bit registers of an old console.
+- **Exercise:** `brass-reckoner`. Behind the last door stands a reckoning machine of brass, with Ilva's notes pinned to it, and every one of its dials counts to 255 and wraps around.
   1. `increment r`: increment a register.
   2. `addWithCarry a b`: add with a carry.
   3. `toSigned r`: read a signed value.
-  4. `address high low`: build an address.
-  5. `tick timer frames`: run a timer.
+  4. `drawer high low`: build an drawer.
+  5. `countdown reading ticks`: run a reading.
 - **Left to later concepts:** bit operations → `bitwise-operations`.
 - **Not covered:** `BitVec`, `USize`, `ByteArray`.
 
 ### 43. `bitwise-operations` — Bitwise Operations
 
 - **Teaches:** `&&&`, `|||`, `^^^`, `~~~`, `<<<`, `>>>`, masks, `testBit`.
-- **Exercise:** `pixel-palette`. Pack colors into a `UInt32`.
+- **Exercise:** `prism-lock`. The reckoner drives a lock of three colored lights, red, green and blue, and stores each color of the lock packed into one number.
   1. `pack r g b`: pack a color.
   2. `red color`, `green color` and `blue color`: read the channels.
   3. `invert color`: invert a color.

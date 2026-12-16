@@ -1,7 +1,7 @@
-name = "retro-console"
+name = "prism-lock"
 version = "0.1.0"
-defaultTargets = ["RetroConsoleTest"]
-testDriver = "RetroConsoleTest"
+defaultTargets = ["PrismLockTest"]
+testDriver = "PrismLockTest"
 moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
@@ -9,11 +9,11 @@ name = "LeanTest"
 srcDir = "vendor/LeanTest"
 
 [[lean_lib]]
-name = "RetroConsole"
+name = "PrismLock"
 
 [[lean_lib]]
 name = "Extra"
 
 [[lean_exe]]
-name = "RetroConsoleTest"
-root = "RetroConsoleTest"
+name = "PrismLockTest"
+root = "PrismLockTest"

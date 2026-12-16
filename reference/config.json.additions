@@ -352,7 +352,7 @@
   "status": "beta"
 }
 
-// ---- fixed-width-integers / retro-console ----
+// ---- fixed-width-integers / brass-reckoner ----
 
 // Append to the top-level "concepts" array:
 {
@@ -363,8 +363,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "retro-console",
-  "name": "Retro Console",
+  "slug": "brass-reckoner",
+  "name": "Brass Reckoner",
   "uuid": "68de3eab-4be0-424b-a7dc-7f66daab6c00",
   "concepts": [
     "fixed-width-integers"
@@ -398,7 +398,7 @@
   "status": "beta"
 }
 
-// ---- bitwise-operations / pixel-palette ----
+// ---- bitwise-operations / prism-lock ----
 
 // Append to the top-level "concepts" array:
 {
@@ -409,8 +409,8 @@
 
 // Append to "exercises.concept":
 {
-  "slug": "pixel-palette",
-  "name": "Pixel Palette",
+  "slug": "prism-lock",
+  "name": "Prism Lock",
   "uuid": "c7629fb6-90b8-4263-9f9f-7217e8ec2a5a",
   "concepts": [
     "bitwise-operations"

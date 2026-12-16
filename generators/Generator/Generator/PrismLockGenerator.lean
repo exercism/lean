@@ -6,15 +6,16 @@ open Lean
 open Std
 open Helper
 
-namespace RetroConsoleGenerator
+namespace PrismLockGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "increment" => ["r"]
-  | "addWithCarry" => ["a", "b"]
-  | "toSigned" => ["r"]
-  | "address" => ["high", "low"]
-  | "tick" => ["timer", "frames"]
+  | "pack" => ["r", "g", "b"]
+  | "red" => ["color"]
+  | "green" => ["color"]
+  | "blue" => ["color"]
+  | "invert" => ["color"]
+  | "blend" => ["a", "b"]
   | _ => []
 
 def genIntro (exercise : String) : String :=
@@ -26,4 +27,4 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
 def genEnd (exercise : String) : String :=
   conceptEnd exercise
 
-end RetroConsoleGenerator
+end PrismLockGenerator

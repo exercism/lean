@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "BrassReckoner.lean"
+    ],
+    "test": [
+      "BrassReckonerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about fixed-width integers by working a reckoning machine whose dials count to 255 and wrap around."
+}

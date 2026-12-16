@@ -4,8 +4,8 @@ import Generator.ClubBouncerGenerator
 import Generator.WeeklyPlannerGenerator
 import Generator.EquationEditorGenerator
 import Generator.ArbitersDoorGenerator
-import Generator.PixelPaletteGenerator
-import Generator.RetroConsoleGenerator
+import Generator.PrismLockGenerator
+import Generator.BrassReckonerGenerator
 import Generator.GolemWorkshopGenerator
 import Generator.RelicTagsGenerator
 import Generator.ExpeditionJournalGenerator
@@ -165,8 +165,8 @@ def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBod
     ("WeeklyPlanner", (WeeklyPlannerGenerator.genIntro, WeeklyPlannerGenerator.genTestCase, WeeklyPlannerGenerator.genEnd)),
     ("EquationEditor", (EquationEditorGenerator.genIntro, EquationEditorGenerator.genTestCase, EquationEditorGenerator.genEnd)),
     ("ArbitersDoor", (ArbitersDoorGenerator.genIntro, ArbitersDoorGenerator.genTestCase, ArbitersDoorGenerator.genEnd)),
-    ("PixelPalette", (PixelPaletteGenerator.genIntro, PixelPaletteGenerator.genTestCase, PixelPaletteGenerator.genEnd)),
-    ("RetroConsole", (RetroConsoleGenerator.genIntro, RetroConsoleGenerator.genTestCase, RetroConsoleGenerator.genEnd)),
+    ("PrismLock", (PrismLockGenerator.genIntro, PrismLockGenerator.genTestCase, PrismLockGenerator.genEnd)),
+    ("BrassReckoner", (BrassReckonerGenerator.genIntro, BrassReckonerGenerator.genTestCase, BrassReckonerGenerator.genEnd)),
     ("GolemWorkshop", (GolemWorkshopGenerator.genIntro, GolemWorkshopGenerator.genTestCase, GolemWorkshopGenerator.genEnd)),
     ("RelicTags", (RelicTagsGenerator.genIntro, RelicTagsGenerator.genTestCase, RelicTagsGenerator.genEnd)),
     ("ExpeditionJournal", (ExpeditionJournalGenerator.genIntro, ExpeditionJournalGenerator.genTestCase, ExpeditionJournalGenerator.genEnd)),

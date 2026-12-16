@@ -91,65 +91,65 @@
     "task": 3
   },
   {
-    "property": "address",
-    "description": "a typical address",
+    "property": "drawer",
+    "description": "a typical drawer",
     "input": { "high": 18, "low": 52 },
     "expected": {"lean": "(4660 : UInt16)"},
     "task": 4
   },
   {
-    "property": "address",
-    "description": "the highest address",
+    "property": "drawer",
+    "description": "the highest drawer",
     "input": { "high": 255, "low": 255 },
     "expected": {"lean": "(65535 : UInt16)"},
     "task": 4
   },
   {
-    "property": "address",
+    "property": "drawer",
     "description": "only a low byte",
     "input": { "high": 0, "low": 200 },
     "expected": {"lean": "(200 : UInt16)"},
     "task": 4
   },
   {
-    "property": "address",
+    "property": "drawer",
     "description": "only a high byte",
     "input": { "high": 2, "low": 0 },
     "expected": {"lean": "(512 : UInt16)"},
     "task": 4
   },
   {
-    "property": "tick",
-    "description": "a few frames",
-    "input": { "timer": 10, "frames": 3 },
+    "property": "countdown",
+    "description": "a few ticks",
+    "input": { "reading": 10, "ticks": 3 },
     "expected": {"lean": "(7 : UInt8)"},
     "task": 5
   },
   {
-    "property": "tick",
-    "description": "the timer wraps around",
-    "input": { "timer": 2, "frames": 5 },
+    "property": "countdown",
+    "description": "the dial wraps around",
+    "input": { "reading": 2, "ticks": 5 },
     "expected": {"lean": "(253 : UInt8)"},
     "task": 5
   },
   {
-    "property": "tick",
+    "property": "countdown",
     "description": "a full turn",
-    "input": { "timer": 0, "frames": 256 },
+    "input": { "reading": 0, "ticks": 256 },
     "expected": {"lean": "(0 : UInt8)"},
     "task": 5
   },
   {
-    "property": "tick",
-    "description": "more frames than a full turn",
-    "input": { "timer": 100, "frames": 300 },
+    "property": "countdown",
+    "description": "more ticks than a full turn",
+    "input": { "reading": 100, "ticks": 300 },
     "expected": {"lean": "(56 : UInt8)"},
     "task": 5
   },
   {
-    "property": "tick",
-    "description": "no frames",
-    "input": { "timer": 9, "frames": 0 },
+    "property": "countdown",
+    "description": "no ticks",
+    "input": { "reading": 9, "ticks": 0 },
     "expected": {"lean": "(9 : UInt8)"},
     "task": 5
   }

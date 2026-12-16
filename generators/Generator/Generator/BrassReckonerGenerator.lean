@@ -6,16 +6,15 @@ open Lean
 open Std
 open Helper
 
-namespace PixelPaletteGenerator
+namespace BrassReckonerGenerator
 
 /-- The keys of each function's `input`, in the order of the function's parameters. -/
 def argOrder : String → List String
-  | "pack" => ["r", "g", "b"]
-  | "red" => ["color"]
-  | "green" => ["color"]
-  | "blue" => ["color"]
-  | "invert" => ["color"]
-  | "blend" => ["a", "b"]
+  | "increment" => ["r"]
+  | "addWithCarry" => ["a", "b"]
+  | "toSigned" => ["r"]
+  | "drawer" => ["high", "low"]
+  | "countdown" => ["reading", "ticks"]
   | _ => []
 
 def genIntro (exercise : String) : String :=
@@ -27,4 +26,4 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
 def genEnd (exercise : String) : String :=
   conceptEnd exercise
 
-end PixelPaletteGenerator
+end BrassReckonerGenerator

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "PrismLock.lean"
+    ],
+    "test": [
+      "PrismLockTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about bitwise operations by setting a lock of three colored lights that are packed into one number."
+}

@@ -1,4 +1,4 @@
-namespace PixelPalette
+namespace PrismLock
 
 def pack (r g b : UInt8) : UInt32 :=
   (r.toUInt32 <<< 16) ||| (g.toUInt32 <<< 8) ||| b.toUInt32
@@ -21,4 +21,4 @@ def average (x y : UInt8) : UInt8 :=
 def blend (a b : UInt32) : UInt32 :=
   pack (average (red a) (red b)) (average (green a) (green b)) (average (blue a) (blue b))
 
-end PixelPalette
+end PrismLock

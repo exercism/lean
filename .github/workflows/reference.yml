@@ -1,0 +1,47 @@
+# This workflow checks the draft concept exercises in `reference/`.
+#
+# Drafts may be incomplete, so the only check is that a draft with a test
+# generator has a test file in sync with that generator.
+#
+# Requires scripts:
+# - bin/check-reference-generators
+# - bin/run-generator
+
+name: Reference
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reference/**"
+      - "generators/**"
+      - "bin/check-reference-generators"
+      - "bin/run-generator"
+      - ".github/workflows/reference.yml"
+  pull_request:
+    paths:
+      - "reference/**"
+      - "generators/**"
+      - "bin/check-reference-generators"
+      - "bin/run-generator"
+      - ".github/workflows/reference.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check_reference_generators:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install elan (Lean version manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Check draft test files are in sync with their test generators
+        run: bin/check-reference-generators

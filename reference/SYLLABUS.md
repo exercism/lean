@@ -747,7 +747,9 @@ Each brief has the same parts.
 ### Promotion out of `reference/`
 
 - **Now:** the 49 concepts and exercises live in `reference/`, which the `configlet` workflows do not scan.
-  `bin/verify-exercises`, `bin/update-from-templates`, `bin/sync-concept-introductions` and `bin/run-generator` also cover `reference/exercises/concept/`, so the track's test workflow builds and tests them, and a toolchain or template update reaches them.
+  They are drafts and may be incomplete, so the track's test and concept workflows do not check them.
+  `bin/run-generator -g <slug>` writes a draft's test file into `reference/exercises/concept/<slug>/`.
+  The only check on drafts is `bin/check-reference-generators`, run by the Reference workflow: a draft with a test generator must have a test file in sync with it.
 - **Plan:** move them to `concepts/` and `exercises/concept/` with `"status": "wip"`, so that `configlet` checks them too, and then set them to `beta` one section at a time.
 - **Done when:** `reference/` holds only this plan.
 

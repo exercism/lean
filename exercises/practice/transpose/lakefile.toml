@@ -2,7 +2,6 @@ name = "transpose"
 version = "0.1.0"
 defaultTargets = ["TransposeTest"]
 testDriver = "TransposeTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

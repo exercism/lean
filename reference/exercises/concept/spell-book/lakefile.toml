@@ -2,7 +2,6 @@ name = "spell-book"
 version = "0.1.0"
 defaultTargets = ["SpellBookTest"]
 testDriver = "SpellBookTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

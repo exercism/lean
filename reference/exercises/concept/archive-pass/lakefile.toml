@@ -2,7 +2,6 @@ name = "archive-pass"
 version = "0.1.0"
 defaultTargets = ["ArchivePassTest"]
 testDriver = "ArchivePassTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

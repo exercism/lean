@@ -2,7 +2,6 @@ name = "dungeon-delver"
 version = "0.1.0"
 defaultTargets = ["DungeonDelverTest"]
 testDriver = "DungeonDelverTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

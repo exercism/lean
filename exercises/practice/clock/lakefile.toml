@@ -2,7 +2,6 @@ name = "clock"
 version = "0.1.0"
 defaultTargets = ["ClockTest"]
 testDriver = "ClockTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

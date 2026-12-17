@@ -2,7 +2,6 @@ name = "resistor-color-duo"
 version = "0.1.0"
 defaultTargets = ["ResistorColorDuoTest"]
 testDriver = "ResistorColorDuoTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

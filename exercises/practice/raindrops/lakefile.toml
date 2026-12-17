@@ -2,7 +2,6 @@ name = "raindrops"
 version = "0.1.0"
 defaultTargets = ["RaindropsTest"]
 testDriver = "RaindropsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

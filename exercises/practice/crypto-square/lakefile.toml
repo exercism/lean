@@ -2,7 +2,6 @@ name = "crypto-square"
 version = "0.1.0"
 defaultTargets = ["CryptoSquareTest"]
 testDriver = "CryptoSquareTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

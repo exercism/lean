@@ -2,7 +2,6 @@ name = "anagram"
 version = "0.1.0"
 defaultTargets = ["AnagramTest"]
 testDriver = "AnagramTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,7 +2,6 @@ name = "collatz-conjecture"
 version = "0.1.0"
 defaultTargets = ["CollatzConjectureTest"]
 testDriver = "CollatzConjectureTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,7 +2,6 @@ name = "nucleotide-count"
 version = "0.1.0"
 defaultTargets = ["NucleotideCountTest"]
 testDriver = "NucleotideCountTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

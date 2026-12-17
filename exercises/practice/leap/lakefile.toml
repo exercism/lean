@@ -2,7 +2,6 @@ name = "leap"
 version = "0.1.0"
 defaultTargets = ["LeapTest"]
 testDriver = "LeapTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

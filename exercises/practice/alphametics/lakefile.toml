@@ -2,7 +2,6 @@ name = "alphametics"
 version = "0.1.0"
 defaultTargets = ["AlphameticsTest"]
 testDriver = "AlphameticsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

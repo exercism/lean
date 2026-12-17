@@ -2,7 +2,6 @@ name = "protein-translation"
 version = "0.1.0"
 defaultTargets = ["ProteinTranslationTest"]
 testDriver = "ProteinTranslationTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

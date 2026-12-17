@@ -2,7 +2,6 @@ name = "eliuds-eggs"
 version = "0.1.0"
 defaultTargets = ["EliudsEggsTest"]
 testDriver = "EliudsEggsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

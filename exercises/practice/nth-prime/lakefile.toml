@@ -2,7 +2,6 @@ name = "nth-prime"
 version = "0.1.0"
 defaultTargets = ["NthPrimeTest"]
 testDriver = "NthPrimeTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

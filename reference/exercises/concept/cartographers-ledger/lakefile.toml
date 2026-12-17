@@ -2,7 +2,6 @@ name = "cartographers-ledger"
 version = "0.1.0"
 defaultTargets = ["CartographersLedgerTest"]
 testDriver = "CartographersLedgerTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

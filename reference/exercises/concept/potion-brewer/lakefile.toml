@@ -2,7 +2,6 @@ name = "potion-brewer"
 version = "0.1.0"
 defaultTargets = ["PotionBrewerTest"]
 testDriver = "PotionBrewerTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

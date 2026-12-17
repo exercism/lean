@@ -2,7 +2,6 @@ name = "mountain-hike"
 version = "0.1.0"
 defaultTargets = ["MountainHikeTest"]
 testDriver = "MountainHikeTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

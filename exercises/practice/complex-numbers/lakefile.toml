@@ -2,7 +2,6 @@ name = "complex-numbers"
 version = "0.1.0"
 defaultTargets = ["ComplexNumbersTest"]
 testDriver = "ComplexNumbersTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

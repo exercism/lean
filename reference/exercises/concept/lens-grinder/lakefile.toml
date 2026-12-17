@@ -2,7 +2,6 @@ name = "lens-grinder"
 version = "0.1.0"
 defaultTargets = ["LensGrinderTest"]
 testDriver = "LensGrinderTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

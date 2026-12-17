@@ -2,7 +2,6 @@ name = "sum-of-multiples"
 version = "0.1.0"
 defaultTargets = ["SumOfMultiplesTest"]
 testDriver = "SumOfMultiplesTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

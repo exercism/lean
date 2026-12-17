@@ -2,7 +2,6 @@ name = "armstrong-numbers"
 version = "0.1.0"
 defaultTargets = ["ArmstrongNumbersTest"]
 testDriver = "ArmstrongNumbersTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

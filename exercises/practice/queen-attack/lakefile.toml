@@ -2,7 +2,6 @@ name = "queen-attack"
 version = "0.1.0"
 defaultTargets = ["QueenAttackTest"]
 testDriver = "QueenAttackTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

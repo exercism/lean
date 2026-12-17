@@ -2,7 +2,6 @@ name = "secret-handshake"
 version = "0.1.0"
 defaultTargets = ["SecretHandshakeTest"]
 testDriver = "SecretHandshakeTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,7 +2,6 @@ name = "dnd-character"
 version = "0.1.0"
 defaultTargets = ["DndCharacterTest"]
 testDriver = "DndCharacterTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

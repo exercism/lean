@@ -2,7 +2,6 @@ name = "house"
 version = "0.1.0"
 defaultTargets = ["HouseTest"]
 testDriver = "HouseTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

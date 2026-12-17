@@ -2,7 +2,6 @@ name = "high-scores"
 version = "0.1.0"
 defaultTargets = ["HighScoresTest"]
 testDriver = "HighScoresTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

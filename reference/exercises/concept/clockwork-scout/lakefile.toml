@@ -2,7 +2,6 @@ name = "clockwork-scout"
 version = "0.1.0"
 defaultTargets = ["ClockworkScoutTest"]
 testDriver = "ClockworkScoutTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

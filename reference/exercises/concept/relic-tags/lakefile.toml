@@ -2,7 +2,6 @@ name = "relic-tags"
 version = "0.1.0"
 defaultTargets = ["RelicTagsTest"]
 testDriver = "RelicTagsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

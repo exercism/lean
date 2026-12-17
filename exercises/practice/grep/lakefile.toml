@@ -2,7 +2,6 @@ name = "grep"
 version = "0.1.0"
 defaultTargets = ["GrepTest"]
 testDriver = "GrepTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

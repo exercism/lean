@@ -2,7 +2,6 @@ name = "brass-peddler"
 version = "0.1.0"
 defaultTargets = ["BrassPeddlerTest"]
 testDriver = "BrassPeddlerTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

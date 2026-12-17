@@ -2,7 +2,6 @@ name = "triangle"
 version = "0.1.0"
 defaultTargets = ["TriangleTest"]
 testDriver = "TriangleTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

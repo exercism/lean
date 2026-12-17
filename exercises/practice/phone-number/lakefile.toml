@@ -2,7 +2,6 @@ name = "phone-number"
 version = "0.1.0"
 defaultTargets = ["PhoneNumberTest"]
 testDriver = "PhoneNumberTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

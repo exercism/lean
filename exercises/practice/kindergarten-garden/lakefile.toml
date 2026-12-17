@@ -2,7 +2,6 @@ name = "kindergarten-garden"
 version = "0.1.0"
 defaultTargets = ["KindergartenGardenTest"]
 testDriver = "KindergartenGardenTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

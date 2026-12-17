@@ -2,7 +2,6 @@ name = "square-root"
 version = "0.1.0"
 defaultTargets = ["SquareRootTest"]
 testDriver = "SquareRootTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

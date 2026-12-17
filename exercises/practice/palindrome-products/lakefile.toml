@@ -2,7 +2,6 @@ name = "palindrome-products"
 version = "0.1.0"
 defaultTargets = ["PalindromeProductsTest"]
 testDriver = "PalindromeProductsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

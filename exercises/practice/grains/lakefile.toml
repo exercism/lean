@@ -2,7 +2,6 @@ name = "grains"
 version = "0.1.0"
 defaultTargets = ["GrainsTest"]
 testDriver = "GrainsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

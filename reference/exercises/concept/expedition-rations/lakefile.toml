@@ -2,7 +2,6 @@ name = "expedition-rations"
 version = "0.1.0"
 defaultTargets = ["ExpeditionRationsTest"]
 testDriver = "ExpeditionRationsTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -10,6 +10,19 @@ From the exercise directory, run:
 lake test
 ```
 
+## Unfinished code
+
+A stub has a `sorry` wherever your code goes.
+You do not have to replace every `sorry` before you run the tests.
+Lean warns about each declaration that still uses one, and a test that reaches a `sorry` fails with the message `Not finished yet`.
+The other tests run as usual.
+So in an exercise with several tasks, you can solve the first task, run the tests, and go on to the next task.
+
+A proof is never run, so the test of a theorem passes even while its proof is `sorry`.
+For this reason the summary ends with `NOT FINISHED`, and not with `ALL TESTS PASSED`, as long as your solution still has a `sorry`.
+
+The online test runner is stricter than `lake test`: there, any warning from Lean is an error.
+
 ## Solving the exercise
 
 A solution to an exercise is a Lean module.

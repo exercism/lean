@@ -9,4 +9,7 @@ From the exercise directory, run:
 lake test
 ```
 
+You can run the tests before you have replaced every `sorry`.
+A test that reaches a `sorry` fails with the message `Not finished yet`, and the other tests run as usual.
+
 [installation]: https://exercism.io/tracks/lean/installation

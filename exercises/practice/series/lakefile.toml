@@ -2,7 +2,6 @@ name = "series"
 version = "0.1.0"
 defaultTargets = ["SeriesTest"]
 testDriver = "SeriesTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

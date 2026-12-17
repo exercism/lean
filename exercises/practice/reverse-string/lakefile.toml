@@ -2,7 +2,6 @@ name = "reverse-string"
 version = "0.1.0"
 defaultTargets = ["ReverseStringTest"]
 testDriver = "ReverseStringTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

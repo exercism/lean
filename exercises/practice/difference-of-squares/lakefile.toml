@@ -2,7 +2,6 @@ name = "difference-of-squares"
 version = "0.1.0"
 defaultTargets = ["DifferenceOfSquaresTest"]
 testDriver = "DifferenceOfSquaresTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

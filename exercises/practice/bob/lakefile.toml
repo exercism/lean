@@ -2,7 +2,6 @@ name = "bob"
 version = "0.1.0"
 defaultTargets = ["BobTest"]
 testDriver = "BobTest"
-moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

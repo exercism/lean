@@ -19,8 +19,9 @@ All Lean facts below were checked against the track's toolchain, Lean v4.36.0, w
 
 These follow from the toolchain and the test runner, and apply to every exercise.
 
-- The toolchain is `leanprover/lean4:v4.36.0`, built with `-DwarningAsError=true`.
-  Any warning fails the build: deprecated functions, unused variables, and leftover `sorry`.
+- The toolchain is `leanprover/lean4:v4.36.0`.
+  For the test runner and for `bin/verify-exercises`, any warning is an error: deprecated functions, unused variables, and a `sorry` left in an exemplar.
+  A student's local `lake test` prints the warnings and runs the tests all the same.
 - Every parameter of an exemplar function must be used, or the unused-variables linter fails the build.
   Design function signatures so that every argument matters.
 - `import Lean` is impossible (the runner deletes the `Lean` library).
@@ -36,9 +37,9 @@ These follow from the toolchain and the test runner, and apply to every exercise
   The tests also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
   A student who wants to cheat still can (with `set_option warn.sorry false`, or an `axiom`); Exercism does not try to stop that.
 - Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`, `the method`), with a `/-- … -/` doc comment above the declaration.
-  The test runner builds with `lake --wfail`, so a `sorry` anywhere stops the whole test file from compiling: a student sees test results only once every task is done.
-  "Per-task test results" under "Planned work" describes what is missing.
-- Every exercise is accretive as far as the stub can make it: once tasks 1 to K are done as the instructions say, and the rest of the stub is untouched, the test file compiles, and the tests of tasks 1 to K pass when they are run on their own.
+  A student's local `lake test` reports task by task: the tests of the finished tasks pass, and a test that reaches a `sorry` fails with "Not finished yet".
+  On the website a `sorry` anywhere still makes the whole run an error, until the test runner has the change described in "Per-task test results" under "Planned work".
+- Every exercise is accretive as far as the stub can make it: once tasks 1 to K are done as the instructions say, and the rest of the stub is untouched, the test file compiles, and `lake test` shows the tests of tasks 1 to K as passed.
   Three rules follow.
   1. The stub declares everything that a test of task 2 or later names: each function with its final signature and default values, and each instance as an `instance … where` block whose methods are `sorry`.
   2. What a stub cannot declare is the work of task 1: a type that the student defines, a `deriving` clause, a declaration that the student writes without a stub (`clockwork-scout`, `sealed-chests`, `relic-keeper`, `foreign-coins`, `expedition-journal`), and syntax (`builders-numerals`).
@@ -777,27 +778,45 @@ Each brief has the same parts.
   For every prefix, the unchanged test file compiles, and a test file that holds only the tests of tasks 1 to K passes.
   Before, ten exercises did not compile for some K (`sleeping-griffin`, `clockwork-scout`, `sealed-chests`, `relic-keeper`, `scroll-catalog`, `dead-reckoning`, `foreign-coins`, `expedition-journal`, `builders-numerals`, `spell-book`), and two stopped at start-up for every K (`arbiters-door`, `night-watch`).
   "Track-wide rules" has the three rules that keep it so, and "Changes made while writing the exercises" lists what changed.
-- **Now:** a student still sees test results only once every task is done, except in `spell-book`, whose stub has no `sorry` after task 1.
-  Three things stand in the way, each checked on Lean v4.36.0:
-  1. *Warnings as errors.*
-     `templates/lakefile.toml` passes `-DwarningAsError=true` and the test runner builds with `lake --wfail`, so a `sorry` left in the stub fails the build.
-  2. *`sorry` stops the program.*
-     Running a `sorry` prints `INTERNAL PANIC: executed 'sorry'` and ends the test program with exit code 1, before `LeanTest` writes `results.json`.
-     It is not an exception, so `LeanTest` cannot catch it and report one failed test.
-  3. *Tests are computed too early.*
-     A test is written `(do return assertEqual expected actual)`, and Lean computes `actual` when the list of tests is built, not when the test runs.
-     So the full test file stops at start-up as soon as one later task is still `sorry`, even when only the tests of the finished tasks are asked for.
-     Running every test in a process of its own does not help by itself, because every process builds the same list.
-     Tried on `ferry-toll` with task 1 done: when `addTest` takes a function (`fun _ => do return assertEqual …`), the three tests of task 1 pass, and the program stops at the first test of task 2.
-- **What it takes:** all three of
-  1. a build that accepts `sorry` in a stub, and still fails a proof that uses it (in a proof exercise an unfinished theorem passes its test, because proofs are erased from the program),
-  2. tests that are functions, which is a change to `LeanTest` and to the test generator, and so to every test file of the track,
-  3. a test program that survives a `sorry`: each test in a process of its own, with a crash reported as that test's error.
-  The first is a change to `exercism/lean-test-runner`, and the other two can be made in this repository.
+- **Asked for (2026-12-17):** a student solves the first task, sees its result, then solves the second, with the results kept apart by task.
+  `results.json` already gives each test its `task_id`, so what was missing is a run that survives the `sorry` of the later tasks.
+- **How it works:** three changes, each checked on Lean v4.36.0.
+  The stubs keep their `sorry`, and test files and generators did not change.
+  1. *Tests are delayed.*
+     A test is written `(do return assertEqual expected actual)`, and Lean used to compute `actual` when the list of tests was built, so one `sorry` stopped the program before the first test.
+     `LeanTest.TestSuite.addTest` is now `@[macro_inline]` and wraps the test in a function, which delays it until it runs.
+  2. *The test program survives a `sorry`.*
+     Running a `sorry` prints `INTERNAL PANIC: executed 'sorry'` and ends the program, and nothing can catch that.
+     So `LeanTest` runs the tests in a worker process, the same program started again.
+     A test that stops its worker is reported as failed ("Not finished yet: this test reached a `sorry`."), or as an error for another crash, and a new worker carries on with the next test.
+  3. *The build accepts a `sorry`.*
+     `templates/lakefile.toml` no longer passes `-DwarningAsError=true`, so `lake test` prints the warnings and runs the tests.
+     `bin/verify-exercises` runs `lake --wfail test`, so examples and exemplars are checked as strictly as before.
+     The test runner compiles a solution that fails only for its `sorry` a second time with `-Dwarn.sorry=false`, which drops that one warning and keeps every other warning an error.
+- **A `sorry` never passes:**
+  - On the test runner, `#print axioms` says which names of the test file depend on `sorry`, also through a lemma.
+    A test that uses one fails with "Not finished yet: `Name` still depends on `sorry`.", so an unfinished proof fails although proofs are not part of the program.
+    If every test still passed, the run is an error that reports the `sorry`.
+  - Locally, the test program cannot ask Lean, so the test of an unfinished theorem passes.
+    The summary then ends with "NOT FINISHED" and names the file whose code still has a `sorry`, and the program exits with 1.
+- **State (2026-12-17):** changes 1 and 2 and the summary are in `templates/vendor/LeanTest` and in every exercise's copy, so local `lake test` reports task by task.
+  The test runner's half (`bin/fast-run.sh` and the same `Test.lean`) is draft PR 1 of `oxe-i/lean-test-runner`.
+  Until it is merged into `exercism/lean-test-runner` and deployed, the website reports an error for any `sorry`.
+- **Checked (2026-12-17):**
+  - Local: for each of the 49 exercises and each K from 1 to its number of tasks (218 runs), the unchanged test program was built and run with tasks 1 to K from the exemplar and the stub for the rest, and every test of tasks 1 to K passes.
+    All 49 exemplars and all 100 practice examples pass `lake --wfail test`.
+  - Test runner, on a local copy of its image's layout, not in Docker: the same solutions and the bare stubs (267 runs) report every test of tasks 1 to K as passed, and the status `pass` only for the last K.
+    The 100 practice examples get the same `results.json` as from the runner's `main`.
+- **Limits:**
+  - With no task done, 16 exercises cannot compile their tests, because task 1 defines a type, an instance or a macro that the tests name.
+    The test runner then reports that error, without the `sorry` warnings.
+  - A constant that is `sorry` stops the program at start-up, workers included (rule 3 of the accretive stubs).
+    Only `cartographers-ledger` has one, in task 1.
 - **Not a shortcut:** `panic! "not implemented"` in place of `sorry`.
   Its parameters are unused, which the linter reports as an error; it needs an `Inhabited` instance, which the types of several exercises do not have; and it returns the default value (`0`, `false`, `""`, `[]`, `none`) and goes on, so a test that expects that value passes for a task that is not done.
-- **Decision (2026-12-15):** keep `sorry` for now, as the practice exercises do; revisit when the concepts are promoted.
-- **Done when:** the choice is revisited at promotion, and the runner, `LeanTest` and the stubs follow it.
+- **Decision (2026-12-15):** keep `sorry` in the stubs, as the practice exercises do.
+  It still holds: the test library and the runner changed, not the stubs.
+- **Done when:** the runner change is merged and deployed, and a stub with only task 1 done shows the tests of task 1 as passed on the website.
 
 ### Practice exercises in Learning Mode
 

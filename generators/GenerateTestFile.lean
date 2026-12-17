@@ -23,7 +23,7 @@ The following options are available:
 * `-s` or `--stub`       - Generates a stub test generator in `./generators/Generator/Generator/`
 * `-a` or `--add`        - Adds a practice exercise to `./exercises/practice` and generates a test file if a test generator exists.
                            The author and the difficulty of the new exercise may be passed as extra parameters.
-* `-g` or `--generate`   - Generates a test file for the exercise, in `./exercises/concept/<exercise-slug>/` (or `./reference/exercises/concept/<exercise-slug>/`) if the directory exists.
+* `-g` or `--generate`   - Generates a test file for the exercise, in `./exercises/concept/<exercise-slug>/` if the directory exists.
                            Otherwise, generates the test file in `./exercises/practice/<exercise-slug>/`.
 * `-r` or `--regenerate` - Regenerates all test files with a test generator, syncing all docs and test data.
                            This option does not take any parameters.
@@ -140,15 +140,9 @@ def getPath (exercise : String) : IO String := do
 def isConceptExercise (exercise : String) : IO Bool :=
   System.FilePath.pathExists (System.FilePath.mk s!"exercises/concept/{exercise}")
 
-/-- Concept exercises that are planned but not yet promoted live in `reference/exercises/concept/`. -/
-def isReferenceConceptExercise (exercise : String) : IO Bool :=
-  System.FilePath.pathExists (System.FilePath.mk s!"reference/exercises/concept/{exercise}")
-
 def exerciseDir (exercise : String) : IO String := do
   if ← isConceptExercise exercise then
     return s!"exercises/concept/{exercise}"
-  else if ← isReferenceConceptExercise exercise then
-    return s!"reference/exercises/concept/{exercise}"
   else
     return s!"exercises/practice/{exercise}"
 
@@ -287,7 +281,7 @@ def showUsage : IO Unit :=
         The author and the difficulty of the new exercise may be passed as extra parameters.
 
       -g / --generate :
-        Generates a test file for the exercise, in `./exercises/concept/<exercise-slug>/` (or `./reference/exercises/concept/<exercise-slug>/`) if the directory exists.
+        Generates a test file for the exercise, in `./exercises/concept/<exercise-slug>/` if the directory exists.
         Otherwise, generates the test file in `./exercises/practice/<exercise-slug>/`.
 
       -r / --regenerate :

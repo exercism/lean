@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Check that every draft concept exercise in `reference/exercises/concept/`
-# that has a test generator has a test file in sync with that generator.
+# Check that every concept exercise in `exercises/concept/` that has a test
+# generator has a test file in sync with that generator.
 #
-# Drafts in `reference/` may be incomplete, so nothing else about them is
-# checked. A draft without a test generator in
+# A concept exercise without a test generator in
 # `generators/Generator/Generator/<PascalCaseSlug>Generator.lean` is skipped.
 #
-# For every other draft, the test file is regenerated with
+# For every other one, the test file is regenerated with
 # `bin/run-generator -g <slug>`, and the check fails if that changes or
-# creates any file in the draft's directory.
+# creates any file in the exercise's directory.
+# Commit your changes first: an uncommitted change in the directory fails the check too.
 #
-# Example: check all drafts
-# bin/check-reference-generators
+# Example: check all concept exercises
+# bin/check-concept-generators
 #
-# Example: check a single draft
-# bin/check-reference-generators fruit-stand
+# Example: check a single concept exercise
+# bin/check-concept-generators ferry-toll
 
 set -eo pipefail
 
@@ -39,14 +39,14 @@ pascal_case() {
     printf '%s' "${result}"
 }
 
-reference_dir="reference/exercises/concept"
+concept_dir="exercises/concept"
 
 if [[ $# -gt 0 ]]; then
     slugs=("$@")
 else
     slugs=()
     shopt -s nullglob
-    for dir in "${reference_dir}"/*/; do
+    for dir in "${concept_dir}"/*/; do
         slugs+=("$(basename "${dir}")")
     done
     shopt -u nullglob
@@ -56,12 +56,8 @@ checked=0
 failed=()
 
 for slug in "${slugs[@]}"; do
-    exercise_dir="${reference_dir}/${slug}"
+    exercise_dir="${concept_dir}/${slug}"
     [[ -d "${exercise_dir}" ]] || die "error: ${exercise_dir} does not exist"
-
-    # The generator writes to `exercises/concept/<slug>/` when that exists,
-    # so a promoted exercise is no longer checked here.
-    [[ -d "exercises/concept/${slug}" ]] && continue
 
     pascal=$(pascal_case "${slug}")
     [[ -f "generators/Generator/Generator/${pascal}Generator.lean" ]] || continue
@@ -79,7 +75,7 @@ for slug in "${slugs[@]}"; do
 done
 
 echo
-echo "Checked ${checked} draft(s) with a test generator."
+echo "Checked ${checked} concept exercise(s) with a test generator."
 
 if [[ ${#failed[@]} -gt 0 ]]; then
     echo "Out of sync: ${failed[*]}" >&2

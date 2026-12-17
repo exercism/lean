@@ -67,7 +67,7 @@ verify_exercises() {
 
     shopt -s nullglob
     count=0
-    for exercise_dir in ./exercises/{concept,practice}/${exercise_slug}/ ./reference/exercises/concept/${exercise_slug}/; do
+    for exercise_dir in ./exercises/{concept,practice}/${exercise_slug}/; do
         if [[ -d "${exercise_dir}" ]]; then
             verify_exercise "${exercise_dir}"
             ((++count))

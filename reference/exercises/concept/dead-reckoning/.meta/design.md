@@ -39,5 +39,7 @@ This track has no analyzer.
 
 ## Notes
 
-The scalar in task 3 is a `Nat`, so that a literal such as `3 * v` works without a type ascription.
+The `OfNat Vec2 0` instance is task 1, and the student writes it without a stub: its method is a value, and a value that is still `sorry` would stop the test program when it starts.
+The stub declares the other four instances with unfinished methods, so that the test file compiles as soon as task 1 is done.
+The scalar in task 4 is a `Nat`, so that a literal such as `3 * v` works without a type ascription.
 `Int.natAbs` is introduced in the hints, as the exercise needs a `Nat` distance.

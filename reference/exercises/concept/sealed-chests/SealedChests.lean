@@ -5,13 +5,7 @@ structure Chest (α : Type) where
   items : List α
   deriving Repr, BEq
 
-/-- Returns the chest with an item added.
-   Arguments:
-   1. `chest`: the chest
-   2. `item`: the item to store
--/
-def store (chest : Chest α) (item : α) : Chest α :=
-  sorry --remove this line and implement the function
+-- Define `store` here, with its whole signature: it works for chests of any type of item.
 
 /-- Returns the two chests with their items swapped.
    Arguments:
@@ -29,6 +23,8 @@ def swapContents (a b : Chest α) : Chest α × Chest α :=
 def mapChest (f : α → β) (chest : Chest α) : Chest β :=
   sorry --remove this line and implement the function
 
--- Define `takeOut` here, with its whole signature: it works for chests of any type of item.
+/-- Returns the first item of the chest with the chest without it, or `none` for an empty chest. -/
+def takeOut (chest : Chest α) : Option (α × Chest α) :=
+  sorry --remove this line and implement the function
 
 end SealedChests

@@ -17,8 +17,6 @@ def nightWatchTests : TestSuite :=
       return assertEqual true ((fun (_ : ∀ hours : Nat, NightWatch.burned hours = 7 → hours = 3) => true) NightWatch.candle)) (taskId := some 4)
   |>.addTest "every lantern of the corridor was lit" (do
       return assertEqual true ((fun (_ : ∀ n : Nat, NightWatch.Lit n) => true) NightWatch.corridor_lit)) (taskId := some 5)
-  |>.addTest "the member of the crew who cut the rope" (do
-      return assertEqual true (NightWatch.saboteur == .brann)) (taskId := some 6)
   |>.addTest "the saboteur cut the rope" (do
       return assertEqual true ((fun (_ : NightWatch.CutRope NightWatch.saboteur) => true) NightWatch.saboteur_cut)) (taskId := some 6)
 

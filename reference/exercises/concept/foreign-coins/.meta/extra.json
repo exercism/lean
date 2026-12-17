@@ -1,39 +1,11 @@
 [
   {
-    "property": "balanceAfter",
-    "description": "a positive balance",
-    "input": { "balance": 100, "earned": 500, "spent": 250 },
-    "expected": 350,
-    "task": 1
-  },
-  {
-    "property": "balanceAfter",
-    "description": "a negative balance",
-    "input": { "balance": 100, "earned": 50, "spent": 300 },
-    "expected": -150,
-    "task": 1
-  },
-  {
-    "property": "balanceAfter",
-    "description": "starting below zero",
-    "input": { "balance": -200, "earned": 500, "spent": 100 },
-    "expected": 200,
-    "task": 1
-  },
-  {
-    "property": "balanceAfter",
-    "description": "spending more than was earned from zero",
-    "input": { "balance": 0, "earned": 100, "spent": 400 },
-    "expected": -300,
-    "task": 1
-  },
-  {
     "property": "coe",
     "description": "a few coins",
     "input": {},
     "call": "((({ suns := 2, moons := 1, stars := 0, grains := 3 } : ForeignCoins.Coins) : ForeignCoins.Coppers))",
     "expected": {"lean": "({ value := 123 } : ForeignCoins.Coppers)"},
-    "task": 2
+    "task": 1
   },
   {
     "property": "coe",
@@ -41,7 +13,7 @@
     "input": {},
     "call": "((({ suns := 0, moons := 0, stars := 0, grains := 0 } : ForeignCoins.Coins) : ForeignCoins.Coppers))",
     "expected": {"lean": "({ value := 0 } : ForeignCoins.Coppers)"},
-    "task": 2
+    "task": 1
   },
   {
     "property": "coe",
@@ -49,6 +21,34 @@
     "input": {},
     "call": "((({ suns := 4, moons := 3, stars := 2, grains := 1 } : ForeignCoins.Coins) : ForeignCoins.Coppers))",
     "expected": {"lean": "({ value := 281 } : ForeignCoins.Coppers)"},
+    "task": 1
+  },
+  {
+    "property": "balanceAfter",
+    "description": "a positive balance",
+    "input": { "balance": 100, "earned": 500, "spent": 250 },
+    "expected": 350,
+    "task": 2
+  },
+  {
+    "property": "balanceAfter",
+    "description": "a negative balance",
+    "input": { "balance": 100, "earned": 50, "spent": 300 },
+    "expected": -150,
+    "task": 2
+  },
+  {
+    "property": "balanceAfter",
+    "description": "starting below zero",
+    "input": { "balance": -200, "earned": 500, "spent": 100 },
+    "expected": 200,
+    "task": 2
+  },
+  {
+    "property": "balanceAfter",
+    "description": "spending more than was earned from zero",
+    "input": { "balance": 0, "earned": 100, "spent": 400 },
+    "expected": -300,
     "task": 2
   },
   {

@@ -42,6 +42,8 @@ This track has no analyzer.
 
 ## Notes
 
-The tests cannot check that `repeat!` with a number above `5` fails, since that is a compile-time error.
-The instructions still ask for it, and the exemplar shows it.
+The stub holds a placeholder macro for each of the spells of tasks 2 to 4, because the test file cannot be parsed without their syntax.
+A placeholder stands for a string, not for `sorry`, so that the tests of an unwritten spell fail without stopping the others.
+`repeat!` with a number above `5` is a compile-time error, which would stop the whole test file.
+So the test file declares `expansionError!`, a macro that expands a term completely and stands for the message of the error, or for `""`, and the error is a test of task 3 like any other.
 `unless` is already a keyword of `do` blocks, so the last macro is called `unless!`.

@@ -11,7 +11,7 @@ structure Logged (α : Type) where
   deriving Repr, BEq
 ```
 
-## 1. Write `pure` and `bind`
+## 1. Make `Logged` a monad
 
 Define `Logged.pure`, a function that takes a value.
 It returns that value with an empty log.
@@ -23,23 +23,18 @@ Define `Logged.bind`, a function with two parameters:
 
 It applies the function to the value, and returns its result, with the first log followed by the second.
 
+Then define an instance of `Monad` for `Logged`, using `Logged.pure` and `Logged.bind`.
+
 ```lean
 def double (n : Nat) : Logged Nat := { value := n * 2, log := ["doubled"] }
 
 #eval (Logged.pure 7 : Logged Nat) -- { value := 7, log := [] }
 #eval Logged.bind { value := 3, log := ["start"] } double
 -- { value := 6, log := ["start", "doubled"] }
-```
-
-## 2. Make `Logged` a monad
-
-Define an instance of `Monad` for `Logged`, using `Logged.pure` and `Logged.bind`.
-
-```lean
 #eval (do let x ← Logged.pure 2; return x + 1 : Logged Nat) -- { value := 3, log := [] }
 ```
 
-## 3. Write a line
+## 2. Write a line
 
 Define `logStep`, a function that takes a message.
 It returns a logged value with nothing interesting as its value, `()`, and the message as its only log line.
@@ -49,7 +44,7 @@ It returns a logged value with nothing interesting as its value, `()`, and the m
 #eval logStep "ropes tied" -- { value := (), log := ["ropes tied"] }
 ```
 
-## 4. Check the hoist
+## 3. Check the hoist
 
 The shaft is `1000` feet deep, and the cage bears only so much.
 

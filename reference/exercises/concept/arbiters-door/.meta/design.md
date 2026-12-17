@@ -57,4 +57,6 @@ The tests cannot check which form the student used, and they cannot check that `
 Tasks 6 and 7 are about `HasLens`, `ReadPlate` and `Entered`, which are axioms without a definition.
 Lean cannot compute them, so `rfl` and `by decide` fail, and the student has to combine the given facts.
 In task 7 the student chooses the value of `lensBearer`, and the theorem can only be proved for `Traveler.ilva`: the facts give Varro no lens, and say nothing about Brann.
+The stub marks `lensBearer` as `noncomputable`, and no test computes with it: a compiled constant whose value is `sorry` stops the test program when it starts, so the tests of tasks 1 to 6 could not run before task 7 is done.
+The theorem alone pins the answer down.
 The four facts are consistent: they hold when `HasLens` is true of Ilva only, and `ReadPlate` and `Entered` are true of Ilva and Varro.

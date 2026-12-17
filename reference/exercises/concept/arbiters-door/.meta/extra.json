@@ -92,14 +92,6 @@
     "task": 6
   },
   {
-    "property": "lensBearer",
-    "description": "the traveler who carried a lens through the door",
-    "input": {},
-    "call": "ArbitersDoor.lensBearer == .ilva",
-    "expected": true,
-    "task": 7
-  },
-  {
     "property": "lensBearer_entered",
     "description": "the lens bearer had a lens and went through the door",
     "input": {},

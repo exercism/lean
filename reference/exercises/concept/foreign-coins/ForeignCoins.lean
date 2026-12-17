@@ -11,6 +11,8 @@ structure Coins where
   grains : Nat
   deriving Repr, BEq
 
+-- Define the `Coe Coins Coppers` instance here.
+
 /-- Returns the new balance.
    Arguments:
    1. `balance`: the balance before
@@ -19,8 +21,6 @@ structure Coins where
 -/
 def balanceAfter (balance : Int) (earned spent : Nat) : Int :=
   sorry --remove this line and implement the function
-
--- Define the `Coe Coins Coppers` instance here.
 
 /-- Returns whether the coins are worth at least the price.
    Arguments:

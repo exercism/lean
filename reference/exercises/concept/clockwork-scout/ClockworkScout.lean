@@ -13,9 +13,7 @@ structure Scout where
   spring : Nat
   deriving Repr, BEq
 
-/-- Returns `scout` after winding its spring by 20, up to 100. -/
-def Scout.wind (scout : Scout) : Scout :=
-  sorry --remove this line and implement the function
+-- Define `wind` here, in a `namespace Scout … end Scout` block.
 
 /-- Returns the opposite of `direction`. -/
 def Direction.opposite (direction : Direction) : Direction :=
@@ -29,6 +27,8 @@ def Direction.opposite (direction : Direction) : Direction :=
 def Scout.move (scout : Scout) (direction : Direction) : Scout :=
   sorry --remove this line and implement the function
 
--- Define `circlePillar` here, in a `namespace Scout … end Scout` block.
+/-- Returns `scout` after it has moved north, east, south and west. -/
+def Scout.circlePillar (scout : Scout) : Scout :=
+  sorry --remove this line and implement the function
 
 end ClockworkScout

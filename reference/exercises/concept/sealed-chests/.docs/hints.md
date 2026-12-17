@@ -7,6 +7,7 @@
 
 ## 1. Store an item
 
+- A lowercase Greek letter that Lean does not know becomes a type parameter when it appears in a signature, without being declared.
 - `++` needs a list on both sides, also when one of them holds a single item.
 
 ## 3. Change what is inside
@@ -15,7 +16,6 @@
 
 ## 4. Take an item out
 
-- A lowercase Greek letter that Lean does not know becomes a type parameter when it appears in a signature, without being declared.
 - `#eval` cannot guess the type of the items of an empty chest, which is why the second example states it.
 
 [functions]: https://lean-lang.org/doc/reference/latest/Terms/Function-Types/

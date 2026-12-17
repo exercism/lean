@@ -18,7 +18,18 @@ structure Coins where
   deriving Repr, BEq
 ```
 
-## 1. Update the balance
+## 1. Count the coins
+
+Sefa reads the faces of the Builders' coins: a sun is worth `50` coppers, a moon `20`, a star `10` and a grain `1`.
+
+Define an instance of `Coe Coins Coppers`, which converts coins to the number of coppers they are worth.
+
+```lean
+#eval (({ suns := 2, moons := 1, stars := 0, grains := 3 } : Coins) : Coppers) -- { value := 123 }
+#eval (({ suns := 0, moons := 0, stars := 0, grains := 0 } : Coins) : Coppers) -- { value := 0 }
+```
+
+## 2. Update the balance
 
 Define `balanceAfter`, a function with three parameters:
 
@@ -31,17 +42,6 @@ It returns the new balance, which may be negative.
 ```lean
 #eval balanceAfter 100 500 250 -- 350
 #eval balanceAfter 100 50 300  -- -150
-```
-
-## 2. Count the coins
-
-Sefa reads the faces of the Builders' coins: a sun is worth `50` coppers, a moon `20`, a star `10` and a grain `1`.
-
-Define an instance of `Coe Coins Coppers`, which converts coins to the number of coppers they are worth.
-
-```lean
-#eval (({ suns := 2, moons := 1, stars := 0, grains := 3 } : Coins) : Coppers) -- { value := 123 }
-#eval (({ suns := 0, moons := 0, stars := 0, grains := 0 } : Coins) : Coppers) -- { value := 0 }
 ```
 
 ## 3. Check a purchase

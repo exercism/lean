@@ -54,6 +54,8 @@ Each task is built around one tactic of the concept: `intro` and `exact` (1), `c
 The tests cannot check which tactics the student used, and a term proof passes too; the stub starts every proof with `by`.
 
 In task 6 the student chooses the value of `saboteur`, and the theorem can only be proved for `Crew.brann`: `verdict` needs both the chance and the cutters, and the facts give neither to Tobin or Sefa.
+The stub marks `saboteur` as `noncomputable`, and no test computes with it: a compiled constant whose value is `sorry` stops the test program when it starts, so the tests of tasks 1 to 5 could not run before task 6 is done.
+The theorem alone pins the answer down.
 The facts are consistent: they hold when `Lit` is true of every number, `Asleep` of Tobin and Sefa, and every other predicate of Brann only.
 
 The story names the saboteur only through the proof, so the instructions of other exercises must not say who it was.

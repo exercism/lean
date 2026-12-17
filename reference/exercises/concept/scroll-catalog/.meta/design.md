@@ -44,4 +44,5 @@ This track has no analyzer.
 
 `deriving ToString` is an error in Lean 4.36.
 The stub declares `Scroll` without a `deriving` clause, and nothing in the stub needs one, so the stub compiles before task 1 is done.
+The stub also declares the `ToString` instance, with an unfinished method, so that the test file compiles as soon as task 1 is done.
 `sameScroll` is a function rather than a `BEq` instance, because `Scroll` already derives `BEq` in task 1.

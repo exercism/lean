@@ -83,7 +83,7 @@ theorem corridor_lit (n : Nat) : Lit n := by
   | zero => exact firstLantern
   | succ k ih => exact chain k ih
 
-def saboteur : Crew := .brann
+noncomputable def saboteur : Crew := .brann
 
 theorem saboteur_cut : CutRope saboteur := by
   exact verdict corridor_lit .brann brann_suspect

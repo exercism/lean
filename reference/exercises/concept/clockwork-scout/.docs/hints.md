@@ -8,6 +8,7 @@
 
 ## 1. Wind the spring
 
+- A definition between `namespace Scout` and `end Scout` gets `Scout.` in front of its name.
 - An update of a structure keeps every field you do not name.
 
 ## 3. Move
@@ -17,7 +18,6 @@
 
 ## 4. Circle a pillar
 
-- A definition between `namespace Scout` and `end Scout` gets `Scout.` in front of its name.
 - A chain of dot calls can run over several lines: the introduction shows the operator for that.
 
 [namespaces]: https://lean-lang.org/doc/reference/latest/Namespaces-and-Sections/

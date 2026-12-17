@@ -11,42 +11,45 @@ structure Vec2 where
   deriving Repr, BEq
 ```
 
-## 1. Add and subtract vectors
+## 1. Write the starting point as `0`
 
-Define instances of `Add` and `Sub` for `Vec2`.
+Define an instance of `OfNat Vec2 0`, so that `0` means the vector with both coordinates `0`.
+The exercise file has no instance to fill in for this one: write it yourself.
+
+```lean
+#eval (0 : Vec2)   -- { x := 0, y := 0 }
+#eval (0 : Vec2).y -- 0
+```
+
+## 2. Add and subtract vectors
+
+Complete the instances of `Add` and `Sub` for `Vec2` in the exercise file.
 Vectors are added and subtracted coordinate by coordinate.
 
 ```lean
 #eval ({ x := 1, y := 2 } : Vec2) + { x := 3, y := -1 } -- { x := 4, y := 1 }
 #eval ({ x := 1, y := 2 } : Vec2) - { x := 3, y := -1 } -- { x := -2, y := 3 }
+#eval ({ x := 5, y := 7 } : Vec2) + 0                   -- { x := 5, y := 7 }
 ```
 
-## 2. Turn a vector around
+## 3. Turn a vector around
 
-Define an instance of `Neg` for `Vec2`.
+Complete the instance of `Neg` for `Vec2`.
 `-v` points in the opposite direction of `v`: it is the stride that takes you back.
 
 ```lean
 #eval -({ x := 4, y := -2 } : Vec2) -- { x := -4, y := 2 }
+#eval -(0 : Vec2)                   -- { x := 0, y := 0 }
 ```
 
-## 3. Repeat a stride
+## 4. Repeat a stride
 
-Define an instance of `HMul Nat Vec2 Vec2`.
+Complete the instance of `HMul Nat Vec2 Vec2`.
 Multiplying a vector by a number multiplies both coordinates.
 
 ```lean
 #eval 3 * ({ x := 2, y := -1 } : Vec2) -- { x := 6, y := -3 }
 #eval 0 * ({ x := 2, y := -1 } : Vec2) -- { x := 0, y := 0 }
-```
-
-## 4. Write the starting point as `0`
-
-Define an instance of `OfNat Vec2 0`, so that `0` means the vector with both coordinates `0`.
-
-```lean
-#eval (0 : Vec2)                      -- { x := 0, y := 0 }
-#eval ({ x := 5, y := 7 } : Vec2) + 0 -- { x := 5, y := 7 }
 ```
 
 ## 5. Plot a course

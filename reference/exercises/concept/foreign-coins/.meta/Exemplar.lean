@@ -11,11 +11,11 @@ structure Coins where
   grains : Nat
   deriving Repr, BEq
 
-def balanceAfter (balance : Int) (earned spent : Nat) : Int :=
-  balance + earned - spent
-
 instance : Coe Coins Coppers where
   coe coins := { value := 50 * coins.suns + 20 * coins.moons + 10 * coins.stars + coins.grains }
+
+def balanceAfter (balance : Int) (earned spent : Nat) : Int :=
+  balance + earned - spent
 
 def canAfford (jar : Coins) (price : Coppers) : Bool :=
   (jar : Coppers).value >= price.value

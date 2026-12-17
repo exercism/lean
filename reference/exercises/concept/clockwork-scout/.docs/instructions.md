@@ -17,7 +17,8 @@ Every function in this exercise belongs to the namespace of one of these types, 
 
 A turn of the key adds `20` to the spring, which can never go above `100`.
 
-Define `Scout.wind`, a function that takes a scout.
+Define `wind`, a function that takes a scout, in the namespace `Scout`.
+The exercise file has no definition to fill in for this one, and the name is not to be written with a dot: put the definition in a `namespace` block of its own.
 It returns the scout after one turn of the key.
 
 ```lean
@@ -52,8 +53,7 @@ It returns the scout after trying to move one square in that direction.
 
 To look at a pillar from all sides, the scout moves north, then east, then south, then west.
 
-Define `circlePillar`, a function that takes a scout, in the namespace `Scout`.
-This time the exercise file has no definition to fill in, and the name is not to be written with a dot: put the definition in a `namespace` block of its own.
+Define `Scout.circlePillar`, a function that takes a scout.
 It returns the scout after these four moves.
 
 ```lean

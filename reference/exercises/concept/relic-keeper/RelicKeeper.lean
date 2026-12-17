@@ -17,7 +17,11 @@ structure Chime where
 
 -- Define the `Relic` instance for `Lantern` here.
 
--- Define the `Relic` instance for `Chime` here.
+instance : Relic Chime where
+  label chime :=
+    sorry --remove this line and implement the method
+  draw chime :=
+    sorry --remove this line and implement the method
 
 /-- Returns how many sparks all `relics` draw together. -/
 def totalDraw [Relic α] (relics : List α) : Nat :=

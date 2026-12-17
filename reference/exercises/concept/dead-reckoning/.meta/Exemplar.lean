@@ -5,6 +5,9 @@ structure Vec2 where
   y : Int
   deriving Repr, BEq
 
+instance : OfNat Vec2 0 where
+  ofNat := { x := 0, y := 0 }
+
 instance : Add Vec2 where
   add a b := { x := a.x + b.x, y := a.y + b.y }
 
@@ -16,9 +19,6 @@ instance : Neg Vec2 where
 
 instance : HMul Nat Vec2 Vec2 where
   hMul k v := { x := k * v.x, y := k * v.y }
-
-instance : OfNat Vec2 0 where
-  ofNat := { x := 0, y := 0 }
 
 def course (start stride : Vec2) (strides : Nat) : List Vec2 :=
   (List.range (strides + 1)).map (fun k => start + k * stride)

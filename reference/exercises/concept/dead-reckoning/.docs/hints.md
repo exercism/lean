@@ -5,17 +5,18 @@
 - [Basic Classes][operators] in the Lean reference lists the class behind each operator.
 - [Arithmetic Classes][fpil] in *Functional Programming in Lean* shows how to overload operators.
 
-## 1. Add and subtract vectors
-
-- The method of a class is not named after the symbol: the table in the introduction gives the name for each operator.
-
-## 3. Repeat a stride
-
-- `HMul` names three types: the left side, the right side and the result, so `3 * v` and `v * 3` are two different instances.
-
-## 4. Write the starting point as `0`
+## 1. Write the starting point as `0`
 
 - An `OfNat` instance for `0` covers that one literal: `(1 : Vec2)` remains an error.
+- The method of `OfNat` takes no argument: it is the value that the literal stands for.
+
+## 2. Add and subtract vectors
+
+- The method of a class is not named after the symbol, which is why the instances in the exercise file say `add` and `sub`.
+
+## 4. Repeat a stride
+
+- `HMul` names three types: the left side, the right side and the result, so `3 * v` and `v * 3` are two different instances.
 
 ## 5. Plot a course
 

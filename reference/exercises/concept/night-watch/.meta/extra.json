@@ -52,14 +52,6 @@
     "task": 5
   },
   {
-    "property": "saboteur",
-    "description": "the member of the crew who cut the rope",
-    "input": {},
-    "call": "NightWatch.saboteur == .brann",
-    "expected": true,
-    "task": 6
-  },
-  {
     "property": "saboteur_cut",
     "description": "the saboteur cut the rope",
     "input": {},

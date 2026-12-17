@@ -73,8 +73,9 @@ theorem candle (hours : Nat) : burned hours = 7 → hours = 3 := by
 theorem corridor_lit (n : Nat) : Lit n := by
   sorry --remove this line and implement the proof
 
-/-- The member of the crew who cut the rope. -/
-def saboteur : Crew :=
+/-- The member of the crew who cut the rope.
+    `noncomputable` keeps this constant out of the compiled program: claims name it, and nothing runs it. -/
+noncomputable def saboteur : Crew :=
   sorry --remove this line and define the constant
 
 theorem saboteur_cut : CutRope saboteur := by

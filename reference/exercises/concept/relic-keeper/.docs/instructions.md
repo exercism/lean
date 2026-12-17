@@ -30,6 +30,7 @@ def hall : Chime := { room := "Hall", volume := 90 }
 ## 1. Account for a lantern
 
 Define an instance of `Relic` for `Lantern`.
+The exercise file has no instance to fill in for this one: write it yourself.
 
 - The label is the maker followed by `" lantern"`.
 - A lantern that is lit draws `2` sparks for each of its facets, and a lantern that is dark draws `1` spark.
@@ -42,7 +43,7 @@ Define an instance of `Relic` for `Lantern`.
 
 ## 2. Account for a chime
 
-Define an instance of `Relic` for `Chime`.
+Complete the instance of `Relic` for `Chime` in the exercise file.
 
 - The label is the room followed by `" chime"`.
 - A chime draws `5` sparks, plus `1` spark for every full `10` steps of volume.

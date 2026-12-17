@@ -16,8 +16,6 @@ structure Glyph where
 def merge (a b : Glyph) : Glyph :=
   sorry --remove this line and implement the function
 
--- Declare the `⊞` operator here.
-
 /-- Returns the glyph with every count multiplied.
    Arguments:
    1. `n`: the number of times
@@ -26,12 +24,10 @@ def merge (a b : Glyph) : Glyph :=
 def times (n : Nat) (g : Glyph) : Glyph :=
   sorry --remove this line and implement the function
 
--- Declare the `⊠` operator here.
-
 /-- Returns the glyph for the same number as `g`, with fewer than ten strokes and heels. -/
 def normalize (g : Glyph) : Glyph :=
   sorry --remove this line and implement the function
 
--- Declare the `♮` operator here.
+-- Declare the `⊞`, `⊠` and `♮` operators here.
 
 end BuildersNumerals

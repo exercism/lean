@@ -29,8 +29,6 @@ def arbitersDoorTests : TestSuite :=
       return assertEqual true ((fun (_ : ArbitersDoor.Entered .varro) => true) ArbitersDoor.varro_entered)) (taskId := some 6)
   |>.addTest "Ilva went through the door" (do
       return assertEqual true ((fun (_ : ArbitersDoor.Entered .ilva) => true) ArbitersDoor.ilva_entered)) (taskId := some 6)
-  |>.addTest "the traveler who carried a lens through the door" (do
-      return assertEqual true (ArbitersDoor.lensBearer == .ilva)) (taskId := some 7)
   |>.addTest "the lens bearer had a lens and went through the door" (do
       return assertEqual true ((fun (_ : ArbitersDoor.HasLens ArbitersDoor.lensBearer ∧ ArbitersDoor.Entered ArbitersDoor.lensBearer) => true) ArbitersDoor.lensBearer_entered)) (taskId := some 7)
 

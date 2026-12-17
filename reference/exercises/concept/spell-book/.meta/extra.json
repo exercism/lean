@@ -80,6 +80,14 @@
     "task": 3
   },
   {
+    "property": "repeat!",
+    "description": "more than five repetitions are an error",
+    "input": {},
+    "call": "expansionError! (repeat! 6 \"a\")",
+    "expected": "too much magic",
+    "task": 3
+  },
+  {
     "property": "unless!",
     "description": "the condition is false",
     "input": {},

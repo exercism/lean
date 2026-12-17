@@ -32,7 +32,7 @@ Scrolls are ordered by title, then by scribe, then by year.
 
 ## 2. Show a scroll
 
-Define an instance of `ToString` for `Scroll`.
+Complete the instance of `ToString` for `Scroll` in the exercise file.
 A scroll is shown as its title, `" by "`, its scribe, and its year between parentheses.
 
 ```lean

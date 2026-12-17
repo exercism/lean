@@ -5,13 +5,23 @@ structure Vec2 where
   y : Int
   deriving Repr, BEq
 
--- Define the `Add` and `Sub` instances for `Vec2` here.
-
--- Define the `Neg` instance for `Vec2` here.
-
--- Define the `HMul Nat Vec2 Vec2` instance here.
-
 -- Define the `OfNat Vec2 0` instance here.
+
+instance : Add Vec2 where
+  add a b :=
+    sorry --remove this line and implement the method
+
+instance : Sub Vec2 where
+  sub a b :=
+    sorry --remove this line and implement the method
+
+instance : Neg Vec2 where
+  neg v :=
+    sorry --remove this line and implement the method
+
+instance : HMul Nat Vec2 Vec2 where
+  hMul k v :=
+    sorry --remove this line and implement the method
 
 /-- Returns the positions on a course, from the start to the position after the last stride.
    Arguments:

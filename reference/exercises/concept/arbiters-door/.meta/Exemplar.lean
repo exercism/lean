@@ -53,8 +53,9 @@ theorem varro_entered : Entered .varro :=
 theorem ilva_entered : Entered .ilva :=
   plateOpens .ilva (lensReads .ilva emptyCase)
 
-/-- The traveler who carried a lens through the door. -/
-def lensBearer : Traveler :=
+/-- The traveler who carried a lens through the door.
+    `noncomputable` keeps this constant out of the compiled program: claims name it, and nothing runs it. -/
+noncomputable def lensBearer : Traveler :=
   .ilva
 
 theorem lensBearer_entered : HasLens lensBearer ∧ Entered lensBearer :=

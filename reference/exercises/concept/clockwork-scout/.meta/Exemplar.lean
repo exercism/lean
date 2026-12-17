@@ -13,9 +13,13 @@ structure Scout where
   spring : Nat
   deriving Repr, BEq
 
-def Scout.wind (scout : Scout) : Scout :=
+namespace Scout
+
+def wind (scout : Scout) : Scout :=
   let spring := scout.spring + 20
   { scout with spring := if spring > 100 then 100 else spring }
+
+end Scout
 
 def Direction.opposite (direction : Direction) : Direction :=
   match direction with
@@ -35,15 +39,11 @@ def Scout.move (scout : Scout) (direction : Direction) : Scout :=
       | .west => { scout with x := scout.x - 1 }
     { moved with spring := scout.spring - 5 }
 
-namespace Scout
-
-def circlePillar (scout : Scout) : Scout :=
+def Scout.circlePillar (scout : Scout) : Scout :=
   scout
   |>.move .north
   |>.move .east
   |>.move .south
   |>.move .west
-
-end Scout
 
 end ClockworkScout

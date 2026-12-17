@@ -10,7 +10,9 @@ structure Scroll where
   year : Nat
   -- Add the `deriving` clause here.
 
--- Define the `ToString` instance for `Scroll` here.
+instance : ToString Scroll where
+  toString scroll :=
+    sorry --remove this line and implement the method
 
 /-- Returns the scrolls in `scrolls`, shown as strings, in order. -/
 def catalog (scrolls : List Scroll) : List String :=

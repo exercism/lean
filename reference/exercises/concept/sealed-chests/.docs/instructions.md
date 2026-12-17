@@ -22,6 +22,8 @@ Define `store`, a function with two parameters:
 
 It returns the chest with the item added after the items already inside.
 
+The exercise file has no signature for `store`: write it yourself, so that it works for every type of item.
+
 ```lean
 #eval store { number := 7, items := ["lens"] } "compass" -- { number := 7, items := ["lens", "compass"] }
 #eval store { number := 2, items := [] } 40              -- { number := 2, items := [40] }
@@ -58,8 +60,6 @@ The function may change the type of the items.
 Define `takeOut`, a function that takes a chest holding any type of item.
 It returns the first item inside, together with the chest without that item.
 If the chest is empty, it returns `none`.
-
-The exercise file has no signature for `takeOut`: write it yourself, so that it works for every type of item.
 
 ```lean
 #eval takeOut { number := 7, items := ["lens", "compass"] } -- some ("lens", { number := 7, items := ["compass"] })

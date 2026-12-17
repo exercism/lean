@@ -2,10 +2,16 @@ namespace SpellBook
 
 -- Declare the `twice!` macro here.
 
--- Declare the `chant[…]` syntax and its rules here.
+/-
+The three macros below are placeholders: they let the tests of the spells you have written run
+while the later spells are still unwritten.
+Replace each one with your own declaration when you reach its task.
+-/
 
--- Declare the `repeat!` syntax and its rules here.
+macro "chant[" term,* "]" : term => `("an unwritten spell")
 
--- Declare the `unless! … then … else …` macro here.
+macro "repeat!" _n:num _s:term:max : term => `("an unwritten spell")
+
+macro "unless! " term " then " term " else " term : term => `("an unwritten spell")
 
 end SpellBook

@@ -1,11 +1,27 @@
 [
   {
+    "property": "0",
+    "description": "the zero vector",
+    "input": {},
+    "call": "(0 : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
+    "task": 1
+  },
+  {
+    "property": "0",
+    "description": "the coordinates of the zero vector",
+    "input": {},
+    "call": "((0 : DeadReckoning.Vec2).x, (0 : DeadReckoning.Vec2).y)",
+    "expected": {"lean": "((0, 0) : Int × Int)"},
+    "task": 1
+  },
+  {
     "property": "+",
     "description": "adding two vectors",
     "input": {},
     "call": "({ x := 1, y := 2 } : DeadReckoning.Vec2) + { x := 3, y := -1 }",
     "expected": {"lean": "({ x := 4, y := 1 } : DeadReckoning.Vec2)"},
-    "task": 1
+    "task": 2
   },
   {
     "property": "+",
@@ -13,7 +29,7 @@
     "input": {},
     "call": "({ x := -5, y := -2 } : DeadReckoning.Vec2) + { x := -1, y := 7 }",
     "expected": {"lean": "({ x := -6, y := 5 } : DeadReckoning.Vec2)"},
-    "task": 1
+    "task": 2
   },
   {
     "property": "-",
@@ -21,7 +37,7 @@
     "input": {},
     "call": "({ x := 1, y := 2 } : DeadReckoning.Vec2) - { x := 3, y := -1 }",
     "expected": {"lean": "({ x := -2, y := 3 } : DeadReckoning.Vec2)"},
-    "task": 1
+    "task": 2
   },
   {
     "property": "-",
@@ -29,55 +45,7 @@
     "input": {},
     "call": "({ x := 4, y := 9 } : DeadReckoning.Vec2) - { x := 4, y := 9 }",
     "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
-    "task": 1
-  },
-  {
-    "property": "neg",
-    "description": "flipping a vector",
-    "input": {},
-    "call": "-({ x := 4, y := -2 } : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := -4, y := 2 } : DeadReckoning.Vec2)"},
     "task": 2
-  },
-  {
-    "property": "neg",
-    "description": "flipping the zero vector",
-    "input": {},
-    "call": "-({ x := 0, y := 0 } : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
-    "task": 2
-  },
-  {
-    "property": "*",
-    "description": "scaling by three",
-    "input": {},
-    "call": "3 * ({ x := 2, y := -1 } : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := 6, y := -3 } : DeadReckoning.Vec2)"},
-    "task": 3
-  },
-  {
-    "property": "*",
-    "description": "scaling by zero",
-    "input": {},
-    "call": "0 * ({ x := 2, y := -1 } : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
-    "task": 3
-  },
-  {
-    "property": "*",
-    "description": "scaling by one",
-    "input": {},
-    "call": "1 * ({ x := -8, y := 3 } : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := -8, y := 3 } : DeadReckoning.Vec2)"},
-    "task": 3
-  },
-  {
-    "property": "0",
-    "description": "the zero vector",
-    "input": {},
-    "call": "(0 : DeadReckoning.Vec2)",
-    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
-    "task": 4
   },
   {
     "property": "0",
@@ -85,6 +53,46 @@
     "input": {},
     "call": "({ x := 5, y := 7 } : DeadReckoning.Vec2) + 0",
     "expected": {"lean": "({ x := 5, y := 7 } : DeadReckoning.Vec2)"},
+    "task": 2
+  },
+  {
+    "property": "neg",
+    "description": "flipping a vector",
+    "input": {},
+    "call": "-({ x := 4, y := -2 } : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := -4, y := 2 } : DeadReckoning.Vec2)"},
+    "task": 3
+  },
+  {
+    "property": "neg",
+    "description": "flipping the zero vector",
+    "input": {},
+    "call": "-({ x := 0, y := 0 } : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
+    "task": 3
+  },
+  {
+    "property": "*",
+    "description": "scaling by three",
+    "input": {},
+    "call": "3 * ({ x := 2, y := -1 } : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := 6, y := -3 } : DeadReckoning.Vec2)"},
+    "task": 4
+  },
+  {
+    "property": "*",
+    "description": "scaling by zero",
+    "input": {},
+    "call": "0 * ({ x := 2, y := -1 } : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := 0, y := 0 } : DeadReckoning.Vec2)"},
+    "task": 4
+  },
+  {
+    "property": "*",
+    "description": "scaling by one",
+    "input": {},
+    "call": "1 * ({ x := -8, y := 3 } : DeadReckoning.Vec2)",
+    "expected": {"lean": "({ x := -8, y := 3 } : DeadReckoning.Vec2)"},
     "task": 4
   },
   {

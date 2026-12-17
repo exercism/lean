@@ -40,4 +40,5 @@ This track has no analyzer.
 ## Notes
 
 The notations are declared inside the namespace, but are not `scoped`, so the tests can use them after importing the solution.
+All four are declared in task 1, because the test file cannot be parsed without them: the functions behind the three operators are in the stub, and tasks 2 to 4 implement them.
 The symbols were chosen because Lean's core library does not use them: `⊕` is the `Sum` type and `⟦ ⟧` is `Quotient.mk`.

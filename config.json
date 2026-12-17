@@ -154,19 +154,6 @@
         "status": "wip"
       },
       {
-        "slug": "brass-peddler",
-        "name": "Brass Peddler",
-        "uuid": "1ac7b558-3b2f-4edc-b370-96bef43e1edc",
-        "concepts": [
-          "pattern-matching"
-        ],
-        "prerequisites": [
-          "strings",
-          "local-definitions"
-        ],
-        "status": "wip"
-      },
-      {
         "slug": "lens-grinder",
         "name": "Lens Grinder",
         "uuid": "8b6af25e-f347-4f9e-8fb4-5ff6fdebbdc2",
@@ -175,6 +162,19 @@
         ],
         "prerequisites": [
           "higher-order-functions"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "brass-peddler",
+        "name": "Brass Peddler",
+        "uuid": "1ac7b558-3b2f-4edc-b370-96bef43e1edc",
+        "concepts": [
+          "pattern-matching"
+        ],
+        "prerequisites": [
+          "strings",
+          "function-composition"
         ],
         "status": "wip"
       },
@@ -259,8 +259,7 @@
           "namespaces"
         ],
         "prerequisites": [
-          "inductive-types",
-          "function-composition"
+          "inductive-types"
         ],
         "status": "wip"
       },
@@ -272,8 +271,7 @@
           "option"
         ],
         "prerequisites": [
-          "inductive-types",
-          "higher-order-functions"
+          "namespaces"
         ],
         "status": "wip"
       },
@@ -309,8 +307,7 @@
           "list-functions"
         ],
         "prerequisites": [
-          "lists",
-          "function-composition"
+          "lists"
         ],
         "status": "wip"
       },
@@ -384,20 +381,7 @@
           "generics"
         ],
         "prerequisites": [
-          "namespaces",
           "list-functions"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "arbiters-door",
-        "name": "Arbiter's Door",
-        "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
-        "concepts": [
-          "propositions"
-        ],
-        "prerequisites": [
-          "recursion"
         ],
         "status": "wip"
       },
@@ -410,19 +394,7 @@
         ],
         "prerequisites": [
           "arrays",
-          "namespaces"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "race-to-the-gate",
-        "name": "Race to the Gate",
-        "uuid": "3a4b6d28-845e-4aca-a060-52113c99a9bc",
-        "concepts": [
-          "ordering"
-        ],
-        "prerequisites": [
-          "arrays"
+          "string-processing"
         ],
         "status": "wip"
       },
@@ -464,42 +436,14 @@
         "status": "wip"
       },
       {
-        "slug": "night-watch",
-        "name": "Night Watch",
-        "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
+        "slug": "race-to-the-gate",
+        "name": "Race to the Gate",
+        "uuid": "3a4b6d28-845e-4aca-a060-52113c99a9bc",
         "concepts": [
-          "tactics"
-        ],
-        "prerequisites": [
-          "propositions",
-          "generics"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "seven-lanterns",
-        "name": "Seven Lanterns",
-        "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
-        "concepts": [
-          "dependent-types"
-        ],
-        "prerequisites": [
-          "arrays",
-          "propositions"
-        ],
-        "status": "wip"
-      },
-      {
-        "slug": "scroll-catalog",
-        "name": "Scroll Catalog",
-        "uuid": "b6ad0c31-3d41-4899-9bcb-2eb72f1a74b1",
-        "concepts": [
-          "deriving"
-        ],
-        "prerequisites": [
-          "type-classes",
-          "hash-maps",
           "ordering"
+        ],
+        "prerequisites": [
+          "hash-maps"
         ],
         "status": "wip"
       },
@@ -529,14 +473,15 @@
         "status": "wip"
       },
       {
-        "slug": "guardians-scale",
-        "name": "Guardian's Scale",
-        "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
+        "slug": "scroll-catalog",
+        "name": "Scroll Catalog",
+        "uuid": "b6ad0c31-3d41-4899-9bcb-2eb72f1a74b1",
         "concepts": [
-          "subtypes"
+          "deriving"
         ],
         "prerequisites": [
-          "dependent-types"
+          "type-classes",
+          "ordering"
         ],
         "status": "wip"
       },
@@ -565,18 +510,6 @@
         "status": "wip"
       },
       {
-        "slug": "builders-numerals",
-        "name": "Builders' Numerals",
-        "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
-        "concepts": [
-          "notation"
-        ],
-        "prerequisites": [
-          "operator-overloading"
-        ],
-        "status": "wip"
-      },
-      {
         "slug": "vault-door",
         "name": "Vault Door",
         "uuid": "d1914459-d650-412e-a0eb-1331edf5f13b",
@@ -597,20 +530,20 @@
         ],
         "prerequisites": [
           "type-classes",
-          "io"
+          "io-errors"
         ],
         "status": "wip"
       },
       {
-        "slug": "spell-book",
-        "name": "Spell Book",
-        "uuid": "cef8c36d-06fc-43ad-8f59-d8ae8af5380f",
+        "slug": "arbiters-door",
+        "name": "Arbiter's Door",
+        "uuid": "5d1edc47-fd41-4993-acb6-f220f81973fd",
         "concepts": [
-          "macros"
+          "propositions"
         ],
         "prerequisites": [
-          "notation",
-          "loops"
+          "recursion",
+          "monads"
         ],
         "status": "wip"
       },
@@ -627,6 +560,31 @@
         "status": "wip"
       },
       {
+        "slug": "night-watch",
+        "name": "Night Watch",
+        "uuid": "74df7d12-f687-4292-ac8c-252c5a4d7e58",
+        "concepts": [
+          "tactics"
+        ],
+        "prerequisites": [
+          "propositions"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "seven-lanterns",
+        "name": "Seven Lanterns",
+        "uuid": "061f68a6-b9dd-4eaa-8e71-d75624a7ab72",
+        "concepts": [
+          "dependent-types"
+        ],
+        "prerequisites": [
+          "arrays",
+          "propositions"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "golem-workshop",
         "name": "Golem Workshop",
         "uuid": "25add9ba-8539-44cd-89da-af1e27ad1421",
@@ -634,8 +592,44 @@
           "monad-transformers"
         ],
         "prerequisites": [
-          "state",
-          "io-errors"
+          "state"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "guardians-scale",
+        "name": "Guardian's Scale",
+        "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
+        "concepts": [
+          "subtypes"
+        ],
+        "prerequisites": [
+          "dependent-types"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "builders-numerals",
+        "name": "Builders' Numerals",
+        "uuid": "9ba71a13-4687-4d4c-976c-2c328aa9a61c",
+        "concepts": [
+          "notation"
+        ],
+        "prerequisites": [
+          "operator-overloading",
+          "subtypes"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "spell-book",
+        "name": "Spell Book",
+        "uuid": "cef8c36d-06fc-43ad-8f59-d8ae8af5380f",
+        "concepts": [
+          "macros"
+        ],
+        "prerequisites": [
+          "notation"
         ],
         "status": "wip"
       }
@@ -1495,14 +1489,14 @@
       "name": "Higher-Order Functions"
     },
     {
-      "uuid": "8de41a2e-e88a-48a3-b76a-d321c02ca8e0",
-      "slug": "pattern-matching",
-      "name": "Pattern Matching"
-    },
-    {
       "uuid": "77369337-fab6-4672-8cf2-9d71de1cadce",
       "slug": "function-composition",
       "name": "Pipelines and Composition"
+    },
+    {
+      "uuid": "8de41a2e-e88a-48a3-b76a-d321c02ca8e0",
+      "slug": "pattern-matching",
+      "name": "Pattern Matching"
     },
     {
       "uuid": "19c08ecc-98db-41ae-8ac0-5067f76c1e4f",
@@ -1590,19 +1584,9 @@
       "name": "Generics"
     },
     {
-      "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
-      "slug": "propositions",
-      "name": "Propositions and Proofs"
-    },
-    {
       "uuid": "78fa9c98-e268-422a-9024-e529892f714d",
       "slug": "hash-maps",
       "name": "Hash Maps"
-    },
-    {
-      "uuid": "270e60ba-8c87-4847-aa53-8140e0277408",
-      "slug": "ordering",
-      "name": "Ordering"
     },
     {
       "uuid": "f29839e7-bf3f-4bfc-bfa1-17aa1bbe6f93",
@@ -1620,19 +1604,9 @@
       "name": "Except"
     },
     {
-      "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
-      "slug": "tactics",
-      "name": "Tactics"
-    },
-    {
-      "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
-      "slug": "dependent-types",
-      "name": "Dependent Types"
-    },
-    {
-      "uuid": "b781d4d8-be2a-465b-a10f-04863094aec1",
-      "slug": "deriving",
-      "name": "Deriving"
+      "uuid": "270e60ba-8c87-4847-aa53-8140e0277408",
+      "slug": "ordering",
+      "name": "Ordering"
     },
     {
       "uuid": "557c3f10-212f-4a8a-8db3-784483edbecf",
@@ -1645,9 +1619,9 @@
       "name": "Do Notation"
     },
     {
-      "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
-      "slug": "subtypes",
-      "name": "Subtypes"
+      "uuid": "b781d4d8-be2a-465b-a10f-04863094aec1",
+      "slug": "deriving",
+      "name": "Deriving"
     },
     {
       "uuid": "2513e627-a12f-45a7-9122-921d395b5c2c",
@@ -1660,11 +1634,6 @@
       "name": "Input and Output"
     },
     {
-      "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
-      "slug": "notation",
-      "name": "Notation"
-    },
-    {
       "uuid": "10ec365b-b83c-4b16-a571-c747ceff68af",
       "slug": "io-errors",
       "name": "Errors in IO"
@@ -1675,9 +1644,9 @@
       "name": "Monads"
     },
     {
-      "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
-      "slug": "macros",
-      "name": "Macros"
+      "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
+      "slug": "propositions",
+      "name": "Propositions and Proofs"
     },
     {
       "uuid": "3b05e6f3-1a6b-4941-b3d8-87cd56c12ce5",
@@ -1685,9 +1654,34 @@
       "name": "State"
     },
     {
+      "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
+      "slug": "tactics",
+      "name": "Tactics"
+    },
+    {
+      "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
+      "slug": "dependent-types",
+      "name": "Dependent Types"
+    },
+    {
       "uuid": "e5b1062f-5d4a-4dc6-a04b-c9b426abeb2e",
       "slug": "monad-transformers",
       "name": "Monad Transformers"
+    },
+    {
+      "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
+      "slug": "subtypes",
+      "name": "Subtypes"
+    },
+    {
+      "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
+      "slug": "notation",
+      "name": "Notation"
+    },
+    {
+      "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
+      "slug": "macros",
+      "name": "Macros"
     }
   ],
   "key_features": [

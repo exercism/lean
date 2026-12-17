@@ -28,6 +28,7 @@ The goal of this exercise is to teach how to declare operators and notations.
 ## Prerequisites
 
 - `operator-overloading`
+- `subtypes` (for the story: Ilva is found beyond the bridge of `guardians-scale`)
 
 ## Representer
 

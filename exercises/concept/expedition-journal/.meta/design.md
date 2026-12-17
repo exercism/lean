@@ -28,7 +28,7 @@ The goal of this exercise is to teach what a monad is, by building one.
 ## Prerequisites
 
 - `type-classes`
-- `io`
+- `io-errors` (for the story: the hoist hangs behind the door of `vault-door`)
 
 ## Representer
 

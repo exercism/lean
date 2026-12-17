@@ -1,6 +1,6 @@
 # Instructions
 
-Behind the inner gate lies the archive of the Builders, and it is large enough for two crews to keep out of each other's way.
+Behind the inner gate of the mines lies the archive of the Builders, and it is large enough to lose a whole expedition in.
 Along its first wall stand rows of numbered chests, sealed with wax, which hold whatever the Builders put into them: lenses, charts, coins.
 A chest has a number, and a list of the items inside:
 

@@ -2,7 +2,7 @@
 
 A trapdoor in the floor of the archive opens on a cave that forks in two, and each of its passages forks again.
 The Builders gave every chamber a name, scratched above its door, and a lamp that still holds some hours of oil.
-One of these passages must be the way on, so you draw the cave as a tree.
+Any of these passages might lead somewhere, so you draw the cave as a tree.
 
 ## 1. Draw the cave
 

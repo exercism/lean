@@ -1,6 +1,6 @@
 # Instructions
 
-The Heron lands you at the crossroads, in front of an inn called the Sleeping Griffin.
+The mule train's road ends at a crossroads, in front of an inn called the Sleeping Griffin.
 Ilva slept here for two nights, and the innkeeper will tell you what she saw of her, once the kitchen is quiet.
 Until then you help with the reckoning.
 

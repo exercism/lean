@@ -50,8 +50,8 @@ Define `sendAlone`, a function that takes a list of travelers, each a pair of a 
 It returns the names of the travelers whose weight is a heavy load, in the same order.
 
 ```lean
-#eval sendAlone [("Tobin", 30), ("Sefa", 16), ("golem", 250), ("Varro", 18)] -- ["Tobin", "Varro"]
-#eval sendAlone []                                                           -- []
+#eval sendAlone [("Tobin", 30), ("Sefa", 16), ("automaton", 250), ("Varro", 18)] -- ["Tobin", "Varro"]
+#eval sendAlone []                                                               -- []
 ```
 
 ## 5. Pay the toll

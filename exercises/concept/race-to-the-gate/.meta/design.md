@@ -31,7 +31,7 @@ The goal of this exercise is to teach how to compare values and sort collections
 
 ## Prerequisites
 
-- `arrays`
+- `hash-maps` (for the story: the race settles the duels of `riddle-duels`)
 
 ## Representer
 

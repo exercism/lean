@@ -1,6 +1,6 @@
 # Instructions
 
-Only one guide at the Sleeping Griffin knows the way through the Glass Marsh: Tobin Reed.
+The mule train's road ends at a crossroads inn, the Sleeping Griffin, and only one guide there knows the way through the Glass Marsh: Tobin Reed.
 Tobin will take you, for a price that is not money: a remedy against marsh fever, strong enough to last the crossing.
 The inn's herb-wife lends you her still and her recipe book.
 

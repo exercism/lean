@@ -1,6 +1,6 @@
 # Instructions
 
-The pass gate has the last market before the hills, and a mule train is about to leave for the upper river.
+On the far bank of the Wend lies the last market before the hills, and a mule train is about to leave for the upper river.
 You may travel with it if you see to the food.
 Rations are sold in crates of `8`, and you know how many travelers there are, and how many rations each of them needs for the road.
 

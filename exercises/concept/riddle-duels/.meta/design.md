@@ -28,7 +28,7 @@ The goal of this exercise is to teach how to store, look up and update values in
 ## Prerequisites
 
 - `arrays`
-- `namespaces`
+- `string-processing` (for the story: Varro's crew returns to the camp found in `captains-log`)
 
 ## Representer
 

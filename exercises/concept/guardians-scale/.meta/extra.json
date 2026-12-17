@@ -79,7 +79,7 @@
   {
     "property": "sendAlone",
     "description": "a mixed party",
-    "input": { "travelers": {"lean": "[(\"Tobin\", 30), (\"Sefa\", 16), (\"golem\", 250), (\"Varro\", 18)]"} },
+    "input": { "travelers": {"lean": "[(\"Tobin\", 30), (\"Sefa\", 16), (\"automaton\", 250), (\"Varro\", 18)]"} },
     "expected": ["Tobin", "Varro"],
     "task": 4
   },
@@ -93,7 +93,7 @@
   {
     "property": "sendAlone",
     "description": "nobody crosses alone",
-    "input": { "travelers": {"lean": "[(\"Sefa\", 16), (\"golem\", 131)]"} },
+    "input": { "travelers": {"lean": "[(\"Sefa\", 16), (\"automaton\", 131)]"} },
     "expected": {"lean": "([] : List String)"},
     "task": 4
   },

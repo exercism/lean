@@ -29,7 +29,6 @@ The goal of this exercise is to teach how to combine effects by stacking monad t
 ## Prerequisites
 
 - `state`
-- `io-errors`
 
 ## Representer
 

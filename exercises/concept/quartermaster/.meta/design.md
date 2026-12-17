@@ -32,7 +32,6 @@ The goal of this exercise is to teach the standard higher-order functions on lis
 ## Prerequisites
 
 - `lists`
-- `function-composition`
 
 ## Representer
 

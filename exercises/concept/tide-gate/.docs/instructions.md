@@ -1,6 +1,6 @@
 # Instructions
 
-A stair leads down from the star hall to a passage that the marsh floods twice a day.
+A stair leads down from the first hall of the ruin to a passage that the marsh floods twice a day.
 The Builders put a gate across it, and a lantern above the gate that shows red, amber or green.
 Sefa has watched it for weeks, and has worked out its rules.
 

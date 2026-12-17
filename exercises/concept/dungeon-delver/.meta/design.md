@@ -33,8 +33,7 @@ The goal of this exercise is to teach the `Option` type in Lean.
 
 ## Prerequisites
 
-- `inductive-types`
-- `higher-order-functions`
+- `namespaces` (for the story: the scout that maps these rooms is built in `clockwork-scout`)
 
 ## Representer
 

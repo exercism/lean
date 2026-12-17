@@ -1,7 +1,7 @@
 # Instructions
 
-The riddle duels end level, and neither captain will let the other reach the inner gate first.
-So the two crews race for it: one runner at a time, from the camp through a mile of tunnels to the gate, timed by Brann's watch.
+The riddle duels end level, and for that the guild's law has a second answer: a race.
+The two crews run it one runner at a time, from the camp through a mile of tunnels to the inner gate of the mines, timed by Brann's watch.
 Each runner has a name and a time in seconds:
 
 ```lean

@@ -29,7 +29,6 @@ The goal of this exercise is to teach which standard classes can be derived, and
 ## Prerequisites
 
 - `type-classes`
-- `hash-maps`
 - `ordering`
 
 ## Representer

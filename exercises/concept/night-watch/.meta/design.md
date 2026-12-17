@@ -33,7 +33,6 @@ The story is an inquest: what is known about one night is given as axioms, each 
 ## Prerequisites
 
 - `propositions`
-- `generics`
 
 ## Representer
 

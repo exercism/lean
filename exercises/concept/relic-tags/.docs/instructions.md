@@ -1,6 +1,6 @@
 # Instructions
 
-The inner vault holds no gold: it holds instruments, shelf upon shelf of them, and any one of them may be what Ilva came for.
+At the foot of the hoist lies the inner vault, and it holds no gold: it holds instruments, shelf upon shelf of them, and any one of them may be what Ilva came for.
 Sefa will not let a single find be moved before it has a tag, numbered with her brass stamp, which moves on by one each time it is pressed.
 The state of the stamp is the number of the next tag.
 

@@ -1,7 +1,7 @@
 # Instructions
 
 The rest of Ilva's journal is written in cipher.
-In a drawer of her desk you find the tool she wrote it with: a brass wheel with the 26 letters of the alphabet around its edge, from `a` to `z`.
+Among the things you took from her desk is the tool she wrote it with: a brass wheel with the 26 letters of the alphabet around its edge, from `a` to `z`.
 To encode a letter, you turn the wheel a number of steps forward and read the new letter.
 After `z`, the wheel continues with `a` again.
 

@@ -29,7 +29,6 @@ The goal of this exercise is to teach namespaces and dot notation in Lean.
 ## Prerequisites
 
 - `inductive-types`
-- `function-composition`
 
 ## Representer
 

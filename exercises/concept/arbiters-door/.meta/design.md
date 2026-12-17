@@ -35,6 +35,7 @@ The story frames each theorem as a claim made to the Arbiter, a machine that onl
 ## Prerequisites
 
 - `recursion`
+- `monads` (for the story: the Arbiter's door lies below the hoist of `expedition-journal`, and one of the facts comes from `captains-log`)
 
 ## Representer
 

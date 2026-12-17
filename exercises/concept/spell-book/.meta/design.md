@@ -30,7 +30,6 @@ The goal of this exercise is to teach how to define new syntax with macros.
 ## Prerequisites
 
 - `notation`
-- `loops`
 
 ## Representer
 

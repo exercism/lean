@@ -27,7 +27,6 @@ The goal of this exercise is to teach how to read and write generic functions an
 
 ## Prerequisites
 
-- `namespaces`
 - `list-functions`
 
 ## Representer

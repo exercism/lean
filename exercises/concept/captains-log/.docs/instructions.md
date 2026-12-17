@@ -1,7 +1,8 @@
 # Instructions
 
-At the far end of the gallery stands a camp: bedrolls, cold ashes, and a banner with a gilded compass.
-Captain Varro's crew was here before you and left in a hurry, because the captain's log still lies open on a crate.
+Beyond the rockfall, a side passage ends in a camp: bedrolls, cold ashes, and a banner with a gilded compass.
+Captain Varro of the Gilded Compass, Ilva's oldest rival, was here with a crew before you.
+They left in a hurry, because the captain's log still lies open on a crate, beside a rubbing of some bronze plate that is covered in Builders' numerals.
 Each entry of the log starts with a kind, then a colon, then a note:
 
 ```text

@@ -1,6 +1,6 @@
 # Instructions
 
-The stair brings you down to a dry gallery, where the crew has now camped for a week.
+For a week now, the crew has camped in a dry gallery of the mines.
 Tobin keeps the stores, and writes down every supply the expedition carries: its name, its cost per unit in coppers, how many units were used, and how many are left.
 
 ```lean

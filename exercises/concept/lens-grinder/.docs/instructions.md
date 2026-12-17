@@ -2,6 +2,7 @@
 
 Some pages of Ilva's journal look blank.
 Brann, a clockmaker who lodges at the Sleeping Griffin, holds one up to the lamp and laughs: the ink is there, but it only shows through a lens made the way the Builders made theirs.
+Ilva must have owned one: you remember the lens case on her desk, and that it was empty.
 He can grind one, if you keep his bench in order.
 
 Every blank of glass has a clarity, a whole number, and every step at the bench changes it.

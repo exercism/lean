@@ -1,6 +1,6 @@
 # Instructions
 
-Beyond the reading room, the stacks begin: shelves in every direction, on a floor that is laid out as a grid.
+Beyond the chests, the stacks of the archive begin: shelves in every direction, on a floor that is laid out as a grid.
 After Tobin has lost his way twice, you take over with pencil and paper.
 You navigate by dead reckoning, in which positions and strides are both vectors with whole-number coordinates:
 

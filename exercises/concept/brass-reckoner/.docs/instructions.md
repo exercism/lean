@@ -1,6 +1,6 @@
 # Instructions
 
-The golems raise the slab, and behind it is a round room with one thing in it: a reckoning machine of brass, as tall as the room, with Ilva's notes pinned to its side.
+Off the star hall, behind a door that everyone had taken for a part of the wall, is a round room with one thing in it: a reckoning machine of brass, as tall as the room, with Ilva's notes pinned to its side.
 She was here, and she spent days learning how it counts.
 Each of its dials holds a `UInt8`: it counts from `0` to `255`, and then starts again.
 

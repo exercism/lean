@@ -1,6 +1,6 @@
 # Instructions
 
-One passage of the cave ends in a hall of stone counters: the counting house of the Builders.
+A side door of the archive opens on a hall of stone counters: the counting house of the Builders.
 Behind the middle counter sits a stone teller that still keeps the accounts and still speaks, and one of its accounts is in the name of Ilva Quill's apprentice.
 The teller pays out only in tokens of `10`, and it says exactly why whenever it refuses.
 

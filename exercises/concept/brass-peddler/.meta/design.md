@@ -35,7 +35,7 @@ The goal of this exercise is to teach pattern matching on basic values in Lean.
 ## Prerequisites
 
 - `strings`
-- `local-definitions`
+- `function-composition` (for the story: Tobin and Brann join the expedition in `potion-brewer` and `lens-grinder`)
 
 ## Representer
 

@@ -1,6 +1,6 @@
 # Instructions
 
-The trail ends at a slab of black stone, deep under the Hollow Observatory.
+Below the inner vault, the trail ends at a slab of black stone, deep under the Hollow Observatory.
 A bronze plate of Builders' numerals is set into the door, and above it sits the eye of the Arbiter, the machine that accepts no claim without a proof.
 Sefa reads the inscription around the eye: say what is true, and show why.
 A guess will not open this door.

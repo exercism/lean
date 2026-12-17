@@ -1,8 +1,7 @@
 # Instructions
 
-The mule train stops where the road does, at a landing on the upper Wend.
-From here the only way inland is the Heron, an old steam launch.
-Her skipper carried Ilva upriver four days ago, and she will carry you too, if you do the reckoning for the trip: how much coal it needs, what the coal costs, and how long you will be under way.
+The mule train rests for a day at a landing on the upper Wend, where the Heron, an old steam launch, is taking on coal.
+Her skipper carried Ilva upriver four days ago, and she will tell you about that trip if you do the reckoning for her next one: how much coal it needs, what the coal costs, and how long she will be under way.
 
 A launch's coal use is given in sacks per 100 kilometers.
 Distances are always whole kilometers.

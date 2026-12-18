@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "MineCarts.lean"
+    ],
+    "test": [
+      "MineCartsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about recursion by checking a train of ore carts before it rolls into a mine."
+}

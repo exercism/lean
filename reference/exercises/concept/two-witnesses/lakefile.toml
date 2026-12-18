@@ -1,0 +1,19 @@
+name = "two-witnesses"
+version = "0.1.0"
+defaultTargets = ["TwoWitnessesTest"]
+testDriver = "TwoWitnessesTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "TwoWitnesses"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "TwoWitnessesTest"
+root = "TwoWitnessesTest"

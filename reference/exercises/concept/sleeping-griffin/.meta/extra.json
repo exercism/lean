@@ -1,0 +1,114 @@
+[
+  {
+    "property": "mealPrice",
+    "description": "the usual",
+    "input": {},
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "mealPrice",
+    "description": "three ladles",
+    "input": { "ladles": 3 },
+    "expected": 6,
+    "task": 1
+  },
+  {
+    "property": "mealPrice",
+    "description": "the usual with bread",
+    "input": { "bread": {"raw": "(bread := true)"} },
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "mealPrice",
+    "description": "one ladle with bread",
+    "input": { "ladles": 1, "bread": true },
+    "expected": 3,
+    "task": 1
+  },
+  {
+    "property": "tablePrice",
+    "description": "three of the usual",
+    "input": { "meals": 3 },
+    "expected": 12,
+    "task": 2
+  },
+  {
+    "property": "tablePrice",
+    "description": "two of the usual with bread",
+    "input": { "meals": 2, "bread": {"raw": "(bread := true)"} },
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "tablePrice",
+    "description": "two single ladles with bread",
+    "input": { "meals": 2, "ladles": 1, "bread": true },
+    "expected": 6,
+    "task": 2
+  },
+  {
+    "property": "tablePrice",
+    "description": "four meals of three ladles",
+    "input": { "meals": 4, "ladles": 3 },
+    "expected": 24,
+    "task": 2
+  },
+  {
+    "property": "withDiscount",
+    "description": "the usual discount",
+    "input": { "price": 50 },
+    "expected": 45,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "a bigger discount",
+    "input": { "price": 50, "percent": {"raw": "(percent := 20)"} },
+    "expected": 40,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "the discount is rounded down",
+    "input": { "price": 15 },
+    "expected": 14,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "no discount",
+    "input": { "price": 30, "percent": 0 },
+    "expected": 30,
+    "task": 3
+  },
+  {
+    "property": "crewSupper",
+    "description": "a small crew",
+    "input": { "crew": 4 },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "crewSupper",
+    "description": "a crew of ten gets the discount",
+    "input": { "crew": 10 },
+    "expected": 43,
+    "task": 4
+  },
+  {
+    "property": "crewSupper",
+    "description": "a crew of nine does not get the discount",
+    "input": { "crew": 9 },
+    "expected": 45,
+    "task": 4
+  },
+  {
+    "property": "crewSupper",
+    "description": "a large crew",
+    "input": { "crew": 20 },
+    "expected": 85,
+    "task": 4
+  }
+]

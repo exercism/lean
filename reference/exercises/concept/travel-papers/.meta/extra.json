@@ -1,0 +1,93 @@
+[
+  {
+    "property": "displayName",
+    "description": "lowercase names",
+    "input": { "first": "ilva", "last": "quill" },
+    "expected": "Ilva QUILL",
+    "task": 1
+  },
+  {
+    "property": "displayName",
+    "description": "capitalized names",
+    "input": { "first": "Tobin", "last": "Reed" },
+    "expected": "Tobin REED",
+    "task": 1
+  },
+  {
+    "property": "displayName",
+    "description": "uppercase names",
+    "input": { "first": "SEFA", "last": "ORRIN" },
+    "expected": "SEFA ORRIN",
+    "task": 1
+  },
+  {
+    "property": "tradeLabel",
+    "description": "a scholar",
+    "input": { "trade": "scholar" },
+    "expected": "SCHOLAR",
+    "task": 2
+  },
+  {
+    "property": "tradeLabel",
+    "description": "a trade with a capital letter",
+    "input": { "trade": "Navigator" },
+    "expected": "NAVIGATOR",
+    "task": 2
+  },
+  {
+    "property": "tradeLabel",
+    "description": "no trade",
+    "input": { "trade": "" },
+    "expected": "TRAVELER",
+    "task": 2
+  },
+  {
+    "property": "passLine",
+    "description": "a scholar's pass",
+    "input": { "first": "ilva", "last": "quill", "trade": "scholar", "number": 42 },
+    "expected": "#42 Ilva QUILL - SCHOLAR",
+    "task": 3
+  },
+  {
+    "property": "passLine",
+    "description": "a pass without a trade",
+    "input": { "first": "tobin", "last": "reed", "trade": "", "number": 7 },
+    "expected": "#7 Tobin REED - TRAVELER",
+    "task": 3
+  },
+  {
+    "property": "passLine",
+    "description": "a navigator's pass",
+    "input": { "first": "Sefa", "last": "Orrin", "trade": "navigator", "number": 100 },
+    "expected": "#100 Sefa ORRIN - NAVIGATOR",
+    "task": 3
+  },
+  {
+    "property": "fitsOnSeal",
+    "description": "a short pass line fits",
+    "input": { "first": "ilva", "last": "quill", "trade": "scholar", "number": 42 },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "fitsOnSeal",
+    "description": "a long pass line does not fit",
+    "input": { "first": "bartholomew", "last": "underhill", "trade": "navigator", "number": 1234 },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "fitsOnSeal",
+    "description": "a line of exactly 30 characters fits",
+    "input": { "first": "corvin", "last": "ashcroft", "trade": "scholar", "number": 100 },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "fitsOnSeal",
+    "description": "a line of 31 characters does not fit",
+    "input": { "first": "corvin", "last": "ashcroft", "trade": "scholar", "number": 1000 },
+    "expected": false,
+    "task": 4
+  }
+]

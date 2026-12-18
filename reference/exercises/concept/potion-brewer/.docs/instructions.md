@@ -1,10 +1,12 @@
 # Instructions
 
-You are an apprentice at a potion shop.
-Every potion has a potency, a whole number that says how strong it is.
-Magic ingredients change the potency of a potion: one might add `3` to it, another might double it.
+Only one guide at the Sleeping Griffin knows the way through the Glass Marsh: Tobin Reed.
+Tobin will take you, for a price that is not money: a remedy against marsh fever, strong enough to last the crossing.
+The inn's herb-wife lends you her still and her recipe book.
 
-In your recipe book, an ingredient's effect is a function from the old potency to the new one, with the type `Nat → Nat`.
+Every potion has a potency, a whole number that says how strong it is.
+Ingredients change the potency of a potion: one might add `3` to it, another might double it.
+In the recipe book, an ingredient's effect is a function from the old potency to the new one, with the type `Nat → Nat`.
 
 ## 1. Add an ingredient twice
 
@@ -40,8 +42,8 @@ It returns the potency after adding the first ingredient, and then the second.
 
 ## 4. Stabilize a potion
 
-A potion that is too strong is dangerous.
-A stabilizer is a container that holds an ingredient and keeps the potion's potency at or below a limit.
+A remedy that is too strong does more harm than the fever.
+A stabilizer is a vessel that holds an ingredient and keeps the potion's potency at or below a limit.
 
 Define `stabilize`, a function with three parameters: a limit, an effect, and a potency.
 It returns the potency after adding the ingredient, but never more than the limit.

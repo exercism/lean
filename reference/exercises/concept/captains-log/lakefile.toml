@@ -1,0 +1,19 @@
+name = "captains-log"
+version = "0.1.0"
+defaultTargets = ["CaptainsLogTest"]
+testDriver = "CaptainsLogTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "CaptainsLog"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "CaptainsLogTest"
+root = "CaptainsLogTest"

@@ -13,5 +13,5 @@
       ".meta/Exemplar.lean"
     ]
   },
-  "blurb": "Learn about errors in IO by programming the door of a bank vault."
+  "blurb": "Learn about errors in IO by working out the rules of a vault door that locks for good after three wrong codes."
 }

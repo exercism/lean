@@ -1,0 +1,100 @@
+[
+  {
+    "property": "cratesToBuy",
+    "description": "exactly one crate",
+    "input": { "travelers": 4, "rationsEach": 2 },
+    "expected": 1,
+    "task": 1
+  },
+  {
+    "property": "cratesToBuy",
+    "description": "rounding up to a whole crate",
+    "input": { "travelers": 10, "rationsEach": 3 },
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "cratesToBuy",
+    "description": "one extra ration needs a whole crate",
+    "input": { "travelers": 9, "rationsEach": 1 },
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "cratesToBuy",
+    "description": "no travelers, no crates",
+    "input": { "travelers": 0, "rationsEach": 3 },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "spareRations",
+    "description": "no spare rations",
+    "input": { "travelers": 4, "rationsEach": 2 },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "spareRations",
+    "description": "two spare rations",
+    "input": { "travelers": 10, "rationsEach": 3 },
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "spareRations",
+    "description": "seven spare rations",
+    "input": { "travelers": 9, "rationsEach": 1 },
+    "expected": 7,
+    "task": 2
+  },
+  {
+    "property": "supplyCost",
+    "description": "a small order at full price",
+    "input": { "travelers": 10, "rationsEach": 3 },
+    "expected": 48,
+    "task": 3
+  },
+  {
+    "property": "supplyCost",
+    "description": "a large order at the lower price",
+    "input": { "travelers": 15, "rationsEach": 3 },
+    "expected": 60,
+    "task": 3
+  },
+  {
+    "property": "supplyCost",
+    "description": "exactly five crates get the lower price",
+    "input": { "travelers": 20, "rationsEach": 2 },
+    "expected": 50,
+    "task": 3
+  },
+  {
+    "property": "supplyCost",
+    "description": "four crates do not get the lower price",
+    "input": { "travelers": 16, "rationsEach": 2 },
+    "expected": 48,
+    "task": 3
+  },
+  {
+    "property": "costPerTraveler",
+    "description": "rounding the share up",
+    "input": { "travelers": 10, "rationsEach": 3 },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "costPerTraveler",
+    "description": "an even share",
+    "input": { "travelers": 15, "rationsEach": 3 },
+    "expected": 4,
+    "task": 4
+  },
+  {
+    "property": "costPerTraveler",
+    "description": "a single traveler pays everything",
+    "input": { "travelers": 1, "rationsEach": 4 },
+    "expected": 12,
+    "task": 4
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RaceToTheGate.lean"
+    ],
+    "test": [
+      "RaceToTheGateTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about ordering by ranking the runners of two crews in a race for a gate."
+}

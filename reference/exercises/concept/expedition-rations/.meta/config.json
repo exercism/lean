@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ExpeditionRations.lean"
+    ],
+    "test": [
+      "ExpeditionRationsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about local definitions by buying rations for the road inland."
+}

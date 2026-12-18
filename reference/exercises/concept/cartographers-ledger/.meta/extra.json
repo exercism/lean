@@ -1,0 +1,37 @@
+[
+  {
+    "property": "mapPrice",
+    "description": "the price of one map",
+    "input": {},
+    "expected": 50,
+    "task": 1
+  },
+  {
+    "property": "takings",
+    "description": "takings from selling some maps",
+    "input": { "mapsSold": 10 },
+    "expected": 500,
+    "task": 2
+  },
+  {
+    "property": "takings",
+    "description": "takings from selling no maps",
+    "input": { "mapsSold": 0 },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "balance",
+    "description": "balance after paying expenses",
+    "input": { "mapsSold": 10, "expenses": 30 },
+    "expected": 470,
+    "task": 3
+  },
+  {
+    "property": "balance",
+    "description": "balance with no sales and no expenses",
+    "input": { "mapsSold": 0, "expenses": 0 },
+    "expected": 0,
+    "task": 3
+  }
+]

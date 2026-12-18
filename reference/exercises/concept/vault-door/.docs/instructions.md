@@ -1,14 +1,15 @@
 # Instructions
 
-A bank has asked you to program the door of its vault.
-The door opens with a four-digit code.
+Behind the guardian is the door of the inner vault: a slab of black stone with ten brass studs, numbered `0` to `9`.
+It opens with a four-digit code, and its rules are engraved beside it; the last one says that three wrong codes lock it for good.
+Before anyone touches a stud, you write the rules out as a program, and try them where nothing can go wrong.
 
 ## 1. Check a code
 
 Define `checkCode`, an action with two parameters:
 
 1. the secret code,
-2. the code that was typed.
+2. the code that was entered.
 
 It throws an error with the message `"wrong code"` if the codes differ, and does nothing otherwise.
 
@@ -59,7 +60,7 @@ Whatever happens, at the very end, it prints `Door closed`.
 
 ## 4. Validate a code
 
-Define `validateCode`, a pure function that takes the text typed on the keypad.
+Define `validateCode`, a pure function that takes the text entered on the studs.
 It returns the text without spaces around it if that is exactly four digits, or the error `"a code has four digits"`.
 
 ```lean
@@ -67,14 +68,14 @@ It returns the text without spaces around it if that is exactly four digits, or 
 #eval validateCode "12a4"   -- Except.error "a code has four digits"
 ```
 
-## 5. Use the keypad
+## 5. Use the studs
 
 Define `enterCode`, an action that takes the secret code.
 It reads a line from the standard input and validates it with `validateCode`, throwing the validation error if there is one.
 Then it returns the result of `openVault` for that code.
 
-| The user types | `enterCode "1234"`                          |
-| -------------- | ------------------------------------------- |
-| `1234`         | returns `"vault open"`                      |
-| `9999`         | returns `"access denied: wrong code"`       |
-| `12`           | throws the error `"a code has four digits"` |
+| You enter | `enterCode "1234"`                          |
+| --------- | ------------------------------------------- |
+| `1234`    | returns `"vault open"`                      |
+| `9999`    | returns `"access denied: wrong code"`       |
+| `12`      | throws the error `"a code has four digits"` |

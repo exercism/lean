@@ -1,0 +1,19 @@
+name = "riddle-duels"
+version = "0.1.0"
+defaultTargets = ["RiddleDuelsTest"]
+testDriver = "RiddleDuelsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RiddleDuels"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RiddleDuelsTest"
+root = "RiddleDuelsTest"

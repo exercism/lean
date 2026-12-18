@@ -1,0 +1,19 @@
+name = "tide-gate"
+version = "0.1.0"
+defaultTargets = ["TideGateTest"]
+testDriver = "TideGateTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "TideGate"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "TideGateTest"
+root = "TideGateTest"

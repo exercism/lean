@@ -1,0 +1,19 @@
+name = "relic-keeper"
+version = "0.1.0"
+defaultTargets = ["RelicKeeperTest"]
+testDriver = "RelicKeeperTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RelicKeeper"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RelicKeeperTest"
+root = "RelicKeeperTest"

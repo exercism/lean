@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ExpeditionJournal.lean"
+    ],
+    "test": [
+      "ExpeditionJournalTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about monads by making every step of an expedition write its own line in the journal."
+}

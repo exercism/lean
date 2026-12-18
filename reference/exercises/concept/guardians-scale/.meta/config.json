@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "GuardiansScale.lean"
+    ],
+    "test": [
+      "GuardiansScaleTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about subtypes by weighing travelers for a bridge that bears no more than a set weight."
+}

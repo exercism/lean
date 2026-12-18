@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ForkingTunnels.lean"
+    ],
+    "test": [
+      "ForkingTunnelsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about recursive types by mapping a cave that forks in two again and again."
+}

@@ -1,0 +1,19 @@
+name = "night-watch"
+version = "0.1.0"
+defaultTargets = ["NightWatchTest"]
+testDriver = "NightWatchTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "NightWatch"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "NightWatchTest"
+root = "NightWatchTest"

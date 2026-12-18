@@ -1,0 +1,114 @@
+[
+  {
+    "property": "isLongCrossing",
+    "description": "a five-hour crossing is long",
+    "input": { "hours": 5 },
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "isLongCrossing",
+    "description": "a three-hour crossing is not long",
+    "input": { "hours": 3 },
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "isLongCrossing",
+    "description": "a four-hour crossing is long",
+    "input": { "hours": 4 },
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "hourlyRate",
+    "description": "one hour costs 4 per hour",
+    "input": { "hours": 1 },
+    "expected": 4,
+    "task": 2
+  },
+  {
+    "property": "hourlyRate",
+    "description": "two hours cost 4 per hour",
+    "input": { "hours": 2 },
+    "expected": 4,
+    "task": 2
+  },
+  {
+    "property": "hourlyRate",
+    "description": "three hours cost 3 per hour",
+    "input": { "hours": 3 },
+    "expected": 3,
+    "task": 2
+  },
+  {
+    "property": "hourlyRate",
+    "description": "five hours cost 3 per hour",
+    "input": { "hours": 5 },
+    "expected": 3,
+    "task": 2
+  },
+  {
+    "property": "hourlyRate",
+    "description": "six hours cost 2 per hour",
+    "input": { "hours": 6 },
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "toll",
+    "description": "four hours by day",
+    "input": { "hours": 4, "atNight": false },
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "toll",
+    "description": "four hours at night",
+    "input": { "hours": 4, "atNight": true },
+    "expected": 17,
+    "task": 3
+  },
+  {
+    "property": "toll",
+    "description": "two hours by day",
+    "input": { "hours": 2, "atNight": false },
+    "expected": 8,
+    "task": 3
+  },
+  {
+    "property": "toll",
+    "description": "nine hours by day",
+    "input": { "hours": 9, "atNight": false },
+    "expected": 18,
+    "task": 3
+  },
+  {
+    "property": "cappedToll",
+    "description": "a toll below the cap is unchanged",
+    "input": { "hours": 4, "atNight": true },
+    "expected": 17,
+    "task": 4
+  },
+  {
+    "property": "cappedToll",
+    "description": "a toll above the cap is capped",
+    "input": { "hours": 9, "atNight": true },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "cappedToll",
+    "description": "a toll of exactly the cap",
+    "input": { "hours": 10, "atNight": false },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "cappedToll",
+    "description": "a long crossing by day is capped",
+    "input": { "hours": 12, "atNight": false },
+    "expected": 20,
+    "task": 4
+  }
+]

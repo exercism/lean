@@ -1,0 +1,100 @@
+[
+  {
+    "property": "lanternName",
+    "description": "the first lantern",
+    "input": { "lantern": 0 },
+    "expected": "Dawn",
+    "task": 1
+  },
+  {
+    "property": "lanternName",
+    "description": "the last lantern",
+    "input": { "lantern": 6 },
+    "expected": "Star",
+    "task": 1
+  },
+  {
+    "property": "lanternName",
+    "description": "a lantern in the middle",
+    "input": { "lantern": 3 },
+    "expected": "Stone",
+    "task": 1
+  },
+  {
+    "property": "nextLantern",
+    "description": "the next lantern in the ring",
+    "input": { "lantern": 2 },
+    "expected": {"lean": "(3 : Fin 7)"},
+    "task": 2
+  },
+  {
+    "property": "nextLantern",
+    "description": "after the last lantern comes the first",
+    "input": { "lantern": 6 },
+    "expected": {"lean": "(0 : Fin 7)"},
+    "task": 2
+  },
+  {
+    "property": "nextLantern",
+    "description": "the lantern before the last",
+    "input": { "lantern": 5 },
+    "expected": {"lean": "(6 : Fin 7)"},
+    "task": 2
+  },
+  {
+    "property": "addOffering",
+    "description": "a second offering",
+    "input": { "ring": {"lean": "#v[[], [\"coin\"], [], [], [], [], []] : Vector (List String) 7"}, "lantern": 1, "offering": "salt" },
+    "expected": {"lean": "(#v[[], [\"coin\", \"salt\"], [], [], [], [], []] : Vector (List String) 7)"},
+    "task": 3
+  },
+  {
+    "property": "addOffering",
+    "description": "an offering at the last lantern",
+    "input": { "ring": {"lean": "#v[[], [], [], [], [], [], []] : Vector (List String) 7"}, "lantern": 6, "offering": "oil" },
+    "expected": {"lean": "(#v[[], [], [], [], [], [], [\"oil\"]] : Vector (List String) 7)"},
+    "task": 3
+  },
+  {
+    "property": "addOffering",
+    "description": "other lanterns are unchanged",
+    "input": { "ring": {"lean": "#v[[\"chalk\"], [], [\"key\"], [], [], [], []] : Vector (List String) 7"}, "lantern": 0, "offering": "lamp wick" },
+    "expected": {"lean": "(#v[[\"chalk\", \"lamp wick\"], [], [\"key\"], [], [], [], []] : Vector (List String) 7)"},
+    "task": 3
+  },
+  {
+    "property": "toLantern",
+    "description": "lantern number 0",
+    "input": { "n": 0 },
+    "expected": {"lean": "some 0"},
+    "task": 4
+  },
+  {
+    "property": "toLantern",
+    "description": "a lantern number in the middle",
+    "input": { "n": 3 },
+    "expected": {"lean": "some 3"},
+    "task": 4
+  },
+  {
+    "property": "toLantern",
+    "description": "the last lantern number",
+    "input": { "n": 6 },
+    "expected": {"lean": "some 6"},
+    "task": 4
+  },
+  {
+    "property": "toLantern",
+    "description": "just past the last lantern",
+    "input": { "n": 7 },
+    "expected": {"lean": "(none : Option (Fin 7))"},
+    "task": 4
+  },
+  {
+    "property": "toLantern",
+    "description": "no such lantern",
+    "input": { "n": 9 },
+    "expected": {"lean": "(none : Option (Fin 7))"},
+    "task": 4
+  }
+]

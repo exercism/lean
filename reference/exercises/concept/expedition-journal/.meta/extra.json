@@ -1,0 +1,103 @@
+[
+  {
+    "property": "Logged.pure",
+    "description": "a number",
+    "input": { "x": {"lean": "(7 : Nat)"} },
+    "expected": {"lean": "({ value := 7, log := [] } : ExpeditionJournal.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.pure",
+    "description": "a string",
+    "input": { "x": "hello" },
+    "expected": {"lean": "({ value := \"hello\", log := [] } : ExpeditionJournal.Logged String)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "the logs are joined in order",
+    "input": { "m": {"lean": "({ value := 3, log := [\"start\"] } : ExpeditionJournal.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => ({ value := n * 2, log := [\"doubled\"] } : ExpeditionJournal.Logged Nat)"} },
+    "expected": {"lean": "({ value := 6, log := [\"start\", \"doubled\"] } : ExpeditionJournal.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "the type of the value can change",
+    "input": { "m": {"lean": "({ value := 42, log := [\"a\", \"b\"] } : ExpeditionJournal.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => ({ value := toString n, log := [\"shown\", \"again\"] } : ExpeditionJournal.Logged String)"} },
+    "expected": {"lean": "({ value := \"42\", log := [\"a\", \"b\", \"shown\", \"again\"] } : ExpeditionJournal.Logged String)"},
+    "task": 1
+  },
+  {
+    "property": "Logged.bind",
+    "description": "empty logs",
+    "input": { "m": {"lean": "({ value := 1, log := [] } : ExpeditionJournal.Logged Nat)"}, "f": {"lean": "fun (n : Nat) => (ExpeditionJournal.Logged.pure (n + 1) : ExpeditionJournal.Logged Nat)"} },
+    "expected": {"lean": "({ value := 2, log := [] } : ExpeditionJournal.Logged Nat)"},
+    "task": 1
+  },
+  {
+    "property": "do",
+    "description": "pure in a do block",
+    "input": {},
+    "call": "(do let x ← (pure 2 : ExpeditionJournal.Logged Nat); return x + 1 : ExpeditionJournal.Logged Nat)",
+    "expected": {"lean": "({ value := 3, log := [] } : ExpeditionJournal.Logged Nat)"},
+    "task": 2
+  },
+  {
+    "property": "do",
+    "description": "bind in a do block",
+    "input": {},
+    "call": "(do let x ← ({ value := 5, log := [\"five\"] } : ExpeditionJournal.Logged Nat); let y ← ({ value := x * 3, log := [\"tripled\"] } : ExpeditionJournal.Logged Nat); return y + 1 : ExpeditionJournal.Logged Nat)",
+    "expected": {"lean": "({ value := 16, log := [\"five\", \"tripled\"] } : ExpeditionJournal.Logged Nat)"},
+    "task": 2
+  },
+  {
+    "property": "logStep",
+    "description": "a step",
+    "input": { "message": "lamps lit" },
+    "expected": {"lean": "({ value := (), log := [\"lamps lit\"] } : ExpeditionJournal.Logged Unit)"},
+    "task": 3
+  },
+  {
+    "property": "logStep",
+    "description": "another step",
+    "input": { "message": "ropes tied" },
+    "expected": {"lean": "({ value := (), log := [\"ropes tied\"] } : ExpeditionJournal.Logged Unit)"},
+    "task": 3
+  },
+  {
+    "property": "do",
+    "description": "steps in a do block",
+    "input": {},
+    "call": "(do ExpeditionJournal.logStep \"a\"; ExpeditionJournal.logStep \"b\"; return 1 : ExpeditionJournal.Logged Nat)",
+    "expected": {"lean": "({ value := 1, log := [\"a\", \"b\"] } : ExpeditionJournal.Logged Nat)"},
+    "task": 3
+  },
+  {
+    "property": "descentCheck",
+    "description": "ready",
+    "input": { "rope": 1200, "load": 48, "limit": 50 },
+    "expected": {"lean": "({ value := true, log := [\"rope: 1200\", \"load: 48/50\", \"ready\"] } : ExpeditionJournal.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "descentCheck",
+    "description": "not enough rope",
+    "input": { "rope": 800, "load": 48, "limit": 50 },
+    "expected": {"lean": "({ value := false, log := [\"rope: 800\", \"load: 48/50\", \"not ready\"] } : ExpeditionJournal.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "descentCheck",
+    "description": "too much load",
+    "input": { "rope": 5000, "load": 51, "limit": 50 },
+    "expected": {"lean": "({ value := false, log := [\"rope: 5000\", \"load: 51/50\", \"not ready\"] } : ExpeditionJournal.Logged Bool)"},
+    "task": 4
+  },
+  {
+    "property": "descentCheck",
+    "description": "exactly enough",
+    "input": { "rope": 1000, "load": 50, "limit": 50 },
+    "expected": {"lean": "({ value := true, log := [\"rope: 1000\", \"load: 50/50\", \"ready\"] } : ExpeditionJournal.Logged Bool)"},
+    "task": 4
+  }
+]

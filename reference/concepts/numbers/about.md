@@ -60,6 +60,13 @@ def addTemperatures (a b : Int) : Int :=
 
 Without the parentheses, Lean reads `-5` as subtraction, not as a negative number.
 
+`Int.natAbs` gives the absolute value of an `Int`: its distance from `0`, as a `Nat`.
+
+```lean
+#eval Int.natAbs (-5) -- 5
+#eval Int.natAbs 3    -- 3
+```
+
 ### Division and Modulus on `Int`
 
 Division on two positive `Int` behaves exactly like on `Nat`.

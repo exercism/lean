@@ -1,0 +1,114 @@
+[
+  {
+    "property": "costs",
+    "description": "a single supply",
+    "input": { "supplies": {"lean": "[{ name := \"candles\", cost := 50, used := 30, left := 10 }] : List Quartermaster.Supply"} },
+    "expected": [1500],
+    "task": 1
+  },
+  {
+    "property": "costs",
+    "description": "a supply that was not used",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }, { name := \"chalk\", cost := 200, used := 0, left := 12 }] : List Quartermaster.Supply"} },
+    "expected": [2400, 0],
+    "task": 1
+  },
+  {
+    "property": "costs",
+    "description": "no supplies",
+    "input": { "supplies": {"lean": "[] : List Quartermaster.Supply"} },
+    "expected": {"lean": "([] : List Nat)"},
+    "task": 1
+  },
+  {
+    "property": "ranOut",
+    "description": "one supply ran out",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }, { name := \"chalk\", cost := 200, used := 0, left := 12 }] : List Quartermaster.Supply"} },
+    "expected": ["oil"],
+    "task": 2
+  },
+  {
+    "property": "ranOut",
+    "description": "nothing ran out when there are no supplies",
+    "input": { "supplies": {"lean": "[] : List Quartermaster.Supply"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 2
+  },
+  {
+    "property": "ranOut",
+    "description": "several supplies ran out, in order",
+    "input": { "supplies": {"lean": "[{ name := \"biscuit\", cost := 30, used := 24, left := 0 }, { name := \"chalk\", cost := 200, used := 0, left := 12 }, { name := \"oil\", cost := 800, used := 3, left := 0 }] : List Quartermaster.Supply"} },
+    "expected": ["biscuit", "oil"],
+    "task": 2
+  },
+  {
+    "property": "totalCost",
+    "description": "two supplies",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }, { name := \"candles\", cost := 50, used := 30, left := 10 }] : List Quartermaster.Supply"} },
+    "expected": 3900,
+    "task": 3
+  },
+  {
+    "property": "totalCost",
+    "description": "no cost without supplies",
+    "input": { "supplies": {"lean": "[] : List Quartermaster.Supply"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "totalCost",
+    "description": "nothing used",
+    "input": { "supplies": {"lean": "[{ name := \"chalk\", cost := 200, used := 0, left := 12 }] : List Quartermaster.Supply"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "firstUnused",
+    "description": "one supply was not used",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }, { name := \"chalk\", cost := 200, used := 0, left := 12 }] : List Quartermaster.Supply"} },
+    "expected": {"lean": "some \"chalk\""},
+    "task": 4
+  },
+  {
+    "property": "firstUnused",
+    "description": "every supply was used",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }] : List Quartermaster.Supply"} },
+    "expected": {"lean": "(none : Option String)"},
+    "task": 4
+  },
+  {
+    "property": "firstUnused",
+    "description": "the first of several unused supplies",
+    "input": { "supplies": {"lean": "[{ name := \"biscuit\", cost := 30, used := 24, left := 0 }, { name := \"nails\", cost := 150, used := 0, left := 8 }, { name := \"chalk\", cost := 200, used := 0, left := 12 }] : List Quartermaster.Supply"} },
+    "expected": {"lean": "some \"nails\""},
+    "task": 4
+  },
+  {
+    "property": "restockList",
+    "description": "an unused supply is not restocked",
+    "input": { "supplies": {"lean": "[{ name := \"oil\", cost := 800, used := 3, left := 0 }, { name := \"chalk\", cost := 200, used := 0, left := 2 }] : List Quartermaster.Supply"}, "minimum": 5 },
+    "expected": ["oil: 5"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "two supplies to restock",
+    "input": { "supplies": {"lean": "[{ name := \"candles\", cost := 50, used := 30, left := 10 }, { name := \"rope\", cost := 60, used := 12, left := 4 }] : List Quartermaster.Supply"}, "minimum": 20 },
+    "expected": ["candles: 10", "rope: 16"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "a supply at the minimum is not restocked",
+    "input": { "supplies": {"lean": "[{ name := \"candles\", cost := 50, used := 30, left := 10 }, { name := \"biscuit\", cost := 30, used := 24, left := 0 }] : List Quartermaster.Supply"}, "minimum": 10 },
+    "expected": ["biscuit: 10"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "nothing to restock without supplies",
+    "input": { "supplies": {"lean": "[] : List Quartermaster.Supply"}, "minimum": 10 },
+    "expected": {"lean": "([] : List String)"},
+    "task": 5
+  }
+]

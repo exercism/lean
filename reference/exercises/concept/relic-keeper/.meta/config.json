@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RelicKeeper.lean"
+    ],
+    "test": [
+      "RelicKeeperTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about type classes by keeping the lanterns and chimes of the Builders running."
+}

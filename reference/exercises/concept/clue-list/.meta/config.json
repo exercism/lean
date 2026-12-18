@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ClueList.lean"
+    ],
+    "test": [
+      "ClueListTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about lists by keeping the list of leads that an expedition follows into an old mine."
+}

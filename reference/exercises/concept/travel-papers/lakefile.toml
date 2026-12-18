@@ -1,0 +1,19 @@
+name = "travel-papers"
+version = "0.1.0"
+defaultTargets = ["TravelPapersTest"]
+testDriver = "TravelPapersTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "TravelPapers"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "TravelPapersTest"
+root = "TravelPapersTest"

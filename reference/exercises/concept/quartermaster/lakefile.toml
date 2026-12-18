@@ -1,0 +1,19 @@
+name = "quartermaster"
+version = "0.1.0"
+defaultTargets = ["QuartermasterTest"]
+testDriver = "QuartermasterTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "Quartermaster"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "QuartermasterTest"
+root = "QuartermasterTest"

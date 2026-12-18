@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "TwoWitnesses.lean"
+    ],
+    "test": [
+      "TwoWitnessesTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about booleans by weighing the accounts of two witnesses."
+}

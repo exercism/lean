@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CountingHouse.lean"
+    ],
+    "test": [
+      "CountingHouseTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about Except by drawing on an account with a stone teller that says exactly why it refuses."
+}

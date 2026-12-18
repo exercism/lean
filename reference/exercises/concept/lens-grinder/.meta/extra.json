@@ -1,0 +1,93 @@
+[
+  {
+    "property": "polishAndTint",
+    "description": "polishing and tinting a blank",
+    "input": { "blank": 4 },
+    "expected": 70,
+    "task": 1
+  },
+  {
+    "property": "polishAndTint",
+    "description": "polishing and tinting blank zero",
+    "input": { "blank": 0 },
+    "expected": 30,
+    "task": 1
+  },
+  {
+    "property": "polishAndTint",
+    "description": "polishing and tinting a clearer blank",
+    "input": { "blank": 17 },
+    "expected": 200,
+    "task": 1
+  },
+  {
+    "property": "fullBench",
+    "description": "the full bench on a blank",
+    "input": { "blank": 4 },
+    "expected": 111,
+    "task": 2
+  },
+  {
+    "property": "fullBench",
+    "description": "the full bench on blank zero",
+    "input": { "blank": 0 },
+    "expected": 31,
+    "task": 2
+  },
+  {
+    "property": "fullBench",
+    "description": "the full bench on a clearer blank",
+    "input": { "blank": 12 },
+    "expected": 271,
+    "task": 2
+  },
+  {
+    "property": "customBench",
+    "description": "an extra step that adds",
+    "input": { "extra": {"lean": "· + 5"}, "blank": 4 },
+    "expected": 116,
+    "task": 3
+  },
+  {
+    "property": "customBench",
+    "description": "an extra step that doubles",
+    "input": { "extra": {"lean": "· * 2"}, "blank": 0 },
+    "expected": 61,
+    "task": 3
+  },
+  {
+    "property": "customBench",
+    "description": "an extra step that does nothing",
+    "input": { "extra": {"lean": "fun p => p"}, "blank": 4 },
+    "expected": 111,
+    "task": 3
+  },
+  {
+    "property": "showsInk",
+    "description": "a lens that shows the ink",
+    "input": { "blank": 4 },
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "showsInk",
+    "description": "a lens that does not show the ink",
+    "input": { "blank": 5 },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "showsInk",
+    "description": "blank zero does not show the ink",
+    "input": { "blank": 0 },
+    "expected": false,
+    "task": 4
+  },
+  {
+    "property": "showsInk",
+    "description": "another lens that shows the ink",
+    "input": { "blank": 1 },
+    "expected": true,
+    "task": 4
+  }
+]

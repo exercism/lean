@@ -1,0 +1,19 @@
+name = "prism-lock"
+version = "0.1.0"
+defaultTargets = ["PrismLockTest"]
+testDriver = "PrismLockTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "PrismLock"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "PrismLockTest"
+root = "PrismLockTest"

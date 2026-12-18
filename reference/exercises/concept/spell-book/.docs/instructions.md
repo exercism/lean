@@ -1,7 +1,8 @@
 # Instructions
 
-A young wizard keeps a spell book, but writing spells in plain Lean is tiring.
-You will give the book a tiny language of its own.
+The Arbiter obeys phrases of command, which the Builders called spells, and Ilva has filled a whole book with the ones she worked out.
+Speaking them one at a time is slow, and the two of you have a long way home and a great deal to ask.
+So you give the book a small language of its own, as your last entry in the journal of this expedition.
 A spell is a `String`.
 
 ## 1. Double a spell
@@ -29,7 +30,7 @@ An empty chant is the empty string.
 
 Declare the syntax `repeat! n s`, where `n` is a number literal and `s` a term at precedence `max`, and the rules that expand it.
 It stands for the spell `s`, `n` times in a row.
-Wizards cannot hold more than `5` repetitions, so a larger number is an error with the message `"too much magic"`.
+The Arbiter does not accept more than `5` repetitions, so a larger number is an error with the message `"too much magic"`.
 
 ```lean
 #eval repeat! 3 "ho" -- "hohoho"

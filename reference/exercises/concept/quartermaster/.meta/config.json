@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "Quartermaster.lean"
+    ],
+    "test": [
+      "QuartermasterTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about list functions by taking stock of an expedition's supplies after a week below ground."
+}

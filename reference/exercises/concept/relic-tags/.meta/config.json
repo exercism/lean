@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "RelicTags.lean"
+    ],
+    "test": [
+      "RelicTagsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about the state monad by tagging the finds of an expedition with a numbering stamp."
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "property": "cartCount",
+    "description": "a train with two carts",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩] : List MineCarts.Cart"} },
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "cartCount",
+    "description": "an empty train",
+    "input": { "train": {"lean": "[] : List MineCarts.Cart"} },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "cartCount",
+    "description": "a long train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩, ⟨\"timber\", 30, false⟩, ⟨\"slag\", 45, false⟩] : List MineCarts.Cart"} },
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of a train with two carts",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩] : List MineCarts.Cart"} },
+    "expected": 140,
+    "task": 2
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of an empty train",
+    "input": { "train": {"lean": "[] : List MineCarts.Cart"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of a long train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩, ⟨\"timber\", 30, false⟩, ⟨\"slag\", 45, false⟩] : List MineCarts.Cart"} },
+    "expected": 215,
+    "task": 2
+  },
+  {
+    "property": "hasHazard",
+    "description": "a train with blasting powder",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩] : List MineCarts.Cart"} },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "hasHazard",
+    "description": "a safe train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"timber\", 30, false⟩] : List MineCarts.Cart"} },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "hasHazard",
+    "description": "no hazard on an empty train",
+    "input": { "train": {"lean": "[] : List MineCarts.Cart"} },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "heaviest",
+    "description": "the heaviest cart in the middle",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"powder\", 80, true⟩, ⟨\"timber\", 30, false⟩] : List MineCarts.Cart"} },
+    "expected": {"lean": "some 80"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "the heaviest cart first",
+    "input": { "train": {"lean": "[⟨\"iron\", 95, false⟩, ⟨\"powder\", 80, true⟩] : List MineCarts.Cart"} },
+    "expected": {"lean": "some 95"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "a single cart",
+    "input": { "train": {"lean": "[⟨\"timber\", 30, false⟩] : List MineCarts.Cart"} },
+    "expected": {"lean": "some 30"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "no heaviest cart on an empty train",
+    "input": { "train": {"lean": "[] : List MineCarts.Cart"} },
+    "expected": {"lean": "none"},
+    "task": 4
+  },
+  {
+    "property": "addCarts",
+    "description": "adding two carts",
+    "input": { "count": 2, "cart": {"lean": "⟨\"gravel\", 50, false⟩ : MineCarts.Cart"}, "train": {"lean": "[⟨\"coal\", 60, false⟩] : List MineCarts.Cart"} },
+    "expected": {"lean": "[⟨\"gravel\", 50, false⟩, ⟨\"gravel\", 50, false⟩, ⟨\"coal\", 60, false⟩] : List MineCarts.Cart"},
+    "task": 5
+  },
+  {
+    "property": "addCarts",
+    "description": "adding no carts",
+    "input": { "count": 0, "cart": {"lean": "⟨\"gravel\", 50, false⟩ : MineCarts.Cart"}, "train": {"lean": "[⟨\"coal\", 60, false⟩] : List MineCarts.Cart"} },
+    "expected": {"lean": "[⟨\"coal\", 60, false⟩] : List MineCarts.Cart"},
+    "task": 5
+  },
+  {
+    "property": "addCarts",
+    "description": "building a train from nothing",
+    "input": { "count": 3, "cart": {"lean": "⟨\"powder\", 80, true⟩ : MineCarts.Cart"}, "train": {"lean": "[] : List MineCarts.Cart"} },
+    "expected": {"lean": "[⟨\"powder\", 80, true⟩, ⟨\"powder\", 80, true⟩, ⟨\"powder\", 80, true⟩] : List MineCarts.Cart"},
+    "task": 5
+  }
+]

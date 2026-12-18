@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ForeignCoins.lean"
+    ],
+    "test": [
+      "ForeignCoinsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about coercions by keeping the accounts of an expedition that pays in two kinds of coin."
+}

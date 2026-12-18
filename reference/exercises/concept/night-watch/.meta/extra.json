@@ -1,0 +1,70 @@
+[
+  {
+    "property": "watch_chance",
+    "description": "whoever stood the second watch had the chance",
+    "input": {},
+    "call": "(fun (_ : ∀ c : NightWatch.Crew, NightWatch.OnWatch c → NightWatch.HadChance c) => true) NightWatch.watch_chance",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "brann_suspect",
+    "description": "Brann had the chance and the cutters",
+    "input": {},
+    "call": "(fun (_ : NightWatch.HadChance .brann ∧ NightWatch.HadCutters .brann) => true) NightWatch.brann_suspect",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "alibi_or_watch",
+    "description": "everyone slept or stood the watch",
+    "input": {},
+    "call": "(fun (_ : ∀ c : NightWatch.Crew, NightWatch.Asleep c ∨ NightWatch.OnWatch c) => true) NightWatch.alibi_or_watch",
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "burned",
+    "description": "the given burned is unchanged",
+    "input": {},
+    "call": "[NightWatch.burned 0, NightWatch.burned 3, NightWatch.burned 5]",
+    "expected": [
+      1,
+      7,
+      11
+    ],
+    "task": 4
+  },
+  {
+    "property": "candle",
+    "description": "the candle gives the length of the watch",
+    "input": {},
+    "call": "(fun (_ : ∀ hours : Nat, NightWatch.burned hours = 7 → hours = 3) => true) NightWatch.candle",
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "corridor_lit",
+    "description": "every lantern of the corridor was lit",
+    "input": {},
+    "call": "(fun (_ : ∀ n : Nat, NightWatch.Lit n) => true) NightWatch.corridor_lit",
+    "expected": true,
+    "task": 5
+  },
+  {
+    "property": "saboteur",
+    "description": "the member of the crew who cut the rope",
+    "input": {},
+    "call": "NightWatch.saboteur == .brann",
+    "expected": true,
+    "task": 6
+  },
+  {
+    "property": "saboteur_cut",
+    "description": "the saboteur cut the rope",
+    "input": {},
+    "call": "(fun (_ : NightWatch.CutRope NightWatch.saboteur) => true) NightWatch.saboteur_cut",
+    "expected": true,
+    "task": 6
+  }
+]

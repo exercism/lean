@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "DeadReckoning.lean"
+    ],
+    "test": [
+      "DeadReckoningTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about operator overloading by finding a way through a maze of shelves with strides and bearings."
+}

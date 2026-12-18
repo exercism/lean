@@ -1,11 +1,11 @@
 # Instructions
 
-Your club sends secret messages with a cipher wheel.
-The wheel has the 26 letters of the alphabet around its edge, from `a` to `z`.
+The rest of Ilva's journal is written in cipher.
+In a drawer of her desk you find the tool she wrote it with: a brass wheel with the 26 letters of the alphabet around its edge, from `a` to `z`.
 To encode a letter, you turn the wheel a number of steps forward and read the new letter.
 After `z`, the wheel continues with `a` again.
 
-You will write the functions for an electronic cipher wheel, one character at a time.
+The journal is long, so you rebuild the wheel in Lean, one character at a time.
 
 ## 1. Find a letter's position
 
@@ -47,7 +47,7 @@ It returns the lowercase letter found by turning the wheel that many steps forwa
 
 ## 4. Encode any character
 
-A message has more than lowercase letters.
+Ilva's journal has more than lowercase letters.
 Uppercase letters must stay uppercase after shifting.
 Any character that is not a letter is left unchanged.
 

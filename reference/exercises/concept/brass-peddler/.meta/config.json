@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "BrassPeddler.lean"
+    ],
+    "test": [
+      "BrassPeddlerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about pattern matching by working a coin-fed brass peddler at the gate of a ruin."
+}

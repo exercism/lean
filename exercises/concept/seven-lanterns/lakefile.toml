@@ -2,6 +2,7 @@ name = "seven-lanterns"
 version = "0.1.0"
 defaultTargets = ["SevenLanternsTest"]
 testDriver = "SevenLanternsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "expedition-roster"
 version = "0.1.0"
 defaultTargets = ["ExpeditionRosterTest"]
 testDriver = "ExpeditionRosterTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

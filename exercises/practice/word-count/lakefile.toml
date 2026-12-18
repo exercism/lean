@@ -2,6 +2,7 @@ name = "word-count"
 version = "0.1.0"
 defaultTargets = ["WordCountTest"]
 testDriver = "WordCountTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

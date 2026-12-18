@@ -2,6 +2,7 @@ name = "affine-cipher"
 version = "0.1.0"
 defaultTargets = ["AffineCipherTest"]
 testDriver = "AffineCipherTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

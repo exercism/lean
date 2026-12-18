@@ -2,6 +2,7 @@ name = "clue-list"
 version = "0.1.0"
 defaultTargets = ["ClueListTest"]
 testDriver = "ClueListTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

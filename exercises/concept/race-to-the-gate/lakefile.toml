@@ -2,6 +2,7 @@ name = "race-to-the-gate"
 version = "0.1.0"
 defaultTargets = ["RaceToTheGateTest"]
 testDriver = "RaceToTheGateTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "cipher-wheel"
 version = "0.1.0"
 defaultTargets = ["CipherWheelTest"]
 testDriver = "CipherWheelTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

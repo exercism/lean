@@ -2,6 +2,7 @@ name = "knapsack"
 version = "0.1.0"
 defaultTargets = ["KnapsackTest"]
 testDriver = "KnapsackTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

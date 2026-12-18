@@ -2,6 +2,7 @@ name = "yacht"
 version = "0.1.0"
 defaultTargets = ["YachtTest"]
 testDriver = "YachtTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

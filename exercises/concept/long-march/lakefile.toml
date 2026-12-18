@@ -2,6 +2,7 @@ name = "long-march"
 version = "0.1.0"
 defaultTargets = ["LongMarchTest"]
 testDriver = "LongMarchTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "twelve-days"
 version = "0.1.0"
 defaultTargets = ["TwelveDaysTest"]
 testDriver = "TwelveDaysTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

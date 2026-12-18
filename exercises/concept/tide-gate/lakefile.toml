@@ -2,6 +2,7 @@ name = "tide-gate"
 version = "0.1.0"
 defaultTargets = ["TideGateTest"]
 testDriver = "TideGateTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "reverse-list"
 version = "0.1.0"
 defaultTargets = ["ReverseListTest"]
 testDriver = "ReverseListTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

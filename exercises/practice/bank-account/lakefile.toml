@@ -2,6 +2,7 @@ name = "bank-account"
 version = "0.1.0"
 defaultTargets = ["BankAccountTest"]
 testDriver = "BankAccountTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "variable-length-quantity"
 version = "0.1.0"
 defaultTargets = ["VariableLengthQuantityTest"]
 testDriver = "VariableLengthQuantityTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

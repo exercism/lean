@@ -2,6 +2,7 @@ name = "forking-tunnels"
 version = "0.1.0"
 defaultTargets = ["ForkingTunnelsTest"]
 testDriver = "ForkingTunnelsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "deep-dig"
 version = "0.1.0"
 defaultTargets = ["DeepDigTest"]
 testDriver = "DeepDigTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

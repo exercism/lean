@@ -2,6 +2,7 @@ name = "hello-world"
 version = "0.1.0"
 defaultTargets = ["HelloWorldTest"]
 testDriver = "HelloWorldTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

@@ -2,6 +2,7 @@ name = "vault-door"
 version = "0.1.0"
 defaultTargets = ["VaultDoorTest"]
 testDriver = "VaultDoorTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

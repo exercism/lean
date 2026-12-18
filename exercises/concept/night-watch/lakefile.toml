@@ -2,6 +2,7 @@ name = "night-watch"
 version = "0.1.0"
 defaultTargets = ["NightWatchTest"]
 testDriver = "NightWatchTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

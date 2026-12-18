@@ -2,6 +2,7 @@ name = "pascals-triangle"
 version = "0.1.0"
 defaultTargets = ["PascalsTriangleTest"]
 testDriver = "PascalsTriangleTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

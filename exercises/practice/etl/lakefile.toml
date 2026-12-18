@@ -2,6 +2,7 @@ name = "etl"
 version = "0.1.0"
 defaultTargets = ["EtlTest"]
 testDriver = "EtlTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

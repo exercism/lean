@@ -2,6 +2,7 @@ name = "rational-numbers"
 version = "0.1.0"
 defaultTargets = ["RationalNumbersTest"]
 testDriver = "RationalNumbersTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

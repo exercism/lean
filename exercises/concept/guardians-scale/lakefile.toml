@@ -2,6 +2,7 @@ name = "guardians-scale"
 version = "0.1.0"
 defaultTargets = ["GuardiansScaleTest"]
 testDriver = "GuardiansScaleTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

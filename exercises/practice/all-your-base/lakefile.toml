@@ -2,6 +2,7 @@ name = "all-your-base"
 version = "0.1.0"
 defaultTargets = ["AllYourBaseTest"]
 testDriver = "AllYourBaseTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

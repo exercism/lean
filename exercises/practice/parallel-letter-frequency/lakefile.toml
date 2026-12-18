@@ -2,6 +2,7 @@ name = "parallel-letter-frequency"
 version = "0.1.0"
 defaultTargets = ["ParallelLetterFrequencyTest"]
 testDriver = "ParallelLetterFrequencyTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

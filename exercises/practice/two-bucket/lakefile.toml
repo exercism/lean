@@ -2,6 +2,7 @@ name = "two-bucket"
 version = "0.1.0"
 defaultTargets = ["TwoBucketTest"]
 testDriver = "TwoBucketTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
 
 [[lean_lib]]
 name = "LeanTest"

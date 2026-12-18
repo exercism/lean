@@ -2,7 +2,7 @@
 
 This is the plan for the Lean track's concept exercises (the syllabus).
 It lists every concept in the order it unlocks, and gives each one a short design brief.
-It builds on the three concepts already drafted in `reference/` (`basics`, `numbers`, `booleans`).
+The 49 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json`.
 
 All Lean facts below were checked against the track's toolchain, Lean v4.36.0, with the `Lean` library removed (as the test runner does), and against the [Lean Language Reference][ref].
 
@@ -32,11 +32,24 @@ These follow from the toolchain and the test runner, and apply to every exercise
 - IO is testable: a test can capture standard output with `IO.FS.withIsolatedStreams`, and fake standard input with `IO.withStdin` and `IO.FS.Stream.ofBuffer`.
 - Proof exercises are checked by compiling: the test restates each theorem's statement and refers to the student's proof, so the statement cannot be weakened.
   Where the story is an investigation, what is known is given as `axiom`s, and the student defines the answer as a constant and proves a theorem about it that only holds for the right answer.
-  The tests also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
+  The stub marks that constant as `noncomputable`, and the tests check the theorem only (rule 3 of the accretive stubs below).
+  What such an exercise gives (types, definitions and axioms) is in `Extra.lean`, listed as an `editor` file in `.meta/config.json`, as in the practice exercise `reverse-list`: the student reads it in the online editor and cannot change it there, so a given fact cannot be weakened.
+  `Extra.lean` opens the exercise's namespace again, so the names are the same as if they were in the student's file, which imports it (`arbiters-door`, `night-watch`).
+  The tests also check the given definitions on a few values, for a student who works locally and edits the file.
   A student who wants to cheat still can (with `set_option warn.sorry false`, or an `axiom`); Exercism does not try to stop that.
-- Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`), with a `/-- … -/` doc comment above the declaration.
+- Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`, `the method`), with a `/-- … -/` doc comment above the declaration.
   The test runner builds with `lake --wfail`, so a `sorry` anywhere stops the whole test file from compiling: a student sees test results only once every task is done.
-  "Per-task test results" under "Planned work" describes the options.
+  "Per-task test results" under "Planned work" describes what is missing.
+- Every exercise is accretive as far as the stub can make it: once tasks 1 to K are done as the instructions say, and the rest of the stub is untouched, the test file compiles, and the tests of tasks 1 to K pass when they are run on their own.
+  Three rules follow.
+  1. The stub declares everything that a test of task 2 or later names: each function with its final signature and default values, and each instance as an `instance … where` block whose methods are `sorry`.
+  2. What a stub cannot declare is the work of task 1: a type that the student defines, a `deriving` clause, a declaration that the student writes without a stub (`clockwork-scout`, `sealed-chests`, `relic-keeper`, `foreign-coins`, `expedition-journal`), and syntax (`builders-numerals`).
+     `spell-book` is the exception: its stub holds a placeholder macro for each later spell, which stands for a string.
+  3. No constant is left as `sorry` after task 1.
+     A compiled constant is computed when the program starts, and `sorry` stops the program there with `INTERNAL PANIC: executed 'sorry'`, before any test runs.
+     The same holds for an instance without parameters whose method is a value, such as `OfNat Vec2 0`.
+     Such a declaration belongs to task 1 (`cartographers-ledger`, `dead-reckoning`), or it is `noncomputable` and no test computes with it (the answers of `arbiters-door` and `night-watch`).
+     A constant whose type is a function or an `IO` action is safe, because nothing is computed before it is called.
 
 ## The story
 
@@ -46,9 +59,30 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
 
 - **Cast:** Ilva Quill; Tobin Reed, a guide; Sefa Orrin, a scholar of the Builders' script; Brann, a clockmaker; and Captain Varro of the Gilded Compass, a rival.
 - **Acts:** each of the ten sections below is one act, and the table gives its name.
-- **Every chapter stands alone.** The syllabus is a tree, so students do not meet the exercises in the order of the table.
-  Each exercise opens with a short paragraph that places it, uses the shared cast and places, and never depends on the plot of another exercise.
-  A student who follows the table reads a continuous story, and a student who jumps ahead reads a journal entry out of order.
+- **A chapter relies only on chapters that the student has already read.** The syllabus is a tree, so students do not meet the exercises in the order of the table.
+  An exercise opens with a short paragraph that places it, and that paragraph may only build on the chapters of the concepts that come before it in the tree, directly or through other concepts.
+  Anything else it needs (a person, a place, an event), it says itself.
+- **Main line:** 35 chapters lead to the ending, `spell-book`: the concept `macros` and every concept that comes before it in the tree.
+  Nobody reaches the ending without all of them, so they carry the plot and every clue that the ending needs.
+- **Side chapters:** the other 14 are episodes off the main line (the table marks them "side"): `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
+  A student can finish the story without them, so no main-line chapter relies on one.
+  A side chapter may build on the chapters before it, tell an adventure of its own, or repeat a clue that the main line also gives: the skipper of the Heron and the innkeeper of the Sleeping Griffin both saw Ilva pass, as the ferryman and the clerk of `ferry-toll` and `travel-papers` did, and the notes on the reckoner of `brass-reckoner` show that Ilva was in the ruin, as the chalk mark of `star-chart` does.
+  `riddle-duels` and `race-to-the-gate` form one episode (the race settles the duels), and so do `brass-reckoner` and `prism-lock`.
+- **Story prerequisites:** seven prerequisites are there for the story, not for the Lean in the exercise, and each exercise's `design.md` says so.
+
+  | Concept | Prerequisite | Why |
+  |---|---|---|
+  | `pattern-matching` | `function-composition` | Tobin has guided the student through the marsh (`potion-brewer`), and Brann soon joins "after his lens" (`lens-grinder`). |
+  | `option` | `namespaces` | The rooms of `dungeon-delver` are on the map that the scout of `clockwork-scout` brings back. |
+  | `hash-maps` | `string-processing` | Varro's crew returns while the student reads the log of `captains-log`. |
+  | `ordering` | `hash-maps` | The race of `race-to-the-gate` settles the duels of `riddle-duels`. |
+  | `monads` | `io-errors` | The hoist of `expedition-journal` hangs behind the door of `vault-door`. |
+  | `propositions` | `monads` | The Arbiter's door lies below the hoist, and its plate is the one on the rubbing in Varro's camp (`captains-log`). |
+  | `notation` | `subtypes` | Ilva waits on the far side of the bridge of `guardians-scale`. |
+
+- **Clues for the ending:** the main line plants the two facts that `arbiters-door` turns into axioms, and both chapters are among its ancestors.
+  Ilva's lens case in the workshop was empty (`lens-grinder`), so she carries her lens, and Varro's crew left a rubbing of a bronze plate of numerals in its camp (`captains-log`), which is the plate on the Arbiter's door.
+  From these the student proves that both went through the door, and `builders-numerals` says why: Ilva came to keep the Arbiter from Varro.
 - **Proof exercises are investigations.** In `arbiters-door` and `night-watch`, the known facts are axioms, each task proves one step, and the last task has the student name the answer and prove it.
   The inquest of `night-watch` is the only place that says who the saboteur is, so no other exercise names them.
 - **Kept names:** seven exercises keep the slug they had before the story (`mountain-hike`, `cipher-wheel`, `potion-brewer`, `star-chart`, `dungeon-delver`, `vault-door`, `spell-book`).
@@ -66,73 +100,74 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
 
 ## The syllabus at a glance
 
-| # | Concept | Exercise | Prerequisites | Status |
+| # | Concept | Exercise | Prerequisites | Story |
 |---|---|---|---|---|
 | | **1. Foundations** (Act 1: Saltmere) | | | |
-| 1 | `basics` | `cartographers-ledger` | — | drafted |
-| 2 | `numbers` | `mountain-hike` | `basics` | drafted |
-| 3 | `booleans` | `two-witnesses` | `basics` | drafted |
-| 4 | `conditionals` | `ferry-toll` | `booleans`, `numbers` | written |
-| 5 | `chars` | `cipher-wheel` | `conditionals` | written |
-| 6 | `strings` | `travel-papers` | `chars` | written |
-| 7 | `local-definitions` | `expedition-rations` | `conditionals` | written |
-| 8 | `floats` | `steam-launch` | `local-definitions` | written |
+| 1 | `basics` | `cartographers-ledger` | — | main |
+| 2 | `numbers` | `mountain-hike` | `basics` | main |
+| 3 | `booleans` | `two-witnesses` | `basics` | main |
+| 4 | `conditionals` | `ferry-toll` | `numbers`, `booleans` | main |
+| 5 | `chars` | `cipher-wheel` | `conditionals` | main |
+| 6 | `strings` | `travel-papers` | `chars` | main |
+| 7 | `local-definitions` | `expedition-rations` | `conditionals` | main |
+| 8 | `floats` | `steam-launch` | `local-definitions` | side |
 | | **2. Functions** (Act 2: The Sleeping Griffin) | | | |
-| 9 | `function-arguments` | `sleeping-griffin` | `local-definitions` | written |
-| 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | written |
-| 11 | `function-composition` | `lens-grinder` | `higher-order-functions` | written |
+| 9 | `function-arguments` | `sleeping-griffin` | `local-definitions` | side |
+| 10 | `higher-order-functions` | `potion-brewer` | `local-definitions` | main |
+| 11 | `function-composition` | `lens-grinder` | `higher-order-functions` | main |
 | | **3. Modeling data** (Act 3: The outer ruins) | | | |
-| 12 | `pattern-matching` | `brass-peddler` | `strings`, `local-definitions` | written |
-| 13 | `tuples` | `star-chart` | `pattern-matching` | written |
-| 14 | `enumerations` | `tide-gate` | `pattern-matching` | written |
-| 15 | `structures` | `expedition-roster` | `tuples`, `enumerations` | written |
-| 16 | `inductive-types` | `ruin-chambers` | `structures` | written |
-| 17 | `namespaces` | `clockwork-scout` | `inductive-types`, `function-composition` | written |
-| 18 | `option` | `dungeon-delver` | `inductive-types`, `higher-order-functions` | written |
+| 12 | `pattern-matching` | `brass-peddler` | `strings`, `function-composition` | main |
+| 13 | `tuples` | `star-chart` | `pattern-matching` | main |
+| 14 | `enumerations` | `tide-gate` | `pattern-matching` | main |
+| 15 | `structures` | `expedition-roster` | `tuples`, `enumerations` | main |
+| 16 | `inductive-types` | `ruin-chambers` | `structures` | main |
+| 17 | `namespaces` | `clockwork-scout` | `inductive-types` | main |
+| 18 | `option` | `dungeon-delver` | `namespaces` | main |
 | | **4. Lists, recursion and loops** (Act 4: Under the Ember Hills) | | | |
-| 19 | `lists` | `clue-list` | `option` | written |
-| 20 | `recursion` | `mine-carts` | `lists` | written |
-| 21 | `tail-recursion` | `long-march` | `recursion` | written |
-| 22 | `termination` | `bottomless-stair` | `recursion` | written |
-| 23 | `list-functions` | `quartermaster` | `lists`, `function-composition` | written |
-| 24 | `loops` | `deep-dig` | `lists` | written |
+| 19 | `lists` | `clue-list` | `option` | main |
+| 20 | `recursion` | `mine-carts` | `lists` | main |
+| 21 | `tail-recursion` | `long-march` | `recursion` | side |
+| 22 | `termination` | `bottomless-stair` | `recursion` | side |
+| 23 | `list-functions` | `quartermaster` | `lists` | main |
+| 24 | `loops` | `deep-dig` | `lists` | main |
 | | **5. Collections** (Act 5: The lost camp) | | | |
-| 25 | `arrays` | `crystal-niches` | `loops`, `list-functions` | written |
-| 26 | `string-processing` | `captains-log` | `list-functions`, `loops` | written |
-| 27 | `hash-maps` | `riddle-duels` | `arrays`, `namespaces` | written |
-| 28 | `ordering` | `race-to-the-gate` | `arrays` | written |
+| 25 | `arrays` | `crystal-niches` | `list-functions`, `loops` | main |
+| 26 | `string-processing` | `captains-log` | `list-functions`, `loops` | main |
+| 27 | `hash-maps` | `riddle-duels` | `arrays`, `string-processing` | side |
+| 28 | `ordering` | `race-to-the-gate` | `hash-maps` | side |
 | | **6. Types and abstraction** (Act 6: The Builders' archive) | | | |
-| 29 | `generics` | `sealed-chests` | `namespaces`, `list-functions` | written |
-| 30 | `recursive-types` | `forking-tunnels` | `generics`, `recursion` | written |
-| 31 | `type-classes` | `relic-keeper` | `generics` | written |
-| 32 | `deriving` | `scroll-catalog` | `type-classes`, `hash-maps`, `ordering` | written |
-| 33 | `operator-overloading` | `dead-reckoning` | `type-classes` | written |
-| 34 | `coercions` | `foreign-coins` | `operator-overloading` | written |
+| 29 | `generics` | `sealed-chests` | `list-functions` | main |
+| 30 | `recursive-types` | `forking-tunnels` | `recursion`, `generics` | side |
+| 31 | `type-classes` | `relic-keeper` | `generics` | main |
+| 32 | `deriving` | `scroll-catalog` | `ordering`, `type-classes` | side |
+| 33 | `operator-overloading` | `dead-reckoning` | `type-classes` | main |
+| 34 | `coercions` | `foreign-coins` | `operator-overloading` | side |
 | | **7. Errors and effects** (Act 7: The inner vault) | | | |
-| 35 | `except` | `counting-house` | `generics` | written |
-| 36 | `do-notation` | `archive-pass` | `except`, `string-processing` | written |
-| 37 | `io` | `riddle-guardian` | `do-notation` | written |
-| 38 | `io-errors` | `vault-door` | `io` | written |
-| 39 | `monads` | `expedition-journal` | `type-classes`, `io` | written |
-| 40 | `state` | `relic-tags` | `monads` | written |
-| 41 | `monad-transformers` | `golem-workshop` | `state`, `io-errors` | written |
+| 35 | `except` | `counting-house` | `generics` | main |
+| 36 | `do-notation` | `archive-pass` | `string-processing`, `except` | main |
+| 37 | `io` | `riddle-guardian` | `do-notation` | main |
+| 38 | `io-errors` | `vault-door` | `io` | main |
+| 39 | `monads` | `expedition-journal` | `type-classes`, `io-errors` | main |
+| 40 | `state` | `relic-tags` | `monads` | side |
+| 41 | `monad-transformers` | `golem-workshop` | `state` | side |
 | | **8. Working with bits** (Act 8: The Brass Reckoner) | | | |
-| 42 | `fixed-width-integers` | `brass-reckoner` | `tuples` | written |
-| 43 | `bitwise-operations` | `prism-lock` | `fixed-width-integers` | written |
+| 42 | `fixed-width-integers` | `brass-reckoner` | `tuples` | side |
+| 43 | `bitwise-operations` | `prism-lock` | `fixed-width-integers` | side |
 | | **9. Proofs and dependent types** (Act 9: The Arbiter's hall) | | | |
-| 44 | `propositions` | `arbiters-door` | `recursion` | written |
-| 45 | `tactics` | `night-watch` | `propositions`, `generics` | written |
-| 46 | `dependent-types` | `seven-lanterns` | `arrays`, `propositions` | written |
-| 47 | `subtypes` | `guardians-scale` | `dependent-types` | written |
+| 44 | `propositions` | `arbiters-door` | `recursion`, `monads` | main |
+| 45 | `tactics` | `night-watch` | `propositions` | side |
+| 46 | `dependent-types` | `seven-lanterns` | `arrays`, `propositions` | main |
+| 47 | `subtypes` | `guardians-scale` | `dependent-types` | main |
 | | **10. Extending the language** (Act 10: Epilogue) | | | |
-| 48 | `notation` | `builders-numerals` | `operator-overloading` | written |
-| 49 | `macros` | `spell-book` | `notation`, `loops` | written |
+| 48 | `notation` | `builders-numerals` | `operator-overloading`, `subtypes` | main |
+| 49 | `macros` | `spell-book` | `notation` | main |
 
 The table is in teaching order, and every concept comes after its prerequisites.
-`bin/sort-concepts`, which the track's CI runs with `--check`, sorts `config.json` wave by wave instead, so the promoted `config.json` lists the concepts in a different order that is also valid.
-`reference/config.json.additions` is already in that order.
+`bin/sort-concepts`, which the track's CI runs with `--check`, sorts `config.json` wave by wave instead, so `config.json` lists the concepts in a different order that is also valid.
+The prerequisites in the table are the ones in `config.json`.
 No prerequisite in the table is implied by another one, so the syllabus graph has no redundant edges.
-Section 8 unlocks early in the tree, but is listed late because few other concepts build on it.
+The "Story" column says whether a chapter is on the main line of the story or a side chapter ("The story" above).
+Section 8 unlocks early in the tree, after `tuples`, and its story is set there too, in a hidden room off the star hall; it is listed late because no other concept builds on it.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
 ## How to read a brief
@@ -224,7 +259,7 @@ Each brief has the same parts.
 ### 8. `floats` — Floating-Point Numbers
 
 - **Teaches:** `Float` literals (`2.5`, `1e3`), arithmetic, `/` as true division, `Nat.toFloat` and `Int.toFloat`, `floor`, `ceil`, `round`, `sqrt`, converting back with `toUInt64` and `toNat`, why `0.1 + 0.2 == 0.3` is `false`.
-- **Exercise:** `steam-launch`. The steam launch Heron goes upriver: the coal it needs, its cost, the hours under way and the stops to take on coal.
+- **Exercise:** `steam-launch`. A side chapter: while the mule train rests, the student does the reckoning for the steam launch Heron, whose skipper carried Ilva upriver: the coal a trip needs, its cost, the hours under way and the stops to take on coal.
   1. `coalNeeded km sacksPer100Km`: calculate the coal needed.
   2. `coalCost km sacksPer100Km pricePerSack`: calculate the cost of the coal.
   3. `travelHours km speed`: calculate the time under way.
@@ -239,7 +274,7 @@ Each brief has the same parts.
 ### 9. `function-arguments` — Default and Named Arguments
 
 - **Teaches:** default values for parameters (`(shots : Nat := 1)`), leaving out defaulted arguments, passing arguments by name (`(shots := 2)`), named arguments in any order.
-- **Exercise:** `sleeping-griffin`. At the Sleeping Griffin, the inn at the crossroads, everyone orders "the usual", and the student prices the suppers.
+- **Exercise:** `sleeping-griffin`. A side chapter: at the Sleeping Griffin, the inn at the crossroads, everyone orders "the usual", and the student prices the suppers.
   1. `mealPrice ladles bread`: price a meal.
   2. `tablePrice meals ladles bread`: price a table.
   3. `withDiscount price percent`: apply a discount.
@@ -262,6 +297,7 @@ Each brief has the same parts.
 
 - **Teaches:** `x |> f`, `f <| x`, `f ∘ g`, reading long pipelines top to bottom, why `<|` avoids parentheses.
 - **Exercise:** `lens-grinder`. Brann grinds the lens that shows Ilva's hidden ink, and each step at his bench is a function on the glass's clarity.
+  The student remembers that Ilva's own lens case was empty, a clue for the ending.
   1. `polishAndTint`: combine two steps.
   2. `fullBench blank`: run the full bench.
   3. `customBench extra`: add a special step.
@@ -382,7 +418,7 @@ Each brief has the same parts.
 ### 21. `tail-recursion` — Tail Recursion
 
 - **Teaches:** threading an accumulator, a helper `go` defined with `where`, why compiled tail calls do not grow the stack, reversing as a side effect of accumulating.
-- **Exercise:** `long-march`. The tunnels under the Ember Hills take days to cross, and Tobin counts the paces walked each day on a brass tally.
+- **Exercise:** `long-march`. A side chapter: the tunnels under the Ember Hills take days to cross, and Tobin counts the paces walked each day on a brass tally.
   1. `totalPaces days`: count all paces.
   2. `bestDay days`: find the best day.
   3. `daysToGoal days goal`: reach a chamber.
@@ -393,7 +429,7 @@ Each brief has the same parts.
 ### 22. `termination` — Termination
 
 - **Teaches:** why Lean requires every function to finish, that Lean often proves this itself (for example recursion on `n / 10`), reading a "failed to prove termination" error, `termination_by` to name the decreasing measure, `decreasing_by` with a hint, `partial def` as an escape hatch and what it costs (no reasoning about the function, the return type must be inhabited).
-- **Exercise:** `bottomless-stair`. A number gate asks three riddles before it opens onto a stair of numbered landings, which nobody has proved to reach the floor from every landing.
+- **Exercise:** `bottomless-stair`. A side chapter: a number gate asks three riddles before it opens onto a stair of numbered landings, which nobody has proved to reach the floor from every landing.
   1. `digitSum n`: add the digits.
   2. `toBinary n`: write a number in binary.
   3. `gcd a b`: find the greatest common divisor.
@@ -449,7 +485,8 @@ Each brief has the same parts.
 ### 26. `string-processing` — String Processing
 
 - **Teaches:** `for c in s do`, `toList` and `String.ofList`, `any`, `all`, `map`, `foldl` on strings, `splitOn`, `intercalate`, `String.join`, `replace`, `toNat?` and `toInt?`, slices: `trimAscii`, `drop` and `take` return a `String.Slice`, and `.copy` turns it back into a `String`.
-- **Exercise:** `captains-log`. Past the gallery lies the abandoned camp of the Gilded Compass, and in it Captain Varro's log, written in a hurried and messy hand.
+- **Exercise:** `captains-log`. Beyond the rockfall lies the abandoned camp of the Gilded Compass, and in it Captain Varro's log, written in a hurried and messy hand.
+  Beside the log lies a rubbing of a bronze plate of Builders' numerals, a clue for `arbiters-door`.
   1. `kind entry`: read the kind.
   2. `note entry`: read the note.
   3. `amount entry`: read the amount.
@@ -463,7 +500,7 @@ Each brief has the same parts.
 ### 27. `hash-maps` — Hash Maps
 
 - **Teaches:** `import Std.Data.HashMap`, `Std.HashMap String Nat`, the empty map `{}`, `insert`, `m[k]?`, `getD`, `contains`, `erase`, `alter`, `modify`, `fold`, `toList`, `ofList`, `size`, and `Std.HashSet` briefly.
-- **Exercise:** `riddle-duels`. Varro's crew returns to its camp, and since the guild forbids blades below ground, the two crews settle their dispute with riddle duels, of which the student keeps the tally.
+- **Exercise:** `riddle-duels`. A side chapter: Varro's crew returns to its camp, and since the guild forbids blades below ground, the two crews settle their dispute with riddle duels, of which the student keeps the tally.
   1. `addDuelist tally name`: add a duelist.
   2. `tallyLine tally name`: read out a score.
   3. `recordDuel tally challenger defender challengerRiddles defenderRiddles`: record a duel.
@@ -475,7 +512,7 @@ Each brief has the same parts.
 ### 28. `ordering` — Ordering
 
 - **Teaches:** `compare` and the `Ordering` type (`.lt`, `.eq`, `.gt`), `max` and `min`, `Ordering.then` for tie-breaks, `List.mergeSort` with the default order and with a custom comparison, `Array.qsort`, sorting by a field.
-- **Exercise:** `race-to-the-gate`. The duels end level, so the crews race: one runner at a time down the long gallery to the inner gate, and the student ranks the runners.
+- **Exercise:** `race-to-the-gate`. A side chapter that ends the episode of `riddle-duels`: the duels end level, so the crews race, one runner at a time through the tunnels to the inner gate of the mines, and the student ranks the runners.
   1. `compareRunners a b`: compare two runners.
   2. `podium times`: find the three best times.
   3. `rankRunners runners`: rank the runners.
@@ -488,7 +525,7 @@ Each brief has the same parts.
 ### 29. `generics` — Generics
 
 - **Teaches:** reading types like `List α → Option α`, explicit type parameters `(α : Type)`, implicit parameters `{α : Type}`, automatically bound type variables, writing polymorphic functions, `structure Pair (α β : Type)` and `inductive Box (α : Type)`, `id` as the simplest example.
-- **Exercise:** `sealed-chests`. Behind the inner gate lies the Builders' archive, whose numbered chests hold whatever was put in them: lenses, charts, coins.
+- **Exercise:** `sealed-chests`. Behind the inner gate of the mines lies the Builders' archive, whose numbered chests hold whatever was put in them: lenses, charts, coins.
   1. `store chest item`: store an item.
   2. `swapContents a b`: swap the contents of two chests.
   3. `mapChest f chest`: change what is inside.
@@ -499,7 +536,7 @@ Each brief has the same parts.
 ### 30. `recursive-types` — Recursive Types
 
 - **Teaches:** inductive types that refer to themselves, a binary `Tree α` with `leaf` and `node`, recursion over trees, an expression tree with an evaluator.
-- **Exercise:** `forking-tunnels`. Under the archive, a cave forks in two again and again, and every chamber has a Builders' lamp with some hours of oil left.
+- **Exercise:** `forking-tunnels`. A side chapter: under the archive, a cave forks in two again and again, and every chamber has a Builders' lamp with some hours of oil left.
   1. `Cave`: draw the cave.
   2. `chamberCount cave`: count the chambers.
   3. `depth cave`: measure the depth.
@@ -524,7 +561,7 @@ Each brief has the same parts.
 ### 32. `deriving` — Deriving
 
 - **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
-- **Exercise:** `scroll-catalog`. Sefa has waited her whole life for the scrolls of the Builders' archive, and the student helps her catalogue them.
+- **Exercise:** `scroll-catalog`. A side chapter: Sefa has waited half her life for the scrolls of the Builders' archive, and the student helps her catalogue them.
   1. a `deriving` clause for `Scroll`: make scrolls comparable.
   2. `instance : ToString Scroll`: show a scroll.
   3. `catalog scrolls`: write the catalog.
@@ -539,10 +576,10 @@ Each brief has the same parts.
 
 - **Teaches:** `Add`, `Sub`, `Mul`, `Neg`, `HMul` for mixing types (vector times number), `OfNat` so that literals like `0` work for your type, which class each operator uses.
 - **Exercise:** `dead-reckoning`. The stacks of the archive are a maze on a grid floor, and the only way to keep track of a position is dead reckoning with vectors.
-  1. `instance : Add Vec2` and `instance : Sub Vec2`: add and subtract vectors.
-  2. `instance : Neg Vec2`: turn a vector around.
-  3. `instance : HMul Nat Vec2 Vec2`: repeat a stride.
-  4. `instance : OfNat Vec2 0`: write the starting point as `0`.
+  1. `instance : OfNat Vec2 0`: write the starting point as `0`.
+  2. `instance : Add Vec2` and `instance : Sub Vec2`: add and subtract vectors.
+  3. `instance : Neg Vec2`: turn a vector around.
+  4. `instance : HMul Nat Vec2 Vec2`: repeat a stride.
   5. `course start stride strides`: plot a course.
   6. `distance a b`: measure a distance.
 - **Left to later concepts:** custom operator symbols → `notation`.
@@ -551,9 +588,9 @@ Each brief has the same parts.
 ### 34. `coercions` — Coercions
 
 - **Teaches:** where Lean inserts conversions automatically (`Nat` to `Int`), the `↑` arrow, `Coe` instances for your own types, when a coercion does not fire and an explicit conversion is needed.
-- **Exercise:** `foreign-coins`. The expedition keeps an account with the guild in coppers, and has found a jar of Builders' coins: suns, moons, stars and grains.
-  1. `balanceAfter balance earned spent`: update the balance.
-  2. `instance : Coe Coins Coppers`: count the coins.
+- **Exercise:** `foreign-coins`. A side chapter: the expedition keeps an account with the guild in coppers, and has found a jar of Builders' coins: suns, moons, stars and grains.
+  1. `instance : Coe Coins Coppers`: count the coins.
+  2. `balanceAfter balance earned spent`: update the balance.
   3. `canAfford jar price`: check a purchase.
   4. `debt balance`: work out the debt.
 - **Left to later concepts:** —
@@ -564,7 +601,7 @@ Each brief has the same parts.
 ### 35. `except` — Except
 
 - **Teaches:** `Except ε α`, `.ok` and `.error`, matching on results, error types as enumerations, `toOption`, when to use `Option` and when to use `Except`.
-- **Exercise:** `counting-house`. The way on leads through the Builders' counting house, where a stone teller still keeps the accounts, pays out in tens, and says exactly why it refuses.
+- **Exercise:** `counting-house`. A side door of the archive opens on the Builders' counting house, where a stone teller still keeps the accounts, pays out in tens, and says exactly why it refuses.
   1. `WithdrawError`: list the refusals.
   2. `checkAmount amount`: check the amount.
   3. `withdraw balance amount`: draw on the account.
@@ -613,17 +650,16 @@ Each brief has the same parts.
 
 - **Teaches:** that `Option`, `Except`, `IO` and `Id` share `pure` and `bind`, `>>=`, the `Monad` class, `Functor` and `<$>`, writing a `Monad` instance for a small custom type so that `do` works with it.
 - **Exercise:** `expedition-journal`. From here on, every step of the expedition writes its own line in the journal, up to the check before the descent in the Builders' hoist.
-  1. `Logged.pure x` and `Logged.bind m f`: write `pure` and `bind`.
-  2. `instance : Monad Logged`: make `Logged` a monad.
-  3. `logStep message`: write a line.
-  4. `descentCheck rope load limit`: check the hoist.
+  1. `Logged.pure x`, `Logged.bind m f` and `instance : Monad Logged`: make `Logged` a monad.
+  2. `logStep message`: write a line.
+  3. `descentCheck rope load limit`: check the hoist.
 - **Left to later concepts:** `StateM` → `state`. Stacking monads → `monad-transformers`.
 - **Not covered:** monad laws, `Applicative` and `Seq` in detail, `LawfulMonad`.
 
 ### 40. `state` — State
 
 - **Teaches:** `StateM σ α`, `get`, `set`, `modify`, `getModify`, `run` and `run'`, loops and `mapM` inside `StateM`.
-- **Exercise:** `relic-tags`. Every find from the vault gets a tag from Sefa's numbering stamp, which moves on by one each time it is used.
+- **Exercise:** `relic-tags`. A side chapter: every find from the vault gets a tag from Sefa's numbering stamp, which moves on by one each time it is used.
   1. `nextTag`: stamp a tag.
   2. `issueTags count`: stamp several tags.
   3. `labelFinds names`: label the finds.
@@ -634,7 +670,7 @@ Each brief has the same parts.
 ### 41. `monad-transformers` — Monad Transformers
 
 - **Teaches:** combining effects with `ExceptT ε (StateM σ)` and `StateT σ IO`, `ReaderT` for configuration, running each layer (`.run`), automatic lifting of `get` and `throw` through layers.
-- **Exercise:** `golem-workshop`. The last door is a slab that no crew could lift, and beside it is a workshop where the Builders assembled golems from heads, arms and wheels.
+- **Exercise:** `golem-workshop`. A side chapter: one door of the vault is a slab that no crew could lift, and beside it is a workshop where the Builders assembled golems from heads, arms and wheels.
   1. `takePart part`: take a part.
   2. `buildGolem model`: build a golem.
   3. `buildAll models stock`: build all the golems.
@@ -646,7 +682,7 @@ Each brief has the same parts.
 ### 42. `fixed-width-integers` — Fixed-Width Integers
 
 - **Teaches:** `UInt8`, `UInt16`, `UInt32`, `UInt64` and the signed `Int8` to `Int64`, wrap-around arithmetic, hex and binary literals (`0xFF`, `0b101`), `toNat`, `Nat.toUInt8` (which wraps), when to use them.
-- **Exercise:** `brass-reckoner`. Behind the last door stands a reckoning machine of brass, with Ilva's notes pinned to it, and every one of its dials counts to 255 and wraps around.
+- **Exercise:** `brass-reckoner`. A side chapter: in a hidden room off the star hall stands a reckoning machine of brass, with Ilva's notes pinned to it, and every one of its dials counts to 255 and wraps around.
   1. `increment r`: advance a dial.
   2. `addWithCarry a b`: add with a carry.
   3. `toSigned r`: read a signed value.
@@ -658,7 +694,7 @@ Each brief has the same parts.
 ### 43. `bitwise-operations` — Bitwise Operations
 
 - **Teaches:** `&&&`, `|||`, `^^^`, `~~~`, `<<<`, `>>>`, masks, `testBit`.
-- **Exercise:** `prism-lock`. The reckoner drives a lock of three colored lights, red, green and blue, and stores each color of the lock packed into one number.
+- **Exercise:** `prism-lock`. A side chapter that follows `brass-reckoner`: the reckoner drives a lock of three colored lights, red, green and blue, and stores each color of the lock packed into one number.
   1. `pack r g b`: pack a color.
   2. `red color`, `green color` and `blue color`: read the channels.
   3. `invert color`: invert a color.
@@ -670,7 +706,7 @@ Each brief has the same parts.
 ### 44. `propositions` — Propositions and Proofs
 
 - **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `axiom` for facts taken as given, using a proof of `p → q` or `∀ x, …` by applying it, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition).
-- **Exercise:** `arbiters-door`. The last door of the Hollow Observatory opens only to proved claims: the student reads the numerals on its plate, then proves from the expedition's known facts (axioms) who went through the door.
+- **Exercise:** `arbiters-door`. Below the inner vault, the door of the Arbiter opens only to proved claims: the student reads the numerals on its plate, then proves from the expedition's known facts (axioms) who went through the door.
   1. `first_numeral : numeral 1 4 4 = 144`: read the first numeral.
   2. `two_numerals : numeral 0 8 1 = 81 ∧ numeral 2 2 5 = 225`: read two more.
   3. `doubtful_numeral : numeral 0 3 6 = 63 ∨ numeral 0 3 6 = 36`: settle a doubtful reading.
@@ -684,7 +720,7 @@ Each brief has the same parts.
 ### 45. `tactics` — Tactics
 
 - **Teaches:** `by` blocks and reading the goal, `intro`, `exact` (also with a fact applied to arguments), `constructor`, `simp`, `unfold`, `omega`, `cases`, and simple `induction` on `Nat` and `List`.
-- **Exercise:** `night-watch`. The rope of the hoist was cut during the night, and Tobin holds an inquest in which every step, from the watch list to the name of the saboteur, has to be proved.
+- **Exercise:** `night-watch`. A side chapter: the rope of the hoist was cut during the night, and Tobin holds an inquest in which every step, from the watch list to the name of the saboteur, has to be proved.
   The facts of the night are axioms, so nothing can be computed, and each task is built around one tactic.
   1. `watch_chance (c : Crew) : OnWatch c → HadChance c`: find who had the chance (`intro`, `exact`).
   2. `brann_suspect : HadChance .brann ∧ HadCutters .brann`: name a suspect (`constructor`).
@@ -723,10 +759,10 @@ Each brief has the same parts.
 
 - **Teaches:** `infixl`, `infixr`, `prefix`, `postfix` and `notation`, precedence numbers (`+` is 65, `*` is 70), giving a function an operator symbol.
 - **Exercise:** `builders-numerals`. On the far side of the bridge, Ilva Quill teaches the student to write numbers the way the Builders did, with coils, heels and strokes.
-  1. a notation `⟪c, h, s⟫`: write glyphs.
-  2. `merge a b` and the operator `⊞`: combine glyphs.
-  3. `times n g` and the operator `⊠`: repeat glyphs.
-  4. `normalize g` and the prefix operator `♮`: tidy up.
+  1. a notation `⟪c, h, s⟫`, and the operators `⊞`, `⊠` and `♮`: write glyphs and their operators.
+  2. `merge a b`: combine glyphs.
+  3. `times n g`: repeat glyphs.
+  4. `normalize g`: tidy up.
 - **Left to later concepts:** syntax with rules → `macros`.
 - **Not covered:** `declare_syntax_cat` (mentioned in `macros`), unexpanders, `@[app_unexpander]`.
 
@@ -738,6 +774,8 @@ Each brief has the same parts.
   2. `chant[s₁, s₂, …]`: chant several spells.
   3. `repeat! n s`: repeat a spell.
   4. `unless! c then a else b`: hold a spell back.
+
+  The stub holds a placeholder macro for the spells of tasks 2 to 4, and the test file turns the compile-time error of task 3 into a value with its own `expansionError!` macro.
 - **Not covered:** elaborators (`elab`), `MetaM`, `TermElabM`, custom tactics, because they need `import Lean`, which the runner does not allow.
   Hygiene is mentioned but not explained.
 - **Lean 4.36 notes:** verified: `macro`, `syntax`, `macro_rules`, `declare_syntax_cat`, `notation`, `infixl` and `Lean.Macro.throwError` all work without `import Lean`.
@@ -748,9 +786,9 @@ Each brief has the same parts.
 
 ### Fuller `about.md` files
 
-- **Now:** each concept's `about.md` is identical to its `introduction.md`, apart from the heading, and `bin/sync-concept-introductions` copies `introduction.md` to the exercise's `.docs/introduction.md` once a concept is promoted.
+- **Now:** each concept's `about.md` is identical to its `introduction.md`, apart from the heading, and `bin/sync-concept-introductions` copies `introduction.md` to the exercise's `.docs/introduction.md`.
   On Exercism, `about.md` is what a student reads after finishing the exercise, so today it adds nothing.
-- **Plan:** once all 49 concepts are promoted out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
+- **Plan:** now that the 49 concepts are out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
   1. the edge cases the exercise skipped (for example `Nat` subtraction stopping at `0`, `xs[i]?` past the end, `HashMap` order),
   2. the functions the concept shows but no task needs (each exercise's `design.md` lists them under "Out of scope"),
   3. a link to the matching chapter of *Functional Programming in Lean* and of the Lean reference.
@@ -759,30 +797,50 @@ Each brief has the same parts.
 
 ### Per-task test results
 
-- **Now:** stubs use `sorry`, and both `templates/lakefile.toml` and the test runner build with warnings as errors, so the tests of one task cannot run while another task still has `sorry`.
-  `LeanTest` reports results by task, but a student only sees them at the end.
-  Fifteen exercises also leave a declaration for the student to write, so their tests cannot compile before that task is done either:
-  a function or default (`clockwork-scout`, `sealed-chests`, `sleeping-griffin`), a type (`tide-gate`, `expedition-roster`, `ruin-chambers`, `forking-tunnels`, `counting-house`), an instance or `deriving` clause (`relic-keeper`, `scroll-catalog`, `dead-reckoning`, `foreign-coins`, `expedition-journal`), or syntax (`builders-numerals`, `spell-book`).
-  No test of a task depends on a function from a later task.
-- **Options:** keep this, as the track's practice exercises do; or give concept stubs a body that compiles without a warning (for example `panic! "not implemented"` where the result type has a default value), and add every declaration to the stub.
-  Proof tasks and the tasks that define a type stay all-or-nothing either way.
-- **Decision (2026-12-15):** keep `sorry` for now, as the practice exercises do; revisit when the concepts are promoted.
-- **Done when:** the choice is revisited at promotion, and the stubs follow it.
+- **Goal:** an exercise is accretive when a student who has done tasks 1 to K as the instructions say, and left the rest of the stub alone, sees every test of tasks 1 to K pass.
+- **Done (2026-12-17):** the part that the exercises themselves decide.
+  For each of the 49 exercises and each K below its number of tasks (169 prefixes), a solution was built from the exemplar's code for tasks 1 to K and the stub for the rest, on Lean v4.36.0, with warnings allowed.
+  For every prefix, the unchanged test file compiles, and a test file that holds only the tests of tasks 1 to K passes.
+  Before, ten exercises did not compile for some K (`sleeping-griffin`, `clockwork-scout`, `sealed-chests`, `relic-keeper`, `scroll-catalog`, `dead-reckoning`, `foreign-coins`, `expedition-journal`, `builders-numerals`, `spell-book`), and two stopped at start-up for every K (`arbiters-door`, `night-watch`).
+  "Track-wide rules" has the three rules that keep it so, and "Changes made while writing the exercises" lists what changed.
+- **Now:** a student still sees test results only once every task is done, except in `spell-book`, whose stub has no `sorry` after task 1.
+  Three things stand in the way, each checked on Lean v4.36.0:
+  1. *Warnings as errors.*
+     `templates/lakefile.toml` passes `-DwarningAsError=true` and the test runner builds with `lake --wfail`, so a `sorry` left in the stub fails the build.
+  2. *`sorry` stops the program.*
+     Running a `sorry` prints `INTERNAL PANIC: executed 'sorry'` and ends the test program with exit code 1, before `LeanTest` writes `results.json`.
+     It is not an exception, so `LeanTest` cannot catch it and report one failed test.
+  3. *Tests are computed too early.*
+     A test is written `(do return assertEqual expected actual)`, and Lean computes `actual` when the list of tests is built, not when the test runs.
+     So the full test file stops at start-up as soon as one later task is still `sorry`, even when only the tests of the finished tasks are asked for.
+     Running every test in a process of its own does not help by itself, because every process builds the same list.
+     Tried on `ferry-toll` with task 1 done: when `addTest` takes a function (`fun _ => do return assertEqual …`), the three tests of task 1 pass, and the program stops at the first test of task 2.
+- **Being worked on (2026-12-17):** results task by task were asked for, and the change is kept out of the concept pull requests, because it also affects the practice exercises.
+  Pull request 6 of this repository changes `LeanTest` and the lakefile of every exercise: tests are delayed without a change to any test file, and run in a worker process, so a test that reaches a `sorry` fails alone.
+  Draft pull request 1 of `oxe-i/lean-test-runner` changes the test runner to match.
+- **Not a shortcut:** `panic! "not implemented"` in place of `sorry`.
+  Its parameters are unused, which the linter reports as an error; it needs an `Inhabited` instance, which the types of several exercises do not have; and it returns the default value (`0`, `false`, `""`, `[]`, `none`) and goes on, so a test that expects that value passes for a task that is not done.
+- **Decision (2026-12-15):** keep `sorry` in the stubs, as the practice exercises do.
+  It still holds: what changes is the test library and the runner, not the stubs.
+- **Done when:** both pull requests are merged and deployed, and a stub with only task 1 done shows the tests of task 1 as passed on the website.
 
 ### Practice exercises in Learning Mode
 
 - **Now:** no practice exercise lists a concept of this syllabus in `prerequisites` or `practices`, so Learning Mode does not unlock or recommend any of them.
-- **Plan:** once the concepts are promoted, map each of the track's practice exercises to the concepts it needs and the ones it practices, in a table in this file, then copy the table into `config.json`.
+- **Plan:** map each of the track's practice exercises to the concepts it needs and the ones it practices, in a table in this file, then copy the table into `config.json`.
 - **Done when:** most practice exercises have `prerequisites`, and each concept is practiced by at least one exercise.
 
 ### Promotion out of `reference/`
 
-- **Now:** the 49 concepts and exercises live in `reference/`, which the `configlet` workflows do not scan.
-  They are drafts and may be incomplete, so the track's test and concept workflows do not check them.
-  `bin/run-generator -g <slug>` writes a draft's test file into `reference/exercises/concept/<slug>/`.
-  The only check on drafts is `bin/check-reference-generators`, run by the Reference workflow: a draft with a test generator must have a test file in sync with it.
-- **Plan:** move them to `concepts/` and `exercises/concept/` with `"status": "wip"`, so that `configlet` checks them too, and then set them to `beta` one section at a time.
-- **Done when:** `reference/` holds only this plan.
+- **Done (2026-12-17):** the 49 concepts are in `concepts/` and the 49 exercises in `exercises/concept/`, and `reference/` holds only this plan.
+  `config.json` lists every concept, and every exercise with `"status": "wip"` and the prerequisites of the table above.
+  `reference/config.json.additions` is gone.
+- **What checks them now:** `configlet lint`, `bin/sort-concepts --check` and `bin/sync-concept-introductions --check` (the Concepts workflow), `bin/update-from-templates` (pre-commit), and `bin/verify-exercises`, which runs every exemplar against its tests.
+  `bin/check-concept-generators`, run by the Concept generators workflow, replaces `bin/check-reference-generators`: an exercise with a test generator must have a test file in sync with it.
+  It fails on any uncommitted change in an exercise's folder, so commit before running it.
+- **Still to do:** an exercise with the status `wip` is not shown to students.
+  Set the exercises to `beta` one section at a time, parents before children, and set `status.concept_exercises` to `true` in `config.json` with the first one, which is what turns Learning Mode on.
+- **Done when:** every exercise is `beta` or `active`.
 
 ## Deliberately left out of the syllabus
 
@@ -798,7 +856,7 @@ These are left to practice exercises, `about.md` files, or are out of scope for 
 
 ## Changes made while writing the exercises
 
-All 46 new concepts are written, in `reference/concepts/` and `reference/exercises/concept/`, and every exemplar passes its generated tests on Lean v4.36.0.
+All 46 new concepts are written, and every exemplar passes its generated tests on Lean v4.36.0.
 The task lists above match the exercises as written.
 Beyond renamed or added tasks, these choices changed the plan:
 
@@ -812,6 +870,26 @@ Beyond renamed or added tasks, these choices changed the plan:
 - **`tactics`** is an inquest about axioms instead of a set of facts about functions, so that no step can be computed and each one needs its tactic; `induction` is practiced on `Nat` only.
 - **`propositions`** gained the sections "Known facts" (`axiom`) and "Using a fact", **`lists`** gained `idxOf?`, and **`numbers`** gained `Int.natAbs`, so that no exercise relies on something that its instructions or hints would have to teach.
 - **`macros`** names its last macro `unless!`, because `unless` is already a keyword of `do` blocks.
+- **Accretive stubs.** After an audit of every task prefix (see "Per-task test results"), twelve exercises changed so that their tests compile and pass task by task.
+  - The stub now declares what a later task's tests need: the default value of `withDiscount` (`sleeping-griffin`), the `ToString` instance (`scroll-catalog`), the `Relic Chime` instance (`relic-keeper`), and the `Add`, `Sub`, `Neg` and `HMul` instances (`dead-reckoning`).
+  - The declaration that the student writes without a stub moved to task 1: `wind` in a `namespace` block instead of `circlePillar` (`clockwork-scout`), the signature of `store` instead of `takeOut` (`sealed-chests`), the `Coe` instance, by swapping tasks 1 and 2 (`foreign-coins`), the `OfNat Vec2 0` instance, which was task 4 (`dead-reckoning`), the `Monad` instance, which joined `pure` and `bind` in task 1 (`expedition-journal`), and all three operators (`builders-numerals`).
+  - `spell-book` got placeholder macros, and its compile-time check of the error of task 3 became an ordinary test.
+  - The answers of `arbiters-door` and `night-watch` became `noncomputable`, and the tests no longer compare them with `==`: the theorem about the answer is the check.
+- **Given facts in a read-only file (2026-12-18).** The proof exercises were compared with the practice exercises that require a proof.
+  - `reverse-list`, the one practice exercise where the student writes a proof, checks it with a top-level `theorem check … := by exact …` in the test file and an empty test suite: it reports no tests, and it is all or nothing.
+    The concept exercises keep each theorem as a test case with a task id, so that it shows as a named test under its task and can fail alone.
+  - `reverse-list` keeps the function it gives in `Extra.lean`, an `editor` file that the student cannot change in the online editor.
+    `arbiters-door` and `night-watch` now do the same with their given types, definitions and axioms, which used to stand in the student's file, where an axiom could be weakened.
+- **Prerequisites that follow the story (2026-12-17).** Before, every chapter stood alone, and the tree only followed the Lean that an exercise needs.
+  Several chapters still leaned on a chapter that a student might not have unlocked yet, so the tree and the openings changed together ("The story" has the rules).
+  - Seven prerequisites were added for the story (the table in "The story").
+  - Prerequisites that these made redundant were dropped, since an earlier concept now implies them: `function-composition` from `namespaces` and `list-functions`, `inductive-types` and `higher-order-functions` from `option`, `namespaces` from `hash-maps` and `generics`, `arrays` from `ordering`, `hash-maps` from `deriving`, `io` from `monads`, `io-errors` from `monad-transformers`, `generics` from `tactics`, `loops` from `macros`, and `local-definitions` from `pattern-matching`.
+    No exercise lost a concept that it needs: each of these is still an ancestor.
+  - Proofs now unlock late: `propositions` comes after `monads`, so sections 9 and 10 open only at the end of section 7, and `notation` and `macros` come after `subtypes`.
+  - The openings of 17 exercises were reworded, so that each one builds only on chapters before it in the tree, or says what it needs itself.
+    The Brass Reckoner moved from behind the last door of the vault to a hidden room off the star hall, where its concept unlocks.
+    `lens-grinder` and `captains-log` each gained a clue for the ending.
+    An example of `guardians-scale` names an automaton instead of a golem, because golems belong to a side chapter.
 
 The test generator gained two features for these exercises:
 

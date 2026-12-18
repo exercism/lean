@@ -12,10 +12,26 @@ namespace SpellBookGenerator
 def argOrder : String → List String
   | _ => []
 
-/-- Task 3's limit is a compile-time error, so it is checked before the tests: the file only compiles if `repeat!` rejects `6` with the right message. -/
-def prelude : String := "/-- error: too much magic -/
-#guard_msgs in
-example : String := repeat! 6 \"a\"
+/-- Task 3's limit is a compile-time error, which would stop the whole test file.
+`expansionError!` turns it into a value that a test can compare: it expands a term completely,
+and stands for the message of the error, or for `\"\"` when there is none. -/
+def prelude : String := "/-- Expands every macro in `stx`, down to its innermost terms. -/
+private partial def expandAll (stx : Lean.Syntax) : Lean.MacroM Lean.Syntax := do
+  match (← Lean.Macro.expandMacro? stx) with
+  | some expanded => expandAll expanded
+  | none =>
+    match stx with
+    | .node info kind args => return .node info kind (← args.mapM expandAll)
+    | _ => return stx
+
+/-- Stands for the message of the error that expanding `t` reports, or for `\"\"` when there is none. -/
+macro \"expansionError! \" \"(\" t:term \")\" : term => do
+  try
+    let _ ← expandAll t
+    `(\"\")
+  catch
+    | .error _ message => `($(Lean.quote message))
+    | _ => `(\"\")
 "
 
 def genIntro (exercise : String) : String :=

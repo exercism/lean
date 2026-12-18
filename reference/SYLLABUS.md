@@ -2,7 +2,7 @@
 
 This is the plan for the Lean track's concept exercises (the syllabus).
 It lists every concept in the order it unlocks, and gives each one a short design brief.
-The 49 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json`.
+The 49 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
 
 All Lean facts below were checked against the track's toolchain, Lean v4.36.0, with the `Lean` library removed (as the test runner does), and against the [Lean Language Reference][ref].
 
@@ -838,8 +838,10 @@ Each brief has the same parts.
 - **What checks them now:** `configlet lint`, `bin/sort-concepts --check` and `bin/sync-concept-introductions --check` (the Concepts workflow), `bin/update-from-templates` (pre-commit), and `bin/verify-exercises`, which runs every exemplar against its tests.
   `bin/check-concept-generators`, run by the Concept generators workflow, replaces `bin/check-reference-generators`: an exercise with a test generator must have a test file in sync with it.
   It fails on any uncommitted change in an exercise's folder, so commit before running it.
-- **Still to do:** an exercise with the status `wip` is not shown to students.
-  Set the exercises to `beta` one section at a time, parents before children, and set `status.concept_exercises` to `true` in `config.json` with the first one, which is what turns Learning Mode on.
+- **Concepts are `wip` too (2026-12-18):** every entry of the `concepts` array has `"status": "wip"`, the key that exercism/website PR 13720 adds (`wip`, `beta`, `active`; a concept without the key is `active`).
+  A `wip` concept is left out of the concept map, the concept count and the track summary, and gets no "new concept" site update until it leaves `wip`.
+- **Still to do:** an exercise with the status `wip` is not shown to students, and neither is a concept with the status `wip`.
+  Set the exercises to `beta` one section at a time, parents before children, with the concepts they teach, and set `status.concept_exercises` to `true` in `config.json` with the first one, which is what turns Learning Mode on.
 - **Done when:** every exercise is `beta` or `active`.
 
 ## Deliberately left out of the syllabus

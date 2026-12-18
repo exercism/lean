@@ -45,7 +45,9 @@ This track has no analyzer.
 ## Notes
 
 The tests check each theorem with a function whose argument has the theorem's type, so a theorem with a changed statement does not compile.
-They also check `burned` on three values, so that changing it does not make task 4 easy.
+What is given (`Crew`, the axioms and `burned`) is in `Extra.lean`, which `.meta/config.json` lists as an `editor` file: the student reads it in the online editor and cannot change it there, as in the practice exercise `reverse-list`.
+`Extra.lean` opens the namespace `NightWatch` again, so every name is the same as if it were declared in the student's file.
+The tests still check `burned` on three values, for a student who works locally and edits the file.
 A student who wants to cheat still can, with an `axiom` of their own; Exercism does not try to stop that.
 
 The predicates are axioms without a definition, so Lean cannot compute them: `rfl`, `decide` and `simp` fail, and the student has to combine the given facts.

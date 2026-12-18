@@ -6,7 +6,8 @@ Sefa reads the inscription around the eye: say what is true, and show why.
 A guess will not open this door.
 
 The Builders wrote a number with three kinds of symbols: a coil for each hundred, a heel for each ten, and a stroke for each one.
-These definitions are given in the file you start with:
+These definitions are given in the file `Extra.lean`, which your own file imports.
+You can read that file, but you cannot change it.
 
 ```lean
 def numeral (coils heels strokes : Nat) : Nat := 100 * coils + 10 * heels + strokes
@@ -63,7 +64,7 @@ The plate goes dark, and the eye turns to you.
 Before the door opens, the Arbiter wants to know who has already passed through it.
 
 Nothing can compute the answer: all you have is what the expedition has found out so far.
-The exercise file records it as axioms, facts that Lean accepts without a proof:
+`Extra.lean` records it as axioms, facts that Lean accepts without a proof:
 
 ```lean
 inductive Traveler where

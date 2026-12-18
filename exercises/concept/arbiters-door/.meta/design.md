@@ -48,7 +48,9 @@ This track has no analyzer.
 ## Notes
 
 The tests check each theorem with a function whose argument has the theorem's type, so a theorem with a changed statement does not compile.
-They also check the given definitions on one value each, so that changing a definition does not make a theorem easy.
+What is given (`numeral`, `plate`, `Traveler` and the axioms) is in `Extra.lean`, which `.meta/config.json` lists as an `editor` file: the student reads it in the online editor and cannot change it there, as in the practice exercise `reverse-list`.
+`Extra.lean` opens the namespace `ArbitersDoor` again, so every name is the same as if it were declared in the student's file.
+The tests still check the given definitions on one value each, for a student who works locally and edits the file.
 By default, a proof that still uses `sorry` fails the build, because the test runner treats warnings as errors.
 A student who wants to cheat still can, with `set_option warn.sorry false` or an `axiom` of their own; Exercism does not try to stop that.
 

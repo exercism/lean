@@ -11,6 +11,9 @@
     ],
     "exemplar": [
       ".meta/Exemplar.lean"
+    ],
+    "editor": [
+      "Extra.lean"
     ]
   },
   "blurb": "Learn about propositions and proofs by proving to the Arbiter who went through its door."

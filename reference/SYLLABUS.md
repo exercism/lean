@@ -33,7 +33,9 @@ These follow from the toolchain and the test runner, and apply to every exercise
 - Proof exercises are checked by compiling: the test restates each theorem's statement and refers to the student's proof, so the statement cannot be weakened.
   Where the story is an investigation, what is known is given as `axiom`s, and the student defines the answer as a constant and proves a theorem about it that only holds for the right answer.
   The stub marks that constant as `noncomputable`, and the tests check the theorem only (rule 3 of the accretive stubs below).
-  The tests also check the given definitions on a few values, so that changing a definition does not make a theorem easy.
+  What such an exercise gives (types, definitions and axioms) is in `Extra.lean`, listed as an `editor` file in `.meta/config.json`, as in the practice exercise `reverse-list`: the student reads it in the online editor and cannot change it there, so a given fact cannot be weakened.
+  `Extra.lean` opens the exercise's namespace again, so the names are the same as if they were in the student's file, which imports it (`arbiters-door`, `night-watch`).
+  The tests also check the given definitions on a few values, for a student who works locally and edits the file.
   A student who wants to cheat still can (with `set_option warn.sorry false`, or an `axiom`); Exercism does not try to stop that.
 - Stubs follow the style of the track's practice exercises: each body is `sorry --remove this line and implement the function` (or `the proof`, `the method`), with a `/-- … -/` doc comment above the declaration.
   The test runner builds with `lake --wfail`, so a `sorry` anywhere stops the whole test file from compiling: a student sees test results only once every task is done.
@@ -873,6 +875,11 @@ Beyond renamed or added tasks, these choices changed the plan:
   - The declaration that the student writes without a stub moved to task 1: `wind` in a `namespace` block instead of `circlePillar` (`clockwork-scout`), the signature of `store` instead of `takeOut` (`sealed-chests`), the `Coe` instance, by swapping tasks 1 and 2 (`foreign-coins`), the `OfNat Vec2 0` instance, which was task 4 (`dead-reckoning`), the `Monad` instance, which joined `pure` and `bind` in task 1 (`expedition-journal`), and all three operators (`builders-numerals`).
   - `spell-book` got placeholder macros, and its compile-time check of the error of task 3 became an ordinary test.
   - The answers of `arbiters-door` and `night-watch` became `noncomputable`, and the tests no longer compare them with `==`: the theorem about the answer is the check.
+- **Given facts in a read-only file (2026-12-18).** The proof exercises were compared with the practice exercises that require a proof.
+  - `reverse-list`, the one practice exercise where the student writes a proof, checks it with a top-level `theorem check … := by exact …` in the test file and an empty test suite: it reports no tests, and it is all or nothing.
+    The concept exercises keep each theorem as a test case with a task id, so that it shows as a named test under its task and can fail alone.
+  - `reverse-list` keeps the function it gives in `Extra.lean`, an `editor` file that the student cannot change in the online editor.
+    `arbiters-door` and `night-watch` now do the same with their given types, definitions and axioms, which used to stand in the student's file, where an axiom could be weakened.
 - **Prerequisites that follow the story (2026-12-17).** Before, every chapter stood alone, and the tree only followed the Lean that an exercise needs.
   Several chapters still leaned on a chapter that a student might not have unlocked yet, so the tree and the openings changed together ("The story" has the rules).
   - Seven prerequisites were added for the story (the table in "The story").

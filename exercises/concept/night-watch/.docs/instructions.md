@@ -4,7 +4,9 @@ The crew camps at the foot of the hoist, and in the morning its rope lies in coi
 Tobin calls an inquest, and puts you in the chair, because you are the only one who was not on his watch list.
 This close to the Arbiter, a suspicion is worth nothing: every step of the inquest has to be proved.
 
-The exercise file records what is known about the night as axioms, facts that Lean accepts without a proof:
+What is known about the night is recorded in the file `Extra.lean`, which your own file imports.
+You can read that file, but you cannot change it.
+It states each fact as an axiom, which Lean accepts without a proof:
 
 ```lean
 inductive Crew where
@@ -67,6 +69,7 @@ Prove `alibi_or_watch (c : Crew) : Asleep c ∨ OnWatch c`.
 
 Brann says that he was relieved after a few minutes, too soon to cut a rope of wire.
 The candle of the second watch says otherwise: a watch candle burns down one mark when it is lit, and two marks for every hour, and this one burned down seven marks.
+`Extra.lean` has the function for it:
 
 ```lean
 def burned (hours : Nat) : Nat := 2 * hours + 1

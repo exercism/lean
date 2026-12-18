@@ -1,0 +1,95 @@
+[
+  {
+    "property": "nextTicket",
+    "description": "from five",
+    "input": {},
+    "call": "Id.run (TicketMachine.nextTicket.run 5)",
+    "expected": {"lean": "(5, 6)"},
+    "task": 1
+  },
+  {
+    "property": "nextTicket",
+    "description": "from ninety-nine",
+    "input": {},
+    "call": "Id.run (TicketMachine.nextTicket.run 99)",
+    "expected": {"lean": "(99, 100)"},
+    "task": 1
+  },
+  {
+    "property": "nextTicket",
+    "description": "two tickets in a row",
+    "input": {},
+    "call": "Id.run ((do let _ ← TicketMachine.nextTicket; TicketMachine.nextTicket : StateM Nat Nat).run 1)",
+    "expected": {"lean": "(2, 3)"},
+    "task": 1
+  },
+  {
+    "property": "issueTickets",
+    "description": "three tickets",
+    "input": {},
+    "call": "Id.run ((TicketMachine.issueTickets 3).run 10)",
+    "expected": {"lean": "([10, 11, 12], 13)"},
+    "task": 2
+  },
+  {
+    "property": "issueTickets",
+    "description": "no tickets",
+    "input": {},
+    "call": "Id.run ((TicketMachine.issueTickets 0).run 10)",
+    "expected": {"lean": "(([] : List Nat), 10)"},
+    "task": 2
+  },
+  {
+    "property": "issueTickets",
+    "description": "one ticket",
+    "input": {},
+    "call": "Id.run ((TicketMachine.issueTickets 1).run 0)",
+    "expected": {"lean": "([0], 1)"},
+    "task": 2
+  },
+  {
+    "property": "labelCustomers",
+    "description": "two customers",
+    "input": {},
+    "call": "Id.run ((TicketMachine.labelCustomers [\"Ana\", \"Ben\"]).run 1)",
+    "expected": {"lean": "([\"Ana: 1\", \"Ben: 2\"], 3)"},
+    "task": 3
+  },
+  {
+    "property": "labelCustomers",
+    "description": "no customers",
+    "input": {},
+    "call": "Id.run ((TicketMachine.labelCustomers []).run 8)",
+    "expected": {"lean": "(([] : List String), 8)"},
+    "task": 3
+  },
+  {
+    "property": "labelCustomers",
+    "description": "after other tickets",
+    "input": {},
+    "call": "Id.run ((do let _ ← TicketMachine.issueTickets 2; TicketMachine.labelCustomers [\"Cleo\"] : StateM Nat (List String)).run 5)",
+    "expected": {"lean": "([\"Cleo: 7\"], 8)"},
+    "task": 3
+  },
+  {
+    "property": "runDay",
+    "description": "three customers",
+    "input": { "start": 1, "names": ["Ana", "Ben", "Cleo"] },
+    "expected": {"lean": "([\"Ana: 1\", \"Ben: 2\", \"Cleo: 3\"], 4)"},
+    "task": 4
+  },
+  {
+    "property": "runDay",
+    "description": "one customer",
+    "input": { "start": 40, "names": ["Dara"] },
+    "expected": {"lean": "([\"Dara: 40\"], 41)"},
+    "task": 4
+  },
+  {
+    "property": "runDay",
+    "description": "a quiet day",
+    "input": { "start": 12, "names": {"lean": "([] : List String)"} },
+    "expected": {"lean": "(([] : List String), 12)"},
+    "task": 4
+  }
+]

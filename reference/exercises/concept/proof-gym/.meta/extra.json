@@ -1,0 +1,94 @@
+[
+  {
+    "property": "boxesFor",
+    "description": "the given boxesFor is unchanged",
+    "input": {},
+    "call": "ProofGym.boxesFor 25",
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "dozen_boxes",
+    "description": "a dozen cookies need two boxes",
+    "input": {},
+    "call": "(fun (_ : ProofGym.boxesFor 12 = 2) => true) ProofGym.dozen_boxes",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "isHeavy",
+    "description": "the given isHeavy is unchanged",
+    "input": {},
+    "call": "ProofGym.isHeavy 4",
+    "expected": false,
+    "task": 2
+  },
+  {
+    "property": "ten_heavy",
+    "description": "ten boxes go by van",
+    "input": {},
+    "call": "(fun (_ : ProofGym.isHeavy 10 = true) => true) ProofGym.ten_heavy",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "round_up",
+    "description": "a partial box counts",
+    "input": {},
+    "call": "(fun (_ : ProofGym.boxesFor 7 = 2 ∧ ProofGym.boxesFor 6 = 1) => true) ProofGym.round_up",
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "thirteen_cookies",
+    "description": "two boxes or three",
+    "input": {},
+    "call": "(fun (_ : ProofGym.boxesFor 13 = 2 ∨ ProofGym.boxesFor 13 = 3) => true) ProofGym.thirteen_cookies",
+    "expected": true,
+    "task": 4
+  },
+  {
+    "property": "standardOrders",
+    "description": "the given standardOrders is unchanged",
+    "input": {},
+    "call": "ProofGym.standardOrders",
+    "expected": [6, 12, 18, 24],
+    "task": 5
+  },
+  {
+    "property": "standard_by_bike",
+    "description": "standard orders go by bike",
+    "input": {},
+    "call": "(fun (_ : ∀ n ∈ ProofGym.standardOrders, ProofGym.isHeavy (ProofGym.boxesFor n) = false) => true) ProofGym.standard_by_bike",
+    "expected": true,
+    "task": 5
+  },
+  {
+    "property": "allByBike",
+    "description": "small orders",
+    "input": { "orders": [6, 12, 24] },
+    "expected": true,
+    "task": 6
+  },
+  {
+    "property": "allByBike",
+    "description": "one large order",
+    "input": { "orders": [6, 30] },
+    "expected": false,
+    "task": 6
+  },
+  {
+    "property": "allByBike",
+    "description": "no orders",
+    "input": { "orders": {"lean": "([] : List Nat)"} },
+    "expected": true,
+    "task": 6
+  },
+  {
+    "property": "allByBike",
+    "description": "an order just too large for the bike",
+    "input": { "orders": [24, 25] },
+    "expected": false,
+    "task": 6
+  }
+]

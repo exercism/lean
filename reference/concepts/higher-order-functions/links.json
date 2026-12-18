@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Functions/",
+    "description": "The Lean Language Reference: Functions"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Function-Types/",
+    "description": "The Lean Language Reference: Function Types"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Additional-Conveniences/#anonymous-functions",
+    "description": "Functional Programming in Lean: Anonymous Functions"
+  }
+]

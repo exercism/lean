@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "StorageLocker.lean"
+    ],
+    "test": [
+      "StorageLockerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about generics by building lockers that can hold any kind of item."
+}

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ClubBouncer.lean"
+    ],
+    "test": [
+      "ClubBouncerTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about subtypes by helping a bouncer check the ages of guests."
+}

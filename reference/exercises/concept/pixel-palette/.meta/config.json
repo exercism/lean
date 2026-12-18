@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "PixelPalette.lean"
+    ],
+    "test": [
+      "PixelPaletteTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about bitwise operations by packing colors into numbers for a drawing app."
+}

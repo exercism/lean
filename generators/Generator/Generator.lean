@@ -1,3 +1,49 @@
+import Generator.SpellBookGenerator
+import Generator.HieroglyphMathGenerator
+import Generator.ClubBouncerGenerator
+import Generator.WeeklyPlannerGenerator
+import Generator.EquationEditorGenerator
+import Generator.ProofGymGenerator
+import Generator.PixelPaletteGenerator
+import Generator.RetroConsoleGenerator
+import Generator.RobotFactoryGenerator
+import Generator.TicketMachineGenerator
+import Generator.FlightRecorderGenerator
+import Generator.VaultDoorGenerator
+import Generator.QuizMasterGenerator
+import Generator.SignupFormGenerator
+import Generator.CashMachineGenerator
+import Generator.PocketMoneyGenerator
+import Generator.VectorArcadeGenerator
+import Generator.LibraryCatalogGenerator
+import Generator.UniversalRemoteGenerator
+import Generator.OrgChartGenerator
+import Generator.StorageLockerGenerator
+import Generator.RaceResultsGenerator
+import Generator.ScoreBoardGenerator
+import Generator.LogParserGenerator
+import Generator.CinemaSeatsGenerator
+import Generator.MarathonTrainingGenerator
+import Generator.FarmersMarketGenerator
+import Generator.CollatzExplorerGenerator
+import Generator.PedometerGenerator
+import Generator.FreightTrainGenerator
+import Generator.GroceryListGenerator
+import Generator.DungeonDelverGenerator
+import Generator.RobotVacuumGenerator
+import Generator.GardenPlotsGenerator
+import Generator.CharacterSheetGenerator
+import Generator.TrafficLightsGenerator
+import Generator.StarChartGenerator
+import Generator.VendingMachineGenerator
+import Generator.AssemblyLineGenerator
+import Generator.PotionBrewerGenerator
+import Generator.CoffeeOrderGenerator
+import Generator.RoadTripGenerator
+import Generator.PizzaPartyGenerator
+import Generator.BadgeMakerGenerator
+import Generator.CipherWheelGenerator
+import Generator.ParkingGarageGenerator
 import Generator.MountainHikeGenerator
 import Generator.FruitStandGenerator
 import Generator.DotDslGenerator
@@ -113,6 +159,52 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
+    ("HieroglyphMath", (HieroglyphMathGenerator.genIntro, HieroglyphMathGenerator.genTestCase, HieroglyphMathGenerator.genEnd)),
+    ("ClubBouncer", (ClubBouncerGenerator.genIntro, ClubBouncerGenerator.genTestCase, ClubBouncerGenerator.genEnd)),
+    ("WeeklyPlanner", (WeeklyPlannerGenerator.genIntro, WeeklyPlannerGenerator.genTestCase, WeeklyPlannerGenerator.genEnd)),
+    ("EquationEditor", (EquationEditorGenerator.genIntro, EquationEditorGenerator.genTestCase, EquationEditorGenerator.genEnd)),
+    ("ProofGym", (ProofGymGenerator.genIntro, ProofGymGenerator.genTestCase, ProofGymGenerator.genEnd)),
+    ("PixelPalette", (PixelPaletteGenerator.genIntro, PixelPaletteGenerator.genTestCase, PixelPaletteGenerator.genEnd)),
+    ("RetroConsole", (RetroConsoleGenerator.genIntro, RetroConsoleGenerator.genTestCase, RetroConsoleGenerator.genEnd)),
+    ("RobotFactory", (RobotFactoryGenerator.genIntro, RobotFactoryGenerator.genTestCase, RobotFactoryGenerator.genEnd)),
+    ("TicketMachine", (TicketMachineGenerator.genIntro, TicketMachineGenerator.genTestCase, TicketMachineGenerator.genEnd)),
+    ("FlightRecorder", (FlightRecorderGenerator.genIntro, FlightRecorderGenerator.genTestCase, FlightRecorderGenerator.genEnd)),
+    ("VaultDoor", (VaultDoorGenerator.genIntro, VaultDoorGenerator.genTestCase, VaultDoorGenerator.genEnd)),
+    ("QuizMaster", (QuizMasterGenerator.genIntro, QuizMasterGenerator.genTestCase, QuizMasterGenerator.genEnd)),
+    ("SignupForm", (SignupFormGenerator.genIntro, SignupFormGenerator.genTestCase, SignupFormGenerator.genEnd)),
+    ("CashMachine", (CashMachineGenerator.genIntro, CashMachineGenerator.genTestCase, CashMachineGenerator.genEnd)),
+    ("PocketMoney", (PocketMoneyGenerator.genIntro, PocketMoneyGenerator.genTestCase, PocketMoneyGenerator.genEnd)),
+    ("VectorArcade", (VectorArcadeGenerator.genIntro, VectorArcadeGenerator.genTestCase, VectorArcadeGenerator.genEnd)),
+    ("LibraryCatalog", (LibraryCatalogGenerator.genIntro, LibraryCatalogGenerator.genTestCase, LibraryCatalogGenerator.genEnd)),
+    ("UniversalRemote", (UniversalRemoteGenerator.genIntro, UniversalRemoteGenerator.genTestCase, UniversalRemoteGenerator.genEnd)),
+    ("OrgChart", (OrgChartGenerator.genIntro, OrgChartGenerator.genTestCase, OrgChartGenerator.genEnd)),
+    ("StorageLocker", (StorageLockerGenerator.genIntro, StorageLockerGenerator.genTestCase, StorageLockerGenerator.genEnd)),
+    ("RaceResults", (RaceResultsGenerator.genIntro, RaceResultsGenerator.genTestCase, RaceResultsGenerator.genEnd)),
+    ("ScoreBoard", (ScoreBoardGenerator.genIntro, ScoreBoardGenerator.genTestCase, ScoreBoardGenerator.genEnd)),
+    ("LogParser", (LogParserGenerator.genIntro, LogParserGenerator.genTestCase, LogParserGenerator.genEnd)),
+    ("CinemaSeats", (CinemaSeatsGenerator.genIntro, CinemaSeatsGenerator.genTestCase, CinemaSeatsGenerator.genEnd)),
+    ("MarathonTraining", (MarathonTrainingGenerator.genIntro, MarathonTrainingGenerator.genTestCase, MarathonTrainingGenerator.genEnd)),
+    ("FarmersMarket", (FarmersMarketGenerator.genIntro, FarmersMarketGenerator.genTestCase, FarmersMarketGenerator.genEnd)),
+    ("CollatzExplorer", (CollatzExplorerGenerator.genIntro, CollatzExplorerGenerator.genTestCase, CollatzExplorerGenerator.genEnd)),
+    ("Pedometer", (PedometerGenerator.genIntro, PedometerGenerator.genTestCase, PedometerGenerator.genEnd)),
+    ("FreightTrain", (FreightTrainGenerator.genIntro, FreightTrainGenerator.genTestCase, FreightTrainGenerator.genEnd)),
+    ("GroceryList", (GroceryListGenerator.genIntro, GroceryListGenerator.genTestCase, GroceryListGenerator.genEnd)),
+    ("DungeonDelver", (DungeonDelverGenerator.genIntro, DungeonDelverGenerator.genTestCase, DungeonDelverGenerator.genEnd)),
+    ("RobotVacuum", (RobotVacuumGenerator.genIntro, RobotVacuumGenerator.genTestCase, RobotVacuumGenerator.genEnd)),
+    ("GardenPlots", (GardenPlotsGenerator.genIntro, GardenPlotsGenerator.genTestCase, GardenPlotsGenerator.genEnd)),
+    ("CharacterSheet", (CharacterSheetGenerator.genIntro, CharacterSheetGenerator.genTestCase, CharacterSheetGenerator.genEnd)),
+    ("TrafficLights", (TrafficLightsGenerator.genIntro, TrafficLightsGenerator.genTestCase, TrafficLightsGenerator.genEnd)),
+    ("StarChart", (StarChartGenerator.genIntro, StarChartGenerator.genTestCase, StarChartGenerator.genEnd)),
+    ("VendingMachine", (VendingMachineGenerator.genIntro, VendingMachineGenerator.genTestCase, VendingMachineGenerator.genEnd)),
+    ("AssemblyLine", (AssemblyLineGenerator.genIntro, AssemblyLineGenerator.genTestCase, AssemblyLineGenerator.genEnd)),
+    ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
+    ("CoffeeOrder", (CoffeeOrderGenerator.genIntro, CoffeeOrderGenerator.genTestCase, CoffeeOrderGenerator.genEnd)),
+    ("RoadTrip", (RoadTripGenerator.genIntro, RoadTripGenerator.genTestCase, RoadTripGenerator.genEnd)),
+    ("PizzaParty", (PizzaPartyGenerator.genIntro, PizzaPartyGenerator.genTestCase, PizzaPartyGenerator.genEnd)),
+    ("BadgeMaker", (BadgeMakerGenerator.genIntro, BadgeMakerGenerator.genTestCase, BadgeMakerGenerator.genEnd)),
+    ("CipherWheel", (CipherWheelGenerator.genIntro, CipherWheelGenerator.genTestCase, CipherWheelGenerator.genEnd)),
+    ("ParkingGarage", (ParkingGarageGenerator.genIntro, ParkingGarageGenerator.genTestCase, ParkingGarageGenerator.genEnd)),
     ("GameNight", (GameNightGenerator.genIntro, GameNightGenerator.genTestCase, GameNightGenerator.genEnd)),
     ("MountainHike", (MountainHikeGenerator.genIntro, MountainHikeGenerator.genTestCase, MountainHikeGenerator.genEnd)),
     ("FruitStand", (FruitStandGenerator.genIntro, FruitStandGenerator.genTestCase, FruitStandGenerator.genEnd)),

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "VaultDoor.lean"
+    ],
+    "test": [
+      "VaultDoorTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about errors in IO by programming the door of a bank vault."
+}

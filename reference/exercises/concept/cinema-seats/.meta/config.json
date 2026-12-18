@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CinemaSeats.lean"
+    ],
+    "test": [
+      "CinemaSeatsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about arrays by booking seats in a cinema."
+}

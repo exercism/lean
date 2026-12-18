@@ -1,0 +1,114 @@
+[
+  {
+    "property": "earnings",
+    "description": "a single item",
+    "input": { "items": {"lean": "[{ name := \"apples\", price := 50, sold := 30, left := 10 }] : List FarmersMarket.Item"} },
+    "expected": [1500],
+    "task": 1
+  },
+  {
+    "property": "earnings",
+    "description": "an item that sold nothing",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }, { name := \"kale\", price := 200, sold := 0, left := 12 }] : List FarmersMarket.Item"} },
+    "expected": [2400, 0],
+    "task": 1
+  },
+  {
+    "property": "earnings",
+    "description": "no items",
+    "input": { "items": {"lean": "[] : List FarmersMarket.Item"} },
+    "expected": {"lean": "([] : List Nat)"},
+    "task": 1
+  },
+  {
+    "property": "soldOut",
+    "description": "one item sold out",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }, { name := \"kale\", price := 200, sold := 0, left := 12 }] : List FarmersMarket.Item"} },
+    "expected": ["honey"],
+    "task": 2
+  },
+  {
+    "property": "soldOut",
+    "description": "nothing sold out when there are no items",
+    "input": { "items": {"lean": "[] : List FarmersMarket.Item"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 2
+  },
+  {
+    "property": "soldOut",
+    "description": "several items sold out, in order",
+    "input": { "items": {"lean": "[{ name := \"eggs\", price := 30, sold := 24, left := 0 }, { name := \"kale\", price := 200, sold := 0, left := 12 }, { name := \"honey\", price := 800, sold := 3, left := 0 }] : List FarmersMarket.Item"} },
+    "expected": ["eggs", "honey"],
+    "task": 2
+  },
+  {
+    "property": "revenue",
+    "description": "two items",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }, { name := \"apples\", price := 50, sold := 30, left := 10 }] : List FarmersMarket.Item"} },
+    "expected": 3900,
+    "task": 3
+  },
+  {
+    "property": "revenue",
+    "description": "no revenue without items",
+    "input": { "items": {"lean": "[] : List FarmersMarket.Item"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "revenue",
+    "description": "nothing sold",
+    "input": { "items": {"lean": "[{ name := \"kale\", price := 200, sold := 0, left := 12 }] : List FarmersMarket.Item"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "firstUnsold",
+    "description": "one item sold nothing",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }, { name := \"kale\", price := 200, sold := 0, left := 12 }] : List FarmersMarket.Item"} },
+    "expected": {"lean": "some \"kale\""},
+    "task": 4
+  },
+  {
+    "property": "firstUnsold",
+    "description": "every item sold",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }] : List FarmersMarket.Item"} },
+    "expected": {"lean": "(none : Option String)"},
+    "task": 4
+  },
+  {
+    "property": "firstUnsold",
+    "description": "the first of several unsold items",
+    "input": { "items": {"lean": "[{ name := \"eggs\", price := 30, sold := 24, left := 0 }, { name := \"leeks\", price := 150, sold := 0, left := 8 }, { name := \"kale\", price := 200, sold := 0, left := 12 }] : List FarmersMarket.Item"} },
+    "expected": {"lean": "some \"leeks\""},
+    "task": 4
+  },
+  {
+    "property": "restockList",
+    "description": "an unsold item is not restocked",
+    "input": { "items": {"lean": "[{ name := \"honey\", price := 800, sold := 3, left := 0 }, { name := \"kale\", price := 200, sold := 0, left := 2 }] : List FarmersMarket.Item"}, "minimum": 5 },
+    "expected": ["honey: 5"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "two items to restock",
+    "input": { "items": {"lean": "[{ name := \"apples\", price := 50, sold := 30, left := 10 }, { name := \"pears\", price := 60, sold := 12, left := 4 }] : List FarmersMarket.Item"}, "minimum": 20 },
+    "expected": ["apples: 10", "pears: 16"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "an item at the minimum is not restocked",
+    "input": { "items": {"lean": "[{ name := \"apples\", price := 50, sold := 30, left := 10 }, { name := \"eggs\", price := 30, sold := 24, left := 0 }] : List FarmersMarket.Item"}, "minimum": 10 },
+    "expected": ["eggs: 10"],
+    "task": 5
+  },
+  {
+    "property": "restockList",
+    "description": "nothing to restock without items",
+    "input": { "items": {"lean": "[] : List FarmersMarket.Item"}, "minimum": 10 },
+    "expected": {"lean": "([] : List String)"},
+    "task": 5
+  }
+]

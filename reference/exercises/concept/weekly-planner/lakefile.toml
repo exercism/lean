@@ -1,0 +1,19 @@
+name = "weekly-planner"
+version = "0.1.0"
+defaultTargets = ["WeeklyPlannerTest"]
+testDriver = "WeeklyPlannerTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "WeeklyPlanner"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "WeeklyPlannerTest"
+root = "WeeklyPlannerTest"

@@ -1,0 +1,19 @@
+name = "score-board"
+version = "0.1.0"
+defaultTargets = ["ScoreBoardTest"]
+testDriver = "ScoreBoardTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ScoreBoard"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ScoreBoardTest"
+root = "ScoreBoardTest"

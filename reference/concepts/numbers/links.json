@@ -6,5 +6,9 @@
   {
     "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Integers/",
     "description": "The Lean Language Reference: Integers"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Types/",
+    "description": "Functional Programming in Lean: Types"
   }
 ]

@@ -1,0 +1,19 @@
+name = "cipher-wheel"
+version = "0.1.0"
+defaultTargets = ["CipherWheelTest"]
+testDriver = "CipherWheelTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "CipherWheel"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "CipherWheelTest"
+root = "CipherWheelTest"

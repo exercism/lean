@@ -1,0 +1,19 @@
+name = "assembly-line"
+version = "0.1.0"
+defaultTargets = ["AssemblyLineTest"]
+testDriver = "AssemblyLineTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "AssemblyLine"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "AssemblyLineTest"
+root = "AssemblyLineTest"

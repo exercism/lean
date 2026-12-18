@@ -1,0 +1,114 @@
+[
+  {
+    "property": "wagonCount",
+    "description": "a train with two wagons",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"} },
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "wagonCount",
+    "description": "an empty train",
+    "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "wagonCount",
+    "description": "a long train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩, ⟨\"wood\", 30, false⟩, ⟨\"grain\", 45, false⟩] : List FreightTrain.Wagon"} },
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of a train with two wagons",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"} },
+    "expected": 140,
+    "task": 2
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of an empty train",
+    "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "totalWeight",
+    "description": "the weight of a long train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩, ⟨\"wood\", 30, false⟩, ⟨\"grain\", 45, false⟩] : List FreightTrain.Wagon"} },
+    "expected": 215,
+    "task": 2
+  },
+  {
+    "property": "hasHazard",
+    "description": "a train with dangerous cargo",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"} },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "hasHazard",
+    "description": "a safe train",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"wood\", 30, false⟩] : List FreightTrain.Wagon"} },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "hasHazard",
+    "description": "no hazard on an empty train",
+    "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "heaviest",
+    "description": "the heaviest wagon in the middle",
+    "input": { "train": {"lean": "[⟨\"coal\", 60, false⟩, ⟨\"oil\", 80, true⟩, ⟨\"wood\", 30, false⟩] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "some 80"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "the heaviest wagon first",
+    "input": { "train": {"lean": "[⟨\"steel\", 95, false⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "some 95"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "a single wagon",
+    "input": { "train": {"lean": "[⟨\"wood\", 30, false⟩] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "some 30"},
+    "task": 4
+  },
+  {
+    "property": "heaviest",
+    "description": "no heaviest wagon on an empty train",
+    "input": { "train": {"lean": "[] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "none"},
+    "task": 4
+  },
+  {
+    "property": "addWagons",
+    "description": "adding two wagons",
+    "input": { "count": 2, "wagon": {"lean": "⟨\"sand\", 50, false⟩ : FreightTrain.Wagon"}, "train": {"lean": "[⟨\"coal\", 60, false⟩] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "[⟨\"sand\", 50, false⟩, ⟨\"sand\", 50, false⟩, ⟨\"coal\", 60, false⟩] : List FreightTrain.Wagon"},
+    "task": 5
+  },
+  {
+    "property": "addWagons",
+    "description": "adding no wagons",
+    "input": { "count": 0, "wagon": {"lean": "⟨\"sand\", 50, false⟩ : FreightTrain.Wagon"}, "train": {"lean": "[⟨\"coal\", 60, false⟩] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "[⟨\"coal\", 60, false⟩] : List FreightTrain.Wagon"},
+    "task": 5
+  },
+  {
+    "property": "addWagons",
+    "description": "building a train from nothing",
+    "input": { "count": 3, "wagon": {"lean": "⟨\"oil\", 80, true⟩ : FreightTrain.Wagon"}, "train": {"lean": "[] : List FreightTrain.Wagon"} },
+    "expected": {"lean": "[⟨\"oil\", 80, true⟩, ⟨\"oil\", 80, true⟩, ⟨\"oil\", 80, true⟩] : List FreightTrain.Wagon"},
+    "task": 5
+  }
+]

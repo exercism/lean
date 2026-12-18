@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Terms/Function-Types/",
+    "description": "The Lean Language Reference: Function Types"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Definitions/Headers-and-Signatures/",
+    "description": "The Lean Language Reference: Headers and Signatures, including automatic implicit parameters"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#implicit-parameters",
+    "description": "Functional Programming in Lean: Implicit Arguments"
+  }
+]

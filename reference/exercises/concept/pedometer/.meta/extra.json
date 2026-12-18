@@ -1,0 +1,121 @@
+[
+  {
+    "property": "totalSteps",
+    "description": "three days",
+    "input": { "days": [4000, 6500, 3000] },
+    "expected": 13500,
+    "task": 1
+  },
+  {
+    "property": "totalSteps",
+    "description": "no days",
+    "input": { "days": {"lean": "[]"} },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "totalSteps",
+    "description": "one day",
+    "input": { "days": [12345] },
+    "expected": 12345,
+    "task": 1
+  },
+  {
+    "property": "totalSteps",
+    "description": "a month of days",
+    "input": { "days": {"lean": "List.replicate 100000 10"} },
+    "expected": 1000000,
+    "task": 1
+  },
+  {
+    "property": "bestDay",
+    "description": "the best day in the middle",
+    "input": { "days": [4000, 6500, 3000] },
+    "expected": 6500,
+    "task": 2
+  },
+  {
+    "property": "bestDay",
+    "description": "the best day at the end",
+    "input": { "days": [1000, 2000, 3000] },
+    "expected": 3000,
+    "task": 2
+  },
+  {
+    "property": "bestDay",
+    "description": "no best day without days",
+    "input": { "days": {"lean": "[]"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "daysToGoal",
+    "description": "reaching the goal on the second day",
+    "input": { "days": [4000, 6500, 3000], "goal": 10000 },
+    "expected": {"lean": "some 2"},
+    "task": 3
+  },
+  {
+    "property": "daysToGoal",
+    "description": "never reaching the goal",
+    "input": { "days": [4000, 6500, 3000], "goal": 20000 },
+    "expected": {"lean": "none"},
+    "task": 3
+  },
+  {
+    "property": "daysToGoal",
+    "description": "reaching the goal exactly on the last day",
+    "input": { "days": [4000, 6500, 3000], "goal": 13500 },
+    "expected": {"lean": "some 3"},
+    "task": 3
+  },
+  {
+    "property": "daysToGoal",
+    "description": "reaching the goal on the first day",
+    "input": { "days": [9000, 100], "goal": 5000 },
+    "expected": {"lean": "some 1"},
+    "task": 3
+  },
+  {
+    "property": "daysToGoal",
+    "description": "no goal reached without days",
+    "input": { "days": {"lean": "[]"}, "goal": 5000 },
+    "expected": {"lean": "none"},
+    "task": 3
+  },
+  {
+    "property": "longestStreak",
+    "description": "the longest streak at the end",
+    "input": { "days": [8000, 9000, 2000, 8500, 9500, 10000], "goal": 8000 },
+    "expected": 3,
+    "task": 4
+  },
+  {
+    "property": "longestStreak",
+    "description": "the longest streak at the start",
+    "input": { "days": [8000, 9000, 2000, 8500], "goal": 8000 },
+    "expected": 2,
+    "task": 4
+  },
+  {
+    "property": "longestStreak",
+    "description": "no streak",
+    "input": { "days": [1000, 2000], "goal": 8000 },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "longestStreak",
+    "description": "every day is part of the streak",
+    "input": { "days": [9000, 9000, 9000, 9000], "goal": 8000 },
+    "expected": 4,
+    "task": 4
+  },
+  {
+    "property": "longestStreak",
+    "description": "no streak without days",
+    "input": { "days": {"lean": "[]"}, "goal": 8000 },
+    "expected": 0,
+    "task": 4
+  }
+]

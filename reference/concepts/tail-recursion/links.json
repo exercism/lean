@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/",
+    "description": "The Lean Language Reference: Recursive Definitions"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Run-Time-Code/",
+    "description": "The Lean Language Reference: Run-Time Code"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/Tail-Recursion/",
+    "description": "Functional Programming in Lean: Tail Recursion"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Coercions/",
+    "description": "The Lean Language Reference: Coercions"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Coercions/",
+    "description": "Functional Programming in Lean: Coercions"
+  }
+]

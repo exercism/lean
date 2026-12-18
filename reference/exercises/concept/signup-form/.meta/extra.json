@@ -1,0 +1,149 @@
+[
+  {
+    "property": "validateAge",
+    "description": "a valid age",
+    "input": { "input": "15" },
+    "expected": {"lean": "(Except.ok 15 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "not a number",
+    "input": { "input": "abc" },
+    "expected": {"lean": "(Except.error \"age must be a number\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "too young",
+    "input": { "input": "9" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "the youngest age",
+    "input": { "input": "13" },
+    "expected": {"lean": "(Except.ok 13 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "the oldest age",
+    "input": { "input": "120" },
+    "expected": {"lean": "(Except.ok 120 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "too old",
+    "input": { "input": "121" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "an empty field",
+    "input": { "input": "" },
+    "expected": {"lean": "(Except.error \"age must be a number\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateName",
+    "description": "a name with spaces around it",
+    "input": { "input": "  Ada Lovelace " },
+    "expected": {"lean": "(Except.ok \"Ada Lovelace\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "only spaces",
+    "input": { "input": "   " },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "an empty name",
+    "input": { "input": "" },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "digits",
+    "input": { "input": "R2D2" },
+    "expected": {"lean": "(Except.error \"name must contain only letters and spaces\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "a single name",
+    "input": { "input": "Alan" },
+    "expected": {"lean": "(Except.ok \"Alan\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateForm",
+    "description": "a valid form",
+    "input": { "name": "Ada", "age": "36", "email": "ada@example.com" },
+    "expected": {"lean": "(Except.ok { name := \"Ada\", age := 36, email := \"ada@example.com\" } : Except String SignupForm.Form)"},
+    "task": 3
+  },
+  {
+    "property": "validateForm",
+    "description": "an invalid age",
+    "input": { "name": "Ada", "age": "6", "email": "ada" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String SignupForm.Form)"},
+    "task": 3
+  },
+  {
+    "property": "validateForm",
+    "description": "the name is checked first",
+    "input": { "name": "", "age": "abc", "email": "ada" },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String SignupForm.Form)"},
+    "task": 3
+  },
+  {
+    "property": "validateForm",
+    "description": "an invalid email",
+    "input": { "name": "Ada", "age": "36", "email": "ada.example.com" },
+    "expected": {"lean": "(Except.error \"email must contain @\" : Except String SignupForm.Form)"},
+    "task": 3
+  },
+  {
+    "property": "validateForm",
+    "description": "the name is trimmed",
+    "input": { "name": " Grace Hopper ", "age": "85", "email": "grace@example.com" },
+    "expected": {"lean": "(Except.ok { name := \"Grace Hopper\", age := 85, email := \"grace@example.com\" } : Except String SignupForm.Form)"},
+    "task": 3
+  },
+  {
+    "property": "validateAll",
+    "description": "two valid forms",
+    "input": { "forms": {"lean": "[(\"Ada\", \"36\", \"ada@example.com\"), (\"Alan\", \"41\", \"alan@example.com\")]"} },
+    "expected": {"lean": "(Except.ok [{ name := \"Ada\", age := 36, email := \"ada@example.com\" }, { name := \"Alan\", age := 41, email := \"alan@example.com\" }] : Except String (List SignupForm.Form))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "one form with an invalid email",
+    "input": { "forms": {"lean": "[(\"Ada\", \"36\", \"ada@example.com\"), (\"Alan\", \"41\", \"alan\")]"} },
+    "expected": {"lean": "(Except.error \"email must contain @\" : Except String (List SignupForm.Form))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "no forms",
+    "input": { "forms": {"lean": "([] : List (String × String × String))"} },
+    "expected": {"lean": "(Except.ok [] : Except String (List SignupForm.Form))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "the first error",
+    "input": { "forms": {"lean": "[(\"Ada\", \"3\", \"ada@example.com\"), (\"\", \"41\", \"alan\")]"} },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String (List SignupForm.Form))"},
+    "task": 4
+  }
+]

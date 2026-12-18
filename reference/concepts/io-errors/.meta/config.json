@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how IO actions fail with exceptions, and how to catch them and clean up after them.",
+  "authors": [
+    "oxe-i"
+  ]
+}

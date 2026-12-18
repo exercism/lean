@@ -1,0 +1,100 @@
+[
+  {
+    "property": "pizzasToOrder",
+    "description": "exactly one pizza",
+    "input": { "guests": 4, "slicesPerGuest": 2 },
+    "expected": 1,
+    "task": 1
+  },
+  {
+    "property": "pizzasToOrder",
+    "description": "rounding up to a whole pizza",
+    "input": { "guests": 10, "slicesPerGuest": 3 },
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "pizzasToOrder",
+    "description": "one extra slice needs a whole pizza",
+    "input": { "guests": 9, "slicesPerGuest": 1 },
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "pizzasToOrder",
+    "description": "no guests, no pizza",
+    "input": { "guests": 0, "slicesPerGuest": 3 },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "leftoverSlices",
+    "description": "no leftovers",
+    "input": { "guests": 4, "slicesPerGuest": 2 },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "leftoverSlices",
+    "description": "two leftover slices",
+    "input": { "guests": 10, "slicesPerGuest": 3 },
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "leftoverSlices",
+    "description": "seven leftover slices",
+    "input": { "guests": 9, "slicesPerGuest": 1 },
+    "expected": 7,
+    "task": 2
+  },
+  {
+    "property": "partyCost",
+    "description": "a small order at full price",
+    "input": { "guests": 10, "slicesPerGuest": 3 },
+    "expected": 48,
+    "task": 3
+  },
+  {
+    "property": "partyCost",
+    "description": "a large order at the discount price",
+    "input": { "guests": 15, "slicesPerGuest": 3 },
+    "expected": 60,
+    "task": 3
+  },
+  {
+    "property": "partyCost",
+    "description": "exactly five pizzas get the discount",
+    "input": { "guests": 20, "slicesPerGuest": 2 },
+    "expected": 50,
+    "task": 3
+  },
+  {
+    "property": "partyCost",
+    "description": "four pizzas do not get the discount",
+    "input": { "guests": 16, "slicesPerGuest": 2 },
+    "expected": 48,
+    "task": 3
+  },
+  {
+    "property": "costPerGuest",
+    "description": "rounding the share up",
+    "input": { "guests": 10, "slicesPerGuest": 3 },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "costPerGuest",
+    "description": "an even share",
+    "input": { "guests": 15, "slicesPerGuest": 3 },
+    "expected": 4,
+    "task": 4
+  },
+  {
+    "property": "costPerGuest",
+    "description": "a single guest pays everything",
+    "input": { "guests": 1, "slicesPerGuest": 4 },
+    "expected": 12,
+    "task": 4
+  }
+]

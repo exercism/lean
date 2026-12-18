@@ -1,0 +1,19 @@
+name = "potion-brewer"
+version = "0.1.0"
+defaultTargets = ["PotionBrewerTest"]
+testDriver = "PotionBrewerTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "PotionBrewer"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "PotionBrewerTest"
+root = "PotionBrewerTest"

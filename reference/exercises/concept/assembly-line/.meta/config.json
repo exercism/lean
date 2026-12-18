@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "AssemblyLine.lean"
+    ],
+    "test": [
+      "AssemblyLineTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about pipelines and function composition by running parts through a factory's assembly line."
+}

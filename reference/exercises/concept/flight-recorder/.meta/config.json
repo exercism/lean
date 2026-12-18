@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "FlightRecorder.lean"
+    ],
+    "test": [
+      "FlightRecorderTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about monads by building a flight recorder that logs every step of a pre-flight check."
+}

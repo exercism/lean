@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how to thread a changing value through a computation with the StateM monad.",
+  "authors": [
+    "oxe-i"
+  ]
+}

@@ -1,0 +1,19 @@
+name = "collatz-explorer"
+version = "0.1.0"
+defaultTargets = ["CollatzExplorerTest"]
+testDriver = "CollatzExplorerTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "CollatzExplorer"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "CollatzExplorerTest"
+root = "CollatzExplorerTest"

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "EquationEditor.lean"
+    ],
+    "test": [
+      "EquationEditorTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about tactics by proving that the functions of an equation editor behave as promised."
+}

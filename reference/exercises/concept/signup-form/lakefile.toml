@@ -1,0 +1,19 @@
+name = "signup-form"
+version = "0.1.0"
+defaultTargets = ["SignupFormTest"]
+testDriver = "SignupFormTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "SignupForm"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "SignupFormTest"
+root = "SignupFormTest"

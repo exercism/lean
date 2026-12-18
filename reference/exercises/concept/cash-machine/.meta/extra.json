@@ -1,0 +1,122 @@
+[
+  {
+    "property": "WithdrawError",
+    "description": "the three errors",
+    "input": {},
+    "call": "[CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds]",
+    "expected": {"lean": "[CashMachine.WithdrawError.notPositive, CashMachine.WithdrawError.notMultipleOfTen, CashMachine.WithdrawError.insufficientFunds]"},
+    "task": 1
+  },
+  {
+    "property": "checkAmount",
+    "description": "a valid amount",
+    "input": { "amount": 50 },
+    "expected": {"lean": "(Except.ok 50 : Except CashMachine.WithdrawError Nat)"},
+    "task": 2
+  },
+  {
+    "property": "checkAmount",
+    "description": "zero",
+    "input": { "amount": 0 },
+    "expected": {"lean": "(Except.error .notPositive : Except CashMachine.WithdrawError Nat)"},
+    "task": 2
+  },
+  {
+    "property": "checkAmount",
+    "description": "not a multiple of ten",
+    "input": { "amount": 45 },
+    "expected": {"lean": "(Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)"},
+    "task": 2
+  },
+  {
+    "property": "checkAmount",
+    "description": "the smallest amount",
+    "input": { "amount": 10 },
+    "expected": {"lean": "(Except.ok 10 : Except CashMachine.WithdrawError Nat)"},
+    "task": 2
+  },
+  {
+    "property": "withdraw",
+    "description": "a valid withdrawal",
+    "input": { "balance": 100, "amount": 30 },
+    "expected": {"lean": "(Except.ok 70 : Except CashMachine.WithdrawError Nat)"},
+    "task": 3
+  },
+  {
+    "property": "withdraw",
+    "description": "not enough money",
+    "input": { "balance": 100, "amount": 300 },
+    "expected": {"lean": "(Except.error .insufficientFunds : Except CashMachine.WithdrawError Nat)"},
+    "task": 3
+  },
+  {
+    "property": "withdraw",
+    "description": "the whole balance",
+    "input": { "balance": 100, "amount": 100 },
+    "expected": {"lean": "(Except.ok 0 : Except CashMachine.WithdrawError Nat)"},
+    "task": 3
+  },
+  {
+    "property": "withdraw",
+    "description": "an invalid amount comes before the balance",
+    "input": { "balance": 10, "amount": 45 },
+    "expected": {"lean": "(Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)"},
+    "task": 3
+  },
+  {
+    "property": "withdraw",
+    "description": "withdrawing zero",
+    "input": { "balance": 100, "amount": 0 },
+    "expected": {"lean": "(Except.error .notPositive : Except CashMachine.WithdrawError Nat)"},
+    "task": 3
+  },
+  {
+    "property": "describe",
+    "description": "a new balance",
+    "input": { "result": {"lean": "(Except.ok 70 : Except CashMachine.WithdrawError Nat)"} },
+    "expected": "Done. Your balance is 70.",
+    "task": 4
+  },
+  {
+    "property": "describe",
+    "description": "no amount",
+    "input": { "result": {"lean": "(Except.error .notPositive : Except CashMachine.WithdrawError Nat)"} },
+    "expected": "Please enter an amount.",
+    "task": 4
+  },
+  {
+    "property": "describe",
+    "description": "describing an amount that is not a multiple of ten",
+    "input": { "result": {"lean": "(Except.error .notMultipleOfTen : Except CashMachine.WithdrawError Nat)"} },
+    "expected": "Please enter a multiple of 10.",
+    "task": 4
+  },
+  {
+    "property": "describe",
+    "description": "describing a balance that is too low",
+    "input": { "result": {"lean": "(Except.error .insufficientFunds : Except CashMachine.WithdrawError Nat)"} },
+    "expected": "Not enough money.",
+    "task": 4
+  },
+  {
+    "property": "withdrawOrKeep",
+    "description": "keeping the new balance after a valid withdrawal",
+    "input": { "balance": 100, "amount": 30 },
+    "expected": 70,
+    "task": 5
+  },
+  {
+    "property": "withdrawOrKeep",
+    "description": "keeping the old balance when there is not enough money",
+    "input": { "balance": 100, "amount": 300 },
+    "expected": 100,
+    "task": 5
+  },
+  {
+    "property": "withdrawOrKeep",
+    "description": "an invalid amount",
+    "input": { "balance": 100, "amount": 15 },
+    "expected": 100,
+    "task": 5
+  }
+]

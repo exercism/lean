@@ -1,0 +1,114 @@
+[
+  {
+    "property": "drinkPrice",
+    "description": "the house coffee",
+    "input": {},
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "drinkPrice",
+    "description": "three shots",
+    "input": { "shots": 3 },
+    "expected": 6,
+    "task": 1
+  },
+  {
+    "property": "drinkPrice",
+    "description": "the house coffee with milk",
+    "input": { "milk": {"raw": "(milk := true)"} },
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "drinkPrice",
+    "description": "one shot with milk",
+    "input": { "shots": 1, "milk": true },
+    "expected": 3,
+    "task": 1
+  },
+  {
+    "property": "orderPrice",
+    "description": "three house coffees",
+    "input": { "drinks": 3 },
+    "expected": 12,
+    "task": 2
+  },
+  {
+    "property": "orderPrice",
+    "description": "two house coffees with milk",
+    "input": { "drinks": 2, "milk": {"raw": "(milk := true)"} },
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "orderPrice",
+    "description": "two single shots with milk",
+    "input": { "drinks": 2, "shots": 1, "milk": true },
+    "expected": 6,
+    "task": 2
+  },
+  {
+    "property": "orderPrice",
+    "description": "four triple shots",
+    "input": { "drinks": 4, "shots": 3 },
+    "expected": 24,
+    "task": 2
+  },
+  {
+    "property": "withDiscount",
+    "description": "the usual discount",
+    "input": { "price": 50 },
+    "expected": 45,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "a bigger discount",
+    "input": { "price": 50, "percent": {"raw": "(percent := 20)"} },
+    "expected": 40,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "the discount is rounded down",
+    "input": { "price": 15 },
+    "expected": 14,
+    "task": 3
+  },
+  {
+    "property": "withDiscount",
+    "description": "no discount",
+    "input": { "price": 30, "percent": 0 },
+    "expected": 30,
+    "task": 3
+  },
+  {
+    "property": "officeOrder",
+    "description": "a small office order",
+    "input": { "people": 4 },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "officeOrder",
+    "description": "ten people get the discount",
+    "input": { "people": 10 },
+    "expected": 43,
+    "task": 4
+  },
+  {
+    "property": "officeOrder",
+    "description": "nine people do not get the discount",
+    "input": { "people": 9 },
+    "expected": 45,
+    "task": 4
+  },
+  {
+    "property": "officeOrder",
+    "description": "a large office order",
+    "input": { "people": 20 },
+    "expected": 85,
+    "task": 4
+  }
+]

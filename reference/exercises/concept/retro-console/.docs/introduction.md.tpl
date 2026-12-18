@@ -1,0 +1,1 @@
+%{concept: fixed-width-integers}

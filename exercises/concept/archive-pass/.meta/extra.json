@@ -1,0 +1,149 @@
+[
+  {
+    "property": "validateAge",
+    "description": "a valid age",
+    "input": { "input": "15" },
+    "expected": {"lean": "(Except.ok 15 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "not a number",
+    "input": { "input": "abc" },
+    "expected": {"lean": "(Except.error \"age must be a number\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "too young",
+    "input": { "input": "9" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "the youngest age",
+    "input": { "input": "13" },
+    "expected": {"lean": "(Except.ok 13 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "the oldest age",
+    "input": { "input": "120" },
+    "expected": {"lean": "(Except.ok 120 : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "too old",
+    "input": { "input": "121" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateAge",
+    "description": "an empty field",
+    "input": { "input": "" },
+    "expected": {"lean": "(Except.error \"age must be a number\" : Except String Nat)"},
+    "task": 1
+  },
+  {
+    "property": "validateName",
+    "description": "a name with spaces around it",
+    "input": { "input": "  Sefa Orrin " },
+    "expected": {"lean": "(Except.ok \"Sefa Orrin\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "only spaces",
+    "input": { "input": "   " },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "an empty name",
+    "input": { "input": "" },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "digits",
+    "input": { "input": "T0bin" },
+    "expected": {"lean": "(Except.error \"name must contain only letters and spaces\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validateName",
+    "description": "a single name",
+    "input": { "input": "Tobin" },
+    "expected": {"lean": "(Except.ok \"Tobin\" : Except String String)"},
+    "task": 2
+  },
+  {
+    "property": "validatePass",
+    "description": "a valid pass",
+    "input": { "name": "Sefa", "age": "36", "mark": "sefa@saltmere" },
+    "expected": {"lean": "(Except.ok { name := \"Sefa\", age := 36, mark := \"sefa@saltmere\" } : Except String ArchivePass.Pass)"},
+    "task": 3
+  },
+  {
+    "property": "validatePass",
+    "description": "an invalid age",
+    "input": { "name": "Sefa", "age": "6", "mark": "sefa" },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String ArchivePass.Pass)"},
+    "task": 3
+  },
+  {
+    "property": "validatePass",
+    "description": "the name is checked first",
+    "input": { "name": "", "age": "abc", "mark": "sefa" },
+    "expected": {"lean": "(Except.error \"name must not be empty\" : Except String ArchivePass.Pass)"},
+    "task": 3
+  },
+  {
+    "property": "validatePass",
+    "description": "an invalid mark",
+    "input": { "name": "Sefa", "age": "36", "mark": "sefa.saltmere" },
+    "expected": {"lean": "(Except.error \"mark must contain @\" : Except String ArchivePass.Pass)"},
+    "task": 3
+  },
+  {
+    "property": "validatePass",
+    "description": "the name is trimmed",
+    "input": { "name": " Juna Wend ", "age": "85", "mark": "juna@saltmere" },
+    "expected": {"lean": "(Except.ok { name := \"Juna Wend\", age := 85, mark := \"juna@saltmere\" } : Except String ArchivePass.Pass)"},
+    "task": 3
+  },
+  {
+    "property": "validateAll",
+    "description": "two valid passs",
+    "input": { "passes": {"lean": "[(\"Sefa\", \"36\", \"sefa@saltmere\"), (\"Tobin\", \"41\", \"tobin@saltmere\")]"} },
+    "expected": {"lean": "(Except.ok [{ name := \"Sefa\", age := 36, mark := \"sefa@saltmere\" }, { name := \"Tobin\", age := 41, mark := \"tobin@saltmere\" }] : Except String (List ArchivePass.Pass))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "one pass with an invalid mark",
+    "input": { "passes": {"lean": "[(\"Sefa\", \"36\", \"sefa@saltmere\"), (\"Tobin\", \"41\", \"tobin\")]"} },
+    "expected": {"lean": "(Except.error \"mark must contain @\" : Except String (List ArchivePass.Pass))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "no passs",
+    "input": { "passes": {"lean": "([] : List (String × String × String))"} },
+    "expected": {"lean": "(Except.ok [] : Except String (List ArchivePass.Pass))"},
+    "task": 4
+  },
+  {
+    "property": "validateAll",
+    "description": "the first error",
+    "input": { "passes": {"lean": "[(\"Sefa\", \"3\", \"sefa@saltmere\"), (\"\", \"41\", \"tobin\")]"} },
+    "expected": {"lean": "(Except.error \"age must be between 13 and 120\" : Except String (List ArchivePass.Pass))"},
+    "task": 4
+  }
+]

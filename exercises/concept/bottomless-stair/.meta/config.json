@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "BottomlessStair.lean"
+    ],
+    "test": [
+      "BottomlessStairTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about termination by answering a number gate, and by walking a stair that nobody has proved to have a bottom."
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "property": "Lantern",
+    "description": "the three colors",
+    "input": {},
+    "call": "[TideGate.Lantern.red, TideGate.Lantern.amber, TideGate.Lantern.green]",
+    "expected": {"lean": "[TideGate.Lantern.red, TideGate.Lantern.amber, TideGate.Lantern.green]"},
+    "task": 1
+  },
+  {
+    "property": "Lantern",
+    "description": "two different colors",
+    "input": {},
+    "call": "TideGate.Lantern.red == TideGate.Lantern.green",
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "next",
+    "description": "green changes to amber",
+    "input": { "lantern": {"lean": "TideGate.Lantern.green"} },
+    "expected": {"lean": "TideGate.Lantern.amber"},
+    "task": 2
+  },
+  {
+    "property": "next",
+    "description": "amber changes to red",
+    "input": { "lantern": {"lean": "TideGate.Lantern.amber"} },
+    "expected": {"lean": "TideGate.Lantern.red"},
+    "task": 2
+  },
+  {
+    "property": "next",
+    "description": "red changes to green",
+    "input": { "lantern": {"lean": "TideGate.Lantern.red"} },
+    "expected": {"lean": "TideGate.Lantern.green"},
+    "task": 2
+  },
+  {
+    "property": "canPass",
+    "description": "a traveler on green",
+    "input": { "lantern": {"lean": "TideGate.Lantern.green"}, "hasToken": false },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "canPass",
+    "description": "a traveler on amber",
+    "input": { "lantern": {"lean": "TideGate.Lantern.amber"}, "hasToken": false },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "canPass",
+    "description": "a traveler on red",
+    "input": { "lantern": {"lean": "TideGate.Lantern.red"}, "hasToken": false },
+    "expected": false,
+    "task": 3
+  },
+  {
+    "property": "canPass",
+    "description": "a token holder on red",
+    "input": { "lantern": {"lean": "TideGate.Lantern.red"}, "hasToken": true },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "canPass",
+    "description": "a token holder on green",
+    "input": { "lantern": {"lean": "TideGate.Lantern.green"}, "hasToken": true },
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "duration",
+    "description": "red in calm weather",
+    "input": { "lantern": {"lean": "TideGate.Lantern.red"}, "isStorm": false },
+    "expected": 30,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "red in a storm",
+    "input": { "lantern": {"lean": "TideGate.Lantern.red"}, "isStorm": true },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "amber in calm weather",
+    "input": { "lantern": {"lean": "TideGate.Lantern.amber"}, "isStorm": false },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "amber in a storm",
+    "input": { "lantern": {"lean": "TideGate.Lantern.amber"}, "isStorm": true },
+    "expected": 5,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "green in calm weather",
+    "input": { "lantern": {"lean": "TideGate.Lantern.green"}, "isStorm": false },
+    "expected": 45,
+    "task": 4
+  },
+  {
+    "property": "duration",
+    "description": "green in a storm",
+    "input": { "lantern": {"lean": "TideGate.Lantern.green"}, "isStorm": true },
+    "expected": 60,
+    "task": 4
+  },
+  {
+    "property": "cycleTime",
+    "description": "a cycle in calm weather",
+    "input": { "isStorm": false },
+    "expected": 80,
+    "task": 5
+  },
+  {
+    "property": "cycleTime",
+    "description": "a cycle in a storm",
+    "input": { "isStorm": true },
+    "expected": 85,
+    "task": 5
+  }
+]

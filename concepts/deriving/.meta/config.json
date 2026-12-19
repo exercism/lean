@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn which standard instances Lean can write for you with deriving, and when to write an instance by hand.",
+  "authors": [
+    "oxe-i"
+  ]
+}

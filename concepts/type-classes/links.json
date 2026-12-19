@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Type-Classes/",
+    "description": "The Lean Language Reference: Type Classes"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Type-Classes/Instance-Declarations/",
+    "description": "The Lean Language Reference: Instance Declarations"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/",
+    "description": "Functional Programming in Lean: Overloading and Type Classes"
+  }
+]

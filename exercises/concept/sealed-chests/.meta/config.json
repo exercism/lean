@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SealedChests.lean"
+    ],
+    "test": [
+      "SealedChestsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about generics by packing and unpacking the numbered chests of a Builders' archive."
+}

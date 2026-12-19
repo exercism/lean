@@ -1,0 +1,93 @@
+[
+  {
+    "property": "applyTwice",
+    "description": "adding twice",
+    "input": { "effect": {"lean": "· + 3"}, "potency": 10 },
+    "expected": 16,
+    "task": 1
+  },
+  {
+    "property": "applyTwice",
+    "description": "doubling twice",
+    "input": { "effect": {"lean": "· * 2"}, "potency": 5 },
+    "expected": 20,
+    "task": 1
+  },
+  {
+    "property": "applyTwice",
+    "description": "an ingredient with no effect",
+    "input": { "effect": {"lean": "fun p => p"}, "potency": 7 },
+    "expected": 7,
+    "task": 1
+  },
+  {
+    "property": "boost",
+    "description": "a booster of 5",
+    "input": { "amount": 5, "potency": 10 },
+    "expected": 15,
+    "task": 2
+  },
+  {
+    "property": "boost",
+    "description": "a booster of 0",
+    "input": { "amount": 0, "potency": 10 },
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "applyTwice",
+    "description": "a booster added twice",
+    "input": { "effect": {"lean": "PotionBrewer.boost 5"}, "potency": 10 },
+    "expected": 20,
+    "task": 2
+  },
+  {
+    "property": "brew",
+    "description": "boost, then double",
+    "input": { "first": {"lean": "PotionBrewer.boost 3"}, "second": {"lean": "· * 2"}, "potency": 10 },
+    "expected": 26,
+    "task": 3
+  },
+  {
+    "property": "brew",
+    "description": "double, then boost",
+    "input": { "first": {"lean": "· * 2"}, "second": {"lean": "PotionBrewer.boost 3"}, "potency": 10 },
+    "expected": 23,
+    "task": 3
+  },
+  {
+    "property": "brew",
+    "description": "two boosters",
+    "input": { "first": {"lean": "PotionBrewer.boost 1"}, "second": {"lean": "PotionBrewer.boost 2"}, "potency": 0 },
+    "expected": 3,
+    "task": 3
+  },
+  {
+    "property": "stabilize",
+    "description": "a potion above the limit",
+    "input": { "limit": 50, "effect": {"lean": "· * 10"}, "potency": 7 },
+    "expected": 50,
+    "task": 4
+  },
+  {
+    "property": "stabilize",
+    "description": "a potion below the limit",
+    "input": { "limit": 50, "effect": {"lean": "PotionBrewer.boost 10"}, "potency": 7 },
+    "expected": 17,
+    "task": 4
+  },
+  {
+    "property": "stabilize",
+    "description": "a potion exactly at the limit",
+    "input": { "limit": 20, "effect": {"lean": "· * 2"}, "potency": 10 },
+    "expected": 20,
+    "task": 4
+  },
+  {
+    "property": "brew",
+    "description": "a stabilizer used as an ingredient",
+    "input": { "first": {"lean": "PotionBrewer.stabilize 50 (· * 10)"}, "second": {"lean": "PotionBrewer.boost 1"}, "potency": 7 },
+    "expected": 51,
+    "task": 4
+  }
+]

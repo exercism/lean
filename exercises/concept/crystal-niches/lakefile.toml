@@ -1,0 +1,19 @@
+name = "crystal-niches"
+version = "0.1.0"
+defaultTargets = ["CrystalNichesTest"]
+testDriver = "CrystalNichesTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "CrystalNiches"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "CrystalNichesTest"
+root = "CrystalNichesTest"

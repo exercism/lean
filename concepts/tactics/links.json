@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/",
+    "description": "The Lean Language Reference: Tactic Proofs"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+    "description": "The Lean Language Reference: Tactic Reference"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Interlude___-Tactics___-Induction___-and-Proofs/",
+    "description": "Functional Programming in Lean: Interlude: Tactics, Induction, and Proofs"
+  }
+]

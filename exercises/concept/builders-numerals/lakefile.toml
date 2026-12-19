@@ -1,0 +1,19 @@
+name = "builders-numerals"
+version = "0.1.0"
+defaultTargets = ["BuildersNumeralsTest"]
+testDriver = "BuildersNumeralsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "BuildersNumerals"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "BuildersNumeralsTest"
+root = "BuildersNumeralsTest"

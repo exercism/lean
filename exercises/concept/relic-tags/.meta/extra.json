@@ -1,0 +1,95 @@
+[
+  {
+    "property": "nextTag",
+    "description": "from five",
+    "input": {},
+    "call": "Id.run (RelicTags.nextTag.run 5)",
+    "expected": {"lean": "(5, 6)"},
+    "task": 1
+  },
+  {
+    "property": "nextTag",
+    "description": "from ninety-nine",
+    "input": {},
+    "call": "Id.run (RelicTags.nextTag.run 99)",
+    "expected": {"lean": "(99, 100)"},
+    "task": 1
+  },
+  {
+    "property": "nextTag",
+    "description": "two tags in a row",
+    "input": {},
+    "call": "Id.run ((do let _ ← RelicTags.nextTag; RelicTags.nextTag : StateM Nat Nat).run 1)",
+    "expected": {"lean": "(2, 3)"},
+    "task": 1
+  },
+  {
+    "property": "issueTags",
+    "description": "three tags",
+    "input": {},
+    "call": "Id.run ((RelicTags.issueTags 3).run 10)",
+    "expected": {"lean": "([10, 11, 12], 13)"},
+    "task": 2
+  },
+  {
+    "property": "issueTags",
+    "description": "no tags",
+    "input": {},
+    "call": "Id.run ((RelicTags.issueTags 0).run 10)",
+    "expected": {"lean": "(([] : List Nat), 10)"},
+    "task": 2
+  },
+  {
+    "property": "issueTags",
+    "description": "one tag",
+    "input": {},
+    "call": "Id.run ((RelicTags.issueTags 1).run 0)",
+    "expected": {"lean": "([0], 1)"},
+    "task": 2
+  },
+  {
+    "property": "labelFinds",
+    "description": "two finds",
+    "input": {},
+    "call": "Id.run ((RelicTags.labelFinds [\"dial\", \"prism\"]).run 1)",
+    "expected": {"lean": "([\"dial: 1\", \"prism: 2\"], 3)"},
+    "task": 3
+  },
+  {
+    "property": "labelFinds",
+    "description": "no finds",
+    "input": {},
+    "call": "Id.run ((RelicTags.labelFinds []).run 8)",
+    "expected": {"lean": "(([] : List String), 8)"},
+    "task": 3
+  },
+  {
+    "property": "labelFinds",
+    "description": "after other tags",
+    "input": {},
+    "call": "Id.run ((do let _ ← RelicTags.issueTags 2; RelicTags.labelFinds [\"gear\"] : StateM Nat (List String)).run 5)",
+    "expected": {"lean": "([\"gear: 7\"], 8)"},
+    "task": 3
+  },
+  {
+    "property": "runDay",
+    "description": "three finds",
+    "input": { "start": 1, "names": ["dial", "prism", "gear"] },
+    "expected": {"lean": "([\"dial: 1\", \"prism: 2\", \"gear: 3\"], 4)"},
+    "task": 4
+  },
+  {
+    "property": "runDay",
+    "description": "one find",
+    "input": { "start": 40, "names": ["key"] },
+    "expected": {"lean": "([\"key: 40\"], 41)"},
+    "task": 4
+  },
+  {
+    "property": "runDay",
+    "description": "a day without finds",
+    "input": { "start": 12, "names": {"lean": "([] : List String)"} },
+    "expected": {"lean": "(([] : List String), 12)"},
+    "task": 4
+  }
+]

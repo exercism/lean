@@ -1,0 +1,100 @@
+[
+  {
+    "property": "moveBy",
+    "description": "moving right and down",
+    "input": { "point": {"lean": "(2, 3)"}, "dx": 1, "dy": -1 },
+    "expected": {"lean": "(3, 2)"},
+    "task": 1
+  },
+  {
+    "property": "moveBy",
+    "description": "moving from the origin",
+    "input": { "point": {"lean": "(0, 0)"}, "dx": -4, "dy": 5 },
+    "expected": {"lean": "(-4, 5)"},
+    "task": 1
+  },
+  {
+    "property": "moveBy",
+    "description": "not moving",
+    "input": { "point": {"lean": "(-7, 8)"}, "dx": 0, "dy": 0 },
+    "expected": {"lean": "(-7, 8)"},
+    "task": 1
+  },
+  {
+    "property": "distanceSquared",
+    "description": "a 3-4-5 triangle",
+    "input": { "a": {"lean": "(0, 0)"}, "b": {"lean": "(3, 4)"} },
+    "expected": 25,
+    "task": 2
+  },
+  {
+    "property": "distanceSquared",
+    "description": "negative coordinates",
+    "input": { "a": {"lean": "(1, 1)"}, "b": {"lean": "(-1, 2)"} },
+    "expected": 5,
+    "task": 2
+  },
+  {
+    "property": "distanceSquared",
+    "description": "the same position",
+    "input": { "a": {"lean": "(-2, 6)"}, "b": {"lean": "(-2, 6)"} },
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "axisName",
+    "description": "the origin",
+    "input": { "point": {"lean": "(0, 0)"} },
+    "expected": "origin",
+    "task": 3
+  },
+  {
+    "property": "axisName",
+    "description": "on the x-axis",
+    "input": { "point": {"lean": "(5, 0)"} },
+    "expected": "x-axis",
+    "task": 3
+  },
+  {
+    "property": "axisName",
+    "description": "on the y-axis",
+    "input": { "point": {"lean": "(0, -3)"} },
+    "expected": "y-axis",
+    "task": 3
+  },
+  {
+    "property": "axisName",
+    "description": "on no axis",
+    "input": { "point": {"lean": "(2, -3)"} },
+    "expected": "none",
+    "task": 3
+  },
+  {
+    "property": "closerStar",
+    "description": "the second star is closer",
+    "input": { "here": {"lean": "(0, 0)"}, "a": {"lean": "(\"Vega\", 3, 4)"}, "b": {"lean": "(\"Deneb\", 1, 1)"} },
+    "expected": {"lean": "(\"Deneb\", 2)"},
+    "task": 4
+  },
+  {
+    "property": "closerStar",
+    "description": "the first star is closer",
+    "input": { "here": {"lean": "(0, 0)"}, "a": {"lean": "(\"Vega\", 1, 0)"}, "b": {"lean": "(\"Deneb\", 0, -2)"} },
+    "expected": {"lean": "(\"Vega\", 1)"},
+    "task": 4
+  },
+  {
+    "property": "closerStar",
+    "description": "equally far stars give the first one",
+    "input": { "here": {"lean": "(0, 0)"}, "a": {"lean": "(\"Vega\", 1, 0)"}, "b": {"lean": "(\"Deneb\", 0, -1)"} },
+    "expected": {"lean": "(\"Vega\", 1)"},
+    "task": 4
+  },
+  {
+    "property": "closerStar",
+    "description": "measuring from another position",
+    "input": { "here": {"lean": "(10, 10)"}, "a": {"lean": "(\"Altair\", 0, 0)"}, "b": {"lean": "(\"Rigel\", 9, 12)"} },
+    "expected": {"lean": "(\"Rigel\", 5)"},
+    "task": 4
+  }
+]

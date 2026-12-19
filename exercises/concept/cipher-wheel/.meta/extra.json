@@ -1,0 +1,121 @@
+[
+  {
+    "property": "alphabetIndex",
+    "description": "the first letter",
+    "input": { "letter": {"lean": "'a'"} },
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "alphabetIndex",
+    "description": "a lowercase letter",
+    "input": { "letter": {"lean": "'e'"} },
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "alphabetIndex",
+    "description": "the last letter",
+    "input": { "letter": {"lean": "'z'"} },
+    "expected": 25,
+    "task": 1
+  },
+  {
+    "property": "alphabetIndex",
+    "description": "an uppercase letter",
+    "input": { "letter": {"lean": "'C'"} },
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "letterAt",
+    "description": "position zero",
+    "input": { "position": 0 },
+    "expected": {"lean": "'a'"},
+    "task": 2
+  },
+  {
+    "property": "letterAt",
+    "description": "the last position",
+    "input": { "position": 25 },
+    "expected": {"lean": "'z'"},
+    "task": 2
+  },
+  {
+    "property": "letterAt",
+    "description": "wrapping around once",
+    "input": { "position": 27 },
+    "expected": {"lean": "'b'"},
+    "task": 2
+  },
+  {
+    "property": "letterAt",
+    "description": "wrapping around twice",
+    "input": { "position": 55 },
+    "expected": {"lean": "'d'"},
+    "task": 2
+  },
+  {
+    "property": "shiftLetter",
+    "description": "shifting without wrapping",
+    "input": { "letter": {"lean": "'a'"}, "steps": 3 },
+    "expected": {"lean": "'d'"},
+    "task": 3
+  },
+  {
+    "property": "shiftLetter",
+    "description": "shifting past z",
+    "input": { "letter": {"lean": "'y'"}, "steps": 3 },
+    "expected": {"lean": "'b'"},
+    "task": 3
+  },
+  {
+    "property": "shiftLetter",
+    "description": "shifting an uppercase letter gives a lowercase one",
+    "input": { "letter": {"lean": "'M'"}, "steps": 1 },
+    "expected": {"lean": "'n'"},
+    "task": 3
+  },
+  {
+    "property": "shiftLetter",
+    "description": "shifting by a full turn",
+    "input": { "letter": {"lean": "'k'"}, "steps": 26 },
+    "expected": {"lean": "'k'"},
+    "task": 3
+  },
+  {
+    "property": "encode",
+    "description": "encoding a lowercase letter",
+    "input": { "char": {"lean": "'a'"}, "steps": 3 },
+    "expected": {"lean": "'d'"},
+    "task": 4
+  },
+  {
+    "property": "encode",
+    "description": "encoding an uppercase letter",
+    "input": { "char": {"lean": "'Y'"}, "steps": 3 },
+    "expected": {"lean": "'B'"},
+    "task": 4
+  },
+  {
+    "property": "encode",
+    "description": "punctuation is unchanged",
+    "input": { "char": {"lean": "'!'"}, "steps": 3 },
+    "expected": {"lean": "'!'"},
+    "task": 4
+  },
+  {
+    "property": "encode",
+    "description": "digits are unchanged",
+    "input": { "char": {"lean": "'7'"}, "steps": 5 },
+    "expected": {"lean": "'7'"},
+    "task": 4
+  },
+  {
+    "property": "encode",
+    "description": "spaces are unchanged",
+    "input": { "char": {"lean": "' '"}, "steps": 5 },
+    "expected": {"lean": "' '"},
+    "task": 4
+  }
+]

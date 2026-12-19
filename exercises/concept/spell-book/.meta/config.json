@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SpellBook.lean"
+    ],
+    "test": [
+      "SpellBookTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about macros by turning the Arbiter's phrases of command into a small language of your own."
+}

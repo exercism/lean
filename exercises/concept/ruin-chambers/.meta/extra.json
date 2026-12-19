@@ -1,0 +1,108 @@
+[
+  {
+    "property": "Chamber",
+    "description": "the three kinds of chamber",
+    "input": {},
+    "call": "[RuinChambers.Chamber.rectangle 3 4, RuinChambers.Chamber.square 3, RuinChambers.Chamber.lShape 5 2]",
+    "expected": {"lean": "[RuinChambers.Chamber.rectangle 3 4, RuinChambers.Chamber.square 3, RuinChambers.Chamber.lShape 5 2]"},
+    "task": 1
+  },
+  {
+    "property": "area",
+    "description": "the area of a rectangle",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.rectangle 2 5"} },
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of a square",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.square 3"} },
+    "expected": 9,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of an L-shape",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.lShape 4 1"} },
+    "expected": 15,
+    "task": 2
+  },
+  {
+    "property": "area",
+    "description": "the area of a thin L-shape",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.lShape 5 4"} },
+    "expected": 9,
+    "task": 2
+  },
+  {
+    "property": "wallLength",
+    "description": "the walls of a rectangle",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.rectangle 2 5"} },
+    "expected": 14,
+    "task": 3
+  },
+  {
+    "property": "wallLength",
+    "description": "the walls of a square",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.square 3"} },
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "wallLength",
+    "description": "the walls of an L-shape",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.lShape 4 1"} },
+    "expected": 16,
+    "task": 3
+  },
+  {
+    "property": "rescale",
+    "description": "rescaling a rectangle",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.rectangle 2 5"}, "factor": 2 },
+    "expected": {"lean": "RuinChambers.Chamber.rectangle 4 10"},
+    "task": 4
+  },
+  {
+    "property": "rescale",
+    "description": "rescaling a square",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.square 3"}, "factor": 2 },
+    "expected": {"lean": "RuinChambers.Chamber.square 6"},
+    "task": 4
+  },
+  {
+    "property": "rescale",
+    "description": "rescaling an L-shape",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.lShape 4 1"}, "factor": 3 },
+    "expected": {"lean": "RuinChambers.Chamber.lShape 12 3"},
+    "task": 4
+  },
+  {
+    "property": "rescale",
+    "description": "a factor of 1 keeps the chamber",
+    "input": { "chamber": {"lean": "RuinChambers.Chamber.rectangle 7 3"}, "factor": 1 },
+    "expected": {"lean": "RuinChambers.Chamber.rectangle 7 3"},
+    "task": 4
+  },
+  {
+    "property": "largerChamber",
+    "description": "the second chamber is larger",
+    "input": { "a": {"lean": "RuinChambers.Chamber.square 3"}, "b": {"lean": "RuinChambers.Chamber.rectangle 2 5"} },
+    "expected": {"lean": "RuinChambers.Chamber.rectangle 2 5"},
+    "task": 5
+  },
+  {
+    "property": "largerChamber",
+    "description": "equal areas give the first chamber",
+    "input": { "a": {"lean": "RuinChambers.Chamber.square 4"}, "b": {"lean": "RuinChambers.Chamber.rectangle 2 8"} },
+    "expected": {"lean": "RuinChambers.Chamber.square 4"},
+    "task": 5
+  },
+  {
+    "property": "largerChamber",
+    "description": "the first chamber is larger",
+    "input": { "a": {"lean": "RuinChambers.Chamber.lShape 6 2"}, "b": {"lean": "RuinChambers.Chamber.square 5"} },
+    "expected": {"lean": "RuinChambers.Chamber.lShape 6 2"},
+    "task": 5
+  }
+]

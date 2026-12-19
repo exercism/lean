@@ -1,0 +1,19 @@
+name = "golem-workshop"
+version = "0.1.0"
+defaultTargets = ["GolemWorkshopTest"]
+testDriver = "GolemWorkshopTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "GolemWorkshop"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "GolemWorkshopTest"
+root = "GolemWorkshopTest"

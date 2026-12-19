@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Linked-Lists/",
+    "description": "The Lean Language Reference: Linked Lists"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Polymorphism/#linked-lists",
+    "description": "Functional Programming in Lean: Linked Lists"
+  }
+]

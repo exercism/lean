@@ -1,5 +1,51 @@
+import Generator.SpellBookGenerator
+import Generator.BuildersNumeralsGenerator
+import Generator.GuardiansScaleGenerator
+import Generator.SevenLanternsGenerator
+import Generator.NightWatchGenerator
+import Generator.ArbitersDoorGenerator
+import Generator.PrismLockGenerator
+import Generator.BrassReckonerGenerator
+import Generator.GolemWorkshopGenerator
+import Generator.RelicTagsGenerator
+import Generator.ExpeditionJournalGenerator
+import Generator.VaultDoorGenerator
+import Generator.RiddleGuardianGenerator
+import Generator.ArchivePassGenerator
+import Generator.CountingHouseGenerator
+import Generator.ForeignCoinsGenerator
+import Generator.DeadReckoningGenerator
+import Generator.ScrollCatalogGenerator
+import Generator.RelicKeeperGenerator
+import Generator.ForkingTunnelsGenerator
+import Generator.SealedChestsGenerator
+import Generator.RaceToTheGateGenerator
+import Generator.RiddleDuelsGenerator
+import Generator.CaptainsLogGenerator
+import Generator.CrystalNichesGenerator
+import Generator.DeepDigGenerator
+import Generator.QuartermasterGenerator
+import Generator.BottomlessStairGenerator
+import Generator.LongMarchGenerator
+import Generator.MineCartsGenerator
+import Generator.ClueListGenerator
+import Generator.DungeonDelverGenerator
+import Generator.ClockworkScoutGenerator
+import Generator.RuinChambersGenerator
+import Generator.ExpeditionRosterGenerator
+import Generator.TideGateGenerator
+import Generator.StarChartGenerator
+import Generator.BrassPeddlerGenerator
+import Generator.LensGrinderGenerator
+import Generator.PotionBrewerGenerator
+import Generator.SleepingGriffinGenerator
+import Generator.SteamLaunchGenerator
+import Generator.ExpeditionRationsGenerator
+import Generator.TravelPapersGenerator
+import Generator.CipherWheelGenerator
+import Generator.FerryTollGenerator
 import Generator.MountainHikeGenerator
-import Generator.FruitStandGenerator
+import Generator.CartographersLedgerGenerator
 import Generator.DotDslGenerator
 import Generator.ResistorColorTrioGenerator
 import Generator.AssembleGenerator
@@ -100,7 +146,7 @@ import Generator.AnagramGenerator
 import Generator.BobGenerator
 import Generator.MatchingBracketsGenerator
 import Generator.ReverseStringGenerator
-import Generator.GameNightGenerator
+import Generator.TwoWitnessesGenerator
 
 import Std
 import Lean.Data.Json
@@ -113,9 +159,55 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
-    ("GameNight", (GameNightGenerator.genIntro, GameNightGenerator.genTestCase, GameNightGenerator.genEnd)),
+    ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
+    ("BuildersNumerals", (BuildersNumeralsGenerator.genIntro, BuildersNumeralsGenerator.genTestCase, BuildersNumeralsGenerator.genEnd)),
+    ("GuardiansScale", (GuardiansScaleGenerator.genIntro, GuardiansScaleGenerator.genTestCase, GuardiansScaleGenerator.genEnd)),
+    ("SevenLanterns", (SevenLanternsGenerator.genIntro, SevenLanternsGenerator.genTestCase, SevenLanternsGenerator.genEnd)),
+    ("NightWatch", (NightWatchGenerator.genIntro, NightWatchGenerator.genTestCase, NightWatchGenerator.genEnd)),
+    ("ArbitersDoor", (ArbitersDoorGenerator.genIntro, ArbitersDoorGenerator.genTestCase, ArbitersDoorGenerator.genEnd)),
+    ("PrismLock", (PrismLockGenerator.genIntro, PrismLockGenerator.genTestCase, PrismLockGenerator.genEnd)),
+    ("BrassReckoner", (BrassReckonerGenerator.genIntro, BrassReckonerGenerator.genTestCase, BrassReckonerGenerator.genEnd)),
+    ("GolemWorkshop", (GolemWorkshopGenerator.genIntro, GolemWorkshopGenerator.genTestCase, GolemWorkshopGenerator.genEnd)),
+    ("RelicTags", (RelicTagsGenerator.genIntro, RelicTagsGenerator.genTestCase, RelicTagsGenerator.genEnd)),
+    ("ExpeditionJournal", (ExpeditionJournalGenerator.genIntro, ExpeditionJournalGenerator.genTestCase, ExpeditionJournalGenerator.genEnd)),
+    ("VaultDoor", (VaultDoorGenerator.genIntro, VaultDoorGenerator.genTestCase, VaultDoorGenerator.genEnd)),
+    ("RiddleGuardian", (RiddleGuardianGenerator.genIntro, RiddleGuardianGenerator.genTestCase, RiddleGuardianGenerator.genEnd)),
+    ("ArchivePass", (ArchivePassGenerator.genIntro, ArchivePassGenerator.genTestCase, ArchivePassGenerator.genEnd)),
+    ("CountingHouse", (CountingHouseGenerator.genIntro, CountingHouseGenerator.genTestCase, CountingHouseGenerator.genEnd)),
+    ("ForeignCoins", (ForeignCoinsGenerator.genIntro, ForeignCoinsGenerator.genTestCase, ForeignCoinsGenerator.genEnd)),
+    ("DeadReckoning", (DeadReckoningGenerator.genIntro, DeadReckoningGenerator.genTestCase, DeadReckoningGenerator.genEnd)),
+    ("ScrollCatalog", (ScrollCatalogGenerator.genIntro, ScrollCatalogGenerator.genTestCase, ScrollCatalogGenerator.genEnd)),
+    ("RelicKeeper", (RelicKeeperGenerator.genIntro, RelicKeeperGenerator.genTestCase, RelicKeeperGenerator.genEnd)),
+    ("ForkingTunnels", (ForkingTunnelsGenerator.genIntro, ForkingTunnelsGenerator.genTestCase, ForkingTunnelsGenerator.genEnd)),
+    ("SealedChests", (SealedChestsGenerator.genIntro, SealedChestsGenerator.genTestCase, SealedChestsGenerator.genEnd)),
+    ("RaceToTheGate", (RaceToTheGateGenerator.genIntro, RaceToTheGateGenerator.genTestCase, RaceToTheGateGenerator.genEnd)),
+    ("RiddleDuels", (RiddleDuelsGenerator.genIntro, RiddleDuelsGenerator.genTestCase, RiddleDuelsGenerator.genEnd)),
+    ("CaptainsLog", (CaptainsLogGenerator.genIntro, CaptainsLogGenerator.genTestCase, CaptainsLogGenerator.genEnd)),
+    ("CrystalNiches", (CrystalNichesGenerator.genIntro, CrystalNichesGenerator.genTestCase, CrystalNichesGenerator.genEnd)),
+    ("DeepDig", (DeepDigGenerator.genIntro, DeepDigGenerator.genTestCase, DeepDigGenerator.genEnd)),
+    ("Quartermaster", (QuartermasterGenerator.genIntro, QuartermasterGenerator.genTestCase, QuartermasterGenerator.genEnd)),
+    ("BottomlessStair", (BottomlessStairGenerator.genIntro, BottomlessStairGenerator.genTestCase, BottomlessStairGenerator.genEnd)),
+    ("LongMarch", (LongMarchGenerator.genIntro, LongMarchGenerator.genTestCase, LongMarchGenerator.genEnd)),
+    ("MineCarts", (MineCartsGenerator.genIntro, MineCartsGenerator.genTestCase, MineCartsGenerator.genEnd)),
+    ("ClueList", (ClueListGenerator.genIntro, ClueListGenerator.genTestCase, ClueListGenerator.genEnd)),
+    ("DungeonDelver", (DungeonDelverGenerator.genIntro, DungeonDelverGenerator.genTestCase, DungeonDelverGenerator.genEnd)),
+    ("ClockworkScout", (ClockworkScoutGenerator.genIntro, ClockworkScoutGenerator.genTestCase, ClockworkScoutGenerator.genEnd)),
+    ("RuinChambers", (RuinChambersGenerator.genIntro, RuinChambersGenerator.genTestCase, RuinChambersGenerator.genEnd)),
+    ("ExpeditionRoster", (ExpeditionRosterGenerator.genIntro, ExpeditionRosterGenerator.genTestCase, ExpeditionRosterGenerator.genEnd)),
+    ("TideGate", (TideGateGenerator.genIntro, TideGateGenerator.genTestCase, TideGateGenerator.genEnd)),
+    ("StarChart", (StarChartGenerator.genIntro, StarChartGenerator.genTestCase, StarChartGenerator.genEnd)),
+    ("BrassPeddler", (BrassPeddlerGenerator.genIntro, BrassPeddlerGenerator.genTestCase, BrassPeddlerGenerator.genEnd)),
+    ("LensGrinder", (LensGrinderGenerator.genIntro, LensGrinderGenerator.genTestCase, LensGrinderGenerator.genEnd)),
+    ("PotionBrewer", (PotionBrewerGenerator.genIntro, PotionBrewerGenerator.genTestCase, PotionBrewerGenerator.genEnd)),
+    ("SleepingGriffin", (SleepingGriffinGenerator.genIntro, SleepingGriffinGenerator.genTestCase, SleepingGriffinGenerator.genEnd)),
+    ("SteamLaunch", (SteamLaunchGenerator.genIntro, SteamLaunchGenerator.genTestCase, SteamLaunchGenerator.genEnd)),
+    ("ExpeditionRations", (ExpeditionRationsGenerator.genIntro, ExpeditionRationsGenerator.genTestCase, ExpeditionRationsGenerator.genEnd)),
+    ("TravelPapers", (TravelPapersGenerator.genIntro, TravelPapersGenerator.genTestCase, TravelPapersGenerator.genEnd)),
+    ("CipherWheel", (CipherWheelGenerator.genIntro, CipherWheelGenerator.genTestCase, CipherWheelGenerator.genEnd)),
+    ("FerryToll", (FerryTollGenerator.genIntro, FerryTollGenerator.genTestCase, FerryTollGenerator.genEnd)),
+    ("TwoWitnesses", (TwoWitnessesGenerator.genIntro, TwoWitnessesGenerator.genTestCase, TwoWitnessesGenerator.genEnd)),
     ("MountainHike", (MountainHikeGenerator.genIntro, MountainHikeGenerator.genTestCase, MountainHikeGenerator.genEnd)),
-    ("FruitStand", (FruitStandGenerator.genIntro, FruitStandGenerator.genTestCase, FruitStandGenerator.genEnd)),
+    ("CartographersLedger", (CartographersLedgerGenerator.genIntro, CartographersLedgerGenerator.genTestCase, CartographersLedgerGenerator.genEnd)),
     ("DotDsl", (DotDslGenerator.genIntro, DotDslGenerator.genTestCase, DotDslGenerator.genEnd)),
     ("ResistorColorTrio", (ResistorColorTrioGenerator.genIntro, ResistorColorTrioGenerator.genTestCase, ResistorColorTrioGenerator.genEnd)),
     ("Assemble", (AssembleGenerator.genIntro, AssembleGenerator.genTestCase, AssembleGenerator.genEnd)),

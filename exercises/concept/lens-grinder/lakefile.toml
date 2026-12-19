@@ -1,0 +1,19 @@
+name = "lens-grinder"
+version = "0.1.0"
+defaultTargets = ["LensGrinderTest"]
+testDriver = "LensGrinderTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "LensGrinder"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "LensGrinderTest"
+root = "LensGrinderTest"

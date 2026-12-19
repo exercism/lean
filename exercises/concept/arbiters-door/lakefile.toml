@@ -1,0 +1,19 @@
+name = "arbiters-door"
+version = "0.1.0"
+defaultTargets = ["ArbitersDoorTest"]
+testDriver = "ArbitersDoorTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ArbitersDoor"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ArbitersDoorTest"
+root = "ArbitersDoorTest"

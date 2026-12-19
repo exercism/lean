@@ -1,0 +1,19 @@
+name = "spell-book"
+version = "0.1.0"
+defaultTargets = ["SpellBookTest"]
+testDriver = "SpellBookTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "SpellBook"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "SpellBookTest"
+root = "SpellBookTest"

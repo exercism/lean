@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Custom-Operators/",
+    "description": "The Lean Language Reference: Custom Operators"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Notations/",
+    "description": "The Lean Language Reference: Notations"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Precedence/",
+    "description": "The Lean Language Reference: Precedence"
+  }
+]

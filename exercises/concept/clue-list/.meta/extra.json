@@ -1,0 +1,142 @@
+[
+  {
+    "property": "addLead",
+    "description": "adding a new lead",
+    "input": { "lead": "stair", "leads": ["shaft", "well"] },
+    "expected": ["stair", "shaft", "well"],
+    "task": 1
+  },
+  {
+    "property": "addLead",
+    "description": "adding a lead that is already there",
+    "input": { "lead": "shaft", "leads": ["shaft", "well"] },
+    "expected": ["shaft", "well"],
+    "task": 1
+  },
+  {
+    "property": "addLead",
+    "description": "adding a lead that is at the end",
+    "input": { "lead": "well", "leads": ["shaft", "well"] },
+    "expected": ["shaft", "well"],
+    "task": 1
+  },
+  {
+    "property": "addLead",
+    "description": "adding to an empty list",
+    "input": { "lead": "forge", "leads": {"lean": "[]"} },
+    "expected": ["forge"],
+    "task": 1
+  },
+  {
+    "property": "nextLead",
+    "description": "the next lead",
+    "input": { "leads": ["shaft", "well"] },
+    "expected": "shaft",
+    "task": 2
+  },
+  {
+    "property": "nextLead",
+    "description": "an empty list",
+    "input": { "leads": {"lean": "[]"} },
+    "expected": "nothing to follow",
+    "task": 2
+  },
+  {
+    "property": "describe",
+    "description": "describing an empty list",
+    "input": { "leads": {"lean": "[]"} },
+    "expected": "empty",
+    "task": 3
+  },
+  {
+    "property": "describe",
+    "description": "one lead",
+    "input": { "leads": ["shaft"] },
+    "expected": "only shaft",
+    "task": 3
+  },
+  {
+    "property": "describe",
+    "description": "two leads",
+    "input": { "leads": ["shaft", "well"] },
+    "expected": "shaft and well",
+    "task": 3
+  },
+  {
+    "property": "describe",
+    "description": "three leads",
+    "input": { "leads": ["shaft", "well", "stair"] },
+    "expected": "shaft and 2 more",
+    "task": 3
+  },
+  {
+    "property": "describe",
+    "description": "five leads",
+    "input": { "leads": ["forge", "shaft", "well", "stair", "vault"] },
+    "expected": "forge and 4 more",
+    "task": 3
+  },
+  {
+    "property": "splitForParty",
+    "description": "a party that cannot follow every lead",
+    "input": { "leads": ["shaft", "well", "stair"], "partySize": 2 },
+    "expected": {"lean": "([\"shaft\", \"well\"], [\"stair\"])"},
+    "task": 4
+  },
+  {
+    "property": "splitForParty",
+    "description": "a party that can follow more leads than there are",
+    "input": { "leads": ["shaft"], "partySize": 5 },
+    "expected": {"lean": "([\"shaft\"], [])"},
+    "task": 4
+  },
+  {
+    "property": "splitForParty",
+    "description": "a party that can follow exactly the leads on the list",
+    "input": { "leads": ["shaft", "forge"], "partySize": 2 },
+    "expected": {"lean": "([\"shaft\", \"forge\"], [])"},
+    "task": 4
+  },
+  {
+    "property": "splitForParty",
+    "description": "a party that follows nothing",
+    "input": { "leads": ["shaft", "forge"], "partySize": 0 },
+    "expected": {"lean": "([], [\"shaft\", \"forge\"])"},
+    "task": 4
+  },
+  {
+    "property": "leadAt",
+    "description": "the first lead",
+    "input": { "leads": ["shaft", "well", "stair"], "number": 1 },
+    "expected": "shaft",
+    "task": 5
+  },
+  {
+    "property": "leadAt",
+    "description": "a lead in the middle",
+    "input": { "leads": ["shaft", "well", "stair"], "number": 2 },
+    "expected": "well",
+    "task": 5
+  },
+  {
+    "property": "leadAt",
+    "description": "the last lead",
+    "input": { "leads": ["shaft", "well", "stair"], "number": 3 },
+    "expected": "stair",
+    "task": 5
+  },
+  {
+    "property": "leadAt",
+    "description": "a number past the end of the list",
+    "input": { "leads": ["shaft"], "number": 3 },
+    "expected": "no such lead",
+    "task": 5
+  },
+  {
+    "property": "leadAt",
+    "description": "a lead on an empty list",
+    "input": { "leads": {"lean": "[]"}, "number": 1 },
+    "expected": "no such lead",
+    "task": 5
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "property": "compareRunners",
+    "description": "the first runner is faster",
+    "input": { "a": {"lean": "{ name := \"Brann\", time := 1500 } : RaceToTheGate.Runner"}, "b": {"lean": "{ name := \"Sefa\", time := 1620 } : RaceToTheGate.Runner"} },
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "compareRunners",
+    "description": "the second runner is faster",
+    "input": { "a": {"lean": "{ name := \"Brann\", time := 1700 } : RaceToTheGate.Runner"}, "b": {"lean": "{ name := \"Sefa\", time := 1620 } : RaceToTheGate.Runner"} },
+    "expected": {"lean": "Ordering.gt"},
+    "task": 1
+  },
+  {
+    "property": "compareRunners",
+    "description": "a tie broken by name",
+    "input": { "a": {"lean": "{ name := \"Tobin\", time := 1500 } : RaceToTheGate.Runner"}, "b": {"lean": "{ name := \"Brann\", time := 1500 } : RaceToTheGate.Runner"} },
+    "expected": {"lean": "Ordering.gt"},
+    "task": 1
+  },
+  {
+    "property": "compareRunners",
+    "description": "a time beats a name",
+    "input": { "a": {"lean": "{ name := \"Varro\", time := 1499 } : RaceToTheGate.Runner"}, "b": {"lean": "{ name := \"Brann\", time := 1500 } : RaceToTheGate.Runner"} },
+    "expected": {"lean": "Ordering.lt"},
+    "task": 1
+  },
+  {
+    "property": "compareRunners",
+    "description": "the same runner",
+    "input": { "a": {"lean": "{ name := \"Brann\", time := 1500 } : RaceToTheGate.Runner"}, "b": {"lean": "{ name := \"Brann\", time := 1500 } : RaceToTheGate.Runner"} },
+    "expected": {"lean": "Ordering.eq"},
+    "task": 1
+  },
+  {
+    "property": "podium",
+    "description": "four times",
+    "input": { "times": [1620, 1500, 1910, 1555] },
+    "expected": [1500, 1555, 1620],
+    "task": 2
+  },
+  {
+    "property": "podium",
+    "description": "a single time",
+    "input": { "times": [1700] },
+    "expected": [1700],
+    "task": 2
+  },
+  {
+    "property": "podium",
+    "description": "no times",
+    "input": { "times": {"lean": "([] : List Nat)"} },
+    "expected": {"lean": "([] : List Nat)"},
+    "task": 2
+  },
+  {
+    "property": "podium",
+    "description": "equal times",
+    "input": { "times": [1600, 1500, 1600, 1600] },
+    "expected": [1500, 1600, 1600],
+    "task": 2
+  },
+  {
+    "property": "rankRunners",
+    "description": "three runners with a tie",
+    "input": { "runners": {"lean": "[{ name := \"Sefa\", time := 1620 }, { name := \"Tobin\", time := 1500 }, { name := \"Brann\", time := 1500 }] : List RaceToTheGate.Runner"} },
+    "expected": ["Brann", "Tobin", "Sefa"],
+    "task": 3
+  },
+  {
+    "property": "rankRunners",
+    "description": "no runners",
+    "input": { "runners": {"lean": "([] : List RaceToTheGate.Runner)"} },
+    "expected": {"lean": "([] : List String)"},
+    "task": 3
+  },
+  {
+    "property": "rankRunners",
+    "description": "runners in reverse order",
+    "input": { "runners": {"lean": "[{ name := \"Mirel\", time := 2000 }, { name := \"Oskar\", time := 1800 }, { name := \"Pike\", time := 1600 }, { name := \"Rook\", time := 1400 }] : List RaceToTheGate.Runner"} },
+    "expected": ["Rook", "Pike", "Oskar", "Mirel"],
+    "task": 3
+  },
+  {
+    "property": "place",
+    "description": "second place",
+    "input": { "runners": {"lean": "[{ name := \"Sefa\", time := 1620 }, { name := \"Tobin\", time := 1500 }, { name := \"Brann\", time := 1500 }] : List RaceToTheGate.Runner"}, "name": "Tobin" },
+    "expected": {"lean": "some 2"},
+    "task": 4
+  },
+  {
+    "property": "place",
+    "description": "no such runner",
+    "input": { "runners": {"lean": "[{ name := \"Sefa\", time := 1620 }] : List RaceToTheGate.Runner"}, "name": "Mirel" },
+    "expected": {"lean": "(none : Option Nat)"},
+    "task": 4
+  },
+  {
+    "property": "place",
+    "description": "first place",
+    "input": { "runners": {"lean": "[{ name := \"Sefa\", time := 1620 }, { name := \"Tobin\", time := 1500 }] : List RaceToTheGate.Runner"}, "name": "Tobin" },
+    "expected": {"lean": "some 1"},
+    "task": 4
+  },
+  {
+    "property": "place",
+    "description": "last place",
+    "input": { "runners": {"lean": "[{ name := \"Sefa\", time := 1620 }, { name := \"Tobin\", time := 1500 }, { name := \"Brann\", time := 1500 }] : List RaceToTheGate.Runner"}, "name": "Sefa" },
+    "expected": {"lean": "some 3"},
+    "task": 4
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how Lean checks that recursive functions finish, how to help it, and when to use partial.",
+  "authors": [
+    "oxe-i"
+  ]
+}

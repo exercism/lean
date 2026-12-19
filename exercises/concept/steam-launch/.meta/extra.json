@@ -1,0 +1,100 @@
+[
+  {
+    "property": "coalNeeded",
+    "description": "a short trip",
+    "input": { "km": 250, "sacksPer100Km": 6.0 },
+    "expected": 15.0,
+    "task": 1
+  },
+  {
+    "property": "coalNeeded",
+    "description": "a fractional coal use",
+    "input": { "km": 120, "sacksPer100Km": 7.5 },
+    "expected": 9.0,
+    "task": 1
+  },
+  {
+    "property": "coalNeeded",
+    "description": "a fractional result",
+    "input": { "km": 50, "sacksPer100Km": 5.0 },
+    "expected": 2.5,
+    "task": 1
+  },
+  {
+    "property": "coalCost",
+    "description": "a cost with a fraction",
+    "input": { "km": 250, "sacksPer100Km": 6.0, "pricePerSack": 1.5 },
+    "expected": 22.5,
+    "task": 2
+  },
+  {
+    "property": "coalCost",
+    "description": "a whole cost",
+    "input": { "km": 120, "sacksPer100Km": 7.5, "pricePerSack": 2.0 },
+    "expected": 18.0,
+    "task": 2
+  },
+  {
+    "property": "coalCost",
+    "description": "no distance costs nothing",
+    "input": { "km": 0, "sacksPer100Km": 7.5, "pricePerSack": 2.0 },
+    "expected": 0.0,
+    "task": 2
+  },
+  {
+    "property": "travelHours",
+    "description": "a trip of a few hours",
+    "input": { "km": 300, "speed": 80.0 },
+    "expected": 3.75,
+    "task": 3
+  },
+  {
+    "property": "travelHours",
+    "description": "a trip of one and a half hours",
+    "input": { "km": 90, "speed": 60.0 },
+    "expected": 1.5,
+    "task": 3
+  },
+  {
+    "property": "travelHours",
+    "description": "a quarter of an hour",
+    "input": { "km": 25, "speed": 100.0 },
+    "expected": 0.25,
+    "task": 3
+  },
+  {
+    "property": "coalingStops",
+    "description": "two stops",
+    "input": { "km": 2500, "bunkerSacks": 50.0, "sacksPer100Km": 5.0 },
+    "expected": 2,
+    "task": 4
+  },
+  {
+    "property": "coalingStops",
+    "description": "no stops on a short trip",
+    "input": { "km": 800, "bunkerSacks": 50.0, "sacksPer100Km": 5.0 },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "coalingStops",
+    "description": "no stop when one bunker is exactly enough",
+    "input": { "km": 1000, "bunkerSacks": 50.0, "sacksPer100Km": 5.0 },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "coalingStops",
+    "description": "one stop just past the range",
+    "input": { "km": 1001, "bunkerSacks": 50.0, "sacksPer100Km": 5.0 },
+    "expected": 1,
+    "task": 4
+  },
+  {
+    "property": "coalingStops",
+    "description": "a launch that burns more coal",
+    "input": { "km": 1000, "bunkerSacks": 40.0, "sacksPer100Km": 8.0 },
+    "expected": 1,
+    "task": 4
+  }
+]

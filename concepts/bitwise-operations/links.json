@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Fixed-Precision-Integers/",
+    "description": "The Lean Language Reference: Fixed-Precision Integers"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Basic-Types/Natural-Numbers/",
+    "description": "The Lean Language Reference: Natural Numbers, including bitwise operations"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Overloading-and-Type-Classes/Standard-Classes/#bitwise-classes",
+    "description": "Functional Programming in Lean: Bitwise Operators"
+  }
+]

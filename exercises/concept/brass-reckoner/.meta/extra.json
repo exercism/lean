@@ -1,0 +1,156 @@
+[
+  {
+    "property": "increment",
+    "description": "an ordinary value",
+    "input": { "r": 41 },
+    "expected": {"lean": "(42 : UInt8)"},
+    "task": 1
+  },
+  {
+    "property": "increment",
+    "description": "wraps around",
+    "input": { "r": 255 },
+    "expected": {"lean": "(0 : UInt8)"},
+    "task": 1
+  },
+  {
+    "property": "increment",
+    "description": "from zero",
+    "input": { "r": 0 },
+    "expected": {"lean": "(1 : UInt8)"},
+    "task": 1
+  },
+  {
+    "property": "addWithCarry",
+    "description": "no carry",
+    "input": { "a": 100, "b": 50 },
+    "expected": {"lean": "((150 : UInt8), false)"},
+    "task": 2
+  },
+  {
+    "property": "addWithCarry",
+    "description": "a carry",
+    "input": { "a": 200, "b": 100 },
+    "expected": {"lean": "((44 : UInt8), true)"},
+    "task": 2
+  },
+  {
+    "property": "addWithCarry",
+    "description": "exactly the largest value",
+    "input": { "a": 155, "b": 100 },
+    "expected": {"lean": "((255 : UInt8), false)"},
+    "task": 2
+  },
+  {
+    "property": "addWithCarry",
+    "description": "just past the largest value",
+    "input": { "a": 156, "b": 100 },
+    "expected": {"lean": "((0 : UInt8), true)"},
+    "task": 2
+  },
+  {
+    "property": "addWithCarry",
+    "description": "the largest values",
+    "input": { "a": 255, "b": 255 },
+    "expected": {"lean": "((254 : UInt8), true)"},
+    "task": 2
+  },
+  {
+    "property": "toSigned",
+    "description": "a small value",
+    "input": { "r": 100 },
+    "expected": 100,
+    "task": 3
+  },
+  {
+    "property": "toSigned",
+    "description": "a large value",
+    "input": { "r": 200 },
+    "expected": -56,
+    "task": 3
+  },
+  {
+    "property": "toSigned",
+    "description": "the largest positive value",
+    "input": { "r": 127 },
+    "expected": 127,
+    "task": 3
+  },
+  {
+    "property": "toSigned",
+    "description": "the smallest negative value",
+    "input": { "r": 128 },
+    "expected": -128,
+    "task": 3
+  },
+  {
+    "property": "toSigned",
+    "description": "minus one",
+    "input": { "r": 255 },
+    "expected": -1,
+    "task": 3
+  },
+  {
+    "property": "drawer",
+    "description": "a typical drawer",
+    "input": { "high": 18, "low": 52 },
+    "expected": {"lean": "(4660 : UInt16)"},
+    "task": 4
+  },
+  {
+    "property": "drawer",
+    "description": "the highest drawer",
+    "input": { "high": 255, "low": 255 },
+    "expected": {"lean": "(65535 : UInt16)"},
+    "task": 4
+  },
+  {
+    "property": "drawer",
+    "description": "only a low byte",
+    "input": { "high": 0, "low": 200 },
+    "expected": {"lean": "(200 : UInt16)"},
+    "task": 4
+  },
+  {
+    "property": "drawer",
+    "description": "only a high byte",
+    "input": { "high": 2, "low": 0 },
+    "expected": {"lean": "(512 : UInt16)"},
+    "task": 4
+  },
+  {
+    "property": "countdown",
+    "description": "a few ticks",
+    "input": { "reading": 10, "ticks": 3 },
+    "expected": {"lean": "(7 : UInt8)"},
+    "task": 5
+  },
+  {
+    "property": "countdown",
+    "description": "the dial wraps around",
+    "input": { "reading": 2, "ticks": 5 },
+    "expected": {"lean": "(253 : UInt8)"},
+    "task": 5
+  },
+  {
+    "property": "countdown",
+    "description": "a full turn",
+    "input": { "reading": 0, "ticks": 256 },
+    "expected": {"lean": "(0 : UInt8)"},
+    "task": 5
+  },
+  {
+    "property": "countdown",
+    "description": "more ticks than a full turn",
+    "input": { "reading": 100, "ticks": 300 },
+    "expected": {"lean": "(56 : UInt8)"},
+    "task": 5
+  },
+  {
+    "property": "countdown",
+    "description": "no ticks",
+    "input": { "reading": 9, "ticks": 0 },
+    "expected": {"lean": "(9 : UInt8)"},
+    "task": 5
+  }
+]

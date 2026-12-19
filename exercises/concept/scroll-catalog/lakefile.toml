@@ -1,0 +1,19 @@
+name = "scroll-catalog"
+version = "0.1.0"
+defaultTargets = ["ScrollCatalogTest"]
+testDriver = "ScrollCatalogTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ScrollCatalog"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ScrollCatalogTest"
+root = "ScrollCatalogTest"

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ExpeditionRoster.lean"
+    ],
+    "test": [
+      "ExpeditionRosterTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about structures by keeping the roster of an expedition."
+}

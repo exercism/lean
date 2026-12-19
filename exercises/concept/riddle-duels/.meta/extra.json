@@ -1,0 +1,100 @@
+[
+  {
+    "property": "addDuelist",
+    "description": "a duelist on an empty tally",
+    "input": { "tally": {"lean": "({} : Std.HashMap String Nat)"}, "name": "Sefa" },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 0)]"},
+    "task": 1
+  },
+  {
+    "property": "addDuelist",
+    "description": "a duelist already on the tally keeps their points",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6)]"}, "name": "Sefa" },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6)]"},
+    "task": 1
+  },
+  {
+    "property": "addDuelist",
+    "description": "a new duelist next to others",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1)]"}, "name": "Tobin" },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1), (\"Tobin\", 0)]"},
+    "task": 1
+  },
+  {
+    "property": "tallyLine",
+    "description": "a duelist on the tally",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6)]"}, "name": "Sefa" },
+    "expected": "Sefa: 6",
+    "task": 2
+  },
+  {
+    "property": "tallyLine",
+    "description": "a duelist who has not dueled",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6)]"}, "name": "Varro" },
+    "expected": "Varro: no duels",
+    "task": 2
+  },
+  {
+    "property": "tallyLine",
+    "description": "a duelist with no points",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Tobin\", 0)]"}, "name": "Tobin" },
+    "expected": "Tobin: 0",
+    "task": 2
+  },
+  {
+    "property": "recordDuel",
+    "description": "the challenger wins",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1)]"}, "challenger": "Sefa", "defender": "Varro", "challengerRiddles": 2, "defenderRiddles": 1 },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 9), (\"Varro\", 1)]"},
+    "task": 3
+  },
+  {
+    "property": "recordDuel",
+    "description": "a draw",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1)]"}, "challenger": "Sefa", "defender": "Varro", "challengerRiddles": 0, "defenderRiddles": 0 },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 7), (\"Varro\", 2)]"},
+    "task": 3
+  },
+  {
+    "property": "recordDuel",
+    "description": "the defender wins",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1)]"}, "challenger": "Sefa", "defender": "Varro", "challengerRiddles": 1, "defenderRiddles": 4 },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 4)]"},
+    "task": 3
+  },
+  {
+    "property": "recordDuel",
+    "description": "new duelists are added",
+    "input": { "tally": {"lean": "({} : Std.HashMap String Nat)"}, "challenger": "Sefa", "defender": "Varro", "challengerRiddles": 3, "defenderRiddles": 0 },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 3), (\"Varro\", 0)]"},
+    "task": 3
+  },
+  {
+    "property": "recordDuel",
+    "description": "other duelists are unchanged",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1), (\"Tobin\", 4)]"}, "challenger": "Varro", "defender": "Tobin", "challengerRiddles": 2, "defenderRiddles": 2 },
+    "expected": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 2), (\"Tobin\", 5)]"},
+    "task": 3
+  },
+  {
+    "property": "totalPoints",
+    "description": "two duelists",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 6), (\"Varro\", 1)]"} },
+    "expected": 7,
+    "task": 4
+  },
+  {
+    "property": "totalPoints",
+    "description": "an empty tally",
+    "input": { "tally": {"lean": "({} : Std.HashMap String Nat)"} },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "totalPoints",
+    "description": "duelists with no points",
+    "input": { "tally": {"lean": "Std.HashMap.ofList [(\"Sefa\", 0), (\"Varro\", 0), (\"Tobin\", 4)]"} },
+    "expected": 4,
+    "task": 4
+  }
+]

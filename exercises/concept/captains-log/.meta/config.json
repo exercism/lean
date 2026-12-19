@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CaptainsLog.lean"
+    ],
+    "test": [
+      "CaptainsLogTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about string processing by reading the log that a rival captain left behind in his camp."
+}

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "DungeonDelver.lean"
+    ],
+    "test": [
+      "DungeonDelverTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about Option by searching the rooms under a ruin, where a room may be empty and a door may not open."
+}

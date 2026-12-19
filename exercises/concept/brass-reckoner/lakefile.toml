@@ -1,0 +1,19 @@
+name = "brass-reckoner"
+version = "0.1.0"
+defaultTargets = ["BrassReckonerTest"]
+testDriver = "BrassReckonerTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "BrassReckoner"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "BrassReckonerTest"
+root = "BrassReckonerTest"

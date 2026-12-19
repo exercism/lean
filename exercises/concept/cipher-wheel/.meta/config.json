@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "CipherWheel.lean"
+    ],
+    "test": [
+      "CipherWheelTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about characters by rebuilding the cipher wheel a missing mapmaker wrote her journal with."
+}

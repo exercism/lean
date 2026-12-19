@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "MountainHike.lean"
+    ],
+    "test": [
+      "MountainHikeTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about numbers in Lean by following a missing mapmaker's notes along the hill road."
+}

@@ -1,0 +1,19 @@
+name = "riddle-guardian"
+version = "0.1.0"
+defaultTargets = ["RiddleGuardianTest"]
+testDriver = "RiddleGuardianTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "RiddleGuardian"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "RiddleGuardianTest"
+root = "RiddleGuardianTest"

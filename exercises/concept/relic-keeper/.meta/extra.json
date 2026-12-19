@@ -1,0 +1,128 @@
+[
+  {
+    "property": "Relic.label",
+    "description": "the label of a lantern",
+    "input": { "relic": {"lean": "{ maker := \"Sola\", facets := 50, lit := true } : RelicKeeper.Lantern"} },
+    "expected": "Sola lantern",
+    "task": 1
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a lantern that is lit",
+    "input": { "relic": {"lean": "{ maker := \"Sola\", facets := 50, lit := true } : RelicKeeper.Lantern"} },
+    "expected": 100,
+    "task": 1
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a lantern that is dark",
+    "input": { "relic": {"lean": "{ maker := \"Sola\", facets := 50, lit := false } : RelicKeeper.Lantern"} },
+    "expected": 1,
+    "task": 1
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a large lantern",
+    "input": { "relic": {"lean": "{ maker := \"Vista\", facets := 85, lit := true } : RelicKeeper.Lantern"} },
+    "expected": 170,
+    "task": 1
+  },
+  {
+    "property": "Relic.label",
+    "description": "the label of a chime",
+    "input": { "relic": {"lean": "{ room := \"Gate\", volume := 25 } : RelicKeeper.Chime"} },
+    "expected": "Gate chime",
+    "task": 2
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a chime",
+    "input": { "relic": {"lean": "{ room := \"Gate\", volume := 25 } : RelicKeeper.Chime"} },
+    "expected": 7,
+    "task": 2
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a silent chime",
+    "input": { "relic": {"lean": "{ room := \"Hall\", volume := 0 } : RelicKeeper.Chime"} },
+    "expected": 5,
+    "task": 2
+  },
+  {
+    "property": "Relic.draw",
+    "description": "a chime at a round volume",
+    "input": { "relic": {"lean": "{ room := \"Hall\", volume := 90 } : RelicKeeper.Chime"} },
+    "expected": 14,
+    "task": 2
+  },
+  {
+    "property": "totalDraw",
+    "description": "two chimes",
+    "input": { "relics": {"lean": "[{ room := \"Gate\", volume := 25 }, { room := \"Hall\", volume := 0 }] : List RelicKeeper.Chime"} },
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "totalDraw",
+    "description": "no relics",
+    "input": { "relics": {"lean": "([] : List RelicKeeper.Lantern)"} },
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "totalDraw",
+    "description": "two lanterns",
+    "input": { "relics": {"lean": "[{ maker := \"Sola\", facets := 50, lit := true }, { maker := \"Vista\", facets := 85, lit := false }] : List RelicKeeper.Lantern"} },
+    "expected": 101,
+    "task": 3
+  },
+  {
+    "property": "statusLine",
+    "description": "a lantern",
+    "input": { "relic": {"lean": "{ maker := \"Sola\", facets := 50, lit := true } : RelicKeeper.Lantern"} },
+    "expected": "Sola lantern: 100 sparks",
+    "task": 4
+  },
+  {
+    "property": "statusLine",
+    "description": "the status of a chime",
+    "input": { "relic": {"lean": "{ room := \"Hall\", volume := 90 } : RelicKeeper.Chime"} },
+    "expected": "Hall chime: 14 sparks",
+    "task": 4
+  },
+  {
+    "property": "statusLine",
+    "description": "the status of a lantern that is dark",
+    "input": { "relic": {"lean": "{ maker := \"Vista\", facets := 85, lit := false } : RelicKeeper.Lantern"} },
+    "expected": "Vista lantern: 1 sparks",
+    "task": 4
+  },
+  {
+    "property": "mostDraw",
+    "description": "the chime that draws more",
+    "input": { "relics": {"lean": "[{ room := \"Gate\", volume := 25 }, { room := \"Hall\", volume := 90 }] : List RelicKeeper.Chime"} },
+    "expected": {"lean": "some \"Hall chime\""},
+    "task": 5
+  },
+  {
+    "property": "mostDraw",
+    "description": "no relic draws the most in an empty list",
+    "input": { "relics": {"lean": "([] : List RelicKeeper.Chime)"} },
+    "expected": {"lean": "(none : Option String)"},
+    "task": 5
+  },
+  {
+    "property": "mostDraw",
+    "description": "a tie goes to the first relic",
+    "input": { "relics": {"lean": "[{ maker := \"Sola\", facets := 40, lit := false }, { maker := \"Vista\", facets := 50, lit := true }, { maker := \"Nova\", facets := 50, lit := true }] : List RelicKeeper.Lantern"} },
+    "expected": {"lean": "some \"Vista lantern\""},
+    "task": 5
+  },
+  {
+    "property": "mostDraw",
+    "description": "a single relic",
+    "input": { "relics": {"lean": "[{ maker := \"Sola\", facets := 40, lit := false }] : List RelicKeeper.Lantern"} },
+    "expected": {"lean": "some \"Sola lantern\""},
+    "task": 5
+  }
+]

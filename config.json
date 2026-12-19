@@ -1441,247 +1441,296 @@
     {
       "uuid": "528e0c94-0742-43d7-ab62-3f6f60976505",
       "slug": "basics",
-      "name": "Basics"
+      "name": "Basics",
+      "status": "wip"
     },
     {
       "uuid": "12c205a2-ed8e-4d43-946a-295ab9295751",
       "slug": "numbers",
-      "name": "Numbers"
+      "name": "Numbers",
+      "status": "wip"
     },
     {
       "uuid": "5193a16c-2f38-48a6-8d23-c81fd5cd8a6e",
       "slug": "booleans",
-      "name": "Booleans"
+      "name": "Booleans",
+      "status": "wip"
     },
     {
       "uuid": "3708b7e2-aa69-4872-a3e8-0b77fbf1e088",
       "slug": "conditionals",
-      "name": "Conditionals"
+      "name": "Conditionals",
+      "status": "wip"
     },
     {
       "uuid": "7d74772b-9549-4b59-bbd9-77b60e24f7d5",
       "slug": "chars",
-      "name": "Characters"
+      "name": "Characters",
+      "status": "wip"
     },
     {
       "uuid": "a591ddf5-956a-4d70-a135-adead743c7f8",
       "slug": "local-definitions",
-      "name": "Local Definitions"
+      "name": "Local Definitions",
+      "status": "wip"
     },
     {
       "uuid": "38aaf2b5-97bf-43d6-8a83-6d6489a98aa7",
       "slug": "strings",
-      "name": "Strings"
+      "name": "Strings",
+      "status": "wip"
     },
     {
       "uuid": "8580d03c-809c-46fd-aabe-1e9329c7f27f",
       "slug": "floats",
-      "name": "Floating-Point Numbers"
+      "name": "Floating-Point Numbers",
+      "status": "wip"
     },
     {
       "uuid": "d9828b0e-c3a6-421d-bb04-0a9c04698c80",
       "slug": "function-arguments",
-      "name": "Default and Named Arguments"
+      "name": "Default and Named Arguments",
+      "status": "wip"
     },
     {
       "uuid": "23bd0da7-d724-49ad-b3bf-e9be33785c90",
       "slug": "higher-order-functions",
-      "name": "Higher-Order Functions"
+      "name": "Higher-Order Functions",
+      "status": "wip"
     },
     {
       "uuid": "77369337-fab6-4672-8cf2-9d71de1cadce",
       "slug": "function-composition",
-      "name": "Pipelines and Composition"
+      "name": "Pipelines and Composition",
+      "status": "wip"
     },
     {
       "uuid": "8de41a2e-e88a-48a3-b76a-d321c02ca8e0",
       "slug": "pattern-matching",
-      "name": "Pattern Matching"
+      "name": "Pattern Matching",
+      "status": "wip"
     },
     {
       "uuid": "19c08ecc-98db-41ae-8ac0-5067f76c1e4f",
       "slug": "tuples",
-      "name": "Tuples"
+      "name": "Tuples",
+      "status": "wip"
     },
     {
       "uuid": "08357374-a92c-478b-ade8-1171a347bdef",
       "slug": "enumerations",
-      "name": "Enumerations"
+      "name": "Enumerations",
+      "status": "wip"
     },
     {
       "uuid": "1b3fe4b6-ae97-42ea-9f4c-73d1621584af",
       "slug": "structures",
-      "name": "Structures"
+      "name": "Structures",
+      "status": "wip"
     },
     {
       "uuid": "eeab3454-af86-4d43-9400-13f589be27a8",
       "slug": "fixed-width-integers",
-      "name": "Fixed-Width Integers"
+      "name": "Fixed-Width Integers",
+      "status": "wip"
     },
     {
       "uuid": "271ed412-3d18-4123-9b40-81f651e40913",
       "slug": "inductive-types",
-      "name": "Inductive Types"
+      "name": "Inductive Types",
+      "status": "wip"
     },
     {
       "uuid": "d72dd1ed-f8b0-4b93-912f-72a48e566c96",
       "slug": "bitwise-operations",
-      "name": "Bitwise Operations"
+      "name": "Bitwise Operations",
+      "status": "wip"
     },
     {
       "uuid": "82a6f049-8970-4be9-8736-743224dc13aa",
       "slug": "namespaces",
-      "name": "Namespaces and Dot Notation"
+      "name": "Namespaces and Dot Notation",
+      "status": "wip"
     },
     {
       "uuid": "3fbdd283-8786-4861-ad20-c0432f6a3a17",
       "slug": "option",
-      "name": "Option"
+      "name": "Option",
+      "status": "wip"
     },
     {
       "uuid": "224bc65f-748e-44d2-bbed-1e4849241c66",
       "slug": "lists",
-      "name": "Lists"
+      "name": "Lists",
+      "status": "wip"
     },
     {
       "uuid": "2e5d0259-fd14-4c76-a6c4-fb3f6ce1101e",
       "slug": "recursion",
-      "name": "Recursion"
+      "name": "Recursion",
+      "status": "wip"
     },
     {
       "uuid": "5ffdfb23-0c79-4c9b-a101-deece7f46820",
       "slug": "list-functions",
-      "name": "List Functions"
+      "name": "List Functions",
+      "status": "wip"
     },
     {
       "uuid": "dd90c6bd-f08f-4897-bfe9-b97f146394d4",
       "slug": "loops",
-      "name": "Loops"
+      "name": "Loops",
+      "status": "wip"
     },
     {
       "uuid": "de1acf65-c8f7-4e17-890b-104e4e0176c1",
       "slug": "tail-recursion",
-      "name": "Tail Recursion"
+      "name": "Tail Recursion",
+      "status": "wip"
     },
     {
       "uuid": "be99a869-049d-4374-887e-9ac27140427c",
       "slug": "termination",
-      "name": "Termination"
+      "name": "Termination",
+      "status": "wip"
     },
     {
       "uuid": "db0af996-929d-41a0-ad5c-e430b79976e9",
       "slug": "arrays",
-      "name": "Arrays"
+      "name": "Arrays",
+      "status": "wip"
     },
     {
       "uuid": "82bd01b2-ae80-4e1d-88a4-e7c43fdb8600",
       "slug": "string-processing",
-      "name": "String Processing"
+      "name": "String Processing",
+      "status": "wip"
     },
     {
       "uuid": "a59bf4ea-4706-4d7d-bbde-d3d58c571cd4",
       "slug": "generics",
-      "name": "Generics"
+      "name": "Generics",
+      "status": "wip"
     },
     {
       "uuid": "78fa9c98-e268-422a-9024-e529892f714d",
       "slug": "hash-maps",
-      "name": "Hash Maps"
+      "name": "Hash Maps",
+      "status": "wip"
     },
     {
       "uuid": "f29839e7-bf3f-4bfc-bfa1-17aa1bbe6f93",
       "slug": "recursive-types",
-      "name": "Recursive Types"
+      "name": "Recursive Types",
+      "status": "wip"
     },
     {
       "uuid": "8fac9006-6ed6-4825-980a-0578641f0182",
       "slug": "type-classes",
-      "name": "Type Classes"
+      "name": "Type Classes",
+      "status": "wip"
     },
     {
       "uuid": "579ce02c-1db8-4df5-a375-1b1fae6991e1",
       "slug": "except",
-      "name": "Except"
+      "name": "Except",
+      "status": "wip"
     },
     {
       "uuid": "270e60ba-8c87-4847-aa53-8140e0277408",
       "slug": "ordering",
-      "name": "Ordering"
+      "name": "Ordering",
+      "status": "wip"
     },
     {
       "uuid": "557c3f10-212f-4a8a-8db3-784483edbecf",
       "slug": "operator-overloading",
-      "name": "Operator Overloading"
+      "name": "Operator Overloading",
+      "status": "wip"
     },
     {
       "uuid": "eceb5f99-b3de-4481-9ddb-ec761e14c6a8",
       "slug": "do-notation",
-      "name": "Do Notation"
+      "name": "Do Notation",
+      "status": "wip"
     },
     {
       "uuid": "b781d4d8-be2a-465b-a10f-04863094aec1",
       "slug": "deriving",
-      "name": "Deriving"
+      "name": "Deriving",
+      "status": "wip"
     },
     {
       "uuid": "2513e627-a12f-45a7-9122-921d395b5c2c",
       "slug": "coercions",
-      "name": "Coercions"
+      "name": "Coercions",
+      "status": "wip"
     },
     {
       "uuid": "3dcfea11-0fff-4a52-8a32-41e39382f74a",
       "slug": "io",
-      "name": "Input and Output"
+      "name": "Input and Output",
+      "status": "wip"
     },
     {
       "uuid": "10ec365b-b83c-4b16-a571-c747ceff68af",
       "slug": "io-errors",
-      "name": "Errors in IO"
+      "name": "Errors in IO",
+      "status": "wip"
     },
     {
       "uuid": "64d39bb7-dcfa-4312-aff1-e4cad2e0844e",
       "slug": "monads",
-      "name": "Monads"
+      "name": "Monads",
+      "status": "wip"
     },
     {
       "uuid": "af31e773-1a26-439e-be31-ad1f7a0f2e5a",
       "slug": "propositions",
-      "name": "Propositions and Proofs"
+      "name": "Propositions and Proofs",
+      "status": "wip"
     },
     {
       "uuid": "3b05e6f3-1a6b-4941-b3d8-87cd56c12ce5",
       "slug": "state",
-      "name": "State"
+      "name": "State",
+      "status": "wip"
     },
     {
       "uuid": "b06e749c-7367-4577-99f0-4afc5207dd87",
       "slug": "tactics",
-      "name": "Tactics"
+      "name": "Tactics",
+      "status": "wip"
     },
     {
       "uuid": "235baf06-4c77-48de-9caf-ebcb692cfb5f",
       "slug": "dependent-types",
-      "name": "Dependent Types"
+      "name": "Dependent Types",
+      "status": "wip"
     },
     {
       "uuid": "e5b1062f-5d4a-4dc6-a04b-c9b426abeb2e",
       "slug": "monad-transformers",
-      "name": "Monad Transformers"
+      "name": "Monad Transformers",
+      "status": "wip"
     },
     {
       "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
       "slug": "subtypes",
-      "name": "Subtypes"
+      "name": "Subtypes",
+      "status": "wip"
     },
     {
       "uuid": "d1d69b1d-1d79-415a-a9b7-5402d16cde52",
       "slug": "notation",
-      "name": "Notation"
+      "name": "Notation",
+      "status": "wip"
     },
     {
       "uuid": "2e33bf0e-d513-4836-a1db-58e17f2f6caa",
       "slug": "macros",
-      "name": "Macros"
+      "name": "Macros",
+      "status": "wip"
     }
   ],
   "key_features": [

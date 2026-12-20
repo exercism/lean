@@ -1,9 +1,9 @@
 # This workflow brings the practice exercises up to date with
 # problem-specifications and opens a PR with the result.
 #
-# It includes every new canonical test case in the exercises' `tests.toml`,
-# regenerates their test files with their test generators, and verifies the
-# example solutions against the new tests.
+# `bin/run-generator -r` fetches configlet, syncs docs, metadata and tests
+# (including every new canonical case in `tests.toml`) and regenerates every
+# test file. The example solutions of the changed exercises are then verified.
 # The PR says which exercises' example solutions fail the new tests, so a
 # maintainer knows what is left to fix before merging.
 #
@@ -14,7 +14,6 @@
 # or closes and reopens it.
 #
 # Requires scripts:
-# - bin/fetch-configlet
 # - bin/run-generator
 # - bin/verify-exercises
 
@@ -44,26 +43,22 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Fetch configlet
+      - name: Sync with problem-specifications and regenerate all test files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bin/fetch-configlet
+        run: bin/run-generator -r
 
-      - name: Include new canonical test cases
-        run: bin/configlet sync --tests include --update --yes
-
-      - name: Regenerate and verify the updated exercises
+      - name: Verify the updated exercises
         shell: bash
         run: |
           set -euo pipefail
           mapfile -t slugs < <(
-            git diff --name-only -- 'exercises/practice/*/.meta/tests.toml' |
-              cut -d/ -f3 | sort -u
+            git status --porcelain -- exercises/practice |
+              awk '{ print $NF }' | cut -d/ -f3 | sort -u
           )
           passed=()
           failing=()
           for slug in "${slugs[@]}"; do
-            bin/run-generator -g "${slug}"
             if bin/verify-exercises "${slug}"; then
               passed+=("${slug}")
             else
@@ -74,7 +69,7 @@ jobs:
           {
             echo "This PR was generated automatically by a scheduled workflow."
             echo
-            echo "It includes the new canonical test cases from problem-specifications and regenerates the test files with their test generators."
+            echo "It runs \`bin/run-generator -r\`: docs, metadata and new canonical test cases from problem-specifications, and regenerated test files."
             echo
             if [[ ${#passed[@]} -gt 0 ]]; then
               echo "Example solution passes the new tests:"
@@ -100,4 +95,3 @@ jobs:
           body-path: ${{ runner.temp }}/pr-body.md
           branch: sync-tests-auto
           delete-branch: true
-          add-paths: exercises/practice

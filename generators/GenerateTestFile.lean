@@ -124,10 +124,12 @@ def getPath (exercise : String) : IO String := do
       List.head!
     return s!"{directory}/exercises/{exercise}"
   catch _ =>
+    -- Either configlet or its cache of problem-specifications is missing:
+    -- fetch configlet, then run it online so that it clones the cache.
     fetchConfiglet
     let info ← IO.Process.run {
       cmd := "bin/configlet",
-      args := #["info", "-o", "-v", "d"]
+      args := #["info", "-v", "d"]
     }
     let dirPrefix := "Using cached 'problem-specifications' dir: "
     let directory := info.splitOn "\n" |>

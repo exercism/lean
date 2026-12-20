@@ -13,6 +13,12 @@
 # and Test generators workflows run on it only after a maintainer pushes to it
 # or closes and reopens it.
 #
+# Run Configlet Sync, an Exercism org-wide workflow, also runs monthly: it
+# opens a PR for docs and metadata and an issue when tests are out of sync.
+# This PR includes the same docs and metadata changes, so whichever of the two
+# PRs is merged first, the other one shrinks to the rest on its next run, and
+# merging this PR fixes what that issue reports.
+#
 # Requires scripts:
 # - bin/run-generator
 # - bin/verify-exercises
@@ -21,7 +27,9 @@ name: Sync tests with problem-specifications
 
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    # Same day as Run Configlet Sync (run-configlet-sync.yml, 00:00 on the
+    # 28th), six hours later, so both monthly sync PRs arrive together.
+    - cron: "0 6 28 * *"
   workflow_dispatch:
 
 permissions:

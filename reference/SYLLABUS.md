@@ -836,7 +836,7 @@ Each brief has the same parts.
   `config.json` lists every concept, and every exercise with `"status": "wip"` and the prerequisites of the table above.
   `reference/config.json.additions` is gone.
 - **What checks them now:** `configlet lint`, `bin/sort-concepts --check` and `bin/sync-concept-introductions --check` (the Concepts workflow), `bin/update-from-templates` (pre-commit), and `bin/verify-exercises`, which runs every exemplar against its tests.
-  `bin/check-concept-generators`, run by the Concept generators workflow, replaces `bin/check-reference-generators`: an exercise with a test generator must have a test file in sync with it.
+  `bin/check-generators`, run by the Test generators workflow, replaces `bin/check-reference-generators`: every exercise, concept and practice, must have a test generator and a test file in sync with it.
   It fails on any uncommitted change in an exercise's folder, so commit before running it.
 - **Concepts are `wip` too (2026-12-18):** every entry of the `concepts` array has `"status": "wip"`, the key that exercism/website PR 13720 adds (`wip`, `beta`, `active`; a concept without the key is `active`).
   A `wip` concept is left out of the concept map, the concept count and the track summary, and gets no "new concept" site update until it leaves `wip`.

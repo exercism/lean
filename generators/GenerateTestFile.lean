@@ -111,31 +111,33 @@ def addPracticeExercise (exercise : String) (as : List String) : IO Unit := do
   }
   let _ <- child.wait
 
-def getPath (exercise : String) : IO String := do
-  try
-    let info ← IO.Process.run {
-      cmd := "bin/configlet",
-      args := #["info", "-o", "-v", "d"]
-    }
-    let dirPrefix := "Using cached 'problem-specifications' dir: "
-    let directory := info.splitOn "\n" |>
-      List.filter (·.startsWith dirPrefix) |>
-      List.map (·.dropPrefix dirPrefix) |>
-      List.head!
-    return s!"{directory}/exercises/{exercise}"
-  catch _ =>
-    fetchConfiglet
-    let info ← IO.Process.run {
-      cmd := "bin/configlet",
-      args := #["info", "-o", "-v", "d"]
-    }
-    let dirPrefix := "Using cached 'problem-specifications' dir: "
-    let directory := info.splitOn "\n" |>
-      List.filter (·.startsWith dirPrefix) |>
-      List.map (·.dropPrefix dirPrefix) |>
-      List.head!
-    return s!"{directory}/exercises/{exercise}"
+/-- The directory of configlet's cached copy of problem-specifications.
+Runs configlet offline, so it fails if configlet or the cache is missing. -/
+def cachedProbSpecsDir : IO String := do
+  let info ← IO.Process.run {
+    cmd := "bin/configlet",
+    args := #["info", "-o", "-v", "d"]
+  }
+  let dirPrefix := "Using cached 'problem-specifications' dir: "
+  match info.splitOn "\n" |>.find? (·.startsWith dirPrefix) with
+  | some line => return (line.dropPrefix dirPrefix).toString
+  | none => throw <| IO.userError "configlet did not report its problem-specifications cache"
 
+def getPath (exercise : String) : IO String := do
+  let directory ← try
+    cachedProbSpecsDir
+  catch _ =>
+    -- Either configlet or its cache of problem-specifications is missing:
+    -- fetch configlet and run it online, which clones the cache.
+    -- When configlet clones the cache, it does not report the cache's
+    -- directory, so ask for it again offline.
+    fetchConfiglet
+    let _ ← IO.Process.run {
+      cmd := "bin/configlet",
+      args := #["info", "-v", "d"]
+    }
+    cachedProbSpecsDir
+  return s!"{directory}/exercises/{exercise}"
 
 def isConceptExercise (exercise : String) : IO Bool :=
   System.FilePath.pathExists (System.FilePath.mk s!"exercises/concept/{exercise}")

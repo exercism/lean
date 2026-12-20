@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+
+# Synopsis:
+# Check that every exercise, concept and practice, has a test file generated
+# by its test generator.
+#
+# For each exercise in `exercises/concept/` and `exercises/practice/`:
+# - a test generator must exist in
+#   `generators/Generator/Generator/<PascalCaseSlug>Generator.lean`;
+# - the test file `<PascalCaseSlug>Test.lean` is deleted and regenerated with
+#   `bin/run-generator -g <slug>`, and the check fails if that changes, creates
+#   or removes any file in the exercise's directory.
+#
+# Deleting the test file first means that an exercise whose generator is not
+# registered in `generators/Generator/Generator.lean`, or whose generator
+# fails, is reported instead of silently keeping its old test file.
+#
+# Practice exercises read their canonical data from problem-specifications
+# through configlet's cache, so `bin/configlet` must be present.
+# Commit your changes first: an uncommitted change in an exercise's directory
+# fails the check too.
+#
+# Example: check all exercises
+# bin/check-generators
+#
+# Example: check some exercises
+# bin/check-generators ferry-toll bob
+
+set -eo pipefail
+
+die() { echo "$*" >&2; exit 1; }
+
+required_tool() {
+    command -v "${1}" >/dev/null 2>&1 ||
+        die "${1} is required but not installed. Please install it and make sure it's in your PATH."
+}
+
+required_tool git
+required_tool lake
+
+pascal_case() {
+    local slug="${1}" word result=""
+    local IFS='-'
+    for word in ${slug}; do
+        result+="${word^}"
+    done
+    printf '%s' "${result}"
+}
+
+exercise_dir_of() {
+    local slug="${1}"
+    if [[ -d "exercises/concept/${slug}" ]]; then
+        printf 'exercises/concept/%s' "${slug}"
+    elif [[ -d "exercises/practice/${slug}" ]]; then
+        printf 'exercises/practice/%s' "${slug}"
+    else
+        die "error: no exercise directory for ${slug} in exercises/concept or exercises/practice"
+    fi
+}
+
+if [[ $# -gt 0 ]]; then
+    slugs=("$@")
+else
+    slugs=()
+    shopt -s nullglob
+    for dir in exercises/concept/*/ exercises/practice/*/; do
+        slugs+=("$(basename "${dir}")")
+    done
+    shopt -u nullglob
+fi
+
+checked=0
+missing=()
+failed=()
+
+for slug in "${slugs[@]}"; do
+    exercise_dir=$(exercise_dir_of "${slug}")
+    pascal=$(pascal_case "${slug}")
+
+    if [[ ! -f "generators/Generator/Generator/${pascal}Generator.lean" ]]; then
+        echo "error: ${exercise_dir} has no test generator generators/Generator/Generator/${pascal}Generator.lean" >&2
+        missing+=("${slug}")
+        continue
+    fi
+
+    echo "Checking ${exercise_dir}"
+    rm -f "${exercise_dir}/${pascal}Test.lean"
+    if ! bin/run-generator -g "${slug}" > /dev/null; then
+        echo "error: bin/run-generator -g ${slug} failed" >&2
+    fi
+
+    if [[ -n "$(git status --porcelain -- "${exercise_dir}")" ]]; then
+        echo "error: ${exercise_dir} is not in sync with its test generator" >&2
+        git --no-pager diff -- "${exercise_dir}" >&2
+        git status --porcelain -- "${exercise_dir}" >&2
+        failed+=("${slug}")
+    fi
+    ((++checked))
+done
+
+echo
+echo "Checked ${checked} exercise(s) against their test generator."
+
+status=0
+
+if [[ ${#missing[@]} -gt 0 ]]; then
+    echo "No test generator: ${missing[*]}" >&2
+    echo "Run 'bin/run-generator -s <slug>' for each, write the generator, then 'bin/run-generator -g <slug>'." >&2
+    status=1
+fi
+
+if [[ ${#failed[@]} -gt 0 ]]; then
+    echo "Out of sync: ${failed[*]}" >&2
+    echo "Run 'bin/run-generator -g <slug>' for each and commit the result." >&2
+    status=1
+fi
+
+exit "${status}"

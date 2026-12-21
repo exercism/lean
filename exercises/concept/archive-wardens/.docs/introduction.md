@@ -1,12 +1,18 @@
 # Introduction
 
 Types often have a part in common.
-A tool and a lamp both have a name and a weight, and each has something of its own.
-Instead of writing the common fields twice, a structure can extend another structure, and a class can extend another class.
+A tool and a lamp both have a name and a weight, and each has something of its own: a tool wears out, and a lamp burns oil.
+
+You could write the fields `name` and `weight` in both structures.
+But then every function that only needs a name and a weight has to be written twice as well, once for each type.
+
+**Inheritance** avoids the repetition: a new type is built on top of an existing one, takes over everything that the existing one has, and adds to it.
+In Lean, a structure can extend another structure, and a class can extend another class.
 
 ## Extending a structure
 
-`extends` gives a structure all the fields of another one, which is called its parent.
+`extends` gives a structure all the fields of another one.
+The structure that is extended is called the **parent**, and the new one is called the **child**.
 
 ```lean
 structure Item where
@@ -17,37 +23,55 @@ structure Item where
 structure Tool extends Item where
   uses : Nat
   deriving Repr
+```
 
+A `Tool` has three fields: `name` and `weight`, which come from `Item`, and `uses`, which is its own.
+A value is built as if all three had been declared in `Tool`.
+
+```lean
 def pick : Tool := { name := "pick", weight := 6, uses := 40 }
 def chalk : Tool := { name := "chalk", uses := 12 }
 ```
 
-The fields of the parent are fields of the new structure, with their default values.
-They are read, and updated, like its own fields.
+`chalk` gives no weight, so it gets the default value that `Item` declares.
+The fields of the parent are read like the child's own fields.
 
 ```lean
-#eval pick.name                            -- "pick"
-#eval chalk.weight                         -- 1
+#eval pick.name    -- "pick"
+#eval pick.uses    -- 40
+#eval chalk.weight -- 1
+```
+
+They are updated like its own fields too.
+
+```lean
 #eval { pick with weight := 5, uses := 39 }
 -- { toItem := { name := "pick", weight := 5 }, uses := 39 }
 ```
 
 ## The parent inside the child
 
-The last answer shows how a `Tool` is stored: it holds a whole `Item`, in a field called `toItem`, next to its own fields.
+Look at the last answer again: it is not printed as three fields side by side.
+It shows how a `Tool` is really stored: it holds a whole `Item`, in a field called `toItem`, next to its own field `uses`.
+Lean creates this field for every parent, and names it `to` followed by the name of the parent.
 
-In Lean, a `Tool` is not an `Item`.
-A function that takes an `Item` does not accept a `Tool`, but it accepts the tool's `toItem`.
+This matters as soon as a function asks for an `Item`.
 
 ```lean
 def label (item : Item) : String :=
   s!"{item.name} ({item.weight} stone)"
+```
 
+If you come from a language with classes, such as Python or Java, you may expect `label pick` to work, because "a tool is an item".
+In Lean, a `Tool` is not an `Item`: they are two different types, and `label pick` is a type error.
+A tool contains an item, though, and `toItem` hands it over.
+
+```lean
 #eval label pick.toItem -- "pick (6 stone)"
 ```
 
 Dot notation is more forgiving.
-A function in the namespace of the parent can be called on a value of the child, and Lean passes the parent part for you.
+When a function is in the namespace of the parent, it can be called with a dot on a value of the child, and Lean passes the parent part for you.
 
 ```lean
 def Item.isHeavy (item : Item) : Bool :=
@@ -57,10 +81,12 @@ def Item.isHeavy (item : Item) : Bool :=
 #eval chalk.isHeavy -- false
 ```
 
+So a function that is written once for `Item` serves every structure that extends it.
+
 ## Extending a class
 
-A class can extend another class in the same way.
-An instance of the new class provides the methods of both.
+A type class is an interface: a list of methods that a type provides.
+A class can extend another class, which means that it asks for everything that the parent asks for, and for some more.
 
 ```lean
 class Named (α : Type) where
@@ -68,7 +94,12 @@ class Named (α : Type) where
 
 class Priced (α : Type) extends Named α where
   price : α → Nat
+```
 
+Read `Priced` as: a type is `Priced` if it is `Named`, and has a price as well.
+An instance of the child class provides the methods of both.
+
+```lean
 structure Gem where
   kind : String
   carats : Nat
@@ -78,8 +109,10 @@ instance : Priced Gem where
   price gem := gem.carats * 100
 ```
 
-A function that asks for `Priced` can use the methods of `Named` as well.
-And a type with a `Priced` instance can be used wherever a `Named` instance is asked for: the one instance covers both.
+This one instance does two jobs.
+
+- A function that asks for `Priced` can use the methods of `Named` as well, because every `Priced` type has them.
+- `Gem` can be used wherever a `Named` instance is asked for, although nobody wrote `instance : Named Gem`.
 
 ```lean
 def priceTag [Priced α] (x : α) : String :=
@@ -94,9 +127,13 @@ def ruby : Gem := { kind := "ruby", carats := 3 }
 #eval shout ruby    -- "RUBY"
 ```
 
+`priceTag` only asks for `Priced`, and still calls `Named.name`.
+`shout` only asks for `Named`, and still accepts a gem.
+
 ## Default methods
 
-A class can give a method a default implementation, after `:=`.
+Often, one method of a class can be written with the help of the others, in a way that is right for most types.
+A class can give such a method a **default implementation**, after `:=`.
 The default is a function, and it may use the other methods of the class.
 
 ```lean
@@ -105,7 +142,8 @@ class Greeter (α : Type) where
   greeting : α → String := fun x => s!"Hello, {name x}!"
 ```
 
-An instance may leave out a method that has a default, or define it anyway, which overrides the default.
+An instance may now leave `greeting` out, and get the default.
+It may also define `greeting` anyway, which is called **overriding** the default.
 
 ```lean
 structure Guest where
@@ -124,3 +162,11 @@ instance : Greeter Captain where
 #eval Greeter.greeting (Guest.mk "Ana")  -- "Hello, Ana!"
 #eval Greeter.greeting (Captain.mk "Bo") -- "Aye aye, Captain Bo!"
 ```
+
+The guest gets the greeting that the class wrote, and the captain gets one of its own.
+
+~~~~exercism/note
+Defaults and `extends` work well together.
+A parent class can declare the few methods that every type must write, and a child class can add methods with defaults that are built from them.
+A new type then only writes the few, and gets the rest for free.
+~~~~

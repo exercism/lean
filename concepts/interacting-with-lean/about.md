@@ -1,10 +1,15 @@
 # About
 
-A Lean file is not only a program: it is also a place to ask Lean questions.
-A line that starts with `#` is a command for you.
-Lean answers it while it checks the file, and the command is not a part of the compiled program.
-You have used `#eval` since the first exercise.
-This concept shows more commands, and a few tools for finding a mistake.
+Programs rarely work at the first try.
+Finding out why is a skill of its own, and most of it is asking good questions: what does this piece return, what type does that name have, and does this function ever get called at all?
+
+In many languages, you answer such questions by running the program and printing things.
+In Lean, you can ask the file itself.
+A line that starts with `#` is a **command**: a question for Lean, which it answers while it checks the file.
+A command is not a part of the compiled program, so you can add and remove commands freely.
+
+You have used one command since the first exercise, `#eval`.
+This concept shows more of them, and two tools for the times when something goes wrong at run time.
 
 The examples use this function:
 
@@ -13,7 +18,7 @@ def area (width height : Nat) : Nat :=
   width * height
 ```
 
-## `#eval`
+## `#eval`: what is the value?
 
 `#eval` computes a value and shows it.
 
@@ -21,11 +26,15 @@ def area (width height : Nat) : Nat :=
 #eval area 3 4 -- 12
 ```
 
+When a function gives a wrong answer, the first thing to try is a smaller question.
+Evaluate the function on the simplest arguments that you can think of, where you know the answer without a calculation: an empty list, a zero, a list with one element.
+A mistake is much easier to see in `area 1 1` than in the middle of a long computation.
+
 Lean has to know how to show the value.
 A function cannot be shown, so `#eval area` is an error.
 Your own types can be shown once they have `deriving Repr`.
 
-## `#check`
+## `#check`: what is the type?
 
 `#check` shows the type of an expression, without computing anything.
 
@@ -34,17 +43,23 @@ Your own types can be shown once they have `deriving Repr`.
 #check area 3   -- area 3 : Nat → Nat
 ```
 
+The second line explains a kind of error that is easy to make: with one argument missing, the result is not a number, but a function that still waits for the height.
+
 With only the name of a function, `#check` shows the function as it was declared, with the names and the order of its parameters.
-This also works for the functions of the standard library, so it is a quick way to look one up.
 
 ```lean
 #check area          -- area (width height : Nat) : Nat
 #check String.length -- String.length (b : String) : Nat
 ```
 
-## `#print`
+This is worth a habit.
+Two parameters of the same type can be swapped by accident, and Lean will not complain, because the types still fit.
+`#check` shows which one comes first.
+It works for the functions of the standard library too, so it is a quick way to look one up.
 
-`#print` shows how a name is defined.
+## `#print`: how is it defined?
+
+`#print` shows the definition behind a name.
 For a function, it shows the body.
 For a structure, it shows the fields and the constructor.
 
@@ -54,7 +69,9 @@ For a structure, it shows the fields and the constructor.
 -- fun width height => width * height
 ```
 
-## `#guard`
+Use it when you want to know what a function really does, and not what its name promises.
+
+## `#guard`: is this still true?
 
 `#guard` computes a `Bool`.
 When the result is `true`, it says nothing.
@@ -65,12 +82,17 @@ When the result is `false`, it is an error, and Lean shows it at that line.
 #guard area 0 9 == 0
 ```
 
-A `#eval` shows an answer once, and you have to read it.
-A `#guard` stays in the file as a small test: if a later change breaks the function, the line turns into an error.
+A `#eval` shows an answer once, and you have to read it and judge it.
+A `#guard` stays in the file as a small test.
+If a later change breaks the function, the line turns into an error, and you hear about it at once.
 
-## Tracing with `dbg_trace`
+A good routine is to turn every `#eval` that taught you something into a `#guard`.
 
-Sometimes the result of a function is wrong, and you need to see what happens on the way.
+## `dbg_trace`: what happens on the way?
+
+Sometimes the result is wrong, and the small questions do not show why.
+Then you need to watch the function work.
+
 `dbg_trace` prints a message each time the code below it runs.
 Its message can contain values in braces, as in `s!"…"`.
 
@@ -89,13 +111,16 @@ def countdown (n : Nat) : List Nat :=
 ```
 
 The trace shows every call with its argument, in the order in which the calls happen.
-`dbg_trace` is a tool for looking: remove it when you have found the mistake.
+For a recursive function, this is often all it takes.
+You know which arguments the calls should have, so the first line that surprises you is where the mistake is.
 
-## Panics
+`dbg_trace` is a tool for looking, and not a part of the solution: remove it when you have found the mistake.
 
-Some functions have no good answer for some arguments.
+## Panics: what went wrong?
+
+Some functions have no good answer for some arguments: the element at index `5` of a list with three elements, for example.
 You have used the safe versions, which return an `Option`: `xs[i]?` and `head?`.
-Their counterparts with a `!` return the value itself, and panic when there is none.
+Their counterparts with a `!` return the value itself, and **panic** when there is none.
 
 ```lean
 #eval [10, 20, 30][1]! -- 20
@@ -104,9 +129,15 @@ Their counterparts with a `!` return the value itself, and panic when there is n
 -- 0
 ```
 
-A panic does not stop the program.
+In many languages, such a mistake stops the program.
+In Lean, a panic does not.
 It prints a message that starts with `PANIC`, and the program goes on with a default value: `0` for a number, `""` for a string, `[]` for a list.
-So a panic often shows up as a wrong result somewhere else, and the message is the clue to its cause.
+
+~~~~exercism/caution
+Because the program goes on, a panic often shows up as a wrong result somewhere else.
+A sum that is too small may come from an index that was out of range, far away from the sum.
+When a result makes no sense, look for a line that starts with `PANIC` in the output: its message says what happened.
+~~~~
 
 Your own functions can panic with `panic!` and a message.
 
@@ -121,3 +152,14 @@ def half (n : Nat) : Nat :=
 
 Prefer a function that cannot panic, such as one that returns an `Option`.
 Keep `panic!` for cases that should never happen.
+
+## Which tool for which question
+
+| Question                                                        | Tool                |
+| --------------------------------------------------------------- | ------------------- |
+| What does this expression give?                                 | `#eval`             |
+| What type does it have, and in which order are the parameters?  | `#check`            |
+| What does this function really do?                              | `#print`            |
+| Does this still hold after my change?                           | `#guard`            |
+| Which calls happen, and with which arguments?                   | `dbg_trace`         |
+| Why is there a default value where a real one should be?        | the `PANIC` message |

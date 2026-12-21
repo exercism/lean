@@ -50,8 +50,8 @@ def genTestCase (exercise : String) (case : TreeMap.Raw String Json) : String :=
         let mut sumFreqs := 0.0
         for i in [:expectedFreqs.size] do
           let expected := expectedFreqs[i]!
-          let squared := (max actualFreqs[i]! expected - min actualFreqs[i]! expected) ^ 2
-          sumFreqs := sumFreqs + (squared.toFloat / expected.toFloat)
+          let diff := actualFreqs[i]!.toFloat - expected.toFloat
+          sumFreqs := sumFreqs + diff * diff / expected.toFloat
         let result := (sumFreqs * 1000).toUInt32.toNat
         assert := assert ++ assertInRange result 0 44263
         return assert)"

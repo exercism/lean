@@ -63,6 +63,15 @@ def seatOrZero (row : Nat) : Nat :=
 #eval seatOrZero 30 -- 0
 ```
 
+## Which case is it?
+
+`isSome` and `isNone` check which case you have, without giving the value.
+
+```lean
+#eval (findSeat 2).isSome  -- true
+#eval (findSeat 12).isNone -- true
+```
+
 ## A default value: `getD`
 
 `getD` returns the value inside an option, or a default value when there is none.

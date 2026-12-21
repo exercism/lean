@@ -47,6 +47,12 @@ So a list is always one of two things: the empty list, or a first value in front
 `take n` keeps the first `n` values, and `drop n` removes them.
 Neither complains when the list is shorter than `n`: they take or drop what there is.
 
+`List.range n` builds the list of the numbers from `0` up to, but not including, `n`.
+
+```lean
+#eval List.range 4 -- [0, 1, 2, 3]
+```
+
 ## Getting one value
 
 Getting a single value may fail, because the list may be empty, or too short.

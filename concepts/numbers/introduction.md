@@ -79,6 +79,13 @@ A negative literal needs parentheses when it is a function argument.
 
 Without the parentheses, Lean reads `difference 3 -5` as a subtraction: `(difference 3) - 5`.
 
+`Int.natAbs` gives the absolute value of an `Int`: its distance from `0`, as a `Nat`.
+
+```lean
+#eval Int.natAbs (-5) -- 5
+#eval Int.natAbs 3    -- 3
+```
+
 ## Comparing numbers
 
 You can compare numbers with `<`, `<=`, `>`, `>=`, `==` and `!=`.

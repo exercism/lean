@@ -47,6 +47,12 @@ So a list is always one of two things: the empty list, or a first value in front
 `take n` keeps the first `n` values, and `drop n` removes them.
 Neither complains when the list is shorter than `n`: they take or drop what there is.
 
+`List.range n` builds the list of the numbers from `0` up to, but not including, `n`.
+
+```lean
+#eval List.range 4 -- [0, 1, 2, 3]
+```
+
 ## Getting one value
 
 Getting a single value may fail, because the list may be empty, or too short.
@@ -127,7 +133,6 @@ So values are added at the front, and a function that needs many values by posit
 #eval [3, 1, 2].tail           -- [1, 2]
 #eval [3, 1, 2].dropLast       -- [3, 1]
 #eval List.replicate 3 "ab"    -- ["ab", "ab", "ab"]
-#eval List.range 5             -- [0, 1, 2, 3, 4]
 #eval [1, 2, 3].zip ["a", "b"] -- [(1, "a"), (2, "b")]
 #eval [1, 2, 2, 3].eraseDups   -- [1, 2, 3]
 ```

@@ -63,6 +63,17 @@ def seatOrZero (row : Nat) : Nat :=
 #eval seatOrZero 30 -- 0
 ```
 
+## Which case is it?
+
+`isSome` and `isNone` check which case you have, without giving the value.
+
+```lean
+#eval (findSeat 2).isSome  -- true
+#eval (findSeat 12).isNone -- true
+```
+
+A `match` is usually better than `isSome` followed by a second step that fetches the value, because the `match` does both at once.
+
 ## A default value: `getD`
 
 `getD` returns the value inside an option, or a default value when there is none.
@@ -118,17 +129,6 @@ Read it as "or else".
 #eval findSeat 12 <|> findSeat 1 -- some 4
 #eval findSeat 1 <|> findSeat 2  -- some 4
 ```
-
-## Which case is it?
-
-`isSome` and `isNone` check which case you have, without giving the value.
-
-```lean
-#eval (findSeat 2).isSome  -- true
-#eval (findSeat 12).isNone -- true
-```
-
-A `match` is usually better than `isSome` followed by a second step that fetches the value, because the `match` does both at once.
 
 ## Keeping a value only if it passes a test
 

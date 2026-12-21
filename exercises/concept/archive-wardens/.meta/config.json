@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ArchiveWardens.lean"
+    ],
+    "test": [
+      "ArchiveWardensTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about inheritance by building the brass wardens of the Builders' archive."
+}

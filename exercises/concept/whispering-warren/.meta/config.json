@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "WhisperingWarren.lean"
+    ],
+    "test": [
+      "WhisperingWarrenTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about mutual recursion by drawing a warren of chambers and passages."
+}

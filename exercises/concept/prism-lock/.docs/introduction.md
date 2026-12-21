@@ -1,61 +1,122 @@
 # Introduction
 
-A number in a computer is a row of bits.
-Bitwise operations work on those bits directly, which is how programs pack several small values into one number, set flags, or read binary file formats.
+A number in a computer is a row of bits, each of them `0` or `1`.
+The byte `0b00000101` is the number `5`: from the right, the bits count for `1`, `2`, `4`, `8` and so on, and `5` is `4 + 1`.
 
-## Bitwise operators
+Arithmetic treats the row as one number.
+**Bitwise operations** work on the bits themselves.
+That is how programs pack several small values into one number, keep eight yes-or-no flags in one byte, and read binary file formats.
 
-| operator | meaning                                 | example                                |
-| -------- | --------------------------------------- | -------------------------------------- |
-| `&&&`    | and: a bit is `1` if it is `1` in both  | `0b1100 &&& 0b1010 = 0b1000`           |
-| `\|\|\|` | or: a bit is `1` if it is `1` in either | `0b1100 \|\|\| 0b1010 = 0b1110`        |
-| `^^^`    | xor: a bit is `1` if the bits differ    | `0b1100 ^^^ 0b1010 = 0b0110`           |
-| `~~~`    | not: every bit is flipped               | `~~~(0b00001111 : UInt8) = 0b11110000` |
-| `<<<`    | shift left: bits move to the left       | `0b0011 <<< 2 = 0b1100`                |
-| `>>>`    | shift right: bits move to the right     | `0b1100 >>> 2 = 0b0011`                |
+The examples below write numbers in binary, with the prefix `0b`, or in hexadecimal, with the prefix `0x`.
+One hexadecimal digit stands for four bits, so `0xFF` is eight `1` bits.
+Lean still shows results in decimal.
+
+## Combining bits
+
+Three operators combine two numbers bit by bit: the bit at each position of the result depends only on the two bits at that position.
+
+| operator | name | a bit of the result is `1` when…         |
+| -------- | ---- | ---------------------------------------- |
+| `&&&`    | and  | it is `1` in both numbers                |
+| `\|\|\|` | or   | it is `1` in at least one of the numbers |
+| `^^^`    | xor  | it is `1` in exactly one of the numbers  |
+
+Here are all three on the same two numbers:
+
+| expression   | bits   | value |
+| ------------ | ------ | ----- |
+| `a`          | `1100` | `12`  |
+| `b`          | `1010` | `10`  |
+| `a &&& b`    | `1000` | `8`   |
+| `a \|\|\| b` | `1110` | `14`  |
+| `a ^^^ b`    | `0110` | `6`   |
 
 ```lean
 #eval (0b1100 : UInt8) &&& 0b1010 -- 8
 #eval (0b1100 : UInt8) ||| 0b1010 -- 14
 #eval (0b1100 : UInt8) ^^^ 0b1010 -- 6
-#eval ~~~(0b00001111 : UInt8)     -- 240
-#eval (0b0011 : UInt8) <<< 2      -- 12
-#eval (0b1100 : UInt8) >>> 2      -- 3
 ```
 
-Shifting left by `n` multiplies by `2^n`, and shifting right by `n` divides by `2^n`, rounding down.
-On a fixed-width number, bits that are shifted past the edge are lost.
-This holds for `n` smaller than the number of bits: a larger `n` wraps around too, so `(1 : UInt8) <<< 8` is `1`, not `0`.
+They are the `&&`, `||` and `^^` of `Bool`, applied to every pair of bits at once, and written with three characters.
 
-These operators work on `Nat` and on all fixed-width integer types, except `~~~`, which needs a fixed width to know how many bits to flip.
+`~~~` takes one number and flips every bit.
+
+```lean
+#eval ~~~(0b00001111 : UInt8) -- 240
+```
+
+The result is `0b11110000`, which is `240`.
+`~~~` needs to know how many bits there are, so it works on the fixed-width types, and not on `Nat`.
+
+## Shifting
+
+`<<<` moves all the bits to the left, and fills up with zeros on the right.
+`>>>` moves them to the right, and the bits that fall off the right end are gone.
+
+| expression     | bits       | value |
+| -------------- | ---------- | ----- |
+| `0b0011`       | `00000011` | `3`   |
+| `0b0011 <<< 2` | `00001100` | `12`  |
+| `0b1100 >>> 2` | `00000011` | `3`   |
+| `0b0110 >>> 2` | `00000001` | `1`   |
+
+```lean
+#eval (0b0011 : UInt8) <<< 2 -- 12
+#eval (0b1100 : UInt8) >>> 2 -- 3
+#eval (0b0110 : UInt8) >>> 2 -- 1
+```
+
+Shifting left by `n` multiplies by `2 ^ n`, and shifting right by `n` divides by `2 ^ n`, rounding down.
+In decimal, the same thing happens when you add a zero at the end of a number, or strike its last digit.
+
+On a fixed-width number, bits that are shifted past the left edge are lost too.
+To keep them, convert to a wider type before the shift.
+
+```lean
+#eval (0xFF : UInt8) <<< 4          -- 240
+#eval (0xFF : UInt8).toUInt16 <<< 4 -- 4080
+```
 
 ## Masks
 
-A mask is a number whose `1` bits select the part of another number that you care about.
-`&&&` with a mask keeps only those bits.
+A **mask** is a number whose `1` bits mark the part of another number that you care about.
+What happens to the marked bits depends on the operator.
+
+| operation       | effect on the bits that the mask marks | on the other bits |
+| --------------- | -------------------------------------- | ----------------- |
+| `x &&& mask`    | kept                                   | cleared to `0`    |
+| `x \|\|\| mask` | set to `1`                             | kept              |
+| `x ^^^ mask`    | flipped                                | kept              |
+
+`&&&` with a mask cuts a piece out of a number.
 
 ```lean
 #eval (0x1234 : UInt16) &&& 0x00FF -- 52
+```
+
+`0x1234` has sixteen bits, and the mask `0x00FF` marks the lowest eight.
+What is left is `0x34`, which is `52`.
+
+To get at a piece that is not at the right end, shift it there first, and then mask.
+
+```lean
 #eval ((0x1234 : UInt16) >>> 8) &&& 0x00FF -- 18
 ```
 
-`0x34` is `52` and `0x12` is `18`: the mask `0x00FF` keeps the lowest 8 bits.
-Shifting first moves other bits into that position.
+The shift turns `0x1234` into `0x0012`, which is `18`.
 
-`|||` with a mask sets bits, and `^^^` with a mask flips them.
+Going the other way, shifts and `|||` put pieces together into one number.
+
+```lean
+#eval ((0x12 : UInt16) <<< 8) ||| 0x34 -- 4660
+```
+
+The shift makes room on the right, eight zero bits, and `|||` drops the second piece into that room.
+`4660` is `0x1234`.
+
+`|||` and `^^^` with a mask set and flip single bits.
 
 ```lean
 #eval (0b0001 : UInt8) ||| 0b0100 -- 5
 #eval (0b0101 : UInt8) ^^^ 0b0100 -- 1
 ```
-
-## Testing a bit
-
-`Nat.testBit n i` tells you whether bit `i` of `n` is `1`, counting from `0` at the right.
-
-```lean
-#eval Nat.testBit 0b0101 0 -- true
-#eval Nat.testBit 0b0101 1 -- false
-```
-
-For an unsigned fixed-width number, convert it with `toNat` first, or test with a mask: `x &&& (1 <<< i) != 0`.

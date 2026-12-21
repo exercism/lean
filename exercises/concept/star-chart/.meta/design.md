@@ -12,6 +12,7 @@ The goal of this exercise is to teach tuples in Lean.
 - Know how to take a tuple apart with `let` and in an anonymous function.
 - Know how to use tuple patterns in `match`.
 - Know how to return several values as a tuple.
+- Know how to give a type a second name with `abbrev`.
 
 ## Out of scope
 
@@ -27,6 +28,7 @@ The goal of this exercise is to teach tuples in Lean.
 - `.1`, `.2`, `.fst`, `.snd`
 - destructuring with `let`
 - tuple patterns
+- `abbrev`
 
 ## Prerequisites
 

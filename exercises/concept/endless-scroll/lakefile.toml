@@ -1,0 +1,19 @@
+name = "endless-scroll"
+version = "0.1.0"
+defaultTargets = ["EndlessScrollTest"]
+testDriver = "EndlessScrollTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "EndlessScroll"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "EndlessScrollTest"
+root = "EndlessScrollTest"

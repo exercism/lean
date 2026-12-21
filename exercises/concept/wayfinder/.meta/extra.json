@@ -1,0 +1,462 @@
+[
+  {
+    "property": "tally",
+    "description": "three strokes",
+    "input": {},
+    "call": "Wayfinder.tally \"|||\"",
+    "expected": {
+      "lean": "some 3"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "one stroke",
+    "input": {},
+    "call": "Wayfinder.tally \"|\"",
+    "expected": {
+      "lean": "some 1"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "twelve strokes",
+    "input": {},
+    "call": "Wayfinder.tally \"||||||||||||\"",
+    "expected": {
+      "lean": "some 12"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "an empty mark is not a tally",
+    "input": {},
+    "call": "Wayfinder.tally \"\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "another symbol at the end",
+    "input": {},
+    "call": "Wayfinder.tally \"||-\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "another symbol at the start",
+    "input": {},
+    "call": "Wayfinder.tally \"x||\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "strokes with a space between them",
+    "input": {},
+    "call": "Wayfinder.tally \"|| |\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "tally",
+    "description": "digits are not a tally",
+    "input": {},
+    "call": "Wayfinder.tally \"3\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "readMark",
+    "description": "a mark in digits",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"12\"",
+    "expected": {
+      "lean": "some 12"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a mark in digits with no list",
+    "input": {},
+    "call": "Wayfinder.readMark [] \"40\"",
+    "expected": {
+      "lean": "some 40"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a tally",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"||||\"",
+    "expected": {
+      "lean": "some 4"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a name of the list",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"Lamp Hall\"",
+    "expected": {
+      "lean": "some 7"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "the last name of the list",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"Sump\"",
+    "expected": {
+      "lean": "some 31"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a part of a name",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"Lamp\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a name that the list does not have",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"Deep Gate\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "an empty mark",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Lamp Hall\", 7), (\"Echo Gallery\", 19), (\"Sump\", 31)] \"\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a name with no list",
+    "input": {},
+    "call": "Wayfinder.readMark [] \"Lamp Hall\"",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "digits win over a name",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"7\", 70)] \"7\"",
+    "expected": {
+      "lean": "some 7"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "a tally wins over a name",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"||\", 9)] \"||\"",
+    "expected": {
+      "lean": "some 2"
+    },
+    "task": 2
+  },
+  {
+    "property": "readMark",
+    "description": "the first of two equal names",
+    "input": {},
+    "call": "Wayfinder.readMark [(\"Sump\", 31), (\"Sump\", 32)] \"Sump\"",
+    "expected": {
+      "lean": "some 31"
+    },
+    "task": 2
+  },
+  {
+    "property": "Alternative Way",
+    "description": "failure has no reasons",
+    "input": {},
+    "call": "(failure : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".blocked [] : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "the first way is clear",
+    "input": {},
+    "call": "(Wayfinder.Way.clear 1 : Wayfinder.Way Nat) <|> (Wayfinder.Way.clear 2 : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".clear 1 : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "the first way is clear and the second is blocked",
+    "input": {},
+    "call": "(Wayfinder.Way.clear 1 : Wayfinder.Way Nat) <|> (Wayfinder.Way.blocked [\"b\"] : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".clear 1 : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "only the second way is clear",
+    "input": {},
+    "call": "(Wayfinder.Way.blocked [\"a\"] : Wayfinder.Way Nat) <|> (Wayfinder.Way.clear 2 : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".clear 2 : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "both ways are blocked",
+    "input": {},
+    "call": "(Wayfinder.Way.blocked [\"a\", \"b\"] : Wayfinder.Way Nat) <|> (Wayfinder.Way.blocked [\"c\"] : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".blocked [\"a\", \"b\", \"c\"] : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "failure before a clear way",
+    "input": {},
+    "call": "failure <|> (Wayfinder.Way.clear 2 : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".clear 2 : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "failure adds no reason",
+    "input": {},
+    "call": "(Wayfinder.Way.blocked [\"a\"] : Wayfinder.Way Nat) <|> failure",
+    "expected": {
+      "lean": ".blocked [\"a\"] : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "three ways that are blocked",
+    "input": {},
+    "call": "(Wayfinder.Way.blocked [\"a\"] : Wayfinder.Way Nat) <|> (Wayfinder.Way.blocked [\"b\"] : Wayfinder.Way Nat) <|> (Wayfinder.Way.blocked [\"c\"] : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".blocked [\"a\", \"b\", \"c\"] : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "the stair or else the ladder",
+    "input": {},
+    "call": "Wayfinder.stair 30 <|> Wayfinder.ladder 90",
+    "expected": {
+      "lean": ".clear \"ladder\" : Wayfinder.Way String"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "a guard that holds",
+    "input": {},
+    "call": "(do guard (1 < 2); return 5 : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".clear 5 : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "Alternative Way",
+    "description": "a guard that does not hold",
+    "input": {},
+    "call": "(do guard (2 < 1); return 5 : Wayfinder.Way Nat)",
+    "expected": {
+      "lean": ".blocked [] : Wayfinder.Way Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "wayDown",
+    "description": "the stair is clear",
+    "input": {},
+    "call": "Wayfinder.wayDown 0 90 50",
+    "expected": {
+      "lean": ".clear \"take the stair\" : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "the stair is clear at twelve steps",
+    "input": {},
+    "call": "Wayfinder.wayDown 12 400 0",
+    "expected": {
+      "lean": ".clear \"take the stair\" : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "the ladder is the first clear way",
+    "input": {},
+    "call": "Wayfinder.wayDown 30 90 50",
+    "expected": {
+      "lean": ".clear \"take the ladder\" : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "the ladder holds 150 stone",
+    "input": {},
+    "call": "Wayfinder.wayDown 13 150 0",
+    "expected": {
+      "lean": ".clear \"take the ladder\" : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "only the chute is clear",
+    "input": {},
+    "call": "Wayfinder.wayDown 30 200 40",
+    "expected": {
+      "lean": ".clear \"take the chute\" : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "no way is clear",
+    "input": {},
+    "call": "Wayfinder.wayDown 30 200 10",
+    "expected": {
+      "lean": ".blocked [\"the stair is 30 steps under water\", \"the ladder will not hold 200 stone\", \"the chute takes more than 10 fathoms of rope\"] : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "wayDown",
+    "description": "no way is clear by a hair",
+    "input": {},
+    "call": "Wayfinder.wayDown 13 151 39",
+    "expected": {
+      "lean": ".blocked [\"the stair is 13 steps under water\", \"the ladder will not hold 151 stone\", \"the chute takes more than 39 fathoms of rope\"] : Wayfinder.Way String"
+    },
+    "task": 4
+  },
+  {
+    "property": "firstOf",
+    "description": "the first option that holds a value",
+    "input": {},
+    "call": "Wayfinder.firstOf [none, some 3, some 4]",
+    "expected": {
+      "lean": "some 3"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "options that are all empty",
+    "input": {},
+    "call": "Wayfinder.firstOf [none, none, none]",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "no options at all",
+    "input": {},
+    "call": "(Wayfinder.firstOf [] : Option Nat)",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "a single option",
+    "input": {},
+    "call": "Wayfinder.firstOf [some \"rope\"]",
+    "expected": {
+      "lean": "some \"rope\""
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "the first way that is clear",
+    "input": {},
+    "call": "Wayfinder.firstOf [Wayfinder.stair 30, Wayfinder.ladder 200, Wayfinder.chute 50]",
+    "expected": {
+      "lean": ".clear \"chute\" : Wayfinder.Way String"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "ways that are all blocked",
+    "input": {},
+    "call": "Wayfinder.firstOf [Wayfinder.stair 30, Wayfinder.ladder 200, Wayfinder.chute 10, Wayfinder.stair 14]",
+    "expected": {
+      "lean": ".blocked [\"the stair is 30 steps under water\", \"the ladder will not hold 200 stone\", \"the chute takes more than 10 fathoms of rope\", \"the stair is 14 steps under water\"] : Wayfinder.Way String"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "no ways at all",
+    "input": {},
+    "call": "(Wayfinder.firstOf [] : Wayfinder.Way String)",
+    "expected": {
+      "lean": ".blocked [] : Wayfinder.Way String"
+    },
+    "task": 5
+  },
+  {
+    "property": "firstOf",
+    "description": "a way that is clear before one that is blocked",
+    "input": {},
+    "call": "Wayfinder.firstOf [Wayfinder.ladder 20, Wayfinder.stair 99]",
+    "expected": {
+      "lean": ".clear \"ladder\" : Wayfinder.Way String"
+    },
+    "task": 5
+  }
+]

@@ -1,6 +1,11 @@
 # Introduction
 
-`match` compares a value with a list of patterns, and picks the result of the first pattern that fits.
+An `if` asks one yes-or-no question.
+Many decisions are of another kind: a value can have one of several shapes, and each shape needs its own answer.
+A chain of `else if … == …` handles that, but poorly: it is long, and nothing tells you when you forgot a case.
+
+`match` is the tool for this.
+It compares a value with a list of **patterns**, from top to bottom, and picks the result of the first pattern that fits.
 
 ```lean
 def dayName (day : Nat) : String :=
@@ -15,16 +20,25 @@ def dayName (day : Nat) : String :=
 ```
 
 Each line starts with `|`, then a pattern, then `=>`, then the result.
-As with `if`, every result must have the same type.
+Like `if`, a `match` is an expression: it has a value, and every result must have the same type.
+
+It looks like the `switch` of other languages, with two differences.
+There is no `break` and no falling through to the next case: exactly one result is picked.
+And a pattern can do more than compare with a constant, as the next sections show.
 
 ## Patterns
 
-A literal, such as `3`, `'a'`, `"yes"` or `true`, matches only that value.
+There are three basic kinds of patterns.
 
-The wildcard `_` matches any value.
+| pattern  | example    | matches                        |
+| -------- | ---------- | ------------------------------ |
+| literal  | `3`, `'a'` | only that value                |
+| wildcard | `_`        | any value                      |
+| name     | `count`    | any value, and gives it a name |
 
-A name matches any value, and gives it that name in the result.
-On this track, a name that the result does not use is an error: write `_` instead.
+A literal can be a number, a character, a string, or `true` and `false`.
+
+A name matches any value, as `_` does, and the result can then use the value under that name.
 
 ```lean
 def describe (n : Nat) : String :=
@@ -35,6 +49,11 @@ def describe (n : Nat) : String :=
 #eval describe 0 -- "none"
 #eval describe 5 -- "5 items"
 ```
+
+On this track, a name that the result does not use is an error: write `_` instead.
+
+Because the first pattern that fits wins, the order matters.
+A wildcard or a name matches everything, so it goes last: no pattern after it could ever be reached.
 
 Several patterns can share a result, written one after the other with `|`.
 
@@ -51,10 +70,8 @@ def isVowel (c : Char) : Bool :=
 ## Every case must be covered
 
 A `match` must have a result for every possible value.
-This is checked when your code is compiled.
-If a case is missing, Lean reports an error.
-For `Bool` and for types you define yourself, the error shows an example of a value that no pattern matches.
-On numbers, characters and strings the error is less clear, so check that you have a `_` case.
+Lean checks this when your code is compiled, before it ever runs.
+If a case is missing, it reports an error.
 
 ```lean
 -- error: missing cases, with the example `false`
@@ -63,7 +80,11 @@ def sign (b : Bool) : String :=
   | true => "yes"
 ```
 
-This is why most matches on numbers, characters and strings end with `_`.
+This check is one of the best reasons to use `match`: a forgotten case is found by the compiler, and not by a user.
+
+For `Bool`, the error shows an example of a value that no pattern matches.
+On numbers, characters and strings the error is less clear, so check that you have a `_` case.
+Those types have too many values to list, which is why most matches on them end with `_`.
 
 ## Matching on several values
 
@@ -82,11 +103,15 @@ def canEnter (age : Nat) (withAdult : Bool) : Bool :=
 #eval canEnter 15 false -- true
 ```
 
+Read each line as a row of a table: the row fits when every one of its patterns fits.
+With nested `if`s, the same function would hide that table.
+
 ## Matching on numbers with `n + 1`
 
 A pattern such as `n + 1` matches any `Nat` of at least `1`, and gives the name `n` to the number that is one less.
-This works only for `Nat`, not for `Int`.
+So when the value is `3`, `n` is `2`.
 In the same way, `n + 2` matches any number of at least `2`.
+This works only for `Nat`, not for `Int`.
 
 ```lean
 def stepsLabel (steps : Nat) : String :=
@@ -97,6 +122,8 @@ def stepsLabel (steps : Nat) : String :=
 #eval stepsLabel 0 -- "start"
 #eval stepsLabel 3 -- "step 3, after 2"
 ```
+
+The patterns `0` and `n + 1` together cover every `Nat`, so this match needs no `_`.
 
 ## Defining functions by patterns
 

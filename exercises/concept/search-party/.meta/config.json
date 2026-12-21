@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SearchParty.lean"
+    ],
+    "test": [
+      "SearchPartyTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about concurrency by sending a search party into the galleries of a ruin, all at the same time."
+}

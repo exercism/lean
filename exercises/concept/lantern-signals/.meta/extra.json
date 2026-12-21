@@ -1,0 +1,318 @@
+[
+  {
+    "property": "light",
+    "description": "a dark lantern",
+    "input": {},
+    "call": "LanternSignals.light 0b0000101#7 3",
+    "expected": {
+      "lean": "0b0001101#7"
+    },
+    "task": 1
+  },
+  {
+    "property": "light",
+    "description": "a lantern that is lit already",
+    "input": {},
+    "call": "LanternSignals.light 0b0000101#7 0",
+    "expected": {
+      "lean": "0b0000101#7"
+    },
+    "task": 1
+  },
+  {
+    "property": "light",
+    "description": "the lantern of the Star",
+    "input": {},
+    "call": "LanternSignals.light 0b0000000#7 6",
+    "expected": {
+      "lean": "0b1000000#7"
+    },
+    "task": 1
+  },
+  {
+    "property": "light",
+    "description": "the lantern of Dawn",
+    "input": {},
+    "call": "LanternSignals.light 0b1111110#7 0",
+    "expected": {
+      "lean": "0b1111111#7"
+    },
+    "task": 1
+  },
+  {
+    "property": "light",
+    "description": "the last dark lantern",
+    "input": {},
+    "call": "LanternSignals.light 0b1101111#7 4",
+    "expected": {
+      "lean": "0b1111111#7"
+    },
+    "task": 1
+  },
+  {
+    "property": "countLit",
+    "description": "four lights",
+    "input": {},
+    "call": "LanternSignals.countLit 0b1010011#7",
+    "expected": 4,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a dark ring",
+    "input": {},
+    "call": "LanternSignals.countLit 0b0000000#7",
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a ring with every lantern lit",
+    "input": {},
+    "call": "LanternSignals.countLit 0b1111111#7",
+    "expected": 7,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a ring of three lanterns",
+    "input": {},
+    "call": "LanternSignals.countLit 0b101#3",
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a ring of twelve lanterns",
+    "input": {},
+    "call": "LanternSignals.countLit 0b100000000001#12",
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a ring of a hundred lanterns",
+    "input": {},
+    "call": "LanternSignals.countLit (BitVec.allOnes 100)",
+    "expected": 100,
+    "task": 2
+  },
+  {
+    "property": "countLit",
+    "description": "a ring without lanterns",
+    "input": {},
+    "call": "LanternSignals.countLit 0#0",
+    "expected": 0,
+    "task": 2
+  },
+  {
+    "property": "turnsUntil",
+    "description": "two lanterns on",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0000011#7 0b0001100#7",
+    "expected": {
+      "lean": "some 2"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "a light that passes from Star to Dawn",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b1000001#7 0b0000011#7",
+    "expected": {
+      "lean": "some 1"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "no turn at all",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0101100#7 0b0101100#7",
+    "expected": {
+      "lean": "some 0"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "a different pattern",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0000011#7 0b0000101#7",
+    "expected": {
+      "lean": "(none : Option Nat)"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "six lanterns on",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0000110#7 0b0000011#7",
+    "expected": {
+      "lean": "some 6"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "a different number of lights",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0000111#7 0b0000011#7",
+    "expected": {
+      "lean": "(none : Option Nat)"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "a ring with every lantern lit turns into itself",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b1111111#7 0b1111111#7",
+    "expected": {
+      "lean": "some 0"
+    },
+    "task": 3
+  },
+  {
+    "property": "turnsUntil",
+    "description": "a mirrored pattern",
+    "input": {},
+    "call": "LanternSignals.turnsUntil 0b0001011#7 0b0001101#7",
+    "expected": {
+      "lean": "(none : Option Nat)"
+    },
+    "task": 3
+  },
+  {
+    "property": "dayAndNight",
+    "description": "lights in both halves",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b1010011#7",
+    "expected": {
+      "lean": "(0b011#3, 0b1010#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "dayAndNight",
+    "description": "only Stone is lit",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b0001000#7",
+    "expected": {
+      "lean": "(0b000#3, 0b0001#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "dayAndNight",
+    "description": "only the day is lit",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b0000111#7",
+    "expected": {
+      "lean": "(0b111#3, 0b0000#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "dayAndNight",
+    "description": "only the night is lit",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b1111000#7",
+    "expected": {
+      "lean": "(0b000#3, 0b1111#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "dayAndNight",
+    "description": "a dark ring has a dark day and a dark night",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b0000000#7",
+    "expected": {
+      "lean": "(0b000#3, 0b0000#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "dayAndNight",
+    "description": "Ember and Star",
+    "input": {},
+    "call": "LanternSignals.dayAndNight 0b1000100#7",
+    "expected": {
+      "lean": "(0b100#3, 0b1000#4)"
+    },
+    "task": 4
+  },
+  {
+    "property": "nextHour",
+    "description": "one light becomes two",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b0000001#7",
+    "expected": {
+      "lean": "0b1000010#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "two lights side by side",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b0000011#7",
+    "expected": {
+      "lean": "0b1000111#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "a dark ring stays dark",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b0000000#7",
+    "expected": {
+      "lean": "0b0000000#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "a ring with every lantern lit goes dark",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b1111111#7",
+    "expected": {
+      "lean": "0b0000000#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "a light between two lights goes out",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b0011100#7",
+    "expected": {
+      "lean": "0b0110110#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "Dawn and Star are neighbors",
+    "input": {},
+    "call": "LanternSignals.nextHour 0b1000000#7",
+    "expected": {
+      "lean": "0b0100001#7"
+    },
+    "task": 5
+  },
+  {
+    "property": "nextHour",
+    "description": "three strokes of the hour",
+    "input": {},
+    "call": "LanternSignals.nextHour (LanternSignals.nextHour (LanternSignals.nextHour 0b0010000#7))",
+    "expected": {
+      "lean": "0b0101011#7"
+    },
+    "task": 5
+  }
+]

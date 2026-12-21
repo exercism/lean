@@ -1,0 +1,226 @@
+[
+  {
+    "property": "survey",
+    "description": "a gallery with some empty niches",
+    "input": {},
+    "call": "(SearchParty.survey [\"lamp\", \"empty\", \"plate\", \"empty\"]).get",
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "survey",
+    "description": "a gallery of empty niches",
+    "input": {},
+    "call": "(SearchParty.survey [\"empty\", \"empty\", \"empty\"]).get",
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "survey",
+    "description": "a gallery without niches",
+    "input": {},
+    "call": "(SearchParty.survey []).get",
+    "expected": 0,
+    "task": 1
+  },
+  {
+    "property": "survey",
+    "description": "a full gallery",
+    "input": {},
+    "call": "(SearchParty.survey [\"gear\", \"lens\", \"lamp\", \"plate\", \"lamp\"]).get",
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "survey",
+    "description": "a long gallery",
+    "input": {},
+    "call": "(SearchParty.survey (List.replicate 20000 \"lamp\" ++ [\"empty\"] ++ List.replicate 20000 \"lamp\")).get",
+    "expected": 40000,
+    "task": 1
+  },
+  {
+    "property": "surveyAll",
+    "description": "four galleries",
+    "input": {},
+    "call": "SearchParty.surveyAll [[\"lamp\", \"empty\"], [\"empty\"], [\"plate\", \"gear\", \"lens\"], []]",
+    "expected": {
+      "lean": "[1, 0, 3, 0]"
+    },
+    "task": 2
+  },
+  {
+    "property": "surveyAll",
+    "description": "no galleries",
+    "input": {},
+    "call": "SearchParty.surveyAll []",
+    "expected": {
+      "lean": "([] : List Nat)"
+    },
+    "task": 2
+  },
+  {
+    "property": "surveyAll",
+    "description": "one gallery",
+    "input": {},
+    "call": "SearchParty.surveyAll [[\"empty\", \"urn\", \"urn\"]]",
+    "expected": {
+      "lean": "[2]"
+    },
+    "task": 2
+  },
+  {
+    "property": "surveyAll",
+    "description": "four long galleries",
+    "input": {},
+    "call": "SearchParty.surveyAll [List.replicate 20000 \"lamp\", List.replicate 20000 \"empty\", List.replicate 20000 \"lamp\" ++ List.replicate 20000 \"lamp\", \"empty\" :: List.replicate 20000 \"lamp\"]",
+    "expected": {
+      "lean": "[20000, 0, 40000, 20000]"
+    },
+    "task": 2
+  },
+  {
+    "property": "report",
+    "description": "a report on a finished search",
+    "input": {},
+    "call": "(SearchParty.report \"Brann\" (Task.pure 0)).get",
+    "expected": "Brann found 0",
+    "task": 3
+  },
+  {
+    "property": "report",
+    "description": "a report on a running search",
+    "input": {},
+    "call": "(SearchParty.report \"Tobin\" (SearchParty.survey [\"lamp\", \"empty\", \"plate\"])).get",
+    "expected": "Tobin found 2",
+    "task": 3
+  },
+  {
+    "property": "report",
+    "description": "a report on a long gallery",
+    "input": {},
+    "call": "(SearchParty.report \"Sefa\" (SearchParty.survey (List.replicate 20000 \"lamp\"))).get",
+    "expected": "Sefa found 20000",
+    "task": 3
+  },
+  {
+    "property": "report",
+    "description": "a report does not wait for the searcher",
+    "input": {},
+    "call": "(← withWhistle 0 fun whistle => do let line := SearchParty.report \"Brann\" whistle.result!; let early ← IO.hasFinished line; whistle.resolve 4; pure (early, line.get))",
+    "expected": {
+      "lean": "(false, \"Brann found 4\")"
+    },
+    "task": 3
+  },
+  {
+    "property": "muster",
+    "description": "everyone has a word",
+    "input": {},
+    "call": "(← SearchParty.muster [pure \"nothing but dust\", pure \"a brass gear\", pure \"two lamps\"])",
+    "expected": {
+      "lean": "[\"nothing but dust\", \"a brass gear\", \"two lamps\"]"
+    },
+    "task": 4
+  },
+  {
+    "property": "muster",
+    "description": "nobody went",
+    "input": {},
+    "call": "(← SearchParty.muster [])",
+    "expected": {
+      "lean": "([] : List String)"
+    },
+    "task": 4
+  },
+  {
+    "property": "muster",
+    "description": "a searcher whose lamp went out",
+    "input": {},
+    "call": "(← SearchParty.muster [pure \"a cracked lens\", throw (IO.userError \"the lamp went out\")])",
+    "expected": {
+      "lean": "[\"a cracked lens\", \"lost: the lamp went out\"]"
+    },
+    "task": 4
+  },
+  {
+    "property": "muster",
+    "description": "an error does not stop the others",
+    "input": {},
+    "call": "(← SearchParty.muster [throw (IO.userError \"the floor gave way\"), pure \"a row of urns\", throw (IO.userError \"no air\"), pure \"a sealed jar\"])",
+    "expected": {
+      "lean": "[\"lost: the floor gave way\", \"a row of urns\", \"lost: no air\", \"a sealed jar\"]"
+    },
+    "task": 4
+  },
+  {
+    "property": "muster",
+    "description": "a searcher that waits for a later one",
+    "input": {},
+    "call": "(← withWhistle \"nobody\" fun whistle => SearchParty.muster [(do let name ← IO.wait whistle.result!; pure s!\"Sefa heard {name}\"), (do whistle.resolve \"Brann\"; pure \"Brann blew the whistle\")])",
+    "expected": {
+      "lean": "[\"Sefa heard Brann\", \"Brann blew the whistle\"]"
+    },
+    "task": 4
+  },
+  {
+    "property": "muster",
+    "description": "searchers that pass a word along",
+    "input": {},
+    "call": "(← withWhistle \"nothing\" fun first => withWhistle \"nothing\" fun second => SearchParty.muster [(do let word ← IO.wait second.result!; pure s!\"Tobin heard {word}\"), (do let word ← IO.wait first.result!; second.resolve (word ++ \"!\"); pure s!\"Sefa heard {word}\"), (do first.resolve \"gold\"; pure \"Brann said gold\")])",
+    "expected": {
+      "lean": "[\"Tobin heard gold!\", \"Sefa heard gold\", \"Brann said gold\"]"
+    },
+    "task": 4
+  },
+  {
+    "property": "stragglers",
+    "description": "everyone is back",
+    "input": {},
+    "call": "(← SearchParty.stragglers [(\"Tobin\", Task.pure 3), (\"Sefa\", Task.pure 0)])",
+    "expected": {
+      "lean": "([] : List String)"
+    },
+    "task": 5
+  },
+  {
+    "property": "stragglers",
+    "description": "one searcher is still out",
+    "input": {},
+    "call": "(← withWhistle 0 fun whistle => do let names ← SearchParty.stragglers [(\"Tobin\", Task.pure 3), (\"Brann\", whistle.result!), (\"Sefa\", Task.pure 0)]; whistle.resolve 5; pure names)",
+    "expected": {
+      "lean": "[\"Brann\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "stragglers",
+    "description": "two searchers are still out",
+    "input": {},
+    "call": "(← withWhistle \"\" fun whistle => do let names ← SearchParty.stragglers [(\"Sefa\", whistle.result!), (\"Tobin\", Task.pure \"dust\"), (\"Brann\", whistle.result!.map String.capitalize)]; whistle.resolve \"gears\"; pure names)",
+    "expected": {
+      "lean": "[\"Sefa\", \"Brann\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "stragglers",
+    "description": "nobody went out",
+    "input": {},
+    "call": "(← SearchParty.stragglers ([] : List (String × Task Nat)))",
+    "expected": {
+      "lean": "([] : List String)"
+    },
+    "task": 5
+  },
+  {
+    "property": "stragglers",
+    "description": "a searcher who came back in the meantime",
+    "input": {},
+    "call": "(← withWhistle 0 fun whistle => do let crew := [(\"Tobin\", whistle.result!), (\"Brann\", Task.pure 1)]; let before ← SearchParty.stragglers crew; whistle.resolve 2; let _ ← IO.wait whistle.result!; let after ← SearchParty.stragglers crew; pure (before, after))",
+    "expected": {
+      "lean": "([\"Tobin\"], ([] : List String))"
+    },
+    "task": 5
+  }
+]

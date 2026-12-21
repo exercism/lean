@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/#structure-inheritance",
+    "description": "The Lean Language Reference: Structure Inheritance"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Type-Classes/Class-Declarations/",
+    "description": "The Lean Language Reference: Class Declarations"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Functors___-Applicative-Functors___-and-Monads/Structures-and-Inheritance/",
+    "description": "Functional Programming in Lean: Structures and Inheritance"
+  }
+]

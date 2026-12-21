@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "ManyHands.lean"
+    ],
+    "test": [
+      "ManyHandsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about atomic operations and locks by sharing one stamp and one ledger among a crew that tags finds at the same time."
+}

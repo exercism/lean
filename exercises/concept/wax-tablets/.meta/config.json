@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "WaxTablets.lean"
+    ],
+    "test": [
+      "WaxTabletsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about files by reading and writing the wax tablets on which a vault door records its visitors."
+}

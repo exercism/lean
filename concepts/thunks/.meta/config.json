@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how a thunk delays a computation until its result is needed, and how thunks describe data that is built on demand.",
+  "authors": [
+    "oxe-i"
+  ]
+}

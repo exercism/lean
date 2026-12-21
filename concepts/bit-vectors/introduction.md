@@ -1,0 +1,174 @@
+# Introduction
+
+Picture a row of seven lamps, each of them on or off.
+One bit per lamp is all it takes to describe the row, so seven bits are enough.
+
+The fixed-width integers do not fit well.
+A `UInt8` has eight bits, a `UInt16` has sixteen, and no type has seven.
+You could use a `UInt8` and promise never to touch the eighth bit, but the compiler knows nothing about that promise, and `~~~` would break it right away by flipping all eight.
+
+A **bit vector** has exactly as many bits as you ask for.
+`BitVec w` is the type of the sequences of `w` bits, for any number `w`, which is called the **width**.
+A `BitVec 7` is a row of seven bits, and a `BitVec 3` is a row of three.
+
+The width is a part of the type, in the same way that the length is a part of the type of a `Vector`.
+So the compiler knows how many bits there are, and every operation respects that number.
+
+## Literals
+
+A bit vector literal is a number, then `#`, then the width.
+The number can be written in any notation: `5#8`, `0b101#8` and `0x5#8` are the same eight bits.
+
+`#eval` always shows a bit vector in hexadecimal, followed by the width.
+
+```lean
+#eval 5#8         -- 0x05#8
+#eval 0b0000101#7 -- 0x05#7
+#eval 0xFF#12     -- 0x0ff#12
+```
+
+~~~~exercism/note
+One hexadecimal digit stands for four bits, so a result is easy to turn back into bits, digit by digit.
+
+| hex | bits   | hex | bits   | hex | bits   | hex | bits   |
+| --- | ------ | --- | ------ | --- | ------ | --- | ------ |
+| `0` | `0000` | `4` | `0100` | `8` | `1000` | `c` | `1100` |
+| `1` | `0001` | `5` | `0101` | `9` | `1001` | `d` | `1101` |
+| `2` | `0010` | `6` | `0110` | `a` | `1010` | `e` | `1110` |
+| `3` | `0011` | `7` | `0111` | `b` | `1011` | `f` | `1111` |
+
+`0x51#7` is the digits `5` and `1`, so `0101` and `0001`.
+The width is seven, so drop the first of those eight bits: `1010001`.
+~~~~
+
+A literal needs both parts to be written out in the code.
+When the number or the width comes from somewhere else, use `BitVec.ofNat`, which takes the width first and then the number.
+`toNat` goes the other way, and gives the number that the bits stand for.
+
+```lean
+#eval BitVec.ofNat 4 5  -- 0x5#4
+#eval BitVec.ofNat 4 21 -- 0x5#4
+#eval (0b101#3).toNat   -- 5
+```
+
+Why do `5` and `21` give the same result?
+In binary, `21` is `10101`, which takes five bits.
+Only four fit in a `BitVec 4`, so the highest bit is dropped, and what is left, `0101`, is `5`.
+A number that does not fit always loses its high bits.
+
+## Arithmetic
+
+The arithmetic operators work on two bit vectors of the same width.
+The result has that width too, so it wraps around, as on the fixed-width integers.
+
+```lean
+#eval 5#4 + 3#4  -- 0x8#4
+#eval 15#4 + 1#4 -- 0x0#4
+#eval 0#4 - 1#4  -- 0xf#4
+```
+
+Four bits can count from `0` to `15`.
+One more than `15` starts again at `0`, and one less than `0` is `15`, which `#eval` shows as `f`.
+
+Two bit vectors of different widths do not mix.
+`5#4 + 3#8` is rejected, in the same way that adding a `UInt8` to a `UInt16` is.
+
+## Single bits
+
+The bits of a bit vector are numbered from the right, starting at `0`.
+Bit `0` is the **lowest bit**, the one that counts for `1`.
+
+Here are the positions of `0b00110#5`:
+
+| position | 4   | 3   | 2   | 1   | 0   |
+| -------- | --- | --- | --- | --- | --- |
+| bit      | `0` | `0` | `1` | `1` | `0` |
+
+`getLsbD` reads the bit at a position as a `Bool`: `true` for `1`, and `false` for `0`.
+For a position outside the vector, it gives `false`.
+
+```lean
+def flags : BitVec 5 := 0b00110#5
+
+#eval flags.getLsbD 1 -- true
+#eval flags.getLsbD 0 -- false
+#eval flags.getLsbD 9 -- false
+```
+
+## Bitwise operators
+
+The bitwise operators are those of the fixed-width integers, and they work on two bit vectors of the same width.
+
+```lean
+#eval 0b0110#4 &&& 0b0011#4 -- 0x2#4
+#eval 0b0110#4 ||| 0b0011#4 -- 0x7#4
+#eval 0b0110#4 ^^^ 0b0011#4 -- 0x5#4
+```
+
+Here the width starts to pay off.
+`~~~` flips exactly as many bits as the vector has, and a shift drops the bits that leave the vector, so no stray bit can turn up beyond the width.
+
+```lean
+#eval ~~~ 0b0110#4   -- 0x9#4
+#eval 0b0110#4 <<< 2 -- 0x8#4
+#eval 0b0110#4 >>> 1 -- 0x3#4
+```
+
+In bits: `0110` flipped is `1001`.
+Shifted two places to the left, `0110` becomes `1000`: one `1` has left the vector, and zeros came in on the right.
+
+Sometimes the bits should not get lost.
+`rotateLeft` and `rotateRight` shift too, but a bit that leaves on one side comes back in on the other, as if the bits sat in a circle.
+
+```lean
+#eval (0b1001#4).rotateLeft 1  -- 0x3#4
+#eval (0b1001#4).rotateRight 1 -- 0xc#4
+```
+
+| operation       | bits   |
+| --------------- | ------ |
+| start           | `1001` |
+| `rotateLeft 1`  | `0011` |
+| `rotateRight 1` | `1100` |
+
+## Other widths
+
+Bit vectors of different widths cannot be added, but they can be joined.
+`++` puts two bit vectors in one row, and the widths add up.
+The left vector becomes the high bits of the result.
+
+```lean
+def joined : BitVec 7 := 0b101#3 ++ 0b0001#4
+
+#eval joined -- 0x51#7
+```
+
+Three bits and four bits give seven bits: `101` and `0001` make `1010001`.
+The type `BitVec 7` is checked: with `BitVec 8` there, the definition would be rejected.
+
+`extractLsb'` goes the other way and cuts a piece out.
+It takes the position of the lowest bit of the piece, and then the number of bits.
+
+```lean
+#eval joined.extractLsb' 0 4 -- 0x1#4
+#eval joined.extractLsb' 4 3 -- 0x5#3
+```
+
+The first line takes four bits from position `0`, which gives `0001` back.
+The second takes three bits from position `4`, which gives `101` back.
+
+## Any width
+
+A function does not have to pick one width.
+With the width as an implicit parameter, it works for all of them, and Lean fills in the width from the argument.
+
+```lean
+def isFull {w : Nat} (bits : BitVec w) : Bool :=
+  bits == BitVec.allOnes w
+
+#eval isFull 0b111#3  -- true
+#eval isFull 0b0111#4 -- false
+```
+
+`BitVec.allOnes w` is the vector of width `w` with every bit set.
+Inside the function, `w` is a number like any other, so it can be used in the body.

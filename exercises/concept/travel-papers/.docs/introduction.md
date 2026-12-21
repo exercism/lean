@@ -18,14 +18,16 @@ Inside a string, some characters are written with a backslash, as in character l
 def quote : String := "She said \"hi\"."
 ```
 
+A string never changes.
+Every function below that "changes" a string returns a new string, and leaves the old one as it was.
+
 ## Joining strings
 
 `++` joins two strings together.
-`String.append` does the same, as a function.
+Lean keeps `+` for numbers, so `"a" + "b"` is an error.
 
 ```lean
-#eval "Hello, " ++ "world"            -- "Hello, world"
-#eval String.append "Hello, " "world" -- "Hello, world"
+#eval "Hello, " ++ "world" -- "Hello, world"
 ```
 
 `push` adds one character at the end of a string.
@@ -50,7 +52,7 @@ As with characters, a function whose name starts with `String.` can be called wi
 `length` counts characters, so `"naïve".length` is `5`.
 
 Strings can be compared with `==`, `!=`, `<`, `<=`, `>` and `>=`.
-`<` compares strings character by character, by character code, so uppercase letters come before lowercase ones.
+`<` compares strings character by character, by code point, so uppercase letters come before lowercase ones.
 
 ```lean
 #eval "apple" == "apple" -- true
@@ -71,6 +73,7 @@ Like the `Char` functions, these only change the letters `a` to `z` and `A` to `
 
 ## Numbers as strings
 
+A number is not a string, and `++` does not convert it for you.
 `toString` turns a number into a string.
 
 ```lean
@@ -79,13 +82,21 @@ Like the `Char` functions, these only change the letters `a` to `z` and `A` to `
 
 ## String interpolation
 
-String interpolation builds a string from pieces.
+Joining many pieces with `++` gets hard to read.
+**String interpolation** builds a string from a template instead.
 Write `s!` before the opening quote, and put any expression between `{` and `}`.
-Each expression is turned into a string with `toString`.
+Each expression is computed, and turned into a string with `toString`.
 
 ```lean
 def apples : Nat := 3
 
 #eval s!"I have {apples} apples."        -- "I have 3 apples."
 #eval s!"Twice as many is {apples * 2}." -- "Twice as many is 6."
+```
+
+It is the `f"…"` string of Python, or the template literal of JavaScript.
+Without the `s!`, the braces are ordinary characters.
+
+```lean
+#eval "I have {apples} apples." -- "I have {apples} apples."
 ```

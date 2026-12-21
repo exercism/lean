@@ -1,64 +1,44 @@
 # Introduction
 
 `Bool` is the type of truth values.
-It has two values, `true` and `false`.
+It has exactly two values, `true` and `false`.
+
+A function that answers a yes-or-no question returns a `Bool`.
 
 ```lean
-#eval true  -- true
+def doorIsOpen : Bool := true
+
+#eval doorIsOpen -- true
 ```
 
-## Combining Bool values
+## Boolean operators
 
-`&&` is "and". 
-It is `true` only when both sides are `true`.
+The operators on `Bool` are those of most programming languages.
+
+| operator | meaning                                        | example                   |
+| -------- | ---------------------------------------------- | ------------------------- |
+| `&&`     | and: `true` when both sides are `true`         | `true && false -- false`  |
+| `\|\|`   | or: `true` when at least one side is `true`    | `true \|\| false -- true` |
+| `!`      | not: `true` becomes `false`, and the other way | `!true -- false`          |
+| `^^`     | xor: `true` when exactly one side is `true`    | `true ^^ true -- false`   |
+| `==`     | equal: `true` when both sides are the same     | `true == false -- false`  |
+| `!=`     | not equal: `true` when the sides differ        | `true != false -- true`   |
 
 ```lean
-#eval true && false -- false
-#eval true && true  -- true
-```
-
-`||` is "or". 
-It is `true` when at least one side is `true`.
-
-```lean
-#eval true || false -- true
+#eval true && true   -- true
 #eval false || false -- false
+#eval !false         -- true
+#eval true ^^ false  -- true
+#eval true == true   -- true
 ```
 
-`!` is "not". 
-It flips a `Bool`, so that `true` becomes `false` and `false` becomes `true`.
+Operators combine into larger conditions.
+`!` binds tightest, then `&&`, then `||`, so use parentheses when you mean something else.
 
 ```lean
-#eval !true  -- false
-#eval !false -- true
-```
+def canEnter (hasTicket isMember isBanned : Bool) : Bool :=
+  (hasTicket || isMember) && !isBanned
 
-`^^` is "xor" (exclusive or). 
-It is `true` when exactly one side is `true`.
-If both sides are `false` or both are `true`, it is `false`.
-
-```lean
-#eval true ^^ false -- true
-#eval true ^^ true  -- false
-```
-
-## Short-circuit evaluation
-
-`&&` does not look at its right side when the left side is `false`.
-`||` does not look at its right side when the left side is `true`.
-This is called short-circuit evaluation.
-
-For example, `false && (some slow check)` skips the slow check entirely.
-The result is already known to be `false` from the left side alone.
-
-`^^` cannot short-circuit because its result always depends on both sides.
-
-## Comparing Bool values
-
-`Bool` supports `==` and `!=`, like `Nat` and `Int` do.
-
-```lean
-#eval true == true  -- true
-#eval true == false -- false
-#eval true != false -- true
+#eval canEnter true false false -- true
+#eval canEnter false true true  -- false
 ```

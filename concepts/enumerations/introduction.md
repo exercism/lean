@@ -1,6 +1,9 @@
 # Introduction
 
-An enumeration is a type with a fixed list of values.
+Some things have only a few possible values: the days of the week, the suits of a deck of cards, the colors of a traffic light.
+You could number them, or write them as strings, but then nothing stops a function from receiving day `9` or the color `"gren"`.
+
+An **enumeration** is a type with a fixed list of values, which you name yourself.
 You define one with `inductive`, listing each value after a `|`.
 
 ```lean
@@ -12,11 +15,12 @@ inductive Weather where
 ```
 
 This defines a new type, `Weather`, with exactly three values.
-Each value is called a constructor.
+Each value is called a **constructor**.
+A function that takes a `Weather` can only ever receive one of the three.
 
-The last line, `deriving Repr, BEq`, lets the tests show the values, and lets you compare them with `==`.
-You will learn what it does in detail later.
-For now, add it to every type you define.
+The last line, `deriving Repr, BEq`, lets `#eval` and the tests show the values, and lets you compare them with `==`.
+A new type has neither ability until you ask for it.
+You will learn what the line does in detail later; for now, add it to every type you define.
 
 ## Using the values
 
@@ -35,6 +39,8 @@ When Lean already knows which type is expected, you can leave out the type's nam
 def tomorrow : Weather := .rainy
 ```
 
+Here the type of `tomorrow` says that a `Weather` is expected, so `.rainy` can only mean `Weather.rainy`.
+
 ## Matching on an enumeration
 
 `match` works on enumerations, with one pattern per constructor.
@@ -51,7 +57,10 @@ def needsUmbrella (weather : Weather) : Bool :=
 
 Lean knows every constructor of the type, so it checks that none is missing.
 When every constructor has a pattern, no `_` is needed.
+
+Leaving out the `_` is more than a way to save a line.
 If you later add a new constructor, such as `snowy`, Lean points out every `match` that does not handle it yet.
+A `_` would have swallowed the new value in silence.
 
 A function can also be defined by patterns, and can match on several values at once.
 `Weather → Bool → String` is the type of a function that takes a `Weather` and a `Bool`, and returns a `String`.

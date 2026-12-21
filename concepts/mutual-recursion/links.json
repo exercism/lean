@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/#mutual-syntax",
+    "description": "The Lean Language Reference: Mutual Recursion"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/#mutual-inductive-types",
+    "description": "The Lean Language Reference: Mutual Inductive Types"
+  }
+]

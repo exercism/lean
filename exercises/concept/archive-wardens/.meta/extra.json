@@ -1,0 +1,258 @@
+[
+  {
+    "property": "Sweeper",
+    "description": "a sweeper has the default number of springs",
+    "input": {},
+    "call": "({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper).springs",
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "Sweeper",
+    "description": "a sweeper has its brooms",
+    "input": {},
+    "call": "({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper).brooms",
+    "expected": 3,
+    "task": 1
+  },
+  {
+    "property": "Sweeper",
+    "description": "a sweeper is built on a frame",
+    "input": {},
+    "call": "({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper).toFrame",
+    "expected": {
+      "lean": "{ name := \"Dust\" } : ArchiveWardens.Frame"
+    },
+    "task": 1
+  },
+  {
+    "property": "Sentry",
+    "description": "a sentry has its reach",
+    "input": {},
+    "call": "({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry).reach",
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "Sentry",
+    "description": "a sentry is built on a frame",
+    "input": {},
+    "call": "({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry).toFrame",
+    "expected": {
+      "lean": "{ name := \"Bolt\", springs := 5 } : ArchiveWardens.Frame"
+    },
+    "task": 1
+  },
+  {
+    "property": "Sentry",
+    "description": "sentries can be compared",
+    "input": {},
+    "call": "({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry) == { name := \"Pin\", springs := 2, reach := 1 }",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "Sweeper",
+    "description": "sweepers can be compared",
+    "input": {},
+    "call": "({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper) == ({ name := \"Mop\", springs := 9, brooms := 1 } : ArchiveWardens.Sweeper)",
+    "expected": false,
+    "task": 1
+  },
+  {
+    "property": "Sentry.reinforce",
+    "description": "a sentry with five springs",
+    "input": {},
+    "call": "ArchiveWardens.Sentry.reinforce ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Bolt\", springs := 6, reach := 8 } : ArchiveWardens.Sentry"
+    },
+    "task": 2
+  },
+  {
+    "property": "Sentry.reinforce",
+    "description": "a sentry with the default springs",
+    "input": {},
+    "call": "ArchiveWardens.Sentry.reinforce ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Pin\", springs := 3, reach := 2 } : ArchiveWardens.Sentry"
+    },
+    "task": 2
+  },
+  {
+    "property": "Sentry.reinforce",
+    "description": "a sentry that is reinforced twice",
+    "input": {},
+    "call": "ArchiveWardens.Sentry.reinforce (ArchiveWardens.Sentry.reinforce ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry))",
+    "expected": {
+      "lean": "{ name := \"Pin\", springs := 4, reach := 4 } : ArchiveWardens.Sentry"
+    },
+    "task": 2
+  },
+  {
+    "property": "lighter",
+    "description": "the sweeper is lighter",
+    "input": {},
+    "call": "ArchiveWardens.lighter ({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper) ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Dust\" } : ArchiveWardens.Frame"
+    },
+    "task": 3
+  },
+  {
+    "property": "lighter",
+    "description": "the sentry is lighter",
+    "input": {},
+    "call": "ArchiveWardens.lighter ({ name := \"Mop\", springs := 9, brooms := 1 } : ArchiveWardens.Sweeper) ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Bolt\", springs := 5 } : ArchiveWardens.Frame"
+    },
+    "task": 3
+  },
+  {
+    "property": "lighter",
+    "description": "both weigh the same",
+    "input": {},
+    "call": "ArchiveWardens.lighter ({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper) ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Dust\" } : ArchiveWardens.Frame"
+    },
+    "task": 3
+  },
+  {
+    "property": "Warden Sweeper",
+    "description": "the duty of a sweeper",
+    "input": {},
+    "call": "ArchiveWardens.Warden.duty ({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper)",
+    "expected": "sweeps with 3 brooms",
+    "task": 4
+  },
+  {
+    "property": "Warden Sweeper",
+    "description": "the frame of a sweeper",
+    "input": {},
+    "call": "ArchiveWardens.Warden.frame ({ name := \"Mop\", springs := 9, brooms := 1 } : ArchiveWardens.Sweeper)",
+    "expected": {
+      "lean": "{ name := \"Mop\", springs := 9 } : ArchiveWardens.Frame"
+    },
+    "task": 4
+  },
+  {
+    "property": "Warden Sweeper",
+    "description": "the report of a sweeper",
+    "input": {},
+    "call": "ArchiveWardens.Warden.report ({ name := \"Dust\", brooms := 3 } : ArchiveWardens.Sweeper)",
+    "expected": "Dust: sweeps with 3 brooms",
+    "task": 4
+  },
+  {
+    "property": "Warden Sweeper",
+    "description": "the report of another sweeper",
+    "input": {},
+    "call": "ArchiveWardens.Warden.report ({ name := \"Mop\", springs := 9, brooms := 1 } : ArchiveWardens.Sweeper)",
+    "expected": "Mop: sweeps with 1 brooms",
+    "task": 4
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the strength of a sentry",
+    "input": {},
+    "call": "ArchiveWardens.Guard.strength ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": 20,
+    "task": 5
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the strength of a small sentry",
+    "input": {},
+    "call": "ArchiveWardens.Guard.strength ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)",
+    "expected": 2,
+    "task": 5
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the duty of a sentry",
+    "input": {},
+    "call": "ArchiveWardens.Warden.duty ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": "guards 4 paces",
+    "task": 5
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the frame of a sentry",
+    "input": {},
+    "call": "ArchiveWardens.Warden.frame ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": {
+      "lean": "{ name := \"Bolt\", springs := 5 } : ArchiveWardens.Frame"
+    },
+    "task": 5
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the report of a sentry",
+    "input": {},
+    "call": "ArchiveWardens.Warden.report ({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry)",
+    "expected": "Sentry Bolt reporting",
+    "task": 5
+  },
+  {
+    "property": "Guard Sentry",
+    "description": "the challenge of a sentry",
+    "input": {},
+    "call": "ArchiveWardens.Guard.challenge ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)",
+    "expected": "Pin bars the way",
+    "task": 5
+  },
+  {
+    "property": "rollCall",
+    "description": "every sentry is strong enough",
+    "input": {},
+    "call": "ArchiveWardens.rollCall [({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry), ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)] 2",
+    "expected": [
+      "Sentry Bolt reporting",
+      "Sentry Pin reporting"
+    ],
+    "task": 6
+  },
+  {
+    "property": "rollCall",
+    "description": "one sentry is too weak",
+    "input": {},
+    "call": "ArchiveWardens.rollCall [({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry), ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)] 10",
+    "expected": [
+      "Sentry Bolt reporting"
+    ],
+    "task": 6
+  },
+  {
+    "property": "rollCall",
+    "description": "no sentry is strong enough",
+    "input": {},
+    "call": "ArchiveWardens.rollCall [({ name := \"Bolt\", springs := 5, reach := 4 } : ArchiveWardens.Sentry), ({ name := \"Pin\", reach := 1 } : ArchiveWardens.Sentry)] 21",
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 6
+  },
+  {
+    "property": "rollCall",
+    "description": "guards of another kind",
+    "input": {},
+    "call": "ArchiveWardens.rollCall [Hound.mk \"Rust\" 12, Hound.mk \"Gnaw\" 30, Hound.mk \"Pup\" 4] 12",
+    "expected": [
+      "Rust: shows 12 teeth",
+      "Gnaw: shows 30 teeth"
+    ],
+    "task": 6
+  },
+  {
+    "property": "rollCall",
+    "description": "no guards",
+    "input": {},
+    "call": "ArchiveWardens.rollCall ([] : List Hound) 0",
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 6
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "property": "stampTag",
+    "description": "the stamp gives the next tag",
+    "input": {},
+    "call": "(← do let stamp ← IO.mkRef 5; ManyHands.stampTag stamp)",
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "stampTag",
+    "description": "the stamp moves on",
+    "input": {},
+    "call": "(← do let stamp ← IO.mkRef 5; let _ ← ManyHands.stampTag stamp; stamp.get)",
+    "expected": 6,
+    "task": 1
+  },
+  {
+    "property": "stampTag",
+    "description": "three tags in a row",
+    "input": {},
+    "call": "(← do let stamp ← IO.mkRef 41; [(), (), ()].mapM fun _ => ManyHands.stampTag stamp)",
+    "expected": {
+      "lean": "[41, 42, 43]"
+    },
+    "task": 1
+  },
+  {
+    "property": "stampTag",
+    "description": "two stamps",
+    "input": {},
+    "call": "(← do let brass ← IO.mkRef 10; let iron ← IO.mkRef 70; let a ← ManyHands.stampTag brass; let b ← ManyHands.stampTag iron; let c ← ManyHands.stampTag brass; pure (a, b, c))",
+    "expected": {
+      "lean": "(10, 70, 11)"
+    },
+    "task": 1
+  },
+  {
+    "property": "stampTag",
+    "description": "eight tasks press one stamp",
+    "input": {},
+    "call": "(← do let stamp ← IO.mkRef 100; let tags ← together 8 fun _ => (List.range 5000).mapM fun _ => ManyHands.stampTag stamp; pure (tags.flatten.mergeSort == List.range' 100 40000, ← stamp.get))",
+    "expected": {
+      "lean": "(true, 40100)"
+    },
+    "task": 1
+  },
+  {
+    "property": "claim",
+    "description": "a free row",
+    "input": {},
+    "call": "(← do let peg ← IO.mkRef none; ManyHands.claim peg \"Tobin\")",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "claim",
+    "description": "the peg of a claimed row",
+    "input": {},
+    "call": "(← do let peg ← IO.mkRef none; let _ ← ManyHands.claim peg \"Tobin\"; peg.get)",
+    "expected": {
+      "lean": "some \"Tobin\""
+    },
+    "task": 2
+  },
+  {
+    "property": "claim",
+    "description": "a row that is taken",
+    "input": {},
+    "call": "(← do let peg ← IO.mkRef (some \"Sefa\"); ManyHands.claim peg \"Brann\")",
+    "expected": false,
+    "task": 2
+  },
+  {
+    "property": "claim",
+    "description": "the peg of a taken row",
+    "input": {},
+    "call": "(← do let peg ← IO.mkRef (some \"Sefa\"); let _ ← ManyHands.claim peg \"Brann\"; peg.get)",
+    "expected": {
+      "lean": "some \"Sefa\""
+    },
+    "task": 2
+  },
+  {
+    "property": "claim",
+    "description": "a row that is claimed twice by the same name",
+    "input": {},
+    "call": "(← do let peg ← IO.mkRef none; let first ← ManyHands.claim peg \"Tobin\"; let second ← ManyHands.claim peg \"Tobin\"; pure (first, second))",
+    "expected": {
+      "lean": "(true, false)"
+    },
+    "task": 2
+  },
+  {
+    "property": "claim",
+    "description": "eight tasks claim one row, three hundred times over",
+    "input": {},
+    "call": "(← fairRounds 300 ManyHands.claim)",
+    "expected": 300,
+    "task": 2
+  },
+  {
+    "property": "enter",
+    "description": "the first find",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 7, lines := 5, entries := [] } : ManyHands.Ledger)); ManyHands.enter ledger \"sextant\")",
+    "expected": {
+      "lean": "some 7"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "the ledger after one find",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 7, lines := 5, entries := [] } : ManyHands.Ledger)); let _ ← ManyHands.enter ledger \"sextant\"; pure ((fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(8, 4, [(7, \"sextant\")])"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "a find is added after the others",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 3, lines := 2, entries := [(1, \"lens\"), (2, \"dial\")] } : ManyHands.Ledger)); let tag ← ManyHands.enter ledger \"key\"; pure (tag, (fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(some 3, 4, 1, [(1, \"lens\"), (2, \"dial\"), (3, \"key\")])"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "a full ledger",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 7, lines := 0, entries := [] } : ManyHands.Ledger)); ManyHands.enter ledger \"sundial\")",
+    "expected": {
+      "lean": "(none : Option Nat)"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "a full ledger stays as it is",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 9, lines := 0, entries := [(8, \"lens\")] } : ManyHands.Ledger)); let _ ← ManyHands.enter ledger \"sundial\"; pure ((fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(9, 0, [(8, \"lens\")])"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "the last line",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 7, lines := 1, entries := [] } : ManyHands.Ledger)); let first ← ManyHands.enter ledger \"sextant\"; let second ← ManyHands.enter ledger \"sundial\"; pure (first, second, (fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(some 7, none, 8, 0, [(7, \"sextant\")])"
+    },
+    "task": 3
+  },
+  {
+    "property": "enter",
+    "description": "eight tasks fill one ledger",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 1000, entries := [] } : ManyHands.Ledger)); let tags ← together 8 fun worker => (List.range 200).mapM fun find => ManyHands.enter ledger s!\"find {worker}-{find}\"; let page ← ledger.atomically get; pure ((tags.flatten.filterMap id).mergeSort == List.range' 1 1000, page.entries.map (·.1) == List.range' 1 1000, page.nextTag, page.lines))",
+    "expected": {
+      "lean": "(true, true, 1001, 0)"
+    },
+    "task": 3
+  },
+  {
+    "property": "workShift",
+    "description": "one member",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 9, entries := [] } : ManyHands.Ledger)); let tagged ← ManyHands.workShift ledger [[\"lens\", \"dial\", \"key\"]]; pure (tagged, (fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(3, 4, 6, [(1, \"lens\"), (2, \"dial\"), (3, \"key\")])"
+    },
+    "task": 4
+  },
+  {
+    "property": "workShift",
+    "description": "nobody works",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 9, entries := [] } : ManyHands.Ledger)); let tagged ← ManyHands.workShift ledger []; pure (tagged, (fun (page : ManyHands.Ledger) => (page.nextTag, page.lines, page.entries)) (← ledger.atomically get)))",
+    "expected": {
+      "lean": "(0, 1, 9, ([] : List (Nat × String)))"
+    },
+    "task": 4
+  },
+  {
+    "property": "workShift",
+    "description": "a member without finds",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 5, lines := 9, entries := [] } : ManyHands.Ledger)); ManyHands.workShift ledger [[], [\"lens\"], []])",
+    "expected": 1,
+    "task": 4
+  },
+  {
+    "property": "workShift",
+    "description": "a ledger that fills up",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 3, entries := [] } : ManyHands.Ledger)); let tagged ← ManyHands.workShift ledger [[\"lens\", \"dial\"], [\"key\", \"gear\"], [\"bell\"]]; let page ← ledger.atomically get; pure (tagged, page.nextTag, page.lines, page.entries.length))",
+    "expected": {
+      "lean": "(3, 4, 0, 3)"
+    },
+    "task": 4
+  },
+  {
+    "property": "workShift",
+    "description": "a shift with a full ledger",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 0, entries := [] } : ManyHands.Ledger)); ManyHands.workShift ledger [[\"lens\", \"dial\"], [\"key\"]])",
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "workShift",
+    "description": "four members with a hundred finds each",
+    "input": {},
+    "call": "(← do let ledger ← pure (← Std.Mutex.new ({ nextTag := 1, lines := 1000, entries := [] } : ManyHands.Ledger)); let tagged ← ManyHands.workShift ledger ((List.range 4).map fun member => (List.range 100).map fun find => s!\"{member}-{find}\"); let page ← ledger.atomically get; let inOrder := (List.range 4).all fun member => (page.entries.map (·.2)).filter (·.startsWith s!\"{member}-\") == (List.range 100).map fun find => s!\"{member}-{find}\"; pure (tagged, page.entries.map (·.1) == List.range' 1 400, inOrder, page.lines))",
+    "expected": {
+      "lean": "(400, true, true, 600)"
+    },
+    "task": 4
+  }
+]

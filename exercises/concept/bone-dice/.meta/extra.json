@@ -1,0 +1,326 @@
+[
+  {
+    "property": "rollTotal",
+    "description": "the total for seed 42",
+    "input": {},
+    "call": "(BoneDice.rollTotal (mkStdGen 42)).1",
+    "expected": 12,
+    "task": 1
+  },
+  {
+    "property": "rollTotal",
+    "description": "the total for seed 7",
+    "input": {},
+    "call": "(BoneDice.rollTotal (mkStdGen 7)).1",
+    "expected": 5,
+    "task": 1
+  },
+  {
+    "property": "rollTotal",
+    "description": "the generator that is left after two rolls",
+    "input": {},
+    "call": "(randNat (BoneDice.rollTotal (mkStdGen 42)).2 1 8).1",
+    "expected": 4,
+    "task": 1
+  },
+  {
+    "property": "rollTotal",
+    "description": "the totals for fifty seeds",
+    "input": {},
+    "call": "(List.range 50).all (fun k => (BoneDice.rollTotal (mkStdGen (1000 * k))).1 == (expectedRolls 2 (mkStdGen (1000 * k))).1.sum)",
+    "expected": true,
+    "task": 1
+  },
+  {
+    "property": "rollMany",
+    "description": "five dice for seed 42",
+    "input": {},
+    "call": "(BoneDice.rollMany 5 (mkStdGen 42)).1",
+    "expected": [
+      6,
+      6,
+      4,
+      1,
+      3
+    ],
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "four dice for seed 2024",
+    "input": {},
+    "call": "(BoneDice.rollMany 4 (mkStdGen 2024)).1",
+    "expected": [
+      2,
+      5,
+      1,
+      5
+    ],
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "no dice",
+    "input": {},
+    "call": "(BoneDice.rollMany 0 (mkStdGen 42)).1",
+    "expected": {
+      "lean": "[] : List Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "the generator that is left after four rolls",
+    "input": {},
+    "call": "(randNat (BoneDice.rollMany 4 (mkStdGen 42)).2 1 8).1",
+    "expected": 3,
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "the generator that is left after no rolls",
+    "input": {},
+    "call": "(randNat (BoneDice.rollMany 0 (mkStdGen 2024)).2 1 8).1",
+    "expected": 2,
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "three hundred dice show every face",
+    "input": {},
+    "call": "(List.range 8).all (fun face => (BoneDice.rollMany 300 (mkStdGen 9)).1.contains (face + 1))",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "rollMany",
+    "description": "three hundred dice show nothing but faces",
+    "input": {},
+    "call": "(BoneDice.rollMany 300 (mkStdGen 9)).1.all (fun roll => 1 <= roll && roll <= 8)",
+    "expected": true,
+    "task": 2
+  },
+  {
+    "property": "drawLot",
+    "description": "a lot for seed 2024",
+    "input": {},
+    "call": "(BoneDice.drawLot [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 2024)).1",
+    "expected": {
+      "lean": "some (\"Brann\", [\"Tobin\", \"Sefa\", \"you\"])"
+    },
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "a lot for seed 31337",
+    "input": {},
+    "call": "(BoneDice.drawLot [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 31337)).1",
+    "expected": {
+      "lean": "some (\"you\", [\"Tobin\", \"Brann\", \"Sefa\"])"
+    },
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "a lot for seed 99999",
+    "input": {},
+    "call": "(BoneDice.drawLot [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 99999)).1",
+    "expected": {
+      "lean": "some (\"Tobin\", [\"Brann\", \"Sefa\", \"you\"])"
+    },
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "an empty cup",
+    "input": {},
+    "call": "(BoneDice.drawLot [] (mkStdGen 2024)).1",
+    "expected": {
+      "lean": "none : Option (String × List String)"
+    },
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "an empty cup leaves the generator alone",
+    "input": {},
+    "call": "(randNat (BoneDice.drawLot [] (mkStdGen 2024)).2 1 8).1",
+    "expected": 2,
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "a draw moves the generator on once",
+    "input": {},
+    "call": "(randNat (BoneDice.drawLot [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 2024)).2 1 8).1",
+    "expected": 5,
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "the last lot in the cup",
+    "input": {},
+    "call": "(BoneDice.drawLot [\"Sefa\"] (mkStdGen 5)).1",
+    "expected": {
+      "lean": "some (\"Sefa\", ([] : List String))"
+    },
+    "task": 3
+  },
+  {
+    "property": "drawLot",
+    "description": "every name comes up over two hundred seeds",
+    "input": {},
+    "call": "[\"Tobin\", \"Brann\", \"Sefa\", \"you\"].all (fun name => (List.range 200).any (fun k => ((BoneDice.drawLot [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen (1000 * k))).1.map (·.1)) == some name))",
+    "expected": true,
+    "task": 3
+  },
+  {
+    "property": "drawingOrder",
+    "description": "the order for seed 2024",
+    "input": {},
+    "call": "(BoneDice.drawingOrder [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 2024)).1",
+    "expected": [
+      "Brann",
+      "you",
+      "Tobin",
+      "Sefa"
+    ],
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "the order for seed 31337",
+    "input": {},
+    "call": "(BoneDice.drawingOrder [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 31337)).1",
+    "expected": [
+      "you",
+      "Sefa",
+      "Brann",
+      "Tobin"
+    ],
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "the order for seed 42",
+    "input": {},
+    "call": "(BoneDice.drawingOrder [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 42)).1",
+    "expected": [
+      "Brann",
+      "Tobin",
+      "you",
+      "Sefa"
+    ],
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "nothing to draw",
+    "input": {},
+    "call": "(BoneDice.drawingOrder [] (mkStdGen 42)).1",
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "a single lot",
+    "input": {},
+    "call": "(BoneDice.drawingOrder [\"Sefa\"] (mkStdGen 2024)).1",
+    "expected": [
+      "Sefa"
+    ],
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "the generator that is left after four draws",
+    "input": {},
+    "call": "(randNat (BoneDice.drawingOrder [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen 2024)).2 1 8).1",
+    "expected": 3,
+    "task": 4
+  },
+  {
+    "property": "drawingOrder",
+    "description": "every order comes up over three hundred seeds",
+    "input": {},
+    "call": "((List.range 300).map (fun k => (BoneDice.drawingOrder [\"Tobin\", \"Brann\", \"Sefa\", \"you\"] (mkStdGen (997 * k))).1)).eraseDups.length",
+    "expected": 24,
+    "task": 4
+  },
+  {
+    "property": "replay",
+    "description": "five dice of game 42",
+    "input": {},
+    "call": "(← BoneDice.replay 42 5)",
+    "expected": [
+      6,
+      6,
+      4,
+      1,
+      3
+    ],
+    "task": 5
+  },
+  {
+    "property": "replay",
+    "description": "three dice of game 7",
+    "input": {},
+    "call": "(← BoneDice.replay 7 3)",
+    "expected": [
+      4,
+      1,
+      4
+    ],
+    "task": 5
+  },
+  {
+    "property": "replay",
+    "description": "a game without dice",
+    "input": {},
+    "call": "(← BoneDice.replay 2024 0)",
+    "expected": {
+      "lean": "[] : List Nat"
+    },
+    "task": 5
+  },
+  {
+    "property": "replay",
+    "description": "eight dice of game 31337",
+    "input": {},
+    "call": "(← BoneDice.replay 31337 8)",
+    "expected": [
+      8,
+      4,
+      8,
+      7,
+      4,
+      4,
+      5,
+      1
+    ],
+    "task": 5
+  },
+  {
+    "property": "replay",
+    "description": "the same game twice in a row",
+    "input": {},
+    "call": "(← BoneDice.replay 2024 6) == (← BoneDice.replay 2024 6)",
+    "expected": true,
+    "task": 5
+  },
+  {
+    "property": "replay",
+    "description": "a game after another game",
+    "input": {},
+    "call": "(← do let _ ← BoneDice.replay 99 20; BoneDice.replay 2024 4)",
+    "expected": [
+      2,
+      5,
+      1,
+      5
+    ],
+    "task": 5
+  }
+]

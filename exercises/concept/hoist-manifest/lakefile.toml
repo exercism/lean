@@ -1,0 +1,19 @@
+name = "hoist-manifest"
+version = "0.1.0"
+defaultTargets = ["HoistManifestTest"]
+testDriver = "HoistManifestTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "HoistManifest"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "HoistManifestTest"
+root = "HoistManifestTest"

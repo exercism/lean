@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "Wayfinder.lean"
+    ],
+    "test": [
+      "WayfinderTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about alternatives by teaching the wayfinder of the Builders to try one way down after another."
+}

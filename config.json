@@ -746,6 +746,18 @@
         "status": "wip"
       },
       {
+        "slug": "wayfinder",
+        "name": "Wayfinder",
+        "uuid": "924e115a-3063-4543-ae28-93c7e06f8cde",
+        "concepts": [
+          "alternatives"
+        ],
+        "prerequisites": [
+          "applicatives"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "guardians-scale",
         "name": "Guardian's Scale",
         "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
@@ -1946,6 +1958,12 @@
       "uuid": "95789d33-7abb-4bc5-b68e-fb9ba67391db",
       "slug": "atomics-and-locks",
       "name": "Atomics and Locks",
+      "status": "wip"
+    },
+    {
+      "uuid": "26e930ce-8c83-45b1-a03c-1a3ae552dc5a",
+      "slug": "alternatives",
+      "name": "Alternatives",
       "status": "wip"
     },
     {

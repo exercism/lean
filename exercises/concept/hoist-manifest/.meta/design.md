@@ -15,7 +15,7 @@ The goal of this exercise is to teach the `Applicative` class: applying a functi
 ## Out of scope
 
 - `<*` and `*>`.
-- `Alternative`, `failure` and `guard` (`<|>` for `Option` is in the `option` concept).
+- `Alternative`, `<|>`, `failure` and `guard`, which are left to the `alternatives` concept.
 - `LawfulApplicative` and the applicative laws.
 
 ## Concepts

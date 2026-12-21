@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how the Alternative class tries one computation after another with <|>, and how failure and guard make a computation fail.",
+  "authors": [
+    "oxe-i"
+  ]
+}

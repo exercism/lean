@@ -2,13 +2,13 @@
 
 This is the plan for the Lean track's concept exercises (the syllabus).
 It lists every concept in the order it unlocks, and gives each one a short design brief.
-The 49 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
+The 62 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
 
 All Lean facts below were checked against the track's toolchain, Lean v4.36.0, with the `Lean` library removed (as the test runner does), and against the [Lean Language Reference][ref].
 
 ## Goals
 
-- Teach Lean as a **general-purpose programming language**: types, functions, data modeling, collections, errors, effects.
+- Teach Lean as a **general-purpose programming language**: types, functions, data modeling, collections, errors, effects, and the tools of everyday programs (files, random numbers, shared state, tasks).
 - Cover proofs and dependent types in a few dedicated concepts, lightly, as a feature that improves the code: a theorem about a function is a test that covers every input and cannot be skipped, and a type can carry a fact so that the code never checks it again.
 - Write for high school or college students who know some programming (for example Python or JavaScript), but not necessarily functional programming.
 - Keep text short and simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
@@ -53,21 +53,24 @@ These follow from the toolchain and the test runner, and apply to every exercise
 
 ## The story
 
-The 49 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
+The 62 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
 The student is the apprentice of the mapmaker Ilva Quill of Saltmere, who has vanished and left a journal in cipher.
 The trail leads up the river Wend and through the Glass Marsh to the Hollow Observatory, a ruin of the Builders, and down to the Arbiter, a machine that accepts no claim without a proof.
 
 - **Cast:** Ilva Quill; Tobin Reed, a guide; Sefa Orrin, a scholar of the Builders' script; Brann, a clockmaker; and Captain Varro of the Gilded Compass, a rival.
-- **Acts:** each of the ten sections below is one act, and the table gives its name.
+- **Acts:** each of the first ten sections below is one act, and the table gives its name.
+  Sections 11 to 13 hold side chapters that were added later: each is set in the act where its concept unlocks, and its brief says where.
 - **A chapter relies only on chapters that the student has already read.** The syllabus is a tree, so students do not meet the exercises in the order of the table.
   An exercise opens with a short paragraph that places it, and that paragraph may only build on the chapters of the concepts that come before it in the tree, directly or through other concepts.
   Anything else it needs (a person, a place, an event), it says itself.
 - **Main line:** 35 chapters lead to the ending, `spell-book`: the concept `macros` and every concept that comes before it in the tree.
   Nobody reaches the ending without all of them, so they carry the plot and every clue that the ending needs.
-- **Side chapters:** the other 14 are episodes off the main line (the table marks them "side"): `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
+- **Side chapters:** the other 27 are episodes off the main line (the table marks them "side"): the 13 chapters of sections 11 to 13, and `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
   A student can finish the story without them, so no main-line chapter relies on one.
   A side chapter may build on the chapters before it, tell an adventure of its own, or repeat a clue that the main line also gives: the skipper of the Heron and the innkeeper of the Sleeping Griffin both saw Ilva pass, as the ferryman and the clerk of `ferry-toll` and `travel-papers` did, and the notes on the reckoner of `brass-reckoner` show that Ilva was in the ruin, as the chalk mark of `star-chart` does.
   `riddle-duels` and `race-to-the-gate` form one episode (the race settles the duels), and so do `brass-reckoner` and `prism-lock`.
+  A side chapter may follow another side chapter: `marker-stones` records the course of the race, `punched-tape` goes on behind the prism lock, and `many-hands` goes on in the vault of `relic-tags`.
+  The tablet of `wax-tablets` repeats that Ilva passed the vault door, which the main line shows at the Arbiter's door.
 - **Story prerequisites:** seven prerequisites are there for the story, not for the Lean in the exercise, and each exercise's `design.md` says so.
 
   | Concept | Prerequisite | Why |
@@ -161,13 +164,30 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
 | | **10. Extending the language** (Act 10: Epilogue) | | | |
 | 48 | `notation` | `builders-numerals` | `operator-overloading`, `subtypes` | main |
 | 49 | `macros` | `spell-book` | `notation` | main |
+| | **11. More about types and recursion** (side chapters of Acts 4 to 7) | | | |
+| 50 | `interacting-with-lean` | `signal-box` | `recursion` | side |
+| 51 | `tree-maps` | `marker-stones` | `ordering` | side |
+| 52 | `mutual-recursion` | `whispering-warren` | `recursive-types` | side |
+| 53 | `inheritance` | `archive-wardens` | `type-classes` | side |
+| 54 | `functors` | `faded-inscriptions` | `type-classes` | side |
+| 55 | `applicatives` | `hoist-manifest` | `functors`, `monads` | side |
+| | **12. Programs in the world** (side chapters of Act 7) | | | |
+| 56 | `randomness` | `bone-dice` | `io` | side |
+| 57 | `files` | `wax-tablets` | `arrays`, `io-errors` | side |
+| 58 | `mutable-references` | `oil-cistern` | `io-errors` | side |
+| 59 | `concurrency` | `search-party` | `io-errors` | side |
+| 60 | `atomics-and-locks` | `many-hands` | `state`, `mutable-references`, `concurrency` | side |
+| | **13. More bits** (side chapters of Acts 8 and 9) | | | |
+| 61 | `byte-arrays` | `punched-tape` | `arrays`, `bitwise-operations` | side |
+| 62 | `bit-vectors` | `lantern-signals` | `bitwise-operations`, `dependent-types` | side |
 
 The table is in teaching order, and every concept comes after its prerequisites.
 `bin/sort-concepts`, which the track's CI runs with `--check`, sorts `config.json` wave by wave instead, so `config.json` lists the concepts in a different order that is also valid.
 The prerequisites in the table are the ones in `config.json`.
 No prerequisite in the table is implied by another one, so the syllabus graph has no redundant edges.
 The "Story" column says whether a chapter is on the main line of the story or a side chapter ("The story" above).
-Section 8 unlocks early in the tree, after `tuples`, and its story is set there too, in a hidden room off the star hall; it is listed late because no other concept builds on it.
+Section 8 unlocks early in the tree, after `tuples`, and its story is set there too, in a hidden room off the star hall; it is listed late because no concept of the first ten sections builds on it.
+Sections 11 to 13 were added on 2026-12-21 ("Concepts added on 2026-12-21" below), and are listed last so that the numbers of the first 49 concepts stay as they were: each of their concepts unlocks as soon as its prerequisites are done, which for `interacting-with-lean` is right after `recursion`.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
 ## How to read a brief
@@ -189,7 +209,8 @@ Each brief has the same parts.
 - **Teaches:** `def` for values and functions, explicit parameter and return types, grouping parameters of the same type (`(a b : Nat)`), calling functions with space-separated arguments, `#eval` for exploring, line and block comments, the `namespace` wrapper of every exercise file.
 - **Exercise:** `cartographers-ledger`. Ilva Quill is missing, and the student works out from her ledger what the strongbox should hold.
 - **Left to later concepts:** `Nat` and `Int` details → `numbers`. Local names → `local-definitions`. Default and named arguments → `function-arguments`. Namespaces beyond the wrapper → `namespaces`. `#check` → `coercions` and `propositions`, which each explain it in one sentence where they first use it.
-- **Not covered:** type inference details (the track always writes types), `#print`.
+- **Left to a side concept:** `#print`, `#guard`, `dbg_trace` and panics → `interacting-with-lean`.
+- **Not covered:** type inference details (the track always writes types).
 - **Lean 4.36 notes:** the drafted exemplar compiles as written.
   Tests should not have expenses above takings, which would expose `Nat` subtraction before `numbers` teaches it.
 
@@ -254,7 +275,7 @@ Each brief has the same parts.
   3. `supplyCost travelers rationsEach`: calculate the cost.
   4. `costPerTraveler travelers rationsEach`: share the cost.
 - **Left to later concepts:** `let mut` → `loops`. Destructuring `let (a, b) := …` → `tuples`. Recursive helpers in `where` → `tail-recursion`.
-- **Not covered:** `let rec` (the track uses `where`), `have` (only in `tactics`).
+- **Not covered:** `have` (only in `tactics`). `let rec` is in `tail-recursion`.
 
 ### 8. `floats` — Floating-Point Numbers
 
@@ -320,8 +341,9 @@ Each brief has the same parts.
 
 ### 13. `tuples` — Tuples
 
-- **Teaches:** pairs `(a, b)` and their type `α × β`, `.1`, `.2`, `.fst`, `.snd`, triples as nested pairs, destructuring with `let (x, y) := p`, tuple patterns in `match`, returning several values.
+- **Teaches:** pairs `(a, b)` and their type `α × β`, `.1`, `.2`, `.fst`, `.snd`, triples as nested pairs, destructuring with `let (x, y) := p`, tuple patterns in `match`, returning several values, naming a type with `abbrev` (and that `def` is the wrong tool for it).
 - **Exercise:** `star-chart`. The first hall of the observatory has a star chart for a ceiling, and Ilva left a chalk mark on its floor grid.
+  The stub names its types with `abbrev` (`Position`, `Star`).
   1. `moveBy point dx dy`: move a point.
   2. `distanceSquared a b`: measure the distance.
   3. `axisName point`: find the axis.
@@ -351,11 +373,12 @@ Each brief has the same parts.
   4. `promote member`: promote a member.
   5. `buyTonic member`: buy a tonic.
 - **Left to later concepts:** functions in the structure's namespace and dot calls like `c.levelUp` → `namespaces`. Type parameters → `generics`. Comparing and sorting → `ordering`.
-- **Not covered:** inheritance with `extends`, structure eta, `@[ext]`.
+- **Left to a side concept:** inheritance with `extends` → `inheritance`.
+- **Not covered:** structure eta, `@[ext]`.
 
 ### 16. `inductive-types` — Inductive Types
 
-- **Teaches:** constructors that carry values (`| square (side : Nat)`), several fields per constructor, building values, extracting data by matching, modeling "one of several shapes" (sum types), combining structures and inductives.
+- **Teaches:** constructors that carry values (`| square (side : Nat)`), several fields per constructor, building values, extracting data by matching, modeling "one of several shapes" (sum types), combining structures and inductives, enumerations and structures as special cases of `inductive` (`Bool`, the constructor `mk`, matching on a structure).
 - **Exercise:** `ruin-chambers`. The student draws the floor plan of the outer ruins: rectangular halls, square cells and L-shaped galleries.
   1. `Chamber`: define the chambers.
   2. `area chamber`: calculate the area.
@@ -363,7 +386,8 @@ Each brief has the same parts.
   4. `rescale chamber factor`: rescale a chamber.
   5. `largerChamber a b`: pick the larger chamber.
 - **Left to later concepts:** types that contain themselves → `recursive-types`. Type parameters → `generics`.
-- **Not covered:** indexed families, mutual inductive types, structural eta.
+- **Left to a side concept:** types that refer to each other, and types nested in a list → `mutual-recursion`.
+- **Not covered:** indexed families, structural eta.
 
 ### 17. `namespaces` — Namespaces and Dot Notation
 
@@ -405,7 +429,7 @@ Each brief has the same parts.
 
 ### 20. `recursion` — Recursion
 
-- **Teaches:** functions that call themselves, base cases, recursion on `Nat` with `n + 1` patterns and on lists with `x :: xs`, how Lean accepts a recursive function when an argument gets structurally smaller.
+- **Teaches:** functions that call themselves, base cases, recursion on `Nat` with `n + 1` patterns and on lists with `x :: xs`, several base cases and several recursive calls (`fib`), recursion on two values at once, how Lean accepts a recursive function when an argument gets structurally smaller.
 - **Exercise:** `mine-carts`. The Builders' mine railway still runs, and before the crew rides a train of ore carts into the hill, the student counts it, weighs it and looks for blasting powder.
   1. `cartCount train`: count the carts.
   2. `totalWeight train`: weigh the train.
@@ -413,11 +437,12 @@ Each brief has the same parts.
   4. `heaviest train`: find the heaviest cart.
   5. `addCarts count cart train`: couple more carts.
 - **Left to later concepts:** accumulators → `tail-recursion`. When Lean cannot see the recursion ends → `termination`. Recursion over trees → `recursive-types`.
-- **Not covered:** `mutual` blocks, `Nat.rec` and recursors.
+- **Left to a side concept:** functions that call each other → `mutual-recursion`. Finding a mistake in a recursive function → `interacting-with-lean`.
+- **Not covered:** `Nat.rec` and recursors.
 
 ### 21. `tail-recursion` — Tail Recursion
 
-- **Teaches:** threading an accumulator, a helper `go` defined with `where`, why compiled tail calls do not grow the stack, reversing as a side effect of accumulating.
+- **Teaches:** threading an accumulator, a helper `go` defined with `where` or with `let rec`, why compiled tail calls do not grow the stack, reversing as a side effect of accumulating.
 - **Exercise:** `long-march`. A side chapter: the tunnels under the Ember Hills take days to cross, and Tobin counts the paces walked each day on a brass tally.
   1. `totalPaces days`: count all paces.
   2. `bestDay days`: find the best day.
@@ -479,7 +504,8 @@ Each brief has the same parts.
   3. `emptyNiches row`: count the empty niches.
   4. `bestEmptyNiche row`: find the best niche.
 - **Left to later concepts:** indexing with a proof (`xs[i]` with `h : i < xs.size`) → `dependent-types`. Sorting → `ordering`. `Vector` → `dependent-types`.
-- **Not covered:** `Array.get?` (gone), `Subarray`, `ByteArray`, `FloatArray`, performance internals.
+- **Left to a side concept:** `ByteArray` → `byte-arrays`.
+- **Not covered:** `Array.get?` (gone), `Subarray`, `FloatArray`, performance internals.
 - **Lean 4.36 notes:** `Array.set` needs a proof, so the track uses `set!` until `dependent-types`.
 
 ### 26. `string-processing` — String Processing
@@ -506,7 +532,8 @@ Each brief has the same parts.
   3. `recordDuel tally challenger defender challengerRiddles defenderRiddles`: record a duel.
   4. `totalPoints tally`: count all points.
 - **Left to later concepts:** using your own type as a key (`Hashable`) → `deriving`.
-- **Not covered:** `Std.TreeMap` and `Std.DHashMap`, hashing internals, iteration order (unspecified).
+- **Left to a side concept:** maps that keep their keys in order → `tree-maps`.
+- **Not covered:** `Std.DHashMap`, hashing internals, iteration order (unspecified).
 - **Lean 4.36 notes:** there is no `HashMap.empty`; use `{}`, `∅` or `ofList`.
 
 ### 28. `ordering` — Ordering
@@ -518,7 +545,8 @@ Each brief has the same parts.
   3. `rankRunners runners`: rank the runners.
   4. `place runners name`: find a runner's place.
 - **Left to later concepts:** `deriving Ord` for your own types → `deriving`.
-- **Not covered:** `LT`/`LE` instances from scratch, `Std.TreeMap`, stability guarantees beyond "`mergeSort` is stable".
+- **Left to a side concept:** `Std.TreeMap` and `Std.TreeSet` → `tree-maps`.
+- **Not covered:** `LT`/`LE` instances from scratch, stability guarantees beyond "`mergeSort` is stable".
 
 ## 6. Types and abstraction
 
@@ -535,7 +563,7 @@ Each brief has the same parts.
 
 ### 30. `recursive-types` — Recursive Types
 
-- **Teaches:** inductive types that refer to themselves, a binary `Tree α` with `leaf` and `node`, recursion over trees, an expression tree with an evaluator.
+- **Teaches:** inductive types that refer to themselves, a binary `Tree α` with `leaf` and `node`, recursion over trees, an expression tree with an evaluator, `Nat` and `List` as recursive types of the library, and the constructors behind `0`, `n + 1`, `[]` and `x :: rest`.
 - **Exercise:** `forking-tunnels`. A side chapter: under the archive, a cave forks in two again and again, and every chamber has a Builders' lamp with some hours of oil left.
   1. `Cave`: draw the cave.
   2. `chamberCount cave`: count the chambers.
@@ -544,11 +572,12 @@ Each brief has the same parts.
   5. `route cave`: plan the route.
   6. `refill hours cave`: refill the lamps.
 - **Left to later concepts:** proofs by induction over such types → `tactics`.
-- **Not covered:** nested and mutual inductives, `Nat` and `List` as inductive types (mentioned in one sentence).
+- **Left to a side concept:** nested and mutual inductive types → `mutual-recursion`.
+- **Not covered:** indexed families.
 
 ### 31. `type-classes` — Type Classes
 
-- **Teaches:** a class as an interface for many types, `class Describe (α : Type) where describe : α → String`, `instance : Describe Dog where …`, calling class methods, constrained functions with `[Describe α]`, how standard operations like `toString` and `==` are classes.
+- **Teaches:** a class as an interface for many types, `class Describe (α : Type) where describe : α → String`, `instance : Describe Dog where …`, calling class methods, constrained functions with `[Describe α]`, how standard operations like `toString` and `==` are classes, why a type named with `abbrev` keeps the instances of the type behind it and one named with `def` does not.
 - **Exercise:** `relic-keeper`. The archive is full of working relics, lanterns and chimes, which all draw on the same store of sparks, and the student keeps account of them.
   1. `instance : Relic Lantern`: account for a lantern.
   2. `instance : Relic Chime`: account for a chime.
@@ -556,11 +585,12 @@ Each brief has the same parts.
   4. `statusLine relic`: write a status line.
   5. `mostDraw relics`: find the relic that draws the most.
 - **Left to later concepts:** standard classes and `deriving` → `deriving`. Arithmetic classes → `operator-overloading`. `Monad` → `monads`.
-- **Not covered:** default methods, instance priorities, `outParam`, class inheritance with `extends`.
+- **Left to a side concept:** default methods and class inheritance with `extends` → `inheritance`. `Functor` → `functors`.
+- **Not covered:** instance priorities, `outParam`.
 
 ### 32. `deriving` — Deriving
 
-- **Teaches:** what `Repr`, `BEq`, `Hashable`, `Ord` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
+- **Teaches:** what `Repr`, `BEq`, `DecidableEq`, `Hashable`, `Ord` and `Inhabited` provide, deriving them, writing a `ToString` instance by hand (it cannot be derived), deriving versus hand-written instances (for example case-insensitive equality), using your own type as a `HashMap` key.
 - **Exercise:** `scroll-catalog`. A side chapter: Sefa has waited half her life for the scrolls of the Builders' archive, and the student helps her catalogue them.
   1. a `deriving` clause for `Scroll`: make scrolls comparable.
   2. `instance : ToString Scroll`: show a scroll.
@@ -631,7 +661,8 @@ Each brief has the same parts.
   4. `runTrial riddles`: run the trial.
   Tests capture standard output and provide standard input.
 - **Left to later concepts:** failures in `IO` → `io-errors`.
-- **Not covered:** files (`IO.FS`), processes, time, randomness, `IO.mkRef` and `ST`, tasks and concurrency.
+- **Left to side concepts:** random numbers → `randomness`. Files → `files`. `IO.mkRef` → `mutable-references`. Tasks → `concurrency`.
+- **Not covered:** processes, time, `ST`.
 - **Lean 4.36 notes:** there is no `IO.readLine`.
 
 ### 38. `io-errors` — Errors in IO
@@ -654,7 +685,8 @@ Each brief has the same parts.
   2. `logStep message`: write a line.
   3. `descentCheck rope load limit`: check the hoist.
 - **Left to later concepts:** `StateM` → `state`. Stacking monads → `monad-transformers`.
-- **Not covered:** monad laws, `Applicative` and `Seq` in detail, `LawfulMonad`.
+- **Left to a side concept:** `Applicative`, `<*>` and `Seq` → `applicatives`.
+- **Not covered:** monad laws, `LawfulMonad`.
 
 ### 40. `state` — State
 
@@ -665,7 +697,8 @@ Each brief has the same parts.
   3. `labelFinds names`: label the finds.
   4. `runDay start names`: run a day.
 - **Left to later concepts:** state with errors → `monad-transformers`.
-- **Not covered:** `ST`, `IO.Ref`, `MonadState` classes.
+- **Left to a side concept:** `IO.Ref` → `mutable-references`. State behind a lock → `atomics-and-locks`.
+- **Not covered:** `ST`, `MonadState` classes.
 
 ### 41. `monad-transformers` — Monad Transformers
 
@@ -689,7 +722,8 @@ Each brief has the same parts.
   4. `drawer high low`: find a drawer.
   5. `countdown reading ticks`: run the countdown.
 - **Left to later concepts:** bit operations → `bitwise-operations`.
-- **Not covered:** `BitVec`, `USize`, `ByteArray`.
+- **Left to side concepts:** `ByteArray` → `byte-arrays`. `BitVec` → `bit-vectors`.
+- **Not covered:** `USize`.
 
 ### 43. `bitwise-operations` — Bitwise Operations
 
@@ -699,13 +733,14 @@ Each brief has the same parts.
   2. `red color`, `green color` and `blue color`: read the channels.
   3. `invert color`: invert a color.
   4. `blend a b`: blend two colors.
-- **Not covered:** `BitVec` and `bv_decide`.
+- **Left to a side concept:** `BitVec` → `bit-vectors`.
+- **Not covered:** `bv_decide`.
 
 ## 9. Proofs and dependent types
 
 ### 44. `propositions` — Propositions and Proofs
 
-- **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `axiom` for facts taken as given, using a proof of `p → q` or `∀ x, …` by applying it, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition).
+- **Teaches:** `Prop` (statements) versus `Bool` (values), `=`, `∧`, `∨`, `¬`, `→` in statements, `theorem` and `example`, proofs by `rfl` and `by decide`, `axiom` for facts taken as given, using a proof of `p → q` or `∀ x, …` by applying it, `decide` turning a decidable statement into a `Bool`, why `if x < 5` works (the condition is a decidable proposition), `=` against `==` (`DecidableEq`, and a hand-written `BEq` that is `true` for values that are not the same).
 - **Exercise:** `arbiters-door`. Below the inner vault, the door of the Arbiter opens only to proved claims: the student reads the numerals on its plate, then proves from the expedition's known facts (axioms) who went through the door.
   1. `first_numeral : numeral 1 4 4 = 144`: read the first numeral.
   2. `two_numerals : numeral 0 8 1 = 81 ∧ numeral 2 2 5 = 225`: read two more.
@@ -780,6 +815,178 @@ Each brief has the same parts.
   Hygiene is mentioned but not explained.
 - **Lean 4.36 notes:** verified: `macro`, `syntax`, `macro_rules`, `declare_syntax_cat`, `notation`, `infixl` and `Lean.Macro.throwError` all work without `import Lean`.
 
+## 11. More about types and recursion
+
+The chapters of sections 11 to 13 are side chapters, added on 2026-12-21.
+Each brief says where in the story its chapter is set.
+
+### 50. `interacting-with-lean` — Interacting with Lean
+
+- **Teaches:** asking Lean about a program while writing it: `#eval` on small pieces, `#check` for a type and for the order of parameters, `#print` for a definition, `#guard` as a check that stays in the file, `dbg_trace` to watch a function run, what a panic is, how to read its message, and `panic!`.
+- **Exercise:** `signal-box`. Set at the mine railway of `mine-carts`: a signal box weighs a train before it lets it onto a bridge, and Brann's copy of its rules has four mistakes.
+  The stub is a complete program without `sorry`, and every task repairs one function.
+  1. `trainWeight carts`: weigh the train.
+  2. `cartLabels carts`: number the carts.
+  3. `lampWeight carts`: find the tail lamp.
+  4. `signal limit carts`: set the signal.
+- **Left to later concepts:** `example` and proofs as tests → `propositions`.
+- **Not covered:** `#reduce`, `#synth`, `#guard_msgs`, `#check_failure`, `assert!`, the language server and the infoview (no exercise can test them).
+- **Lean 4.36 notes:** `#eval`, `#check`, `#print`, `#guard` and `dbg_trace` work without the `Lean` library.
+  A panic does not stop a compiled program: it prints a message and goes on with the default value, so the expected value of the panicking case in task 3 is not that default.
+
+### 51. `tree-maps` — Tree Maps
+
+- **Teaches:** `Std.TreeMap`, a map that keeps its keys in order: building one, `insert`, `[k]?` and `getD`, `contains`, `erase`, `toList` and `keys` in key order, the smallest and largest key (`minKey?`, `maxKey?`), the nearest key below or above (`getEntryLE?`, `getEntryGE?`), `Std.TreeSet`, and when to choose a tree map over a hash map.
+- **Exercise:** `marker-stones`. Follows `race-to-the-gate`: the course of the race is put on record, as a map from the distance of each marker stone to the name carved on it.
+  1. `addStone stones paces name`: record a stone.
+  2. `route stones`: write out the route.
+  3. `lastPassed stones paces`: find the last stone.
+  4. `longestStretch stones`: find the longest stretch.
+  5. `carvedNames stones`: list the names.
+- **Not covered:** a custom order for the keys, `Std.DTreeMap`, `Std.ExtTreeMap` and the `Raw` variants.
+
+### 52. `mutual-recursion` — Mutual Recursion
+
+- **Teaches:** functions that call each other in a `mutual` block, types that refer to each other in a `mutual` block, a type that holds a list of itself (a nested type), and recursion over such types with `map`, `flatMap`, folds and loops.
+- **Exercise:** `whispering-warren`. Set below the cave of `forking-tunnels`: a warren where a chamber has any number of passages, and every passage has a length.
+  1. `Chamber` and `Passage`: draw the warren.
+  2. `call n` and `echo n`: listen to the echoes.
+  3. `chamberCount chamber`: count the chambers.
+  4. `farthest chamber`: measure the longest way.
+  5. `deadEnds chamber`: find the dead ends.
+- **Left to later concepts:** —
+- **Not covered:** `termination_by` for mutual functions, mutual recursion between a function and a theorem, indexed families.
+- **Lean 4.36 notes:** Lean accepts structural recursion through `List.map`, `flatMap`, `foldl` and `for` loops over the list of a nested type without help.
+
+### 53. `inheritance` — Inheritance
+
+- **Teaches:** `structure … extends …`, the fields and the `toParent` projection that the child gets, using a child where the parent's functions are wanted, default values of fields, `class … extends …`, default methods and overriding them, and that a function that asks for the child class may use the methods of the parent.
+- **Exercise:** `archive-wardens`. Set in the archive of `relic-keeper`: the brass automata that keep the archive are all built on one frame, and each kind adds parts of its own.
+  1. `Sweeper` and `Sentry`: build the wardens.
+  2. `Sentry.reinforce sentry`: reinforce a sentry.
+  3. `lighter sweeper sentry`: find the lighter frame.
+  4. `instance : Warden Sweeper`: put the sweepers to work.
+  5. `instance : Guard Sentry`: post the sentries.
+  6. `rollCall guards minimum`: call the roll.
+- **Not covered:** structures with several parents, instance priorities, `outParam`.
+
+### 54. `functors` — Functors
+
+- **Teaches:** the `Functor` class, `map`, `<$>` and `<&>`, the functors that the student already knows (`List`, `Option`), why `Functor` is a class of `Type → Type`, writing an instance for a structure and for an inductive type, what `map` must keep (the two rules, in words), functions that work for every functor with `[Functor f]`, and a functor inside a functor.
+- **Exercise:** `faded-inscriptions`. Set in the archive of `sealed-chests` and `relic-keeper`: Sefa reads the inscriptions of a shelf, and each reading is clear, faded or lost.
+  1. `instance : Functor Shelf`: map over a shelf.
+  2. `instance : Functor Reading`: map over a reading.
+  3. `fairCopy texts`: make a fair copy.
+  4. `withShelfMark shelf`: mark the items.
+  5. `runeCounts shelf`: count the runes.
+- **Left to later concepts:** `<*>` → `applicatives`.
+- **Not covered:** `Functor.mapConst`, `LawfulFunctor` and proofs of the rules.
+
+### 55. `applicatives` — Applicative Functors
+
+- **Teaches:** combining independent computations with `<*>` and `pure`, `f <$> a <*> b`, the `Applicative` class and `seq`, what an applicative can do that a monad cannot (go on after a failure and gather every error), an applicative that is not a monad, and `List.mapA`.
+- **Exercise:** `hoist-manifest`. Set at the hoist of `expedition-journal`: the tallyman of the hoist reads a whole manifest, and names every fault in it at once.
+  1. `sharedLoad first second`: share the cage.
+  2. `instance : Applicative Checked`: teach the tallyman.
+  3. `checkManifest rider load lamps`: check a manifest.
+  4. `checkCrew entries`: check the crew.
+- **Not covered:** `<*` and `*>`, `Alternative`, `failure` and `guard`, `LawfulApplicative`.
+- **Lean 4.36 notes:** the second argument of `seq` is a function from `Unit`.
+  `List` has no `Applicative` instance, and there is no `List.traverse`: the function is `List.mapA`.
+
+## 12. Programs in the world
+
+### 56. `randomness` — Randomness
+
+- **Teaches:** `IO.rand` for a random number in a range, why random results are actions, `IO.setRandSeed` to repeat a run, and the pure way: a generator `StdGen` made with `mkStdGen`, `randNat` and `randBool`, which return a value and the next generator, and passing the generator along.
+- **Exercise:** `bone-dice`. Set on the landing of `riddle-guardian`: while Sefa writes down riddles, Tobin's dice and lots decide who faces the guardian first.
+  1. `rollTotal gen`: roll the dice.
+  2. `rollMany count gen`: roll many dice.
+  3. `drawLot cup gen`: draw a lot.
+  4. `drawingOrder cup gen`: draw every lot.
+  5. `replay seed count`: play a game again.
+- **Not covered:** the `RandomGen` class, `stdSplit`, `IO.stdGenRef`, `IO.getRandomBytes` and random numbers for cryptography.
+- **Lean 4.36 notes:** the first number of a `StdGen` is almost the same for seeds that are close together, so the tests draw several numbers.
+  Tests replay a generator, so each task says which calls of `randNat` it makes, and in which order.
+
+### 57. `files` — Files
+
+- **Teaches:** `System.FilePath` and `/`, the parts of a path, `IO.FS.readFile`, `IO.FS.lines`, `IO.FS.writeFile`, appending with `IO.FS.withFile` and the mode `.append`, `pathExists`, `readDir`, `IO.FS.removeFile`, and that a missing file is an error that can be caught.
+- **Exercise:** `wax-tablets`. Set at the door of `vault-door`: the door keeps a wax tablet for every visitor, with a line for every code that was tried, and one tablet is Ilva's.
+  1. `tabletPath rack visitor`: find a tablet.
+  2. `attempts rack visitor`: read the attempts.
+  3. `record rack visitor code`: record an attempt.
+  4. `visitors rack`: list the visitors.
+  5. `wipe rack visitor`: wipe a tablet.
+- **Not covered:** binary files, metadata and permissions, `walkDir`, streams and handles kept open, processes.
+- **Lean 4.36 notes:** the container of the test runner is read-only except for `/tmp`, so every test works in a directory made by `IO.FS.withTempDir`.
+  `readDir` returns its entries in no fixed order.
+
+### 58. `mutable-references` — Mutable References
+
+- **Teaches:** `IO.Ref` and `IO.mkRef`, `get` and `set`, `modify` and `modifyGet`, `swap`, a ref in a structure and a ref kept by an action (a closure), and when `let mut` is enough.
+- **Exercise:** `oil-cistern`. Set on the landing in front of the door of `vault-door`: the whole crew fills its lamps from one cistern of oil, which has to keep its own count.
+  1. `Cistern.new capacity`: build a cistern.
+  2. `Cistern.draw cistern measures`: draw oil.
+  3. `Cistern.refill cistern`: refill the cistern.
+  4. `fillLamps cistern lamps`: fill the lamps.
+  5. `newTally`: count the visits.
+- **Left to later concepts:** refs that tasks share → `atomics-and-locks`.
+- **Not covered:** `ST`, `ST.Ref` and `runST` (in Lean 4.36, `runST` needs type annotations that the syllabus has not taught), `StateRefT`.
+
+### 59. `concurrency` — Concurrency
+
+- **Teaches:** `Task`, `Task.spawn` and `get`, starting many tasks before waiting for any, `Task.map` and `Task.mapList`, `Task.pure`, actions as tasks with `IO.asTask`, `IO.wait` and `IO.ofExcept`, `BaseIO`, `IO.hasFinished` and `IO.sleep`, and promises (`IO.Promise`).
+- **Exercise:** `search-party`. Set on the landing in front of the door of `vault-door`: four galleries open off it, and the crew searches all of them at the same time.
+  1. `survey gallery`: search a gallery.
+  2. `surveyAll galleries`: search every gallery.
+  3. `report searcher count`: write the report.
+  4. `muster searchers`: hear everyone out.
+  5. `stragglers crew`: call the roll.
+- **Left to later concepts:** state that tasks share → `atomics-and-locks`.
+- **Not covered:** cancelling a task, `IO.waitAny`, priorities and dedicated threads, `Task.bind`.
+- **Lean 4.36 notes:** `IO.asTask`, `IO.wait` and `IO.Promise.new` are `BaseIO` actions, so a `do` block that starts with one needs a type, or Lean takes it for a `BaseIO` block.
+  `result!` panics when a promise is dropped unresolved.
+  The tests do not depend on timing: where a wrong solution would wait forever, a helper of the test file resolves the promise after one second with a value that fails the test.
+
+### 60. `atomics-and-locks` — Atomics and Locks
+
+- **Teaches:** what a race is (a `get` followed by a `set` on a ref that tasks share), the atomic operations of a ref (`modify`, `modifyGet`, `swap`), a decision and a change in one step with `modifyGet`, `Std.Mutex` and `atomically` for a larger value, reading and writing it with `get`, `set` and `modify`, keeping a check and its change in one block, and deadlocks.
+- **Exercise:** `many-hands`. Follows `relic-tags` in the inner vault: the whole crew tags finds at the same time, with one stamp and one ledger.
+  1. `stampTag stamp`: press the stamp.
+  2. `claim peg name`: claim a row.
+  3. `enter ledger find`: enter a find.
+  4. `workShift ledger crew`: work a shift.
+- **Not covered:** `Std.Condvar` and `atomicallyOnce`, `Std.Channel`, `Std.SharedMutex`, `Std.RecursiveMutex`.
+- **Lean 4.36 notes:** `Std.Mutex` needs `import Std`, and the block of `atomically` is a `StateRefT` computation, which is why `state` is a prerequisite.
+  No test can prove that a solution has no race: each task has a test in which eight tasks start at the same moment, which a racy solution failed on every run tried here, with several cores.
+
+## 13. More bits
+
+### 61. `byte-arrays` — Byte Arrays
+
+- **Teaches:** `ByteArray` as a packed array of `UInt8`, `ByteArray.empty` and `ByteArray.mk`, `size`, `[i]!`, `[i]?`, `extract`, `toList`, `data`, `push`, `++`, `set!`, loops and `foldl` over bytes, text as bytes with `String.toUTF8` and `String.fromUTF8?`, and numbers of two bytes.
+- **Exercise:** `punched-tape`. Follows `prism-lock` inside the reckoner: spools of punched brass tape hold the notes on the upkeep of the machine, one byte to a row.
+  1. `checksum tape`: sum the rows.
+  2. `readNumber tape position`: read a number.
+  3. `punch text`: punch a strip.
+  4. `readStrip tape position`: read a strip.
+  5. `readTape tape`: read a tape.
+- **Not covered:** binary files (`files` is not a prerequisite), `ByteArray.copySlice`, `ByteSlice`, little-endian numbers.
+- **Lean 4.36 notes:** `ByteArray` has `BEq` and `ToString`, but no `Repr`, so the tests compare `data`.
+
+### 62. `bit-vectors` — Bit Vectors
+
+- **Teaches:** `BitVec w`, whose width is a part of the type, literals `5#8`, `BitVec.ofNat` and `toNat`, wrapping arithmetic, `getLsbD` and index notation, the bitwise operators, shifts and rotations, changing the width with `++`, `extractLsb'` and `setWidth`, functions for every width, and `toBitVec` and `ofBitVec` of the fixed-width integers.
+- **Exercise:** `lantern-signals`. Set at the ring of `seven-lanterns`: the lanterns around the Arbiter are lit and dark in a pattern that changes every hour, and the rule behind it is clockwork.
+  1. `light ring lantern`: light a lantern.
+  2. `countLit ring`: count the lights.
+  3. `turnsUntil ring target`: turn the ring.
+  4. `dayAndNight ring`: split day and night.
+  5. `nextHour ring`: strike the hour.
+- **Not covered:** signed readings (`toInt`, `signExtend`), proofs about bit vectors, `bv_decide`, `BitVec.cast`.
+- **Lean 4.36 notes:** `#eval` shows a bit vector in hexadecimal (`0x05#7`), and there is no `popCount`.
+
 ---
 
 ## Planned work
@@ -788,7 +995,7 @@ Each brief has the same parts.
 
 - **Now:** each concept's `about.md` is identical to its `introduction.md`, apart from the heading, and `bin/sync-concept-introductions` copies `introduction.md` to the exercise's `.docs/introduction.md`.
   On Exercism, `about.md` is what a student reads after finishing the exercise, so today it adds nothing.
-- **Plan:** now that the 49 concepts are out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
+- **Plan:** now that the concepts are out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
   1. the edge cases the exercise skipped (for example `Nat` subtraction stopping at `0`, `xs[i]?` past the end, `HashMap` order),
   2. the functions the concept shows but no task needs (each exercise's `design.md` lists them under "Out of scope"),
   3. a link to the matching chapter of *Functional Programming in Lean* and of the Lean reference.
@@ -851,10 +1058,63 @@ These are left to practice exercises, `about.md` files, or are out of scope for 
 - **Lean internals and the kernel**: universes, `Sort`, axioms, the kernel, compilation.
 - **Advanced proofs**: `calc`, `grind`, `mvcgen`, `conv`, `Classical`, Mathlib (not available to the runner).
 - **`import Lean` metaprogramming**: elaborators, `MetaM`, custom tactics (impossible in the runner).
-- **Systems features**: files, processes, threads and `Task`, FFI, `unsafe`, `ByteArray`, `BitVec`.
-- **Less common types**: `Sum`, `Thunk`, `Float32`, `Std.TreeMap`, `Std.DHashMap`, iterators (`Std.Iter`).
-- **Structure inheritance** (`extends`) and class hierarchies.
+- **Systems features**: processes, time, FFI, `unsafe`, binary files, `ST` and `runST`.
+- **More concurrency**: cancelling tasks, `Std.Condvar`, `Std.Channel`, shared and recursive mutexes.
+- **Less common types**: `Sum`, `Thunk`, `Float32`, `Std.DHashMap`, iterators (`Std.Iter`), indexed families.
+- **Less common classes**: `Alternative` and `guard`, `ForIn` instances for your own types, the `Lawful…` classes.
+- **Output formatting**: padding, `Nat.toDigits`, a fixed number of decimals for a `Float`.
 - **Build tooling**: Lake, packages, modules beyond `import Std…`.
+
+## Concepts added on 2026-12-21
+
+Thirteen concepts joined the 49, and eight of the 49 gained a section.
+The request named twelve topics, `abbrev`, and a broader treatment of inductive types and recursion, and put a deeper treatment of theorem proving off until later.
+A review of what the track's practice exercises use and no concept taught gave the rest of the list.
+
+| Topic | Decision | Where |
+|---|---|---|
+| Randomness | own concept | `randomness` |
+| File handling | own concept | `files` |
+| Tree maps | own concept | `tree-maps` (with `Std.TreeSet`) |
+| Byte arrays | own concept | `byte-arrays` |
+| Bit vectors | own concept | `bit-vectors` |
+| Mutable references | own concept | `mutable-references` |
+| Concurrency | own concept | `concurrency` |
+| Atomics and locks | own concept | `atomics-and-locks` |
+| Class inheritance | own concept, with structure inheritance and default methods | `inheritance` |
+| Interacting with Lean | own concept, taught as debugging | `interacting-with-lean` |
+| Functors | own concept | `functors` |
+| Applicatives | own concept | `applicatives` |
+| `abbrev` | folded in | `tuples` (naming a type), `type-classes` (instances and type names); the stub of `star-chart` uses it |
+| Inductive types, broader | one new concept and two new sections | `mutual-recursion` (mutual and nested types); `inductive-types` (enumerations and structures as special cases); `recursive-types` (`Nat` and `List` as types of the library) |
+| Recursion, broader | one new concept and two new sections | `mutual-recursion` (functions that call each other); `recursion` (several cases and calls, recursion on two values); `tail-recursion` (`let rec`) |
+| `=` and `==`, `DecidableEq` | folded in | `propositions`, and a row in the table of `deriving` |
+| `mutual`, `let rec`, default methods, `panic!`, `dbg_trace`, `#guard` | covered by the lines above | |
+
+Why each topic got the place it has:
+
+- **A concept of its own** where the topic has an interface of its own that an exercise can practice for four or five tasks, and where no existing concept could take it without doubling in length.
+- **`inheritance` is one concept, not two.** `extends` works the same way for structures and for classes, and default methods are what makes a class hierarchy useful.
+- **`functors` before `monads`, `applicatives` after.** `Functor` only needs `type-classes`.
+  `applicatives` needs `monads` for its main point, the comparison with `do`: an applicative can go on after a failure, and gather every error.
+- **`atomics-and-locks` needs `state`**, because the block of `atomically` reads and writes the locked value with `get`, `set` and `modify`.
+- **`interacting-with-lean` is a debugging exercise.** Its tools leave no trace in a finished solution, so the stub is a program with four mistakes, each of which one tool finds quickly.
+- **`abbrev` is two short sections**, not a concept: it is one keyword, and its only surprise (instances) needs `type-classes`.
+- **All thirteen are side chapters.** None is a prerequisite of a concept of the main line, so the story's ending needs none of them, and the seven story prerequisites are as they were.
+
+Still left out, and why:
+
+- **A deeper treatment of theorem proving** (more tactics, induction over lists and trees, proofs about the student's own functions): put off until later, as asked.
+- **Indexed families** (`Vector`-like types written by hand): they belong with that later work on proofs and dependent types.
+- **`ForIn` instances, `Alternative` and `guard`, output formatting**: each is small, and none has a natural exercise of its own; they fit the fuller `about.md` files of `loops`, `applicatives` and `strings` ("Planned work").
+- **`ST` and `runST`**: in Lean 4.36, `runST` needs type annotations that would take more explaining than the feature is worth here.
+- **Condition variables and channels**: left out of `atomics-and-locks` to keep it short; a later concept could take both.
+
+What changed in the tools:
+
+- The test generator needed no change: every new exercise uses `call` cases, and a test prelude where it needs helpers.
+- The accretive audit in the project files learned to treat a `mutual … end` block as one declaration, and the check of the instructions' examples learned `#eval` over several lines and blocks that restate an `abbrev`.
+- All 13 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
 
 ## Changes made while writing the exercises
 

@@ -2,7 +2,7 @@
 
 This is the plan for the Lean track's concept exercises (the syllabus).
 It lists every concept in the order it unlocks, and gives each one a short design brief.
-The 62 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
+The 63 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
 
 All Lean facts below were checked against the track's toolchain, Lean v4.36.0, with the `Lean` library removed (as the test runner does), and against the [Lean Language Reference][ref].
 
@@ -11,7 +11,10 @@ All Lean facts below were checked against the track's toolchain, Lean v4.36.0, w
 - Teach Lean as a **general-purpose programming language**: types, functions, data modeling, collections, errors, effects, and the tools of everyday programs (files, random numbers, shared state, tasks).
 - Cover proofs and dependent types in a few dedicated concepts, lightly, as a feature that improves the code: a theorem about a function is a test that covers every input and cannot be skipped, and a type can carry a fact so that the code never checks it again.
 - Write for high school or college students who know some programming (for example Python or JavaScript), but not necessarily functional programming.
-- Keep text short and simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
+- Keep text simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
+- Take the time to explain an idea, in the manner of the concepts of the x86-64 Assembly and RISC-V tracks: an introduction says what problem an idea solves before it shows how to write it, defines each term where it first appears, and walks through an example step by step, with a table where one helps.
+  This matters most for the concepts with a name for being abstract: `functors`, `monads`, `applicatives` and `alternatives`.
+  The concepts of sections 11 to 13 and `monads` are written this way ("Concepts added on 2026-12-21"); the other 48 are still in the shorter first style.
 - Pair every concept with exactly one concept exercise, and make each exercise a chapter of one continuous story ("The story" below).
 - Keep instructions and hints from giving the answer away ("Instructions and hints" below).
 
@@ -53,7 +56,7 @@ These follow from the toolchain and the test runner, and apply to every exercise
 
 ## The story
 
-The 62 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
+The 63 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
 The student is the apprentice of the mapmaker Ilva Quill of Saltmere, who has vanished and left a journal in cipher.
 The trail leads up the river Wend and through the Glass Marsh to the Hollow Observatory, a ruin of the Builders, and down to the Arbiter, a machine that accepts no claim without a proof.
 
@@ -65,11 +68,11 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
   Anything else it needs (a person, a place, an event), it says itself.
 - **Main line:** 35 chapters lead to the ending, `spell-book`: the concept `macros` and every concept that comes before it in the tree.
   Nobody reaches the ending without all of them, so they carry the plot and every clue that the ending needs.
-- **Side chapters:** the other 27 are episodes off the main line (the table marks them "side"): the 13 chapters of sections 11 to 13, and `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
+- **Side chapters:** the other 28 are episodes off the main line (the table marks them "side"): the 14 chapters of sections 11 to 13, and `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
   A student can finish the story without them, so no main-line chapter relies on one.
   A side chapter may build on the chapters before it, tell an adventure of its own, or repeat a clue that the main line also gives: the skipper of the Heron and the innkeeper of the Sleeping Griffin both saw Ilva pass, as the ferryman and the clerk of `ferry-toll` and `travel-papers` did, and the notes on the reckoner of `brass-reckoner` show that Ilva was in the ruin, as the chalk mark of `star-chart` does.
   `riddle-duels` and `race-to-the-gate` form one episode (the race settles the duels), and so do `brass-reckoner` and `prism-lock`.
-  A side chapter may follow another side chapter: `marker-stones` records the course of the race, `punched-tape` goes on behind the prism lock, and `many-hands` goes on in the vault of `relic-tags`.
+  A side chapter may follow another side chapter: `marker-stones` records the course of the race, `punched-tape` goes on behind the prism lock, `many-hands` goes on in the vault of `relic-tags`, and `wayfinder` leaves from the foot of the hoist of `hoist-manifest`.
   The tablet of `wax-tablets` repeats that Ilva passed the vault door, which the main line shows at the Arbiter's door.
 - **Story prerequisites:** seven prerequisites are there for the story, not for the Lean in the exercise, and each exercise's `design.md` says so.
 
@@ -171,6 +174,7 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
 | 53 | `inheritance` | `archive-wardens` | `type-classes` | side |
 | 54 | `functors` | `faded-inscriptions` | `type-classes` | side |
 | 55 | `applicatives` | `hoist-manifest` | `functors`, `monads` | side |
+| 63 | `alternatives` | `wayfinder` | `applicatives` | side |
 | | **12. Programs in the world** (side chapters of Act 7) | | | |
 | 56 | `randomness` | `bone-dice` | `io` | side |
 | 57 | `files` | `wax-tablets` | `arrays`, `io-errors` | side |
@@ -188,6 +192,7 @@ No prerequisite in the table is implied by another one, so the syllabus graph ha
 The "Story" column says whether a chapter is on the main line of the story or a side chapter ("The story" above).
 Section 8 unlocks early in the tree, after `tuples`, and its story is set there too, in a hidden room off the star hall; it is listed late because no concept of the first ten sections builds on it.
 Sections 11 to 13 were added on 2026-12-21 ("Concepts added on 2026-12-21" below), and are listed last so that the numbers of the first 49 concepts stay as they were: each of their concepts unlocks as soon as its prerequisites are done, which for `interacting-with-lean` is right after `recursion`.
+`alternatives` came last and has the number 63 for the same reason, but it is listed in section 11, next to `applicatives`.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
 ## How to read a brief
@@ -411,7 +416,8 @@ Each brief has the same parts.
   5. `treasureBehind door`: open a door.
   6. `firstTreasure a b`: search two rooms.
 - **Left to later concepts:** `Option` as a generic type → `generics`. Chaining with `do` → `do-notation`. Errors with a reason → `except`.
-- **Not covered:** `get!` (panics, avoid), `Option.get` with a proof, `Option` as `Alternative`.
+- **Left to a side concept:** `Option` as an `Alternative`, `failure` and `guard` → `alternatives`.
+- **Not covered:** `get!` (panics, avoid), `Option.get` with a proof.
 
 ## 4. Lists, recursion and loops
 
@@ -649,7 +655,8 @@ Each brief has the same parts.
   3. `validatePass name age mark`: check the whole pass.
   4. `validateAll passes`: check the whole crew.
 - **Left to later concepts:** what makes `do` work for many types → `monads`. `IO` → `io`.
-- **Not covered:** `guard`, `Alternative`, `MonadExcept` in general.
+- **Left to a side concept:** `guard` and `Alternative` → `alternatives`.
+- **Not covered:** `MonadExcept` in general.
 
 ### 37. `io` — Input and Output
 
@@ -890,9 +897,24 @@ Each brief says where in the story its chapter is set.
   2. `instance : Applicative Checked`: teach the tallyman.
   3. `checkManifest rider load lamps`: check a manifest.
   4. `checkCrew entries`: check the crew.
-- **Not covered:** `<*` and `*>`, `Alternative`, `failure` and `guard`, `LawfulApplicative`.
+- **Left to a side concept:** `Alternative`, `<|>`, `failure` and `guard` → `alternatives`.
+- **Not covered:** `<*` and `*>`, `LawfulApplicative`.
 - **Lean 4.36 notes:** the second argument of `seq` is a function from `Unit`.
   `List` has no `Applicative` instance, and there is no `List.traverse`: the function is `List.mapA`.
+
+### 63. `alternatives` — Alternatives
+
+- **Teaches:** trying one computation after another with `<|>` ("or else") for `Option`, `Except` and `IO`, that the right side is only computed when the left one fails, `failure` as the try that always fails, `guard` as a requirement in a `do` block, the `Alternative` class and `orElse`, writing an instance for a type that keeps something of a failed try, functions that work for every alternative (`optional`, read from its definition), and `<*>` and `<|>` side by side as "and" and "or".
+- **Exercise:** `wayfinder`. Starts at the foot of the hoist of `expedition-journal` and `hoist-manifest`: three ways lead further down, and the wayfinder of the Builders tries one after the other, and says what blocks each of them when none is clear.
+  1. `tally mark`: read a tally.
+  2. `readMark names mark`: read a waymark.
+  3. `instance : Alternative Way`: teach the wayfinder.
+  4. `wayDown water load rope`: find a way down.
+  5. `firstOf tries`: try everything.
+- **Not covered:** `List.firstM` (it would make task 5 a single call), `OptionT`, parsers.
+- **Lean 4.36 notes:** without the `Lean` library, `Option` is the only `Alternative` among the plain types that the syllabus teaches: `List` has no instance, and `Except` and `IO` have `<|>` through `OrElse`, but no `failure`, so `guard` does not work in them.
+  The second argument of `orElse` is a function from `Unit`.
+  `<$>` binds tighter than `<|>`.
 
 ## 12. Programs in the world
 
@@ -1061,13 +1083,13 @@ These are left to practice exercises, `about.md` files, or are out of scope for 
 - **Systems features**: processes, time, FFI, `unsafe`, binary files, `ST` and `runST`.
 - **More concurrency**: cancelling tasks, `Std.Condvar`, `Std.Channel`, shared and recursive mutexes.
 - **Less common types**: `Sum`, `Thunk`, `Float32`, `Std.DHashMap`, iterators (`Std.Iter`), indexed families.
-- **Less common classes**: `Alternative` and `guard`, `ForIn` instances for your own types, the `Lawful…` classes.
+- **Less common classes**: `ForIn` instances for your own types, the `Lawful…` classes.
 - **Output formatting**: padding, `Nat.toDigits`, a fixed number of decimals for a `Float`.
 - **Build tooling**: Lake, packages, modules beyond `import Std…`.
 
 ## Concepts added on 2026-12-21
 
-Thirteen concepts joined the 49, and eight of the 49 gained a section.
+Fourteen concepts joined the 49, and eight of the 49 gained a section.
 The request named twelve topics, `abbrev`, and a broader treatment of inductive types and recursion, and put a deeper treatment of theorem proving off until later.
 A review of what the track's practice exercises use and no concept taught gave the rest of the list.
 
@@ -1085,6 +1107,7 @@ A review of what the track's practice exercises use and no concept taught gave t
 | Interacting with Lean | own concept, taught as debugging | `interacting-with-lean` |
 | Functors | own concept | `functors` |
 | Applicatives | own concept | `applicatives` |
+| Alternatives (added after a review, the same day) | own concept, with `failure` and `guard` | `alternatives` |
 | `abbrev` | folded in | `tuples` (naming a type), `type-classes` (instances and type names); the stub of `star-chart` uses it |
 | Inductive types, broader | one new concept and two new sections | `mutual-recursion` (mutual and nested types); `inductive-types` (enumerations and structures as special cases); `recursive-types` (`Nat` and `List` as types of the library) |
 | Recursion, broader | one new concept and two new sections | `mutual-recursion` (functions that call each other); `recursion` (several cases and calls, recursion on two values); `tail-recursion` (`let rec`) |
@@ -1100,21 +1123,34 @@ Why each topic got the place it has:
 - **`atomics-and-locks` needs `state`**, because the block of `atomically` reads and writes the locked value with `get`, `set` and `modify`.
 - **`interacting-with-lean` is a debugging exercise.** Its tools leave no trace in a finished solution, so the stub is a program with four mistakes, each of which one tool finds quickly.
 - **`abbrev` is two short sections**, not a concept: it is one keyword, and its only surprise (instances) needs `type-classes`.
-- **All thirteen are side chapters.** None is a prerequisite of a concept of the main line, so the story's ending needs none of them, and the seven story prerequisites are as they were.
+- **`alternatives` after `applicatives`.** `Alternative` extends `Applicative`, and the pair reads best together: `<*>` needs every part to succeed, and `<|>` needs one.
+  The exercise mirrors `hoist-manifest`: there `<*>` gathers the faults of every part, and here `<|>` gathers the reasons of every try.
+- **All fourteen are side chapters.** None is a prerequisite of a concept of the main line, so the story's ending needs none of them, and the seven story prerequisites are as they were.
 
 Still left out, and why:
 
 - **A deeper treatment of theorem proving** (more tactics, induction over lists and trees, proofs about the student's own functions): put off until later, as asked.
 - **Indexed families** (`Vector`-like types written by hand): they belong with that later work on proofs and dependent types.
-- **`ForIn` instances, `Alternative` and `guard`, output formatting**: each is small, and none has a natural exercise of its own; they fit the fuller `about.md` files of `loops`, `applicatives` and `strings` ("Planned work").
+- **`ForIn` instances and output formatting**: each is small, and neither has a natural exercise of its own; they fit the fuller `about.md` files of `loops` and `strings` ("Planned work").
 - **`ST` and `runST`**: in Lean 4.36, `runST` needs type annotations that would take more explaining than the feature is worth here.
 - **Condition variables and channels**: left out of `atomics-and-locks` to keep it short; a later concept could take both.
+
+What a review on the same day changed:
+
+- **Tone.** The first versions of the thirteen introductions were terse, at about 550 words each.
+  They were rewritten at about twice that length, after the concepts of the x86-64 Assembly and RISC-V tracks: each opens with the problem that the idea solves, puts new terms in bold where it defines them, walks through its examples, and uses tables and note blocks.
+  The examples and the functions covered stayed the same, so the exercises did not change, apart from two examples that did not run as they stood and were corrected (the tree set of `tree-maps` now imports `Std.Data.TreeSet`, and the first example of `files` creates its directory first).
+- **`monads` was rewritten in the same way**, because it is the concept that `functors` and `applicatives` lean on: it now starts from three functions that look alike, shows the nested `match` that `do` replaces, and translates a `do` block into `bind` line by line.
+  Its exercise, `expedition-journal`, did not change.
+- **`alternatives` was added**, with `failure` and `guard`, which this list had first left to an `about.md`.
+  Before, `<|>` appeared once, for `Option` only, in `option`, and no concept taught `guard`.
+  `pattern-matching` still says that `match` has no guards, and `alternatives` says that `guard` is an ordinary function that has nothing to do with them.
 
 What changed in the tools:
 
 - The test generator needed no change: every new exercise uses `call` cases, and a test prelude where it needs helpers.
 - The accretive audit in the project files learned to treat a `mutual … end` block as one declaration, and the check of the instructions' examples learned `#eval` over several lines and blocks that restate an `abbrev`.
-- All 13 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
+- All 14 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
 
 ## Changes made while writing the exercises
 

@@ -14,7 +14,11 @@ All Lean facts below were checked against the track's toolchain, Lean v4.36.0, w
 - Keep text simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
 - Take the time to explain an idea, in the manner of the concepts of the x86-64 Assembly and RISC-V tracks: an introduction says what problem an idea solves before it shows how to write it, defines each term where it first appears, and walks through an example step by step, with a table where one helps.
   This matters most for the concepts with a name for being abstract: `functors`, `monads`, `applicatives` and `alternatives`.
-  The concepts of sections 11 to 13 and `monads` are written this way ("Concepts added on 2026-12-21"); the other 48 are still in the shorter first style.
+  All 63 concepts are written this way ("Introductions and `about.md` files revised on 2026-12-21").
+- Let the length follow the difficulty: a simple concept, such as `booleans` or `function-arguments`, gets a short text, and a hard or abstract one, such as `recursion`, `propositions` or `monads`, gets the room that it needs.
+- Before writing a concept, settle what it aims to teach, and what a student who comes from Python, JavaScript or Java will stumble on at that point of the syllabus, and write for that.
+- Keep `introduction.md` to the point: the central idea, and what the student needs to solve the exercise.
+  `about.md`, which the student reads after the exercise, holds the whole introduction and adds to it: edge cases, further functions, and more advanced material.
 - Pair every concept with exactly one concept exercise, and make each exercise a chapter of one continuous story ("The story" below).
 - Keep instructions and hints from giving the answer away ("Instructions and hints" below).
 
@@ -199,7 +203,8 @@ No exercise slug collides with this track's practice exercises, or with the conc
 
 Each brief has the same parts.
 
-- **Teaches**: what the concept's `introduction.md` covers, and what the exercise tests.
+- **Teaches**: what the concept covers, in `introduction.md` and `about.md` together, and what the exercise tests.
+  The introduction holds the part that the exercise needs.
 - **Exercise**: the chapter of the story, and its tasks, as written in the exercise.
 - **Left to later concepts**: related ideas this concept does not cover, and the concept that does.
 - **Not covered**: related ideas the syllabus deliberately leaves out, and why.
@@ -1006,7 +1011,8 @@ Each brief says where in the story its chapter is set.
   3. `turnsUntil ring target`: turn the ring.
   4. `dayAndNight ring`: split day and night.
   5. `nextHour ring`: strike the hour.
-- **Not covered:** signed readings (`toInt`, `signExtend`), proofs about bit vectors, `bv_decide`, `BitVec.cast`.
+- **Not covered:** `bv_decide`, `BitVec.cast`.
+  Signed readings (`toInt`, `signExtend`) and proofs by `decide` over a small width are in `about.md` only.
 - **Lean 4.36 notes:** `#eval` shows a bit vector in hexadecimal (`0x05#7`), and there is no `popCount`.
 
 ---
@@ -1015,14 +1021,10 @@ Each brief says where in the story its chapter is set.
 
 ### Fuller `about.md` files
 
-- **Now:** each concept's `about.md` is identical to its `introduction.md`, apart from the heading, and `bin/sync-concept-introductions` copies `introduction.md` to the exercise's `.docs/introduction.md`.
-  On Exercism, `about.md` is what a student reads after finishing the exercise, so today it adds nothing.
-- **Plan:** now that the concepts are out of `reference/`, give each `about.md` more than the introduction, one concept at a time, in the order of the table above:
-  1. the edge cases the exercise skipped (for example `Nat` subtraction stopping at `0`, `xs[i]?` past the end, `HashMap` order),
-  2. the functions the concept shows but no task needs (each exercise's `design.md` lists them under "Out of scope"),
-  3. a link to the matching chapter of *Functional Programming in Lean* and of the Lean reference.
-- **Rule:** from then on, `about.md` is no longer a copy of `introduction.md`, so a fix to one is checked against the other by hand.
-- **Done when:** every `about.md` has at least one section that the introduction does not.
+- **Done (2026-12-21):** every `about.md` holds the whole introduction and adds sections of its own ("Introductions and `about.md` files revised on 2026-12-21").
+- **Rule:** `about.md` is no longer a copy of `introduction.md`.
+  `bin/sync-concept-introductions` only ties the exercise's `.docs/introduction.md` to the concept's `introduction.md`, so a fix to a passage that both files share has to be made in both.
+- **Still open:** links to the matching chapter of *Functional Programming in Lean* and of the Lean reference inside the text of each `about.md` (today they are in `links.json`), and sections on `ForIn` instances and on output formatting.
 
 ### Per-task test results
 
@@ -1131,9 +1133,9 @@ Still left out, and why:
 
 - **A deeper treatment of theorem proving** (more tactics, induction over lists and trees, proofs about the student's own functions): put off until later, as asked.
 - **Indexed families** (`Vector`-like types written by hand): they belong with that later work on proofs and dependent types.
-- **`ForIn` instances and output formatting**: each is small, and neither has a natural exercise of its own; they fit the fuller `about.md` files of `loops` and `strings` ("Planned work").
-- **`ST` and `runST`**: in Lean 4.36, `runST` needs type annotations that would take more explaining than the feature is worth here.
-- **Condition variables and channels**: left out of `atomics-and-locks` to keep it short; a later concept could take both.
+- **`ForIn` instances and output formatting**: each is small, and neither has a natural exercise of its own; they fit the `about.md` files of `loops` and `strings` ("Planned work").
+- **`ST` and `runST`**: no concept of their own, because in Lean 4.36 `runST` needs a type annotation that takes some explaining; the `about.md` of `mutable-references` shows them.
+- **Condition variables**: left out of `atomics-and-locks` to keep it short; channels are shown in its `about.md`.
 
 What a review on the same day changed:
 
@@ -1151,6 +1153,43 @@ What changed in the tools:
 - The test generator needed no change: every new exercise uses `call` cases, and a test prelude where it needs helpers.
 - The accretive audit in the project files learned to treat a `mutual … end` block as one declaration, and the check of the instructions' examples learned `#eval` over several lines and blocks that restate an `abbrev`.
 - All 14 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
+
+## Introductions and `about.md` files revised on 2026-12-21
+
+After the review of the new concepts, the other 48 were revised in the same direction, and all 63 were split into a focused `introduction.md` and a fuller `about.md`.
+The request set four rules, which are now among the goals: length follows difficulty, each concept is written for what a student from another mainstream language finds hard at that point, the introduction keeps to the central topic and to what the exercise needs, and `about.md` may go further.
+
+What changed in the text:
+
+- **Every introduction opens with the problem** that the idea solves, and says where Lean differs from Python, JavaScript or Java: no truthiness in `booleans`, subtraction that stops at `0` in `numbers`, values that never change in `lists` and `mutable-references`, an action that is a description and not a result in `io`, a statement that is a type in `propositions`.
+- **Hard steps are walked through in tables**: the calls of a recursive function, the accumulator of a fold, the state from line to line of a `StateM` block, the goal after each tactic, the expansion of a macro step by step.
+- **Length follows difficulty.** The introductions run from about 250 words (`booleans`) to about 1,400 (`propositions`, `alternatives`), with an average near 780; an `about.md` is about half as long again as its introduction.
+- **Every `about.md` holds the introduction and adds to it.**
+  Typical additions: conversions between `Nat` and `Int` and division by zero (`numbers`), `foldr`, `zip` and `partition` (`list-functions`), hash sets (`hash-maps`), instances behind `abbrev` and `def` (`type-classes`), `try … catch` for `Except` (`do-notation`), `ReaderT` and `StateT` over `IO` (`monad-transformers`), two's complement (`fixed-width-integers`), proofs as values for every connective, `∃` and `#print axioms` (`propositions`), `apply`, `rw`, `have`, `obtain` and induction on lists (`tactics`), types that compute and functions that take a proof (`dependent-types`), hygiene and macros for commands and tactics (`macros`), the functor, monad and applicative laws, `ST` and `runST` (`mutable-references`), cancellation and `IO.waitAny` (`concurrency`), channels (`atomics-and-locks`), byte order and the layout of UTF-8 (`byte-arrays`), signed readings (`bit-vectors`).
+
+What moved, and what did not:
+
+- **Out of an introduction, into `about.md`**, when no exercise needs it: `private` (`namespaces`), `qsort` (`ordering`), `DecidableEq`, `Inhabited` and `ltOfOrd` (`deriving`, `propositions`), `Nat.testBit` (`bitwise-operations`), postfix operators (`notation`), `<&>` and the two functor laws (`functors`), `<$>` (`monads`, which `functors` now teaches), `<|>` on `Except` and `IO` and `optional` (`alternatives`), `#print` (`interacting-with-lean`), `foldl` on a tree map, `randBool`, `Task.mapList`, the `for` loop over a byte array, and `bits[i]`, `setWidth` and `toBitVec` (`bit-vectors`).
+- **Kept in an introduction** although it is a detail, because a later exercise uses it: `Int.natAbs` (`numbers`), the anonymous constructor and `mk` (`structures`), `if let`, `isSome` and `isNone` (`option`), `filterMap` (`list-functions`), hexadecimal and binary literals (`fixed-width-integers`), `Task.pure` and promises (`concurrency`).
+  Before anything left an introduction, the exemplars, instructions and later introductions were searched for it.
+- **Added to an introduction**, because an exercise relied on it and no introduction taught it: `List.range` (`lists`), `unfold f at h` and the `unsolved goals` message as a way to see the proof state in Exercism's editor (`tactics`), and the property of a subtype as the proof that an index is in range, with `Vector.ofFn` (`subtypes`, for the last task of `guardians-scale`).
+
+Mistakes that running every example brought out:
+
+- `chars`: a Unicode escape is `'\u03bb'`, with four hexadecimal digits.
+- `tuples` and `ordering`: tuples have no `<` and no `compare` by default, so those examples went.
+- `function-arguments`: a default argument is filled in even when the function is passed as a value.
+- `coercions`: with the expected type `Int`, `a - b` on two `Nat`s is computed on `Int`; the gap only shows when the subtraction is bound first, without a type.
+- `loops`: `+=` is a syntax error, and the text now says so.
+- `monad-transformers`: the function is `monadLift`.
+
+How it is kept consistent:
+
+- The two files of a concept are generated from one source, in which the passages for `about.md` alone are marked, so the shared text cannot drift.
+  The sources and the build script are in the project files (`concept-sources/`), outside the repository.
+- The build runs every Lean block of both files with the toolchain of the track, and compares each `-- result` comment with what Lean prints.
+  The only messages left are the examples that are meant to fail, and two whose result is random by design.
+- The exercises did not change: instructions, hints, stubs, exemplars and tests are as they were, and each `.docs/introduction.md` follows its concept.
 
 ## Changes made while writing the exercises
 

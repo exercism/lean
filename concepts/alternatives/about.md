@@ -68,33 +68,6 @@ The right side of `<|>` is only computed when the left side has failed.
 So it costs nothing to put an expensive try last: when an earlier one succeeds, the expensive one never runs.
 ~~~~
 
-## Other types that can fail
-
-`<|>` is not only for options.
-For `Except`, a failure is an error, and `<|>` moves on to the second try when the first one gives an error.
-
-```lean
-def number (text : String) : Except String Nat :=
-  match text.toNat? with
-  | some n => .ok n
-  | none => .error s!"{text} is not a number"
-
-#eval number "12" <|> number "x" -- Except.ok 12
-#eval number "x" <|> number "7"  -- Except.ok 7
-#eval number "x" <|> number "y"  -- Except.error "y is not a number"
-```
-
-When both fail, the result is the error of the last try.
-
-The same goes for `IO`, where `<|>` is a short `try … catch`: if the first action throws, the second one runs.
-
-```lean
-def fragile : IO Nat :=
-  throw (IO.userError "no luck")
-
-#eval fragile <|> pure 3 -- 3
-```
-
 ## `failure`
 
 `none` is the option that holds no answer.
@@ -234,37 +207,25 @@ def evenOnly (n : Nat) : Search Nat := do
 #eval evenOnly 3 -- Search.missed 0
 ```
 
-~~~~exercism/note
-`Except` has `<|>`, but it is not an `Alternative`.
-Its failures need an error to hold, so it has no `failure` that could stand for "nothing tried yet", and no `guard` either.
-~~~~
-
 ## Functions for any alternative
 
 A function can ask for `[Alternative f]`, and then work for every alternative.
-The library has a small one that is worth reading: `optional` turns a try that may fail into one that never does.
-
-```lean
-#eval optional (some 3)            -- some (some 3)
-#eval optional (none : Option Nat) -- some none
-#eval optional coat                -- Search.found (some "keys")
-#eval optional drawer              -- Search.found none
-```
-
-The result always succeeds, and the option inside it tells whether the try did.
-This is the whole definition, with other names:
+This one turns a try that may fail into one that never does.
 
 ```lean
 def maybe {f : Type → Type} [Alternative f] {α : Type} (attempt : f α) : f (Option α) :=
   some <$> attempt <|> pure none
 
-#eval maybe (some 3) -- some (some 3)
-#eval maybe drawer   -- Search.found none
+#eval maybe (some 3)            -- some (some 3)
+#eval maybe (none : Option Nat) -- some none
+#eval maybe coat                -- Search.found (some "keys")
+#eval maybe drawer              -- Search.found none
 ```
 
-Read it from the left.
+Read the definition from the left.
 `some <$> attempt` wraps the answer in `some`, if there is an answer.
 Or else, `pure none` succeeds with `none`.
+So the result always succeeds, and the option inside it tells whether the try did.
 
 ## And, or
 
@@ -279,3 +240,72 @@ Or else, `pure none` succeeds with `none`.
 
 `<*>` needs every part: it is the "and" of values that may be missing.
 `<|>` needs one part: it is the "or".
+
+## Other types that can fail
+
+`<|>` is not only for options.
+For `Except`, a failure is an error, and `<|>` moves on to the second try when the first one gives an error.
+
+```lean
+def number (text : String) : Except String Nat :=
+  match text.toNat? with
+  | some n => .ok n
+  | none => .error s!"{text} is not a number"
+
+#eval number "12" <|> number "x" -- Except.ok 12
+#eval number "x" <|> number "7"  -- Except.ok 7
+#eval number "x" <|> number "y"  -- Except.error "y is not a number"
+```
+
+When both fail, the result is the error of the last try.
+
+The same goes for `IO`, where `<|>` is a short `try … catch`: if the first action throws, the second one runs.
+
+```lean
+def fragile : IO Nat :=
+  throw (IO.userError "no luck")
+
+#eval fragile <|> pure 3 -- 3
+```
+
+`Except` has `<|>`, but it is not an `Alternative`.
+Its failures need an error to hold, so it has no `failure` that could stand for "nothing tried yet", and no `guard` either.
+Lean gives `Except` and `IO` their `<|>` through a smaller class, `OrElse`, which has the operator alone.
+
+## `optional`
+
+The function `maybe` of this concept is in the library, under the name `optional`.
+
+```lean
+#eval optional (some 3)            -- some (some 3)
+#eval optional (none : Option Nat) -- some none
+#eval optional drawer              -- Search.found none
+```
+
+## Alternatives with effects
+
+`Option` cannot print or read anything, and `IO` has no `failure`.
+The transformer `OptionT` puts the two together: `OptionT IO` is a monad that can perform actions, and that is an alternative as well.
+
+```lean
+def lengthOf (text : String) : OptionT IO Nat := do
+  guard (text.length > 0)
+  IO.println s!"read {text}"
+  return text.length
+
+def firstLength : IO (Option Nat) :=
+  (lengthOf "" <|> lengthOf "ab").run
+```
+
+Running `firstLength` prints `read ab` and returns `some 2`.
+The first try fails at its `guard`, before it prints anything.
+
+## What `<|>` must keep
+
+As for functors and monads, users expect a few rules that Lean does not check.
+
+1. `failure <|> a` and `a <|> failure` are both the same as `a`.
+2. `(a <|> b) <|> c` is the same as `a <|> (b <|> c)`: only the order of the tries matters.
+
+The second rule is why a chain of `<|>` needs no parentheses.
+`Search` keeps both, because adding `0` changes nothing, and a sum does not depend on how it is grouped.

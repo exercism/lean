@@ -95,19 +95,6 @@ def flags : BitVec 5 := 0b00110#5
 #eval flags.getLsbD 9 -- false
 ```
 
-The index notation works too.
-It has no answer ready for a position outside the vector, so it takes only a position that is known to be less than the width.
-A literal such as `2` can be checked on the spot, and a `Fin 5` is below `5` by its type.
-
-```lean
-#eval flags[2] -- true
-
-def bitAt (bits : BitVec 5) (position : Fin 5) : Bool :=
-  bits[position]
-
-#eval bitAt flags 4 -- false
-```
-
 ## Bitwise operators
 
 The bitwise operators are those of the fixed-width integers, and they work on two bit vectors of the same width.
@@ -170,14 +157,6 @@ It takes the position of the lowest bit of the piece, and then the number of bit
 The first line takes four bits from position `0`, which gives `0001` back.
 The second takes three bits from position `4`, which gives `101` back.
 
-`setWidth` changes the width and keeps the value as far as the new width allows.
-A larger width adds zeros on the left, and a smaller one drops the high bits.
-
-```lean
-#eval (0b101#3).setWidth 8 -- 0x05#8
-#eval (0xAB#8).setWidth 4  -- 0xb#4
-```
-
 ## Any width
 
 A function does not have to pick one width.
@@ -193,13 +172,3 @@ def isFull {w : Nat} (bits : BitVec w) : Bool :=
 
 `BitVec.allOnes w` is the vector of width `w` with every bit set.
 Inside the function, `w` is a number like any other, so it can be used in the body.
-
-## Fixed-width integers
-
-The fixed-width integers are built on bit vectors: a `UInt8` is a `BitVec 8` in a wrapper, with a few extra functions around it.
-`toBitVec` takes the wrapper off, and `ofBitVec` puts it back on.
-
-```lean
-#eval (200 : UInt8).toBitVec  -- 0xc8#8
-#eval UInt8.ofBitVec 0b1100#8 -- 12
-```

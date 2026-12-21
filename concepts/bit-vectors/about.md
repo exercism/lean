@@ -95,19 +95,6 @@ def flags : BitVec 5 := 0b00110#5
 #eval flags.getLsbD 9 -- false
 ```
 
-The index notation works too.
-It has no answer ready for a position outside the vector, so it takes only a position that is known to be less than the width.
-A literal such as `2` can be checked on the spot, and a `Fin 5` is below `5` by its type.
-
-```lean
-#eval flags[2] -- true
-
-def bitAt (bits : BitVec 5) (position : Fin 5) : Bool :=
-  bits[position]
-
-#eval bitAt flags 4 -- false
-```
-
 ## Bitwise operators
 
 The bitwise operators are those of the fixed-width integers, and they work on two bit vectors of the same width.
@@ -170,14 +157,6 @@ It takes the position of the lowest bit of the piece, and then the number of bit
 The first line takes four bits from position `0`, which gives `0001` back.
 The second takes three bits from position `4`, which gives `101` back.
 
-`setWidth` changes the width and keeps the value as far as the new width allows.
-A larger width adds zeros on the left, and a smaller one drops the high bits.
-
-```lean
-#eval (0b101#3).setWidth 8 -- 0x05#8
-#eval (0xAB#8).setWidth 4  -- 0xb#4
-```
-
 ## Any width
 
 A function does not have to pick one width.
@@ -194,6 +173,72 @@ def isFull {w : Nat} (bits : BitVec w) : Bool :=
 `BitVec.allOnes w` is the vector of width `w` with every bit set.
 Inside the function, `w` is a number like any other, so it can be used in the body.
 
+## Index notation
+
+The index notation `bits[i]` reads a bit as well.
+It has no answer ready for a position outside the vector, so it takes only a position that is known to be less than the width.
+A literal such as `2` can be checked on the spot, and a `Fin 5` is below `5` by its type.
+
+```lean
+#eval flags[2] -- true
+
+def bitAt (bits : BitVec 5) (position : Fin 5) : Bool :=
+  bits[position]
+
+#eval bitAt flags 4 -- false
+```
+
+## Changing the width
+
+`setWidth` changes the width and keeps the value as far as the new width allows.
+A larger width adds zeros on the left, and a smaller one drops the high bits.
+
+```lean
+#eval (0b101#3).setWidth 8 -- 0x05#8
+#eval (0xAB#8).setWidth 4  -- 0xb#4
+```
+
+`setWidth` fills with zeros.
+`signExtend` fills with copies of the highest bit, which keeps the value of a signed number.
+
+```lean
+#eval (0b1001#4).setWidth 8   -- 0x09#8
+#eval (0b1001#4).signExtend 8 -- 0xf9#8
+```
+
+## Signed or unsigned
+
+A bit vector is only bits.
+Whether `1111` means `15` or `-1` is a matter of how you read it, and both readings are available.
+
+```lean
+#eval (0b1111#4).toNat -- 15
+#eval (0b1111#4).toInt -- -1
+#eval (0b1111#4).msb   -- true
+```
+
+`toInt` reads the bits in two's complement, where the highest bit counts as negative, and `msb` is that highest bit, the "most significant bit".
+
+Addition, subtraction and multiplication give the same bits under both readings, which is why there is only one `+`.
+Comparisons and right shifts do not, so they come in two versions.
+
+| unsigned  | signed            | on `0b1001#4` and `0b0001#4`                                    |
+| --------- | ----------------- | --------------------------------------------------------------- |
+| `a < b`   | `a.slt b`         | `false` (`9 < 1`), and `true` (`-7 < 1`)                        |
+| `a >>> 1` | `a.sshiftRight 1` | `0x4#4` (a zero comes in), and `0xc#4` (the sign bit is copied) |
+
+## Proofs about every bit vector
+
+A `BitVec w` has only `2 ^ w` values, so a statement about all of them can be checked by trying each one.
+For a small width, `decide` does exactly that.
+
+```lean
+example : ∀ a : BitVec 3, a ^^^ a = 0#3 := by decide
+example : ∀ a b : BitVec 2, a &&& b = b &&& a := by decide
+```
+
+This is one of the reasons why Lean has bit vectors at all: programs that work on machine words can be proved correct, bit by bit.
+
 ## Fixed-width integers
 
 The fixed-width integers are built on bit vectors: a `UInt8` is a `BitVec 8` in a wrapper, with a few extra functions around it.
@@ -203,3 +248,5 @@ The fixed-width integers are built on bit vectors: a `UInt8` is a `BitVec 8` in 
 #eval (200 : UInt8).toBitVec  -- 0xc8#8
 #eval UInt8.ofBitVec 0b1100#8 -- 12
 ```
+
+So everything that this concept says about `BitVec 8` is true of the bits of a `UInt8`, and the wrapping arithmetic of the fixed-width integers is the arithmetic of bit vectors.

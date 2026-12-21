@@ -142,3 +142,95 @@ An entry that is a folder passes the question back to `Folder.size`.
 When you write such a pair, start from the types.
 Write one function for each type, with one case for each constructor, and let every case trust the other function to do its part, as you trust the recursive call in ordinary recursion.
 ~~~~
+
+## Where mutual types come from: languages
+
+The classic use of mutually recursive types is the syntax of a language.
+In a small language, an expression may contain a block, and a block is a sequence of expressions.
+
+```lean
+mutual
+  inductive Expr where
+    | num (n : Nat)
+    | add (a b : Expr)
+    | block (b : Block)
+
+  inductive Block where
+    | done (result : Expr)
+    | step (ignored : Expr) (rest : Block)
+end
+
+mutual
+  def Expr.eval : Expr → Nat
+    | .num n => n
+    | .add a b => a.eval + b.eval
+    | .block b => b.eval
+
+  def Block.eval : Block → Nat
+    | .done result => result.eval
+    | .step _ rest => rest.eval
+end
+
+#eval (Expr.add (.num 1) (.block (.step (.num 9) (.done (.num 2))))).eval -- 3
+```
+
+A block evaluates to its last expression, so the `9` is ignored.
+Lean's own syntax is described by types of this kind, only larger.
+
+## A helper for the list
+
+A function on a nested type can also walk the list of children itself, with a second function in a `mutual` block, where the first one used `map`.
+
+```lean
+mutual
+  def Tree.count : Tree → Nat
+    | .node _ children => 1 + countAll children
+
+  def countAll : List Tree → Nat
+    | [] => 0
+    | tree :: rest => tree.count + countAll rest
+end
+
+#eval family.count -- 4
+```
+
+This is longer than `Tree.size`, but it shows what `map` was doing, and it is the way out when Lean cannot see through a library function.
+
+## Termination
+
+Inside a `mutual` block, Lean first tries structural recursion: every call must be on a part of the argument.
+When some call is not, each function can name a measure with `termination_by`, as in the `termination` concept, and every call in the block must make the measure smaller.
+
+```lean
+mutual
+  def ping : Nat → Nat
+    | 0 => 0
+    | n + 1 => pong n + 1
+  termination_by n => n
+
+  def pong : Nat → Nat
+    | 0 => 0
+    | n + 1 => ping (n / 2) + 1
+  termination_by n => n
+end
+
+#eval ping 10 -- 5
+```
+
+`pong` calls `ping` on `n / 2`, which is not a part of `n + 1`, so the measures are needed here.
+
+## One function or two
+
+Mutual recursion is never the only way.
+`isEven` can be a single function that flips its answer, with no partner at all.
+
+```lean
+def isEven' : Nat → Bool
+  | 0 => true
+  | n + 1 => !isEven' n
+
+#eval isEven' 10 -- true
+```
+
+Choose the `mutual` block when the problem itself has two kinds of things, as folders and entries do.
+The code then reads like the description of the data.

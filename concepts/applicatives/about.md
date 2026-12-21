@@ -148,10 +148,10 @@ In a `do` block, a later step can use the result of an earlier step to decide wh
 The step after `let x ← a` may look at `x`, and be a different step for every `x`.
 With `<*>`, the parts cannot see each other: `a` and `b` are both fixed before either of them is looked at.
 
-| Question                                           | `do` (monad) | `<*>` (applicative) |
-| -------------------------------------------------- | ------------ | ------------------- |
-| Can a later part depend on an earlier one?         | yes          | no                  |
-| Can every part be examined, even after a failure?  | no           | yes                 |
+| Question                                          | `do` (monad) | `<*>` (applicative) |
+| ------------------------------------------------- | ------------ | ------------------- |
+| Can a later part depend on an earlier one?        | yes          | no                  |
+| Can every part be examined, even after a failure? | no           | yes                 |
 
 The second row follows from the first.
 `Except` stops at the first error because it has to: the next step might need the value that is missing.
@@ -181,3 +181,51 @@ With `Noted`, every element adds its notes.
 #eval ["x", "yy"].mapA (fun name => measured name name.length)
 -- { notes := ["measured x", "measured yy"], value := [1, 2] }
 ```
+
+## `<$>` is `pure` and `<*>`
+
+Mapping a function is the same as wrapping it with `pure` and applying it with `<*>`.
+This is how Lean builds the `Functor` instance of an applicative.
+
+```lean
+#eval area <$> width <*> height      -- some 12
+#eval pure area <*> width <*> height -- some 12
+```
+
+## Keeping one side: `<*` and `*>`
+
+`a <* b` and `a *> b` look at both sides, as `<*>` does, but keep the value of one side only: the one that the arrow points away from is dropped.
+They are useful when one part is only there to be checked.
+
+```lean
+#eval some 1 <* some 2              -- some 1
+#eval some 1 *> some 2              -- some 2
+#eval some 1 <* (none : Option Nat) -- none
+```
+
+With `Noted`, both sides still add their notes.
+
+```lean
+#eval measured "width" 3 <* measured "height" 4
+-- { notes := ["measured width", "measured height"], value := 3 }
+```
+
+## Why a type that gathers every error is not a monad
+
+`bind` receives the first step and a function from its result to the next step.
+When the first step has failed, there is no result to give to that function, so the next step cannot even be built, let alone examined for errors.
+A `bind` can therefore only report the errors of the first failing step.
+
+`seq` receives both parts ready-made, so it can look at both and join their errors.
+If such a type had a `Monad` instance too, its `<*>` and its `do` blocks would disagree: one would report every error, and the other the first one only.
+Users expect the two to agree, and so the type stays an applicative.
+
+## The applicative laws
+
+Lean does not check them, but code that works for any applicative expects these rules, among others:
+
+1. `pure f <*> pure x` is the same as `pure (f x)`: wrapping adds nothing.
+2. `pure (fun x => x) <*> v` is the same as `v`.
+3. The wrappings are combined from left to right, and the grouping does not matter.
+
+`Noted` keeps them because `pure` has no notes, and joining lists does not depend on how the joins are grouped.

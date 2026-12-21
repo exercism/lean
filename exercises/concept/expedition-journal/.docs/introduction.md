@@ -164,23 +164,3 @@ The type of `tick` is `Counted Unit`.
 `Unit` is a type with a single value, written `()`, which is used where there is nothing to return.
 A step of that type can stand on a line by itself.
 A step that returns a value needs a name, as in `let x ← step`, or `let _ ← step` to throw the value away.
-
-## `Functor` and `<$>`
-
-Often a step is fine as it is, and only its result needs one more change.
-`f <$> x` applies the function `f` to the value inside `x`, and leaves everything else about `x` alone.
-
-```lean
-#eval (· + 1) <$> some 3      -- some 4
-#eval (· + 1) <$> addThree 10 -- { value := 14, steps := 3 }
-```
-
-The count is still `3`: only the value changed.
-
-A type that supports `<$>` is called a functor, and its method is `map`.
-Every monad is a functor, so `<$>` works for `Option`, `Except`, `IO` and `Counted`.
-Some functors are not monads: `List` has a `map`, but no `Monad` instance.
-
-```lean
-#eval (· * 2) <$> [1, 2, 3] -- [2, 4, 6]
-```

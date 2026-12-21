@@ -115,8 +115,6 @@ Whenever you call `randNat`, take the generator from its result, and use that on
 A function that uses a generator also returns the last one, next to its result, as `twoRolls` does.
 Its caller can then go on from there, and the chain is never broken.
 
-`randBool gen` returns a random `Bool` and a new generator in the same way.
-
 ## Picking from a list
 
 To pick a random element of a list, pick a random position.
@@ -134,7 +132,73 @@ The result is an `Option`, because an empty list has no element to pick.
 
 ## Which one to use
 
-| You are writing                                       | Use                       |
-| ----------------------------------------------------- | ------------------------- |
-| an action, where a different result each run is fine  | `IO.rand`                 |
-| a pure function, or anything that must be repeatable  | a generator, passed along |
+| You are writing                                      | Use                       |
+| ---------------------------------------------------- | ------------------------- |
+| an action, where a different result each run is fine | `IO.rand`                 |
+| a pure function, or anything that must be repeatable | a generator, passed along |
+
+## Other random values
+
+`randBool gen` returns a random `Bool` and a new generator, in the same way as `randNat`.
+
+```lean
+#eval (randBool (mkStdGen 42)).1 -- true
+```
+
+Other kinds of values are built from numbers: a random letter is a random position in the alphabet, and a random element of a list is a random index, as in `pick`.
+
+## Two generators from one
+
+Sometimes two parts of a program each need random numbers, and passing one generator through both is awkward.
+`stdSplit` turns one generator into two, which then give different numbers.
+
+```lean
+def twoStreams : Nat × Nat :=
+  let (left, right) := stdSplit (mkStdGen 42)
+  ((randNat left 1 6).1, (randNat right 1 6).1)
+
+#eval twoStreams -- (6, 5)
+```
+
+## The generator as a state
+
+Passing a generator in and out of every function is the pattern that the `state` concept automates.
+With `StateM StdGen`, the generator is the state, one small function does the passing, and every other function is a plain `do` block.
+
+```lean
+def roll : StateM StdGen Nat := do
+  let (n, gen) := randNat (← get) 1 6
+  set gen
+  return n
+
+def twoDice : StateM StdGen (Nat × Nat) := do
+  let first ← roll
+  let second ← roll
+  return (first, second)
+
+#eval twoDice.run' (mkStdGen 42) -- (6, 4)
+```
+
+The numbers are those of `twoRolls`, and nobody can reuse an old generator, because no function ever holds one.
+
+## Not for secrets
+
+Pseudo-random numbers are predictable by design: whoever learns the seed, or sees enough of the numbers, can compute the rest.
+That is fine for a game or a test, and dangerous for a password, a key or a token.
+
+For those, ask the operating system, which collects randomness from outside the program.
+`IO.getRandomBytes n` returns `n` such bytes, as a `ByteArray`.
+
+```lean
+def tokenSize : IO Nat := do
+  let token ← IO.getRandomBytes 16
+  return token.size
+
+#eval tokenSize -- 16
+```
+
+## How `IO.rand` relates to generators
+
+`IO.rand` is not a second source of randomness.
+The program keeps one generator in a mutable reference, and `IO.rand` takes a number from it and stores the new generator back.
+`IO.setRandSeed n` replaces that generator by `mkStdGen n`, which is why the two give the same numbers for the same seed.

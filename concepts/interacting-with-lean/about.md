@@ -9,7 +9,7 @@ A line that starts with `#` is a **command**: a question for Lean, which it answ
 A command is not a part of the compiled program, so you can add and remove commands freely.
 
 You have used one command since the first exercise, `#eval`.
-This concept shows more of them, and two tools for the times when something goes wrong at run time.
+This concept shows two more of them, and two tools for the times when something goes wrong at run time.
 
 The examples use this function:
 
@@ -56,20 +56,6 @@ This is worth a habit.
 Two parameters of the same type can be swapped by accident, and Lean will not complain, because the types still fit.
 `#check` shows which one comes first.
 It works for the functions of the standard library too, so it is a quick way to look one up.
-
-## `#print`: how is it defined?
-
-`#print` shows the definition behind a name.
-For a function, it shows the body.
-For a structure, it shows the fields and the constructor.
-
-```lean
-#print area
--- def area : Nat → Nat → Nat :=
--- fun width height => width * height
-```
-
-Use it when you want to know what a function really does, and not what its name promises.
 
 ## `#guard`: is this still true?
 
@@ -155,11 +141,121 @@ Keep `panic!` for cases that should never happen.
 
 ## Which tool for which question
 
-| Question                                                        | Tool                |
-| --------------------------------------------------------------- | ------------------- |
-| What does this expression give?                                 | `#eval`             |
-| What type does it have, and in which order are the parameters?  | `#check`            |
-| What does this function really do?                              | `#print`            |
-| Does this still hold after my change?                           | `#guard`            |
-| Which calls happen, and with which arguments?                   | `dbg_trace`         |
-| Why is there a default value where a real one should be?        | the `PANIC` message |
+| Question                                                       | Tool                |
+| -------------------------------------------------------------- | ------------------- |
+| What does this expression give?                                | `#eval`             |
+| What type does it have, and in which order are the parameters? | `#check`            |
+| Does this still hold after my change?                          | `#guard`            |
+| Which calls happen, and with which arguments?                  | `dbg_trace`         |
+| Why is there a default value where a real one should be?       | the `PANIC` message |
+
+## `#print`: how is it defined?
+
+`#print` shows the definition behind a name.
+For a function, it shows the body.
+For a structure, it shows the fields and the constructor.
+
+```lean
+#print area
+-- def area : Nat → Nat → Nat :=
+-- fun width height => width * height
+```
+
+Use it when you want to know what a function really does, and not what its name promises.
+
+```lean
+structure Point where
+  x : Nat
+  y : Nat
+
+#print Point
+-- structure Point : Type
+-- number of parameters: 0
+-- fields:
+--   Point.x : Nat
+--   Point.y : Nat
+-- constructor:
+--   Point.mk (x y : Nat) : Point
+```
+
+## `_`: what goes here?
+
+An underscore in the place of an expression is a **hole**.
+Lean cannot fill it, and its error message says what it would need: the type that is expected there, after `⊢`, and the names that are in scope, with their types.
+
+```lean
+def describe (n : Nat) : String := _
+-- error: don't know how to synthesize placeholder
+-- context:
+-- n : Nat
+-- ⊢ String
+```
+
+This is a way to write a long expression from the outside in: put a hole where you are unsure, read what is expected, and fill it.
+
+## `#synth`: is there an instance?
+
+`#synth` asks whether a type has an instance of a type class, and names the instance that it finds.
+It answers the question behind every `failed to synthesize` error.
+
+```lean
+#synth Repr Nat              -- instReprNat
+#synth ToString (List Nat)   -- instToStringList
+#synth Repr (Nat → Nat)      -- error: failed to synthesize
+```
+
+## `#check` with `@`
+
+`#check` hides the arguments that Lean fills in by itself.
+With `@` before the name, it shows the whole type, with the implicit arguments in braces.
+
+```lean
+#check @List.map -- @List.map : {α : Type u_1} → {β : Type u_2} → (α → β) → List α → List β
+```
+
+## `example`: check without a name
+
+`example` is a definition without a name.
+Lean checks it and then forgets it, so it cannot clash with anything.
+With `rfl`, it states a fact that Lean verifies by computing both sides, like a `#guard` that is written as an equation.
+
+```lean
+example : area 3 4 = 12 := rfl
+```
+
+## Reading an error message
+
+An error message looks long, but it has a fixed shape, and three parts answer most questions.
+
+```lean
+#check area "a" 2
+-- error: Application type mismatch: The argument
+--   "a"
+-- has type
+--   String
+-- but is expected to have type
+--   Nat
+-- in the application
+--   area "a"
+```
+
+1. The position, before the message: the line and the column where Lean gave up, which is at or after the mistake.
+2. What Lean found: here, the argument `"a"`, of type `String`.
+3. What Lean expected: here, a `Nat`.
+
+Read the two types first.
+Most errors in the exercises are a value of one type in the place of another, and the two types say which.
+
+## Every tool at a glance
+
+| Question                                                       | Tool                |
+| -------------------------------------------------------------- | ------------------- |
+| What does this expression give?                                | `#eval`             |
+| What type does it have, and in which order are the parameters? | `#check`            |
+| Which arguments does Lean fill in by itself?                   | `#check @name`      |
+| What does this function really do?                             | `#print`            |
+| What is expected at this place?                                | `_`                 |
+| Does this type have an instance?                               | `#synth`            |
+| Does this still hold after my change?                          | `#guard`, `example` |
+| Which calls happen, and with which arguments?                  | `dbg_trace`         |
+| Why is there a default value where a real one should be?       | the `PANIC` message |

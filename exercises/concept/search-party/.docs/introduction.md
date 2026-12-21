@@ -80,20 +80,11 @@ def described : Task String :=
 #eval described.get -- "the sum is 499500"
 ```
 
-`Task.mapList` does the same with the results of a whole list of tasks: its function receives all of them, as a list.
-
-```lean
-def total (tasks : List (Task Nat)) : Task Nat :=
-  Task.mapList (fun results => results.foldl (· + ·) 0) tasks
-
-#eval (total [background, Task.spawn fun _ => slowSum 10]).get -- 499545
-```
-
 `Task.pure` wraps a value that is already there as a finished task.
 It is handy where a task is expected, and there is no work to do.
 
 ```lean
-#eval (total [Task.pure 3, Task.pure 8]).get -- 11
+#eval (Task.pure 3).get -- 3
 ```
 
 ## Tasks of actions

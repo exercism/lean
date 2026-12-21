@@ -74,13 +74,13 @@ def takeTwo : IO (Option String × Option String × List String) := do
 
 `swap` is the simplest of the three: it puts in a new value, and returns the old one.
 
-| Operation   | Puts in the box                            | Returns        |
-| ----------- | ------------------------------------------ | -------------- |
-| `get`       | nothing new                                | the value      |
-| `set`       | the value that you give                    | nothing        |
-| `modify`    | the result of a function on the old value  | nothing        |
-| `modifyGet` | the second part of the function's result   | the first part |
-| `swap`      | the value that you give                    | the old value  |
+| Operation   | Puts in the box                           | Returns        |
+| ----------- | ----------------------------------------- | -------------- |
+| `get`       | nothing new                               | the value      |
+| `set`       | the value that you give                   | nothing        |
+| `modify`    | the result of a function on the old value | nothing        |
+| `modifyGet` | the second part of the function's result  | the first part |
+| `swap`      | the value that you give                   | the old value  |
 
 ## Sharing a ref
 
@@ -158,3 +158,77 @@ A function that takes values and returns values is easier to read and to test, b
 `let mut` covers what a single function has to keep track of.
 
 Use a ref when a value must be shared between parts of a program, or must outlive the function that made it.
+
+## Two names, one box
+
+Giving a ref a second name does not copy it.
+To get a box of its own, a program must create one, with the value that it reads from the first.
+
+```lean
+def twoNames : IO (Nat × Nat) := do
+  let first ← IO.mkRef 1
+  let alias := first
+  alias.set 5
+  let copy ← IO.mkRef (← first.get)
+  copy.set 9
+  return (← first.get, ← copy.get)
+
+#eval twoNames -- (5, 9)
+```
+
+`alias` and `first` are the same box, so the `5` shows through both names.
+`copy` is a new box that started with the same value, and its `9` stays there.
+
+If you come from Python or Java, this is how every list and every object behaves there.
+In Lean, only refs do, and the type `IO.Ref` tells you where to expect it.
+
+`ptrEq` tells whether two refs are the same box, whatever they hold.
+
+```lean
+def sameBox : IO (Bool × Bool) := do
+  let a ← IO.mkRef 1
+  let b ← IO.mkRef 1
+  return (← a.ptrEq a, ← a.ptrEq b)
+
+#eval sameBox -- (true, false)
+```
+
+## Reading and writing in two steps
+
+`modify` and `modifyGet` do their whole work in one step.
+A `get` followed by a `set` is two steps, and something else may happen between them.
+
+In a program that does one thing at a time, that is harmless.
+When several tasks share a ref, as in the `concurrency` concept, another task may change the box between the two steps, and its change is then overwritten.
+So prefer `modify` and `modifyGet` whenever the new value depends on the old one.
+
+## A ref inside a pure function
+
+Sometimes an algorithm is easiest to write with a box, and yet nothing of the box is visible from outside: the function takes values and returns a value.
+The monad `ST` is for that case.
+It has refs, like `IO`, but no other effects, and `runST` runs such a computation and returns its result as a plain value.
+
+```lean
+def sumWithRef (xs : List Nat) : Nat := runST fun σ => do
+  let total : ST.Ref σ Nat ← ST.mkRef 0
+  for x in xs do
+    total.modify (· + x)
+  total.get
+
+#eval sumWithRef [1, 2, 3] -- 6
+```
+
+`sumWithRef` is a pure function: its type has no `IO` in it.
+The parameter `σ` ties the ref to this one run, and the type checker uses it to make sure that the ref cannot leave `runST`.
+In fact, `IO.Ref α` is an `ST.Ref` whose `σ` stands for the real world.
+
+## Ref, `let mut` or state monad
+
+| Tool       | Who can see the change                           | Needs `IO` |
+| ---------- | ------------------------------------------------ | ---------- |
+| `let mut`  | the rest of one `do` block                       | no         |
+| `StateM σ` | every function that runs in the same state monad | no         |
+| `ST.Ref`   | whoever holds the ref, inside one `runST`        | no         |
+| `IO.Ref`   | whoever holds the ref, anywhere in the program   | yes        |
+
+The further down the table, the more freedom, and the less the types say about who changes what.

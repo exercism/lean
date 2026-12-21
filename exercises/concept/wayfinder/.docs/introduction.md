@@ -68,33 +68,6 @@ The right side of `<|>` is only computed when the left side has failed.
 So it costs nothing to put an expensive try last: when an earlier one succeeds, the expensive one never runs.
 ~~~~
 
-## Other types that can fail
-
-`<|>` is not only for options.
-For `Except`, a failure is an error, and `<|>` moves on to the second try when the first one gives an error.
-
-```lean
-def number (text : String) : Except String Nat :=
-  match text.toNat? with
-  | some n => .ok n
-  | none => .error s!"{text} is not a number"
-
-#eval number "12" <|> number "x" -- Except.ok 12
-#eval number "x" <|> number "7"  -- Except.ok 7
-#eval number "x" <|> number "y"  -- Except.error "y is not a number"
-```
-
-When both fail, the result is the error of the last try.
-
-The same goes for `IO`, where `<|>` is a short `try … catch`: if the first action throws, the second one runs.
-
-```lean
-def fragile : IO Nat :=
-  throw (IO.userError "no luck")
-
-#eval fragile <|> pure 3 -- 3
-```
-
 ## `failure`
 
 `none` is the option that holds no answer.
@@ -234,37 +207,25 @@ def evenOnly (n : Nat) : Search Nat := do
 #eval evenOnly 3 -- Search.missed 0
 ```
 
-~~~~exercism/note
-`Except` has `<|>`, but it is not an `Alternative`.
-Its failures need an error to hold, so it has no `failure` that could stand for "nothing tried yet", and no `guard` either.
-~~~~
-
 ## Functions for any alternative
 
 A function can ask for `[Alternative f]`, and then work for every alternative.
-The library has a small one that is worth reading: `optional` turns a try that may fail into one that never does.
-
-```lean
-#eval optional (some 3)            -- some (some 3)
-#eval optional (none : Option Nat) -- some none
-#eval optional coat                -- Search.found (some "keys")
-#eval optional drawer              -- Search.found none
-```
-
-The result always succeeds, and the option inside it tells whether the try did.
-This is the whole definition, with other names:
+This one turns a try that may fail into one that never does.
 
 ```lean
 def maybe {f : Type → Type} [Alternative f] {α : Type} (attempt : f α) : f (Option α) :=
   some <$> attempt <|> pure none
 
-#eval maybe (some 3) -- some (some 3)
-#eval maybe drawer   -- Search.found none
+#eval maybe (some 3)            -- some (some 3)
+#eval maybe (none : Option Nat) -- some none
+#eval maybe coat                -- Search.found (some "keys")
+#eval maybe drawer              -- Search.found none
 ```
 
-Read it from the left.
+Read the definition from the left.
 `some <$> attempt` wraps the answer in `some`, if there is an answer.
 Or else, `pure none` succeeds with `none`.
+So the result always succeeds, and the option inside it tells whether the try did.
 
 ## And, or
 

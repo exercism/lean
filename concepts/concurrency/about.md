@@ -80,20 +80,11 @@ def described : Task String :=
 #eval described.get -- "the sum is 499500"
 ```
 
-`Task.mapList` does the same with the results of a whole list of tasks: its function receives all of them, as a list.
-
-```lean
-def total (tasks : List (Task Nat)) : Task Nat :=
-  Task.mapList (fun results => results.foldl (· + ·) 0) tasks
-
-#eval (total [background, Task.spawn fun _ => slowSum 10]).get -- 499545
-```
-
 `Task.pure` wraps a value that is already there as a finished task.
 It is handy where a task is expected, and there is no work to do.
 
 ```lean
-#eval (total [Task.pure 3, Task.pure 8]).get -- 11
+#eval (Task.pure 3).get -- 3
 ```
 
 ## Tasks of actions
@@ -204,3 +195,89 @@ Here is what happens, in order:
 Every promise has to be resolved.
 `result!` panics if the promise is thrown away without a value, and a task that waits for a promise that nobody resolves waits for ever.
 ~~~~
+
+## Concurrent or parallel
+
+The two words are close, and often mixed up.
+**Concurrency** is about structure: the program is made of pieces that may overlap in time.
+**Parallelism** is about speed: several pieces really run at the same moment, on different cores.
+
+Lean runs tasks on a pool of threads, about as many as the machine has cores, so tasks that compute do run in parallel.
+On a machine with one core, the same program still works, and the tasks take turns.
+
+Starting a task has a small cost.
+For work as short as adding two numbers, the cost is larger than the gain, so tasks pay off for pieces of work that take a while.
+
+## Combining tasks
+
+`Task.mapList` does what `Task.map` does, with the results of a whole list of tasks: its function receives all of them, as a list.
+
+```lean
+def total (tasks : List (Task Nat)) : Task Nat :=
+  Task.mapList (fun results => results.foldl (· + ·) 0) tasks
+
+#eval (total [background, Task.spawn fun _ => slowSum 10]).get -- 499545
+```
+
+`Task.bind` is for a step that is itself a task: it starts the second task when the first one has finished, and gives a task for the final result.
+
+```lean
+def chained : Task Nat :=
+  background.bind fun sum => Task.spawn fun _ => sum + slowSum 10
+
+#eval chained.get -- 499545
+```
+
+## The first one to finish
+
+`IO.waitAny` waits for a list of tasks, and returns the result of whichever finishes first.
+
+```lean
+def quickest : IO Nat := do
+  let slow ← IO.asTask do
+    IO.sleep 300
+    return 1
+  let fast ← IO.asTask do
+    IO.sleep 10
+    return 2
+  IO.ofExcept (← IO.waitAny [slow, fast])
+
+#eval quickest -- 2
+```
+
+The slow task is not stopped: it goes on in the background, and its result is dropped.
+
+## Cancelling a task
+
+A task cannot be stopped from outside by force.
+`IO.cancel` only raises a flag, and the task has to look at the flag itself, with `IO.checkCanceled`, and decide to stop.
+
+```lean
+def patient : IO String := do
+  let task ← IO.asTask do
+    for _ in [0:50] do
+      if ← IO.checkCanceled then return "stopped early"
+      IO.sleep 10
+    return "ran to the end"
+  IO.sleep 30
+  IO.cancel task
+  IO.ofExcept (← IO.wait task)
+
+#eval patient -- "stopped early"
+```
+
+This is called cooperative cancellation.
+It lets a task stop at a point where its work is in a sound state, and not in the middle of a step.
+
+## Tasks that wait a lot
+
+The thread pool is sized for work that computes.
+A task that mostly waits, for the network, a file or a long `IO.sleep`, holds one of its threads without using it.
+Such a task can ask for a thread of its own, with the priority `.dedicated`.
+
+```lean
+def onItsOwnThread : Task Nat :=
+  Task.spawn (prio := .dedicated) fun _ => slowSum 10
+
+#eval onItsOwnThread.get -- 45
+```

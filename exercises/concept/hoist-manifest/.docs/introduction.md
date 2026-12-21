@@ -148,10 +148,10 @@ In a `do` block, a later step can use the result of an earlier step to decide wh
 The step after `let x ← a` may look at `x`, and be a different step for every `x`.
 With `<*>`, the parts cannot see each other: `a` and `b` are both fixed before either of them is looked at.
 
-| Question                                           | `do` (monad) | `<*>` (applicative) |
-| -------------------------------------------------- | ------------ | ------------------- |
-| Can a later part depend on an earlier one?         | yes          | no                  |
-| Can every part be examined, even after a failure?  | no           | yes                 |
+| Question                                          | `do` (monad) | `<*>` (applicative) |
+| ------------------------------------------------- | ------------ | ------------------- |
+| Can a later part depend on an earlier one?        | yes          | no                  |
+| Can every part be examined, even after a failure? | no           | yes                 |
 
 The second row follows from the first.
 `Except` stops at the first error because it has to: the next step might need the value that is missing.

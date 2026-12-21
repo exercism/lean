@@ -115,8 +115,6 @@ Whenever you call `randNat`, take the generator from its result, and use that on
 A function that uses a generator also returns the last one, next to its result, as `twoRolls` does.
 Its caller can then go on from there, and the chain is never broken.
 
-`randBool gen` returns a random `Bool` and a new generator in the same way.
-
 ## Picking from a list
 
 To pick a random element of a list, pick a random position.
@@ -134,7 +132,7 @@ The result is an `Option`, because an empty list has no element to pick.
 
 ## Which one to use
 
-| You are writing                                       | Use                       |
-| ----------------------------------------------------- | ------------------------- |
-| an action, where a different result each run is fine  | `IO.rand`                 |
-| a pure function, or anything that must be repeatable  | a generator, passed along |
+| You are writing                                      | Use                       |
+| ---------------------------------------------------- | ------------------------- |
+| an action, where a different result each run is fine | `IO.rand`                 |
+| a pure function, or anything that must be repeatable | a generator, passed along |

@@ -30,22 +30,15 @@ It helps to read `f <$> x` as "`f`, applied inside `x`".
 The same line of code works for a list and for an option, because `<$>` belongs to a type class, `Functor`, and both types have an instance of it.
 The method behind the operator is called `map`.
 
-`<&>` is the same operator the other way around, with the container first.
-It reads well when the container is a long expression and the function is short.
-
-```lean
-#eval [1, 2, 3] <&> (· * 10) -- [10, 20, 30]
-```
-
 ## Shape and contents
 
 A good way to think about a functor is to split a value into two parts: its **shape** and its **contents**.
 
-| Value                    | Shape                        | Contents      |
-| ------------------------ | ---------------------------- | ------------- |
-| `[1, 2, 3]`              | a list with three places     | `1`, `2`, `3` |
-| `some 3`                 | an option that holds a value | `3`           |
-| `(none : Option Nat)`    | an option that holds nothing | nothing       |
+| Value                 | Shape                        | Contents      |
+| --------------------- | ---------------------------- | ------------- |
+| `[1, 2, 3]`           | a list with three places     | `1`, `2`, `3` |
+| `some 3`              | an option that holds a value | `3`           |
+| `(none : Option Nat)` | an option that holds nothing | nothing       |
 
 Mapping never changes the shape.
 It only replaces each of the contents with the result of the function.
@@ -139,17 +132,10 @@ Lean accepts any `map` that has the right type, but not every such function is a
 A `map` for `Guess` could turn every `sure` into an `unsure`, and one for `Labeled` could erase the label.
 Both would compile, and both would surprise everybody who uses them, because they change the shape.
 
-Two rules say what "leaves the shape alone" means:
-
-1. Mapping the function that returns its argument unchanged changes nothing: `(fun x => x) <$> box` is `box`.
-2. Mapping twice is the same as mapping once with both functions, one after the other: `g <$> (f <$> box)` is `(fun x => g (f x)) <$> box`.
-
-A `map` that erases the label breaks the first rule: nothing should change, and yet the label is gone.
-
 ~~~~exercism/note
-Lean does not check these rules when you write an instance.
-They are a promise that you make to the people who use your type, so it is worth a moment to see that your `map` keeps them.
-A `map` that only applies the function to the values of type `α`, and copies everything else, always does.
+Lean does not check that a `map` leaves the shape alone.
+It is a promise that you make to the people who use your type.
+A `map` that only applies the function to the values of type `α`, and copies everything else, always keeps it.
 ~~~~
 
 ## Functions for any functor

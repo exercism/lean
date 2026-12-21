@@ -74,21 +74,7 @@ Like every value in Lean, a byte array does not change: `push`, `++` and `set!` 
 
 ## Going through the bytes
 
-A `for` loop visits the bytes in order, from the first to the last.
-
-```lean
-def countAbove (limit : UInt8) (bytes : ByteArray) : Nat := Id.run do
-  let mut count := 0
-  for byte in bytes do
-    if byte > limit then
-      count := count + 1
-  return count
-
-#eval countAbove 50 notes  -- 2
-#eval countAbove 100 notes -- 1
-```
-
-`foldl` works as on a list: it carries a result from byte to byte.
+`foldl` works as on a list: it goes through the bytes in order, and carries a result from byte to byte.
 This one keeps the largest byte it has seen.
 
 ```lean
@@ -171,3 +157,102 @@ def split (number : UInt16) : UInt8 × UInt8 :=
 
 Both bytes are turned into a `UInt16` before the shift.
 A `UInt8` has room for eight bits only, so shifting it eight places to the left would push every bit out.
+
+## Looping over bytes
+
+A `for` loop visits the bytes in order, from the first to the last.
+
+```lean
+def countAbove (limit : UInt8) (bytes : ByteArray) : Nat := Id.run do
+  let mut count := 0
+  for byte in bytes do
+    if byte > limit then
+      count := count + 1
+  return count
+
+#eval countAbove 50 notes  -- 2
+#eval countAbove 100 notes -- 1
+```
+
+## Reading bytes as hexadecimal
+
+Tools that show binary data print each byte as two hexadecimal digits, because one digit stands for exactly four bits.
+`Nat.toDigits 16` gives the digits of a number in base 16.
+
+```lean
+def hex (byte : UInt8) : String :=
+  let digits := Nat.toDigits 16 byte.toNat
+  String.ofList (if digits.length < 2 then '0' :: digits else digits)
+
+#eval " ".intercalate ((ByteArray.mk #[72, 105, 7]).toList.map hex) -- "48 69 07"
+```
+
+## Byte order has a name
+
+Storing the high byte first is called **big-endian**, and storing the low byte first is called **little-endian**.
+Network formats are mostly big-endian, and most processors today are little-endian, so a program that reads binary data must know which one it is looking at.
+
+The number `300` in two bytes:
+
+| order         | first byte | second byte |
+| ------------- | ---------- | ----------- |
+| big-endian    | `1`        | `44`        |
+| little-endian | `44`       | `1`         |
+
+A fold reads a big-endian number of any size: each step moves what was read so far one byte to the left, and puts the next byte in the free place.
+
+```lean
+def bigEndian (bytes : ByteArray) : UInt32 :=
+  bytes.foldl (fun number byte => (number <<< 8) ||| byte.toUInt32) 0
+
+#eval bigEndian (ByteArray.mk #[1, 44])      -- 300
+#eval bigEndian (ByteArray.mk #[0, 1, 0, 0]) -- 65536
+```
+
+For eight bytes, the library has both orders ready.
+
+```lean
+#eval (ByteArray.mk #[0, 0, 0, 0, 0, 0, 1, 44]).toUInt64BE! -- 300
+#eval (ByteArray.mk #[44, 1, 0, 0, 0, 0, 0, 0]).toUInt64LE! -- 300
+```
+
+## How UTF-8 marks its characters
+
+The first byte of a character tells how many bytes the character has.
+
+| the first byte is | the character has | example                       |
+| ----------------- | ----------------- | ----------------------------- |
+| `0` to `127`      | 1 byte            | `H` is `[72]`                 |
+| `194` to `223`    | 2 bytes           | `é` is `[195, 169]`           |
+| `224` to `239`    | 3 bytes           | `€` is `[226, 130, 172]`      |
+| `240` to `244`    | 4 bytes           | `😀` is `[240, 159, 152, 128]` |
+
+Every byte after the first is between `128` and `191`.
+This is how `String.fromUTF8?` can tell that `[110, 195]` is cut off: `195` announces a second byte, and none follows.
+
+`utf8ByteSize` gives the number of bytes of a string without building the byte array.
+
+```lean
+#eval "né".utf8ByteSize -- 3
+```
+
+## Comparing and printing
+
+`ByteArray` has `==` and can be shown, but it has no `Repr` instance of its own.
+To use byte arrays inside a type that derives `Repr`, or to compare them in a test with a clear message, convert them with `data` or `toList`.
+
+```lean
+#eval notes == "Hi!".toUTF8 -- true
+```
+
+## Values that do not change, and speed
+
+`push` and `set!` return a new byte array, which sounds costly for large data.
+In practice, Lean checks whether anything else still uses the old array.
+If nothing does, as in a loop that keeps only the newest version, it changes the bytes in place, and no copy is made.
+So building a large `ByteArray` with a million calls to `push` takes time in proportion to the million, and not to its square.
+
+## Bytes and files
+
+`IO.FS.readBinFile` returns the content of a file as a `ByteArray`, and `IO.FS.writeBinFile` writes one.
+They are the counterparts of `readFile` and `writeFile` for data that is not text.

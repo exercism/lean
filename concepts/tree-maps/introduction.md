@@ -32,12 +32,6 @@ Here the keys are heights above the ground, and the values are the names of the 
 A hash map needs keys that can be hashed.
 A tree map needs keys that can be put in order instead, with `compare`: numbers, characters and strings all can.
 
-~~~~exercism/note
-The name comes from the way the entries are stored: in a tree, with smaller keys to the left of each node and larger keys to the right.
-To find a key, the map walks down from the top and goes left or right at every node, so it only looks at a few entries, even in a large map.
-You never see the tree: you only see that the keys are always in order.
-~~~~
-
 ## The operations of a map
 
 A tree map has the operations that you know from `HashMap`, under the same names.
@@ -73,14 +67,6 @@ This is the first thing that a hash map cannot do.
 
 The map was built from a list that started with the attic, and it still lists the cellar first.
 The order in which the entries were inserted plays no part: only the keys count.
-
-A `for` loop visits the entries in the same order, and so does `foldl`.
-The function of `foldl` receives three things: the result so far, a key, and the value of that key.
-
-```lean
-#eval floors.foldl (fun text height name => text ++ s!"{name}@{height} ") ""
--- "cellar@0 hall@10 attic@30 "
-```
 
 ## The smallest and the largest key
 

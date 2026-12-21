@@ -74,21 +74,7 @@ Like every value in Lean, a byte array does not change: `push`, `++` and `set!` 
 
 ## Going through the bytes
 
-A `for` loop visits the bytes in order, from the first to the last.
-
-```lean
-def countAbove (limit : UInt8) (bytes : ByteArray) : Nat := Id.run do
-  let mut count := 0
-  for byte in bytes do
-    if byte > limit then
-      count := count + 1
-  return count
-
-#eval countAbove 50 notes  -- 2
-#eval countAbove 100 notes -- 1
-```
-
-`foldl` works as on a list: it carries a result from byte to byte.
+`foldl` works as on a list: it goes through the bytes in order, and carries a result from byte to byte.
 This one keeps the largest byte it has seen.
 
 ```lean

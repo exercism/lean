@@ -74,13 +74,13 @@ def takeTwo : IO (Option String × Option String × List String) := do
 
 `swap` is the simplest of the three: it puts in a new value, and returns the old one.
 
-| Operation   | Puts in the box                            | Returns        |
-| ----------- | ------------------------------------------ | -------------- |
-| `get`       | nothing new                                | the value      |
-| `set`       | the value that you give                    | nothing        |
-| `modify`    | the result of a function on the old value  | nothing        |
-| `modifyGet` | the second part of the function's result   | the first part |
-| `swap`      | the value that you give                    | the old value  |
+| Operation   | Puts in the box                           | Returns        |
+| ----------- | ----------------------------------------- | -------------- |
+| `get`       | nothing new                               | the value      |
+| `set`       | the value that you give                   | nothing        |
+| `modify`    | the result of a function on the old value | nothing        |
+| `modifyGet` | the second part of the function's result  | the first part |
+| `swap`      | the value that you give                   | the old value  |
 
 ## Sharing a ref
 

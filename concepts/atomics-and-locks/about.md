@@ -168,3 +168,96 @@ The same happens with a single lock, if a block calls `atomically` on the mutex 
 | ----------------------------------------------------- | ------------------------ |
 | one pure function on one value                        | `modify` or `modifyGet`  |
 | several values that change together, or a longer step | a mutex and `atomically` |
+
+## Two locks, and the money in between
+
+Moving an amount from one account to another has two halves: take it out here, and put it in there.
+With one mutex for each account, each half is safe, and the whole is not.
+
+```lean
+def transfer (source target : Std.Mutex Int) (amount : Int) : IO Unit := do
+  source.atomically (modify (· - amount))
+  target.atomically (modify (· + amount))
+```
+
+Between the two blocks, the amount is in neither account, and a task that adds up both balances at that moment sees money missing.
+Holding both locks at once would close the gap, and opens the door to a deadlock, when another task takes the same two locks in the other order.
+
+The simplest cure is one lock around everything that must change together.
+
+```lean
+structure Accounts where
+  savings : Int
+  current : Int
+  deriving Repr
+
+def move (bank : Std.Mutex Accounts) (amount : Int) : IO Unit :=
+  bank.atomically (modify fun accounts =>
+    { savings := accounts.savings - amount, current := accounts.current + amount })
+
+def afterMove : IO Accounts := do
+  let bank ← Std.Mutex.new { savings := 10, current := 0 : Accounts }
+  move bank 4
+  bank.atomically get
+
+#eval afterMove -- { savings := 6, current := 4 }
+```
+
+When several locks cannot be avoided, every task must take them in the same order.
+Then no task can hold the second lock while it waits for the first.
+
+## Not waiting for a lock
+
+`tryAtomically` runs its block only if the lock is free at that moment.
+It returns `none` when another task holds the lock, where `atomically` would wait.
+
+```lean
+def tryOnce : IO (Option Nat) := do
+  let counter ← Std.Mutex.new 5
+  counter.tryAtomically do
+    modify (· + 1)
+    get
+
+#eval tryOnce -- some 6
+```
+
+## Sending values instead of sharing them
+
+Locks and atomics protect a value that several tasks share.
+The other way to make tasks work together is to share nothing, and to send values from one task to another.
+
+A **channel** is a queue for that.
+One task puts values in with `send`, and another takes them out with `recv`, which waits while the queue is empty.
+Channels are in the module `Std.Sync.Channel`.
+
+```lean
+import Std.Sync.Channel
+
+def relay : IO (List Nat) := do
+  let channel ← Std.Channel.new (α := Nat)
+  let sender ← IO.asTask do
+    for n in [1, 2, 3] do
+      let _ ← channel.sync.send n
+  let mut received := []
+  for _ in [0:3] do
+    received := received ++ [← channel.sync.recv]
+  let _ ← IO.wait sender
+  return received
+
+#eval relay -- [1, 2, 3]
+```
+
+No ref and no lock appear in `relay`, because the two tasks never touch the same value.
+`sync` picks the simple, blocking form of `send` and `recv`.
+
+## Which tool is cheapest
+
+| Tool                              | Cost                                          |
+| --------------------------------- | --------------------------------------------- |
+| a pure task, with no shared ref   | nothing: there is no race to prevent          |
+| `modify` and `modifyGet` on a ref | very little: no task ever waits for long      |
+| a mutex                           | tasks queue up, and only one works at a time  |
+| a channel                         | a queue, and tasks that wait when it is empty |
+
+The first row is the one to aim for.
+A program whose tasks compute values, and that combines the results at the end, needs none of the tools of this concept.

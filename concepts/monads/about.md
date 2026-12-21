@@ -184,3 +184,52 @@ Some functors are not monads: `List` has a `map`, but no `Monad` instance.
 ```lean
 #eval (· * 2) <$> [1, 2, 3] -- [2, 4, 6]
 ```
+
+## Functions for any monad
+
+A function can ask for "some monad", without saying which one, with the constraint `[Monad m]`.
+Its `do` block then works for every monad, each with its own meaning of "and then".
+
+```lean
+def twice [Monad m] (step : m Nat) : m Nat := do
+  let a ← step
+  let b ← step
+  return a + b
+
+#eval twice (some 4)                          -- some 8
+#eval twice (none : Option Nat)               -- none
+#eval twice (Except.ok 5 : Except String Nat) -- Except.ok 10
+#eval twice (do tick; return 1 : Counted Nat) -- { value := 2, steps := 2 }
+```
+
+The standard library has many functions of this kind.
+`List.mapM` runs a step for each element of a list, and chains them all.
+
+```lean
+#eval [1, 2, 3].mapM (fun x => if x > 0 then some (x * 10) else none) -- some [10, 20, 30]
+#eval [1, 0, 3].mapM (fun x => if x > 0 then some (x * 10) else none) -- none
+```
+
+With `Option`, one `none` stops the whole list, because that is what `bind` does for `Option`.
+
+## The monad laws
+
+As with `map`, Lean accepts any `pure` and `bind` of the right types, but users of `do` expect three things, known as the **monad laws**.
+
+1. `pure x >>= f` is the same as `f x`: a step that does nothing special adds nothing before `f`.
+2. `step >>= pure` is the same as `step`: it adds nothing after it either.
+3. `(step >>= f) >>= g` is the same as `step >>= (fun x => f x >>= g)`: only the order of the steps matters, and not how they are grouped.
+
+In terms of `do` blocks, the laws say that a block can be split into helper functions, or helpers can be written in place, without any change in what the program does.
+
+`Counted` keeps them because adding `0` changes nothing, and because a sum does not depend on how it is grouped.
+A `pure` that started the count at `1` would break the first law: every `return` would cost a step.
+
+## `List` is not a monad in Lean
+
+In some languages, lists are the first example of a monad, where "and then" means "for every element".
+Lean's `List` has `map` and a function `flatMap` that plays the part of `bind`, but it has no `Monad` instance, so a `do` block cannot have the type `List α`.
+
+```lean
+#eval [1, 2, 3].flatMap (fun x => [x, x * 10]) -- [1, 10, 2, 20, 3, 30]
+```

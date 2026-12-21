@@ -9,7 +9,7 @@ A line that starts with `#` is a **command**: a question for Lean, which it answ
 A command is not a part of the compiled program, so you can add and remove commands freely.
 
 You have used one command since the first exercise, `#eval`.
-This concept shows more of them, and two tools for the times when something goes wrong at run time.
+This concept shows two more of them, and two tools for the times when something goes wrong at run time.
 
 The examples use this function:
 
@@ -56,20 +56,6 @@ This is worth a habit.
 Two parameters of the same type can be swapped by accident, and Lean will not complain, because the types still fit.
 `#check` shows which one comes first.
 It works for the functions of the standard library too, so it is a quick way to look one up.
-
-## `#print`: how is it defined?
-
-`#print` shows the definition behind a name.
-For a function, it shows the body.
-For a structure, it shows the fields and the constructor.
-
-```lean
-#print area
--- def area : Nat → Nat → Nat :=
--- fun width height => width * height
-```
-
-Use it when you want to know what a function really does, and not what its name promises.
 
 ## `#guard`: is this still true?
 
@@ -155,11 +141,10 @@ Keep `panic!` for cases that should never happen.
 
 ## Which tool for which question
 
-| Question                                                        | Tool                |
-| --------------------------------------------------------------- | ------------------- |
-| What does this expression give?                                 | `#eval`             |
-| What type does it have, and in which order are the parameters?  | `#check`            |
-| What does this function really do?                              | `#print`            |
-| Does this still hold after my change?                           | `#guard`            |
-| Which calls happen, and with which arguments?                   | `dbg_trace`         |
-| Why is there a default value where a real one should be?        | the `PANIC` message |
+| Question                                                       | Tool                |
+| -------------------------------------------------------------- | ------------------- |
+| What does this expression give?                                | `#eval`             |
+| What type does it have, and in which order are the parameters? | `#check`            |
+| Does this still hold after my change?                          | `#guard`            |
+| Which calls happen, and with which arguments?                  | `dbg_trace`         |
+| Why is there a default value where a real one should be?       | the `PANIC` message |

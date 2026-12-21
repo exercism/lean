@@ -32,12 +32,6 @@ Here the keys are heights above the ground, and the values are the names of the 
 A hash map needs keys that can be hashed.
 A tree map needs keys that can be put in order instead, with `compare`: numbers, characters and strings all can.
 
-~~~~exercism/note
-The name comes from the way the entries are stored: in a tree, with smaller keys to the left of each node and larger keys to the right.
-To find a key, the map walks down from the top and goes left or right at every node, so it only looks at a few entries, even in a large map.
-You never see the tree: you only see that the keys are always in order.
-~~~~
-
 ## The operations of a map
 
 A tree map has the operations that you know from `HashMap`, under the same names.
@@ -73,14 +67,6 @@ This is the first thing that a hash map cannot do.
 
 The map was built from a list that started with the attic, and it still lists the cellar first.
 The order in which the entries were inserted plays no part: only the keys count.
-
-A `for` loop visits the entries in the same order, and so does `foldl`.
-The function of `foldl` receives three things: the result so far, a key, and the value of that key.
-
-```lean
-#eval floors.foldl (fun text height name => text ++ s!"{name}@{height} ") ""
--- "cellar@0 hall@10 attic@30 "
-```
 
 ## The smallest and the largest key
 
@@ -160,3 +146,66 @@ The second `"owl"` is gone, and the strings are in alphabetical order.
 
 A hash map is a little faster at plain lookups.
 A tree map is the better choice as soon as order comes into the question.
+
+## Why "tree"
+
+The name comes from the way the entries are stored: in a tree, with smaller keys to the left of each node and larger keys to the right.
+To find a key, the map walks down from the top and goes left or right at every node, so it only looks at a few entries, even in a large map.
+You never see the tree: you only see that the keys are always in order.
+
+This is also where the speed comes from.
+In a map with a million entries, a lookup, an insertion or a nearest-key search takes about twenty steps, because every step discards half of what is left.
+A hash map needs only a few steps for a lookup, whatever its size, but it has no fast way to answer a question about order.
+
+## Folding and looping in order
+
+A `for` loop visits the entries in the same order, and so does `foldl`.
+The function of `foldl` receives three things: the result so far, a key, and the value of that key.
+
+```lean
+#eval floors.foldl (fun text height name => text ++ s!"{name}@{height} ") ""
+-- "cellar@0 hall@10 attic@30 "
+```
+
+## More operations
+
+| Expression                                  | Result                                          | Meaning                                   |
+| ------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| `floors.getKeyLE? 25`                       | `some 10`                                       | the nearest key alone, without its value  |
+| `floors.entryAtIdx? 1`                      | `some (10, "hall")`                             | the entry at a position in the order      |
+| `(floors.modify 10 (· ++ "!")).toList`      | `[(0, "cellar"), (10, "hall!"), (30, "attic")]` | change the value of a key that is present |
+| `(floors.filter (fun k _ => k > 5)).toList` | `[(10, "hall"), (30, "attic")]`                 | keep the entries that pass a test         |
+| `floors.any (fun k _ => k > 20)`            | `true`                                          | whether some entry passes a test          |
+| `floors.toArray`                            | `#[(0, "cellar"), (10, "hall"), (30, "attic")]` | the entries in an array, in order         |
+
+## Another order
+
+A tree map sorts its keys with `compare`, unless it is told otherwise.
+The comparison is a third parameter of the type, so a map with another order is a map of another type.
+
+```lean
+def fromTheTop : TreeMap Nat String (fun a b => compare b a) :=
+  TreeMap.ofList [(30, "attic"), (0, "cellar"), (10, "hall")] _
+
+#eval fromTheTop.toList -- [(30, "attic"), (10, "hall"), (0, "cellar")]
+```
+
+Here the comparison swaps its arguments, so the largest key comes first.
+The `_` lets Lean take the comparison from the type.
+
+## Your own types as keys
+
+Any type with an `Ord` instance can be a key, and `deriving Ord` writes one, which follows the order of the constructors.
+
+```lean
+inductive Rank where
+  | low
+  | middle
+  | high
+  deriving Ord, Repr
+
+def prizes : TreeMap Rank String :=
+  TreeMap.ofList [(Rank.high, "gold"), (Rank.low, "tin")]
+
+#eval prizes.toList -- [(Rank.low, "tin"), (Rank.high, "gold")]
+```

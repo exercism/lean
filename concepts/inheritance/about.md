@@ -170,3 +170,89 @@ Defaults and `extends` work well together.
 A parent class can declare the few methods that every type must write, and a child class can add methods with defaults that are built from them.
 A new type then only writes the few, and gets the rest for free.
 ~~~~
+
+## Not the inheritance of Python or Java
+
+The word is the same, but two things that object-oriented languages attach to it are absent in Lean.
+
+There is no subtyping.
+A `Tool` is never accepted where an `Item` is expected, and a `List Item` cannot hold a `Tool`.
+What it can hold is the item inside the tool.
+
+```lean
+def chest : List Item := [pick.toItem, chalk.toItem]
+
+#eval chest.map label -- ["pick (6 stone)", "chalk (1 stone)"]
+```
+
+There is no overriding of functions on structures either.
+Which function a call such as `pick.isHeavy` runs is decided from the types, when the code is compiled, and never from the value when the program runs.
+Behavior that differs from type to type belongs in a type class, where each instance gives its own method, and where default methods can be overridden.
+
+So Lean splits the two jobs of a class in those languages: structures inherit data, and type classes inherit behavior.
+
+## Building a child from a parent
+
+`Tool.mk` takes the parent as its first argument, so the anonymous constructor nests.
+A child can also be built from a parent value that already exists, with `with`.
+
+```lean
+#check @Tool.mk -- Tool.mk : Item → Nat → Tool
+
+def saw : Tool := ⟨⟨"saw", 2⟩, 9⟩
+
+def toTool (item : Item) (uses : Nat) : Tool :=
+  { item with uses := uses }
+
+#eval (toTool { name := "axe" } 5).name -- "axe"
+```
+
+## Several parents
+
+A structure can extend more than one structure, and gets the fields of all of them.
+
+```lean
+structure Fuel where
+  oil : Nat
+  deriving Repr
+
+structure Lamp extends Item, Fuel where
+  lit : Bool
+  deriving Repr
+
+def lantern : Lamp := { name := "lantern", oil := 3, lit := false }
+
+#eval lantern.oil    -- 3
+#eval lantern.toFuel -- { oil := 3 }
+```
+
+A class can do the same, and a class that only combines others needs no methods of its own.
+
+```lean
+class Weighed (α : Type) where
+  weight : α → Nat
+
+class Cargo (α : Type) extends Named α, Weighed α
+
+instance : Cargo Item where
+  name item := item.name
+  weight item := item.weight
+
+def manifest [Cargo α] (x : α) : String :=
+  s!"{Named.name x}: {Weighed.weight x}"
+
+#eval manifest pick.toItem -- "pick: 6"
+```
+
+## A coercion to the parent
+
+If writing `.toItem` at every call becomes tiresome, a `Coe` instance lets Lean insert it.
+
+```lean
+instance : Coe Tool Item where
+  coe tool := tool.toItem
+
+#eval label pick -- "pick (6 stone)"
+```
+
+The tool is still converted: what `label` receives is an `Item`, and the field `uses` is left behind.

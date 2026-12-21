@@ -1,7 +1,10 @@
 # Introduction
 
-A hash map stores values under keys, like a dictionary in Python or an object in JavaScript.
-Looking up a key is fast, however many entries the map has.
+A list of pairs can record the age of each person, but finding one person means walking through the list.
+A **hash map** stores values under keys, and finds the value of a key directly, however many entries it has.
+
+It is the dictionary of Python, the `Map` or the object of JavaScript, and the `HashMap` of Java.
+The one difference to keep in mind is the usual one: a Lean map never changes, and every update returns a new map.
 
 ## Creating maps
 
@@ -23,7 +26,8 @@ def ages : HashMap String Nat :=
 
 ## Looking up keys
 
-`m[k]?` returns the value wrapped in `some`, or `none` when the key is not in the map.
+A key may not be in the map, so a lookup has to say what happens then.
+`m[k]?` returns an option: the value wrapped in `some`, or `none` when the key is missing.
 `getD` returns a default value instead.
 
 ```lean
@@ -36,19 +40,28 @@ def ages : HashMap String Nat :=
 
 ## Changing maps
 
-Like lists and arrays, maps are immutable: these functions return a new map.
+These functions return a new map, and leave the old one as it was.
 
 ```lean
 #eval (ages.insert "Cleo" 18)["Cleo"]?    -- some 18
 #eval (ages.erase "Ana").size             -- 1
 #eval (ages.modify "Ana" (· + 1))["Ana"]? -- some 18
+#eval ages.size                           -- 2
 ```
 
-`insert` replaces the value if the key is already there.
-`modify` changes the value of a key, and does nothing when the key is missing.
+| function     | when the key is in the map | when the key is missing |
+| ------------ | -------------------------- | ----------------------- |
+| `insert k v` | replaces the value         | adds the entry          |
+| `erase k`    | removes the entry          | does nothing            |
+| `modify k f` | applies `f` to the value   | does nothing            |
 
-`alter` is the most flexible: its function receives the current value as an `Option`, and returns the new one as an `Option`.
-Returning `none` removes the key.
+## `alter`
+
+Counting is the classic use of a map: add one to the count of a key, or start at one when the key is new.
+`modify` cannot do it, because it does nothing for a missing key.
+
+`alter` handles both cases at once.
+Its function receives the current value as an option, `none` for a missing key, and returns the new value as an option.
 
 ```lean
 def birthday (m : HashMap String Nat) (name : String) : HashMap String Nat :=
@@ -60,30 +73,18 @@ def birthday (m : HashMap String Nat) (name : String) : HashMap String Nat :=
 #eval (birthday ages "Dara")["Dara"]? -- some 0
 ```
 
+If the function returns `none`, the key is removed.
+
 ## Going over a map
 
 `fold` combines all entries into a single value.
 Its function receives the value so far, a key and its value.
-`toList` and `keys` list the entries and keys.
 
 ```lean
 #eval ages.fold (fun total _ age => total + age) 0 -- 36
 ```
 
+~~~~exercism/caution
 The entries of a hash map are in no particular order.
-Do not rely on the order of `toList`, `keys` or `fold`.
-
-## Hash sets
-
-A hash set is like a map with keys but no values.
-It answers one question quickly: is this value in the set?
-
-```lean
-def seen : HashSet String := HashSet.ofList ["owl", "fox"]
-
-#eval seen.contains "fox"      -- true
-#eval (seen.insert "owl").size -- 2
-```
-
-Hash sets have their own module, `import Std.Data.HashSet`.
-To use both hash maps and hash sets, you can also write `import Std`, which brings in all of `Std`.
+Do not rely on the order in which `fold`, `toList` or `keys` go through them.
+~~~~

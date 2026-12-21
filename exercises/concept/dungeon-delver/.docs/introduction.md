@@ -1,8 +1,14 @@
 # Introduction
 
-Sometimes a value may be missing.
-A search may find nothing, or a lookup may have no answer.
-Lean represents this with the type `Option`.
+Sometimes there is no answer to give.
+A search finds nothing, a list has no first element, a name is not in the phone book.
+
+Many languages have a special value for this: `null`, `None`, `nil` or `undefined`.
+It can turn up in place of any value, the type does not warn you, and forgetting to check for it is one of the most common ways for a program to crash.
+
+Lean has no such value.
+A `Nat` is always a number, and a `String` is always a text.
+When a value may be missing, the type has to say so, with `Option`.
 
 An `Option Nat` is either:
 
@@ -20,7 +26,13 @@ def findSeat (row : Nat) : Option Nat :=
 `Option` works with any type: an `Option String` may hold a `String`, an `Option Bool` may hold a `Bool`, and so on.
 
 `Option` is an inductive type, like the ones you have defined yourself, with the two constructors `some` and `none`.
-Because the type says that the value may be missing, Lean makes sure that you handle the missing case.
+
+~~~~exercism/note
+An `Option Nat` is not a `Nat`.
+`findSeat 2 + 1` is an error, because `some 8` is a box with a number in it, and not a number.
+The value has to be taken out first, and every way of taking it out makes you decide what happens when the box is empty.
+That is the whole point: the check that is so easy to forget elsewhere cannot be forgotten here.
+~~~~
 
 ## Matching on an option
 
@@ -36,6 +48,9 @@ def describeSeat (row : Nat) : String :=
 #eval describeSeat 12 -- "no seat"
 ```
 
+Everything else that you can do with an option could be written with this `match`.
+The functions below are shorter ways to write its most common forms.
+
 ## `if let`
 
 When you only care about the `some` case, `if let` is shorter than `match`.
@@ -48,7 +63,7 @@ def seatOrZero (row : Nat) : Nat :=
 #eval seatOrZero 30 -- 0
 ```
 
-## Useful functions
+## A default value: `getD`
 
 `getD` returns the value inside an option, or a default value when there is none.
 
@@ -57,14 +72,9 @@ def seatOrZero (row : Nat) : Nat :=
 #eval (findSeat 12).getD 0 -- 0
 ```
 
-`isSome` and `isNone` check which case you have.
+## Changing the value inside: `map`
 
-```lean
-#eval (findSeat 2).isSome  -- true
-#eval (findSeat 12).isNone -- true
-```
-
-`map` applies a function to the value inside an option, if there is one.
+`map` applies a function to the value inside an option, if there is one, and wraps the result in `some` again.
 `none` stays `none`.
 
 ```lean
@@ -72,18 +82,37 @@ def seatOrZero (row : Nat) : Nat :=
 #eval (findSeat 12).map (· + 100) -- none
 ```
 
-`bind` chains two steps that may each fail.
-It applies a function that returns an option to the value inside, if there is one.
+Use it when the next step cannot fail.
+
+## Chaining steps that may fail: `bind`
+
+Often the next step may fail too.
+Here is a second lookup, which takes a seat and may find a table:
 
 ```lean
 def findTable (seat : Nat) : Option Nat :=
   if seat % 2 == 0 then some (seat / 2) else none
+```
 
+With `map`, the result would be an option inside an option, such as `some (some 4)`.
+`bind` avoids that: it applies a function that itself returns an option, and gives back that option as it is.
+
+```lean
 #eval (findSeat 2).bind findTable  -- some 4
 #eval (findSeat 12).bind findTable -- none
 ```
 
-`<|>` returns the first option if it holds a value, and the second one otherwise.
+The chain gives a value only if both steps do.
+
+| function | the function you pass returns… | result of `(some x).…` | result of `none.…` |
+| -------- | ------------------------------ | ---------------------- | ------------------ |
+| `map f`  | a plain value                  | `some (f x)`           | `none`             |
+| `bind f` | an option                      | `f x`                  | `none`             |
+
+## A second try: `<|>`
+
+`a <|> b` is `a` if it holds a value, and `b` otherwise.
+Read it as "or else".
 
 ```lean
 #eval findSeat 12 <|> findSeat 1 -- some 4

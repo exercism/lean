@@ -1,7 +1,10 @@
 # Introduction
 
-A structure groups several values together, like a tuple.
-Unlike a tuple, each value has a name, called a field.
+A tuple groups values, but it tells them apart only by their position.
+Is `("Dune", 412, 1965)` a title with its pages and its year, or the other way around?
+
+A **structure** groups several values too, and gives each of them a name, called a **field**.
+If you know the classes of Python or Java, or the objects of JavaScript, a structure is the data part of those: named fields, and nothing else.
 
 ## Defining a structure
 
@@ -18,51 +21,43 @@ As with enumerations, `deriving Repr, BEq` lets the tests show values of the typ
 
 ## Creating values
 
-There are several ways to create a value of a structure.
-
-The clearest one names every field, between `{` and `}`.
+The clearest way to create a value names every field, between `{` and `}`.
 
 ```lean
 def dune : Book := { title := "Dune", pages := 412, isRead := true }
 ```
 
-Every structure also has a constructor called `mk`, which takes the fields in the order they were defined.
-
-```lean
-def hobbit : Book := Book.mk "The Hobbit" 310 false
-```
-
-When Lean knows which structure is expected, you can also use angle brackets, which you can type as `\<` and `\>` in an editor with Lean support.
-
-```lean
-def emma : Book := ⟨"Emma", 474, false⟩
-```
+The fields can come in any order, and Lean reports an error when one is missing.
 
 ## Reading fields
 
 A field is read with a dot after the value.
 
 ```lean
-#eval dune.title   -- "Dune"
-#eval hobbit.pages -- 310
+#eval dune.title -- "Dune"
+#eval dune.pages -- 412
 ```
 
 ## Updating fields
 
-Values in Lean never change.
+Here is the main difference from the objects of other languages.
+Values in Lean never change, so there is no `dune.pages = 500`.
+
 Instead, `{ b with field := value }` creates a copy of `b` in which some fields have new values.
 
 ```lean
-def markRead (b : Book) : Book :=
-  { b with isRead := true }
+def markUnread (b : Book) : Book :=
+  { b with isRead := false }
 
-#eval (markRead hobbit).isRead -- true
-#eval hobbit.isRead            -- false
+#eval (markUnread dune).isRead -- false
+#eval dune.isRead              -- true
 ```
 
-`hobbit` itself is unchanged: `markRead` returned a new book.
+`dune` itself is unchanged: `markUnread` returned a new book.
+A function that "changes" a structure always takes the old value and returns the new one.
 
 You can update several fields at once, separated by commas.
+The new values may use the old ones.
 
 ```lean
 def secondEdition (b : Book) : Book :=
@@ -87,6 +82,22 @@ def quiet : Settings := { volume := 10 }
 #eval quiet.muted -- false
 #eval quiet       -- { volume := 10, muted := false }
 ```
+
+## Other ways to create a value
+
+Every structure has a constructor called `mk`, which takes the fields in the order in which they were defined.
+
+```lean
+def hobbit : Book := Book.mk "The Hobbit" 310 false
+```
+
+When Lean knows which structure is expected, you can also use angle brackets, which you can type as `\<` and `\>` in an editor with Lean support.
+
+```lean
+def emma : Book := ⟨"Emma", 474, false⟩
+```
+
+Both are shorter than `{ … }`, and both rely on the order of the fields, as a tuple does.
 
 ## Taking a structure apart
 

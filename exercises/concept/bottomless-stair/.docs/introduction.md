@@ -1,19 +1,32 @@
 # Introduction
 
-Every Lean function must return a result.
-For a recursive function, this means that Lean has to be sure that the function does not call itself forever.
-This is called termination.
+In most languages, nothing stops you from writing a function that never returns.
+The program hangs, and you find out when you run it.
 
-Lean relies on this rule: proofs and types may mention any function, and that is only safe if every call gives a result.
+Lean is stricter.
+Every Lean function must return a result, so for a recursive function, Lean has to be sure that it does not call itself forever.
+This property is called **termination**, and Lean checks it when your code is compiled.
+
+Why so strict?
+Lean is also a language for proofs, and proofs and types may mention any function.
+That is only safe if every call gives a result: from a function that never returns, anything at all could be "proved".
+
+For you, the rule mostly means one thing: sometimes Lean rejects a recursive function that is correct, and you have to show it why the function ends.
+This concept is about reading that situation and getting out of it.
+
+## The idea: something gets smaller
+
+A recursive function ends when each call is on a "smaller" problem, and problems cannot get smaller forever.
+Lean looks for a **measure**: a natural number, computed from the arguments, that is smaller in every recursive call.
+A natural number cannot go down forever, so the calls must stop.
+
+In structural recursion, the measure is plain to see: `rest` is shorter than `x :: rest`, and `k` is smaller than `k + 1`.
+Lean accepts those functions right away.
 
 ## When Lean sees it on its own
 
-When every recursive call is on a structurally smaller argument, such as `rest` instead of `x :: rest`, Lean accepts the function right away.
-
-Lean can also see many other cases on its own.
-For example, `n / 10` is smaller than `n` whenever `n` is not `0`, so this function is accepted too.
-In the `else` branch, Lean uses the `if` condition as a fact: here, that `n < 10` is false.
-This works when the condition is written with `<`, `>`, `<=`, `>=` or `=`, but not with `==` or `!=`, so compare with `<` or `=` in a recursive function.
+Lean can also find the measure in many functions that are not structural.
+Here the argument of the recursive call is `n / 10`, which is not a piece of `n`.
 
 ```lean
 def countDigits (n : Nat) : Nat :=
@@ -22,7 +35,14 @@ def countDigits (n : Nat) : Nat :=
 #eval countDigits 2026 -- 4
 ```
 
-Lean found a measure that gets smaller with every call (here, `n` itself), and proved that it does.
+Lean tries `n` as the measure, and has to prove that `n / 10` is smaller than `n`.
+That is false for `0`, but the call is in the `else` branch, where `n < 10` is known to be false.
+Lean uses the condition of the `if` as a fact, and the proof goes through.
+
+~~~~exercism/caution
+Lean can use the condition of an `if` as a fact when it is written with `<`, `>`, `<=`, `>=` or `=`, but not with `==` or `!=`.
+In a recursive function, compare with `<` or `=`.
+~~~~
 
 ## When Lean needs help
 
@@ -36,8 +56,11 @@ fail to show termination for
 Please use `termination_by` to specify a decreasing measure.
 ```
 
-`termination_by` tells Lean which value gets smaller with every call.
-`decreasing_by` gives Lean a proof that it really does.
+The error does not say that your function loops.
+It says that Lean could not convince itself, and it asks for two things.
+
+- `termination_by` tells Lean which value gets smaller with every call.
+- `decreasing_by` gives Lean a proof that it really does.
 
 ```lean
 def remainders (a b : Nat) : List Nat :=
@@ -49,14 +72,24 @@ decreasing_by exact Nat.mod_lt _ (by omega)
 #eval remainders 48 18 -- [12, 6, 0]
 ```
 
-The condition is written `b = 0`, not `b == 0`.
-Both test whether `b` is `0`, but only `=` gives Lean a fact it can use in the proof below; the `propositions` concept explains the difference.
+Follow the second argument through the calls: `18`, then `48 % 18 = 12`, then `18 % 12 = 6`, then `12 % 6 = 0`.
+It gets smaller every time, so the measure is `b`.
 
-Here, the measure is `b`.
-In the recursive call, `b` is replaced by `a % b`, which is smaller than `b` because `b` is not `0`.
-`Nat.mod_lt` is the fact that a remainder is smaller than the number you divide by.
-`exact` gives Lean that fact as the proof, `_` lets Lean fill in an argument it can work out by itself, and `by omega` proves that `b` is not `0`.
-You will learn more about proofs later.
+In the recursive call, `b` is replaced by `a % b`, and Lean must be shown that `a % b < b`.
+That is true because a remainder is always smaller than the number you divide by, as long as that number is not `0`.
+
+The last line says exactly this, in the language of proofs:
+
+- `Nat.mod_lt` is the name of that fact in the library,
+- `exact` gives it to Lean as the proof,
+- `_` lets Lean fill in an argument that it can work out by itself,
+- `by omega` proves the condition, that `b` is not `0`, from the `if` above.
+
+You do not need to understand proofs yet to use this line: a later concept covers them.
+For now, treat it as a recipe for functions that recurse on a remainder.
+
+The condition is written `b = 0`, not `b == 0`.
+Both test whether `b` is `0`, but only `=` gives Lean a fact that it can use in the proof.
 
 ## `partial`
 
@@ -78,8 +111,15 @@ partial def findPower (n : Nat) : Nat :=
 - If the function does loop forever, your program hangs.
 - Lean cannot reason about the function, so you cannot prove anything about it.
 - The return type must have at least one value, so that Lean has something to stand in for a result.
-  This is true of `Nat`, `String`, `List` and most types you will use.
+  This is true of `Nat`, `String`, `List` and most types that you will use.
 
 Use `partial` only when there is no reasonable way to show that a function finishes.
 
-If you have written `while` loops, this is also why they may run forever: Lean runs a `while` loop with a helper function from its library that is marked `partial`.
+## Which one to use
+
+| situation                                                  | what to write                                   |
+| ---------------------------------------------------------- | ----------------------------------------------- |
+| the call is on a piece of the argument (`rest`, `k`)       | nothing                                         |
+| the call is on a smaller number, after an `if` with `<`    | nothing: Lean usually finds the measure         |
+| Lean reports "fail to show termination"                    | `termination_by`, and `decreasing_by` if needed |
+| the function may not end, or nobody can prove that it does | `partial`                                       |

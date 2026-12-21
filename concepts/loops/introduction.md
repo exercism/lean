@@ -1,7 +1,11 @@
 # Introduction
 
-Lean is a functional language, but some algorithms are easiest to write as a list of steps.
-Lean lets you write them in that style too, inside an ordinary function.
+The last concepts repeated work with recursion and with the functions of `List`.
+Some algorithms, though, are easiest to describe as a list of steps: start with a total of zero, go through the values, add each one, stop when you see a zero.
+
+Lean lets you write them in that style too, with variables and loops, inside an ordinary function.
+Nothing about the language changes: the function still takes arguments and returns a value, and no one outside can tell how it was written.
+Lean translates the steps into the functional code that you would otherwise write by hand.
 
 ## `Id.run do`
 
@@ -17,6 +21,11 @@ def area (width height : Nat) : Nat := Id.run do
 #eval area 3 4 -- 12
 ```
 
+For now, read `Id.run do` as one keyword that means "the body is written as steps".
+Later concepts show other kinds of `do` blocks, and explain what `Id` is.
+
+Everything in the rest of this concept works only inside a `do` block.
+
 ## Mutable variables
 
 Inside a `do` block, `let mut` declares a variable that can be given a new value with `:=`.
@@ -31,8 +40,11 @@ def countdown : Nat := Id.run do
 #eval countdown -- 14
 ```
 
+Note the two forms: `let mut n := 10` declares the variable, and `n := n - 3`, without `let`, gives it a new value.
+A plain `let`, without `mut`, still defines a name that cannot be reassigned.
+
 The values themselves are still immutable.
-`n := n - 3` does not change the number `10`; it makes the name `n` refer to a new number.
+`n := n - 3` does not change the number `10`: it makes the name `n` refer to a new number.
 Nothing outside the `do` block can see the change.
 
 ## `for` loops
@@ -49,9 +61,15 @@ def sumOfSquares (xs : List Nat) : Nat := Id.run do
 #eval sumOfSquares [1, 2, 3] -- 14
 ```
 
+The body is the indented block under the `for`.
+The `return` is not indented, so it comes after the loop.
+
 A range gives a loop over numbers.
-`0...n` counts from `0` up to, but not including, `n`.
-`1...=n` counts from `1` up to and including `n`.
+
+| range    | counts                                 | for `n = 4`  |
+| -------- | -------------------------------------- | ------------ |
+| `0...n`  | from `0` up to, but not including, `n` | `0, 1, 2, 3` |
+| `1...=n` | from `1` up to and including `n`       | `1, 2, 3, 4` |
 
 ```lean
 def factorial (n : Nat) : Nat := Id.run do
@@ -66,6 +84,7 @@ def factorial (n : Nat) : Nat := Id.run do
 ## `while` loops
 
 `while` repeats its body as long as a condition holds.
+Use it when you cannot say in advance how many rounds there will be.
 
 ```lean
 def halvings (n : Nat) : Nat := Id.run do
@@ -85,7 +104,9 @@ If the condition never becomes false, the program runs forever.
 ## Leaving a loop early
 
 Inside a loop, `continue` skips to the next round, and `break` leaves the loop.
-An `if` without an `else` is allowed inside a `do` block: when the condition is false, nothing happens.
+
+An `if` without an `else` is allowed inside a `do` block.
+There, an `if` is a step, and not a value: when the condition is false, nothing happens.
 
 ```lean
 def sumUntilZero (xs : List Nat) : Nat := Id.run do
@@ -109,4 +130,19 @@ def firstAbove (limit : Nat) (xs : List Nat) : Option Nat := Id.run do
 
 #eval firstAbove 10 [4, 12, 30] -- some 12
 #eval firstAbove 50 [4, 12, 30] -- none
+```
+
+## Building a list in a loop
+
+A mutable variable can hold a list.
+`++` with a list of one element adds a value at the end.
+
+```lean
+def squaresUpTo (n : Nat) : List Nat := Id.run do
+  let mut squares := []
+  for i in 1...=n do
+    squares := squares ++ [i * i]
+  return squares
+
+#eval squaresUpTo 4 -- [1, 4, 9, 16]
 ```

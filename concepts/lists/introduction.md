@@ -1,6 +1,6 @@
 # Introduction
 
-A list holds any number of values of the same type, in order.
+A **list** holds any number of values of the same type, in order.
 A list literal is written between square brackets, with commas.
 
 ```lean
@@ -10,6 +10,10 @@ def nothing : List Nat := []
 ```
 
 `List Nat` is the type of lists of `Nat`s, and `List String` the type of lists of strings.
+A list cannot mix types: `[1, "two"]` is an error.
+
+Like every value in Lean, a list never changes.
+There is no `append` that modifies a list in place: every function below returns a new list, and leaves the old one as it was.
 
 ## Building lists
 
@@ -19,10 +23,14 @@ def nothing : List Nat := []
 ```lean
 #eval 1 :: primes        -- [1, 2, 3, 5, 7]
 #eval primes ++ [11, 13] -- [2, 3, 5, 7, 11, 13]
+#eval primes             -- [2, 3, 5, 7]
 ```
+
+Note the difference: `::` takes one value and a list, and `++` takes two lists.
 
 In fact, every list is built from `[]` and `::`.
 `[2, 3, 5]` is a short way to write `2 :: 3 :: 5 :: []`.
+So a list is always one of two things: the empty list, or a first value in front of a shorter list.
 
 ## Common functions
 
@@ -36,8 +44,14 @@ In fact, every list is built from `[]` and `::`.
 #eval primes.drop 2     -- [5, 7]
 ```
 
-Getting a single value may fail, because the list may be too short.
-So these functions return an `Option`.
+`take n` keeps the first `n` values, and `drop n` removes them.
+Neither complains when the list is shorter than `n`: they take or drop what there is.
+
+## Getting one value
+
+Getting a single value may fail, because the list may be empty, or too short.
+In many languages, that is an error while the program runs.
+In Lean, these functions return an `Option`, so the missing case has to be handled.
 
 ```lean
 #eval primes.head?    -- some 2
@@ -48,6 +62,8 @@ So these functions return an `Option`.
 ```
 
 `xs[i]?` gets the value at position `i`, counting from `0`.
+The `?` is a part of the notation, and a reminder that the result is an option.
+
 `idxOf?` goes the other way: it returns the position of the first value equal to the one you give it.
 
 ```lean
@@ -70,6 +86,9 @@ def firstOrZero (xs : List Nat) : Nat :=
 #eval firstOrZero []     -- 0
 ```
 
+In the pattern `x :: rest`, `x` is one value and `rest` is a list, which may be empty.
+For the list `[4]`, `x` is `4` and `rest` is `[]`.
+
 List literals work as patterns too, for lists of an exact length.
 
 ```lean
@@ -78,11 +97,11 @@ def shape (xs : List Nat) : String :=
   | [] => "nothing"
   | [x] => s!"a point at {x}"
   | [x, y] => s!"a line from {x} to {y}"
-  | _ => "a path"
+  | x :: rest => s!"a path from {x} with {rest.length} more points"
 
 #eval shape [4]          -- "a point at 4"
 #eval shape [4, 5]       -- "a line from 4 to 5"
-#eval shape [4, 5, 6, 7] -- "a path"
+#eval shape [4, 5, 6, 7] -- "a path from 4 with 3 more points"
 ```
 
-As always, the patterns are tried from top to bottom.
+As always, the patterns are tried from top to bottom, so the last one only sees lists of three values or more.

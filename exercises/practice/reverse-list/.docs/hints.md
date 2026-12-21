@@ -17,7 +17,7 @@ They are listed in the [API reference][api-reference], particularly in [Init.Dat
 [implicit-parameters]: https://lean-lang.org/doc/reference/latest/Terms/Functions/#implicit-functions
 [induction-tactic]: https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#induction
 [mathematical-induction]: https://en.wikipedia.org/wiki/Mathematical_induction
-[simp]: https://lean-lang.org/doc/reference/4.19.0//Tactic-Proofs/Tactic-Reference/#simp
+[simp]: https://lean-lang.org/doc/reference/4.36.0/Tactic-Proofs/Tactic-Reference/#simp
 [api-reference]: https://lean-lang.org/doc/api/
 [list-basic]: https://lean-lang.org/doc/api/Init/Data/List/Basic.html
 [list-lemmas]: https://lean-lang.org/doc/api/Init/Data/List/Lemmas.html

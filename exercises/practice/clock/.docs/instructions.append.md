@@ -23,5 +23,5 @@ If you are feeling up to it, here is a good introduction to this topic:
 
 - [Programming with Dependent Types][dependent]
 
-[dependent]: https://lean-lang.org/functional_programming_in_lean/Programming-with-Dependent-Types/#Functional-Programming-in-Lean--Programming-with-Dependent-Types
+[dependent]: https://lean-lang.org/functional_programming_in_lean/Programming-with-Dependent-Types/#dependent-types
 ~~~~

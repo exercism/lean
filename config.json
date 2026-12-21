@@ -534,6 +534,19 @@
         "status": "wip"
       },
       {
+        "slug": "endless-scroll",
+        "name": "Endless Scroll",
+        "uuid": "30a97441-d056-47d9-8f95-a40dd223ee29",
+        "concepts": [
+          "thunks"
+        ],
+        "prerequisites": [
+          "recursive-types",
+          "termination"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "scroll-catalog",
         "name": "Scroll Catalog",
         "uuid": "b6ad0c31-3d41-4899-9bcb-2eb72f1a74b1",
@@ -1856,6 +1869,12 @@
       "uuid": "3ea2e0fb-6c5d-4a2c-b649-14034d43b430",
       "slug": "functors",
       "name": "Functors",
+      "status": "wip"
+    },
+    {
+      "uuid": "74067e1b-5775-4f02-b349-7b21ab86b53f",
+      "slug": "thunks",
+      "name": "Thunks",
       "status": "wip"
     },
     {

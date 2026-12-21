@@ -2,7 +2,7 @@
 
 This is the plan for the Lean track's concept exercises (the syllabus).
 It lists every concept in the order it unlocks, and gives each one a short design brief.
-The 63 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
+The 64 concepts are in `concepts/`, and their exercises are in `exercises/concept/`, with the status `wip` in `config.json` (concepts and exercises alike).
 
 All Lean facts below were checked against the track's toolchain, Lean v4.36.0, with the `Lean` library removed (as the test runner does), and against the [Lean Language Reference][ref].
 
@@ -14,7 +14,7 @@ All Lean facts below were checked against the track's toolchain, Lean v4.36.0, w
 - Keep text simple, in the tone of the Elm, Julia, Tcl, Factor and x86-64 Assembly tracks.
 - Take the time to explain an idea, in the manner of the concepts of the x86-64 Assembly and RISC-V tracks: an introduction says what problem an idea solves before it shows how to write it, defines each term where it first appears, and walks through an example step by step, with a table where one helps.
   This matters most for the concepts with a name for being abstract: `functors`, `monads`, `applicatives` and `alternatives`.
-  All 63 concepts are written this way ("Introductions and `about.md` files revised on 2026-12-21").
+  All 64 concepts are written this way ("Introductions and `about.md` files revised on 2026-12-21").
 - Let the length follow the difficulty: a simple concept, such as `booleans` or `function-arguments`, gets a short text, and a hard or abstract one, such as `recursion`, `propositions` or `monads`, gets the room that it needs.
 - Before writing a concept, settle what it aims to teach, and what a student who comes from Python, JavaScript or Java will stumble on at that point of the syllabus, and write for that.
 - Keep `introduction.md` to the point: the central idea, and what the student needs to solve the exercise.
@@ -60,7 +60,7 @@ These follow from the toolchain and the test runner, and apply to every exercise
 
 ## The story
 
-The 63 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
+The 64 exercises are the chapters of one story, "The Cartographer's Trail", a mystery with a touch of the fantastic.
 The student is the apprentice of the mapmaker Ilva Quill of Saltmere, who has vanished and left a journal in cipher.
 The trail leads up the river Wend and through the Glass Marsh to the Hollow Observatory, a ruin of the Builders, and down to the Arbiter, a machine that accepts no claim without a proof.
 
@@ -72,11 +72,11 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
   Anything else it needs (a person, a place, an event), it says itself.
 - **Main line:** 35 chapters lead to the ending, `spell-book`: the concept `macros` and every concept that comes before it in the tree.
   Nobody reaches the ending without all of them, so they carry the plot and every clue that the ending needs.
-- **Side chapters:** the other 28 are episodes off the main line (the table marks them "side"): the 14 chapters of sections 11 to 13, and `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
+- **Side chapters:** the other 29 are episodes off the main line (the table marks them "side"): the 15 chapters of sections 11 to 13, and `steam-launch`, `sleeping-griffin`, `brass-reckoner`, `prism-lock`, `long-march`, `bottomless-stair`, `riddle-duels`, `race-to-the-gate`, `forking-tunnels`, `scroll-catalog`, `foreign-coins`, `relic-tags`, `golem-workshop` and `night-watch`.
   A student can finish the story without them, so no main-line chapter relies on one.
   A side chapter may build on the chapters before it, tell an adventure of its own, or repeat a clue that the main line also gives: the skipper of the Heron and the innkeeper of the Sleeping Griffin both saw Ilva pass, as the ferryman and the clerk of `ferry-toll` and `travel-papers` did, and the notes on the reckoner of `brass-reckoner` show that Ilva was in the ruin, as the chalk mark of `star-chart` does.
   `riddle-duels` and `race-to-the-gate` form one episode (the race settles the duels), and so do `brass-reckoner` and `prism-lock`.
-  A side chapter may follow another side chapter: `marker-stones` records the course of the race, `punched-tape` goes on behind the prism lock, `many-hands` goes on in the vault of `relic-tags`, and `wayfinder` leaves from the foot of the hoist of `hoist-manifest`.
+  A side chapter may follow another side chapter: `marker-stones` records the course of the race, `punched-tape` goes on behind the prism lock, `many-hands` goes on in the vault of `relic-tags`, `wayfinder` leaves from the foot of the hoist of `hoist-manifest`, and `endless-scroll` is set in a niche of the archive of `sealed-chests`.
   The tablet of `wax-tablets` repeats that Ilva passed the vault door, which the main line shows at the Arbiter's door.
 - **Story prerequisites:** seven prerequisites are there for the story, not for the Lean in the exercise, and each exercise's `design.md` says so.
 
@@ -179,6 +179,7 @@ The trail leads up the river Wend and through the Glass Marsh to the Hollow Obse
 | 54 | `functors` | `faded-inscriptions` | `type-classes` | side |
 | 55 | `applicatives` | `hoist-manifest` | `functors`, `monads` | side |
 | 63 | `alternatives` | `wayfinder` | `applicatives` | side |
+| 64 | `thunks` | `endless-scroll` | `recursive-types`, `termination` | side |
 | | **12. Programs in the world** (side chapters of Act 7) | | | |
 | 56 | `randomness` | `bone-dice` | `io` | side |
 | 57 | `files` | `wax-tablets` | `arrays`, `io-errors` | side |
@@ -196,7 +197,7 @@ No prerequisite in the table is implied by another one, so the syllabus graph ha
 The "Story" column says whether a chapter is on the main line of the story or a side chapter ("The story" above).
 Section 8 unlocks early in the tree, after `tuples`, and its story is set there too, in a hidden room off the star hall; it is listed late because no concept of the first ten sections builds on it.
 Sections 11 to 13 were added on 2026-12-21 ("Concepts added on 2026-12-21" below), and are listed last so that the numbers of the first 49 concepts stay as they were: each of their concepts unlocks as soon as its prerequisites are done, which for `interacting-with-lean` is right after `recursion`.
-`alternatives` came last and has the number 63 for the same reason, but it is listed in section 11, next to `applicatives`.
+`alternatives` and `thunks` came later still and have the numbers 63 and 64 for the same reason, but they are listed in section 11.
 No exercise slug collides with this track's practice exercises, or with the concept exercises of the reference tracks.
 
 ## How to read a brief
@@ -921,6 +922,24 @@ Each brief says where in the story its chapter is set.
   The second argument of `orElse` is a function from `Unit`.
   `<$>` binds tighter than `<|>`.
 
+### 64. `thunks` — Thunks
+
+- **Teaches:** that Lean computes the arguments of a function before the call, a function from `Unit` as a computation that is set aside, `Thunk` with `Thunk.mk` and `get`, that a thunk is computed once at most, the coercion that wraps an expression where a thunk is expected (and that an expression with an operator needs its type first), a thunk in a constructor as the way to data that is built on demand, reading such a value step by step, and endless values with `partial` and `deriving Nonempty`.
+  `about.md` adds how often a function and a thunk run, `Unit → α` against `Thunk α`, the laziness of `if`, `&&`, `||`, `getD` and `<|>`, `Thunk.pure`, `map` and `bind`, sharing and memory, a `let` that computes too early, and other ways to an endless sequence.
+- **Exercise:** `endless-scroll`. Set in a niche of the archive of `sealed-chests`: a drum of the Builders prints a strip of numbers that is only worked out as far as someone turns the crank.
+  1. `showing scroll reckon`: read what shows.
+  2. `lineAfter turns scroll`: turn the crank.
+  3. `pegged pegs`: set the pegs.
+  4. `summed first second`: couple two drums.
+  5. `cranksUntil limit scroll`: wait for a large number.
+- **Left to later concepts:** —
+- **Not covered:** defining the lazy type (`Scroll` is given), a generic lazy list with `iterate`, `repeat`, `map` and `filter` (kept for a practice exercise), `Std.Iter`.
+- **Lean 4.36 notes:** `partial` needs `deriving Nonempty` (or `Inhabited`) on the type.
+  Lean accepts recursion through `rest.get` as structural, so only the endless producer needs `partial`.
+  The coercion to `Thunk` fails on an expression with an operator (`10 * 10`) unless its type is given.
+  The compiler merges identical calls in one expression and extracts closed terms, so a trace only shows that a function runs again when the work depends on a parameter and the calls are in a loop.
+  An eager wrong solution of `pegged` or `summed` ends with "deep recursion was detected", and does not hang.
+
 ## 12. Programs in the world
 
 ### 56. `randomness` — Randomness
@@ -1082,16 +1101,18 @@ These are left to practice exercises, `about.md` files, or are out of scope for 
 - **Lean internals and the kernel**: universes, `Sort`, axioms, the kernel, compilation.
 - **Advanced proofs**: `calc`, `grind`, `mvcgen`, `conv`, `Classical`, Mathlib (not available to the runner).
 - **`import Lean` metaprogramming**: elaborators, `MetaM`, custom tactics (impossible in the runner).
-- **Systems features**: processes, time, FFI, `unsafe`, binary files, `ST` and `runST`.
-- **More concurrency**: cancelling tasks, `Std.Condvar`, `Std.Channel`, shared and recursive mutexes.
-- **Less common types**: `Sum`, `Thunk`, `Float32`, `Std.DHashMap`, iterators (`Std.Iter`), indexed families.
+- **Systems features**: processes, time, FFI, `unsafe`.
+  Binary files and `ST` with `runST` have no concept either, and are shown in the `about.md` files of `files` and `mutable-references`.
+- **More concurrency**: `Std.Condvar`, shared and recursive mutexes.
+  Cancelling a task and `Std.Channel` are shown in the `about.md` files of `concurrency` and `atomics-and-locks`.
+- **Less common types**: `Sum`, `Float32`, `Std.DHashMap`, iterators (`Std.Iter`), indexed families.
 - **Less common classes**: `ForIn` instances for your own types, the `Lawful…` classes.
-- **Output formatting**: padding, `Nat.toDigits`, a fixed number of decimals for a `Float`.
+- **Output formatting**: padding, a fixed number of decimals for a `Float` (`Nat.toDigits` appears in the `about.md` of `byte-arrays`).
 - **Build tooling**: Lake, packages, modules beyond `import Std…`.
 
 ## Concepts added on 2026-12-21
 
-Fourteen concepts joined the 49, and eight of the 49 gained a section.
+Fifteen concepts joined the 49, and eight of the 49 gained a section.
 The request named twelve topics, `abbrev`, and a broader treatment of inductive types and recursion, and put a deeper treatment of theorem proving off until later.
 A review of what the track's practice exercises use and no concept taught gave the rest of the list.
 
@@ -1110,6 +1131,7 @@ A review of what the track's practice exercises use and no concept taught gave t
 | Functors | own concept | `functors` |
 | Applicatives | own concept | `applicatives` |
 | Alternatives (added after a review, the same day) | own concept, with `failure` and `guard` | `alternatives` |
+| Thunks (added after a question, the same day) | own concept, with lazy and endless data | `thunks` |
 | `abbrev` | folded in | `tuples` (naming a type), `type-classes` (instances and type names); the stub of `star-chart` uses it |
 | Inductive types, broader | one new concept and two new sections | `mutual-recursion` (mutual and nested types); `inductive-types` (enumerations and structures as special cases); `recursive-types` (`Nat` and `List` as types of the library) |
 | Recursion, broader | one new concept and two new sections | `mutual-recursion` (functions that call each other); `recursion` (several cases and calls, recursion on two values); `tail-recursion` (`let rec`) |
@@ -1127,7 +1149,7 @@ Why each topic got the place it has:
 - **`abbrev` is two short sections**, not a concept: it is one keyword, and its only surprise (instances) needs `type-classes`.
 - **`alternatives` after `applicatives`.** `Alternative` extends `Applicative`, and the pair reads best together: `<*>` needs every part to succeed, and `<|>` needs one.
   The exercise mirrors `hoist-manifest`: there `<*>` gathers the faults of every part, and here `<|>` gathers the reasons of every try.
-- **All fourteen are side chapters.** None is a prerequisite of a concept of the main line, so the story's ending needs none of them, and the seven story prerequisites are as they were.
+- **All fifteen are side chapters.** None is a prerequisite of a concept of the main line, so the story's ending needs none of them, and the seven story prerequisites are as they were.
 
 Still left out, and why:
 
@@ -1136,6 +1158,12 @@ Still left out, and why:
 - **`ForIn` instances and output formatting**: each is small, and neither has a natural exercise of its own; they fit the `about.md` files of `loops` and `strings` ("Planned work").
 - **`ST` and `runST`**: no concept of their own, because in Lean 4.36 `runST` needs a type annotation that takes some explaining; the `about.md` of `mutable-references` shows them.
 - **Condition variables**: left out of `atomics-and-locks` to keep it short; channels are shown in its `about.md`.
+
+- **`thunks` was added last**, after the question whether the syllabus had a concept for them.
+  It had none, and three concepts used the idea without a name: the second argument of `seq` (`applicatives`) and of `orElse` (`alternatives`), and the function that `Task.spawn` takes (`concurrency`).
+  It follows `recursive-types` and `termination`, because its main use is a recursive type with a thunk in it, and an endless value of such a type needs `partial`.
+  Nothing depends on it, so those three concepts keep their own short notes.
+  A practice exercise on a generic infinite list is planned, so the concept exercise gives its type and stays away from `iterate`, `repeat` and `map`.
 
 What a review on the same day changed:
 
@@ -1152,11 +1180,11 @@ What changed in the tools:
 
 - The test generator needed no change: every new exercise uses `call` cases, and a test prelude where it needs helpers.
 - The accretive audit in the project files learned to treat a `mutual … end` block as one declaration, and the check of the instructions' examples learned `#eval` over several lines and blocks that restate an `abbrev`.
-- All 14 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
+- All 15 new exercises pass the audit for every prefix of tasks, and every `#eval` example of their instructions gives the value in its comment.
 
 ## Introductions and `about.md` files revised on 2026-12-21
 
-After the review of the new concepts, the other 48 were revised in the same direction, and all 63 were split into a focused `introduction.md` and a fuller `about.md`.
+After the review of the new concepts, the other 48 were revised in the same direction, and all 63 that existed then were split into a focused `introduction.md` and a fuller `about.md`.
 The request set four rules, which are now among the goals: length follows difficulty, each concept is written for what a student from another mainstream language finds hard at that point, the introduction keeps to the central topic and to what the exercise needs, and `about.md` may go further.
 
 What changed in the text:

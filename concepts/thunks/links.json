@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/4.36.0/Basic-Types/Lazy-Computations/",
+    "description": "The Lean Language Reference: Lazy Computations"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/4.36.0/Definitions/Recursive-Definitions/#partial-functions",
+    "description": "The Lean Language Reference: Partial Functions"
+  }
+]

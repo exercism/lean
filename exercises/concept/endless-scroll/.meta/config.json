@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "EndlessScroll.lean"
+    ],
+    "test": [
+      "EndlessScrollTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about thunks by reading and coupling the drums of the Builders, whose scrolls of numbers are only worked out as far as someone asks."
+}

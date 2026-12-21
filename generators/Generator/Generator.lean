@@ -1,3 +1,4 @@
+import Generator.EndlessScrollGenerator
 import Generator.WayfinderGenerator
 import Generator.LanternSignalsGenerator
 import Generator.PunchedTapeGenerator
@@ -173,6 +174,7 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("EndlessScroll", (EndlessScrollGenerator.genIntro, EndlessScrollGenerator.genTestCase, EndlessScrollGenerator.genEnd)),
     ("Wayfinder", (WayfinderGenerator.genIntro, WayfinderGenerator.genTestCase, WayfinderGenerator.genEnd)),
     ("LanternSignals", (LanternSignalsGenerator.genIntro, LanternSignalsGenerator.genTestCase, LanternSignalsGenerator.genEnd)),
     ("PunchedTape", (PunchedTapeGenerator.genIntro, PunchedTapeGenerator.genTestCase, PunchedTapeGenerator.genEnd)),

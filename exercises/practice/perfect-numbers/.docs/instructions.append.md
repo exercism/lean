@@ -26,7 +26,7 @@ Subtypes enforce invariants at the type level, ensuring that ill-formed values c
 
 [inductive]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Datatypes-and-Patterns/#datatypes-and-patterns
 [beq]: https://lean-lang.org/doc/reference/latest/Type-Classes/Basic-Classes/#BEq___mk
-[repr]: https://lean-lang.org/doc/reference/latest/Interacting-with-Lean/#repr
+[repr]: https://lean-lang.org/doc/reference/4.36.0/Interacting-with-Lean/#repr
 [instance]: https://lean-lang.org/doc/reference/latest/Type-Classes/Deriving-Instances/#deriving-instances
 [deriving]: https://lean-lang.org/doc/reference/latest/Type-Classes/Deriving-Instances/#deriving-instances
 [subtype]: https://lean-lang.org/doc/reference/latest/Basic-Types/Subtypes/#Subtype___mk

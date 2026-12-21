@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how the Functor class applies a function to the values inside a type, and how to write instances for your own types.",
+  "authors": [
+    "oxe-i"
+  ]
+}

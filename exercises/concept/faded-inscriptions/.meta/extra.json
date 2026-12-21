@@ -1,0 +1,193 @@
+[
+  {
+    "property": "Functor Shelf",
+    "description": "adding one to every item",
+    "input": {},
+    "call": "(· + 1) <$> ({ label := \"II\", items := [1, 2, 3] } : FadedInscriptions.Shelf Nat)",
+    "expected": {
+      "lean": "{ label := \"II\", items := [2, 3, 4] } : FadedInscriptions.Shelf Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "Functor Shelf",
+    "description": "changing the type of the items",
+    "input": {},
+    "call": "String.length <$> ({ label := \"III\", items := [\"oil\", \"wick\"] } : FadedInscriptions.Shelf String)",
+    "expected": {
+      "lean": "{ label := \"III\", items := [3, 4] } : FadedInscriptions.Shelf Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "Functor Shelf",
+    "description": "an empty shelf",
+    "input": {},
+    "call": "(· + 1) <$> ({ label := \"VI\", items := [] } : FadedInscriptions.Shelf Nat)",
+    "expected": {
+      "lean": "{ label := \"VI\", items := [] } : FadedInscriptions.Shelf Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "Functor Shelf",
+    "description": "the items keep their order",
+    "input": {},
+    "call": "(· ++ \"!\") <$> ({ label := \"VII\", items := [\"c\", \"a\", \"b\"] } : FadedInscriptions.Shelf String)",
+    "expected": {
+      "lean": "{ label := \"VII\", items := [\"c!\", \"a!\", \"b!\"] } : FadedInscriptions.Shelf String"
+    },
+    "task": 1
+  },
+  {
+    "property": "Functor Reading",
+    "description": "a clear reading",
+    "input": {},
+    "call": "(· * 2) <$> FadedInscriptions.Reading.clear 4",
+    "expected": {
+      "lean": "FadedInscriptions.Reading.clear 8"
+    },
+    "task": 2
+  },
+  {
+    "property": "Functor Reading",
+    "description": "a faded reading keeps its doubt",
+    "input": {},
+    "call": "(· * 2) <$> FadedInscriptions.Reading.faded 21 \"or 27\"",
+    "expected": {
+      "lean": "FadedInscriptions.Reading.faded 42 \"or 27\""
+    },
+    "task": 2
+  },
+  {
+    "property": "Functor Reading",
+    "description": "a lost reading stays lost",
+    "input": {},
+    "call": "(· * 2) <$> (FadedInscriptions.Reading.lost : FadedInscriptions.Reading Nat)",
+    "expected": {
+      "lean": "FadedInscriptions.Reading.lost : FadedInscriptions.Reading Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Functor Reading",
+    "description": "a reading of another type",
+    "input": {},
+    "call": "String.length <$> FadedInscriptions.Reading.faded \"moon lens\" \"or noon lens\"",
+    "expected": {
+      "lean": "FadedInscriptions.Reading.faded 9 \"or noon lens\""
+    },
+    "task": 2
+  },
+  {
+    "property": "fairCopy",
+    "description": "a list of texts",
+    "input": {},
+    "call": "FadedInscriptions.fairCopy [\"burning glass\", \"moon lens\"]",
+    "expected": [
+      "Burning glass.",
+      "Moon lens."
+    ],
+    "task": 3
+  },
+  {
+    "property": "fairCopy",
+    "description": "a clear reading of a text",
+    "input": {},
+    "call": "FadedInscriptions.fairCopy (FadedInscriptions.Reading.clear \"moon lens\")",
+    "expected": {
+      "lean": "FadedInscriptions.Reading.clear \"Moon lens.\""
+    },
+    "task": 3
+  },
+  {
+    "property": "fairCopy",
+    "description": "an option",
+    "input": {},
+    "call": "FadedInscriptions.fairCopy (some \"sun dial\")",
+    "expected": {
+      "lean": "some \"Sun dial.\""
+    },
+    "task": 3
+  },
+  {
+    "property": "fairCopy",
+    "description": "a shelf of texts",
+    "input": {},
+    "call": "FadedInscriptions.fairCopy ({ label := \"VIII\", items := [\"reed pen\", \"Ink\"] } : FadedInscriptions.Shelf String)",
+    "expected": {
+      "lean": "{ label := \"VIII\", items := [\"Reed pen.\", \"Ink.\"] } : FadedInscriptions.Shelf String"
+    },
+    "task": 3
+  },
+  {
+    "property": "fairCopy",
+    "description": "nothing to copy",
+    "input": {},
+    "call": "FadedInscriptions.fairCopy (none : Option String)",
+    "expected": {
+      "lean": "none : Option String"
+    },
+    "task": 3
+  },
+  {
+    "property": "withShelfMark",
+    "description": "a shelf of numbers",
+    "input": {},
+    "call": "FadedInscriptions.withShelfMark ({ label := \"II\", items := [7, 9] } : FadedInscriptions.Shelf Nat)",
+    "expected": {
+      "lean": "{ label := \"II\", items := [(\"II\", 7), (\"II\", 9)] } : FadedInscriptions.Shelf (String × Nat)"
+    },
+    "task": 4
+  },
+  {
+    "property": "withShelfMark",
+    "description": "a shelf without items",
+    "input": {},
+    "call": "FadedInscriptions.withShelfMark ({ label := \"V\", items := [] } : FadedInscriptions.Shelf Nat)",
+    "expected": {
+      "lean": "{ label := \"V\", items := [] } : FadedInscriptions.Shelf (String × Nat)"
+    },
+    "task": 4
+  },
+  {
+    "property": "withShelfMark",
+    "description": "a marked shelf of texts",
+    "input": {},
+    "call": "FadedInscriptions.withShelfMark ({ label := \"IX\", items := [\"quill\"] } : FadedInscriptions.Shelf String)",
+    "expected": {
+      "lean": "{ label := \"IX\", items := [(\"IX\", \"quill\")] } : FadedInscriptions.Shelf (String × String)"
+    },
+    "task": 4
+  },
+  {
+    "property": "runeCounts",
+    "description": "a shelf with every kind of reading",
+    "input": {},
+    "call": "FadedInscriptions.runeCounts ({ label := \"IV\", items := [.clear \"burning glass\", .faded \"moon lens\" \"or noon lens\", .lost] } : FadedInscriptions.Shelf (FadedInscriptions.Reading String))",
+    "expected": {
+      "lean": "{ label := \"IV\", items := [.clear 13, .faded 9 \"or noon lens\", .lost] } : FadedInscriptions.Shelf (FadedInscriptions.Reading Nat)"
+    },
+    "task": 5
+  },
+  {
+    "property": "runeCounts",
+    "description": "a shelf without readings",
+    "input": {},
+    "call": "FadedInscriptions.runeCounts { label := \"V\", items := [] }",
+    "expected": {
+      "lean": "{ label := \"V\", items := [] } : FadedInscriptions.Shelf (FadedInscriptions.Reading Nat)"
+    },
+    "task": 5
+  },
+  {
+    "property": "runeCounts",
+    "description": "an empty text",
+    "input": {},
+    "call": "FadedInscriptions.runeCounts { label := \"X\", items := [.clear \"\", .clear \"rune\"] }",
+    "expected": {
+      "lean": "{ label := \"X\", items := [.clear 0, .clear 4] } : FadedInscriptions.Shelf (FadedInscriptions.Reading Nat)"
+    },
+    "task": 5
+  }
+]

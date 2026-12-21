@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "MarkerStones.lean"
+    ],
+    "test": [
+      "MarkerStonesTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about tree maps by recording the marker stones along a tunnel of the Builders."
+}

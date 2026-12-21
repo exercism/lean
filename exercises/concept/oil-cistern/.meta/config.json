@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "OilCistern.lean"
+    ],
+    "test": [
+      "OilCisternTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about mutable references by keeping the gauge of a cistern of lamp oil."
+}

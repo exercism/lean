@@ -1,3 +1,16 @@
+import Generator.LanternSignalsGenerator
+import Generator.PunchedTapeGenerator
+import Generator.ManyHandsGenerator
+import Generator.SearchPartyGenerator
+import Generator.OilCisternGenerator
+import Generator.WaxTabletsGenerator
+import Generator.BoneDiceGenerator
+import Generator.HoistManifestGenerator
+import Generator.FadedInscriptionsGenerator
+import Generator.ArchiveWardensGenerator
+import Generator.WhisperingWarrenGenerator
+import Generator.MarkerStonesGenerator
+import Generator.SignalBoxGenerator
 import Generator.SpellBookGenerator
 import Generator.BuildersNumeralsGenerator
 import Generator.GuardiansScaleGenerator
@@ -159,6 +172,19 @@ abbrev endBodyGenerator := String -> String
 
 def dispatch : Std.HashMap String (introGenerator × testCaseGenerator × endBodyGenerator) :=
   Std.HashMap.ofList [
+    ("LanternSignals", (LanternSignalsGenerator.genIntro, LanternSignalsGenerator.genTestCase, LanternSignalsGenerator.genEnd)),
+    ("PunchedTape", (PunchedTapeGenerator.genIntro, PunchedTapeGenerator.genTestCase, PunchedTapeGenerator.genEnd)),
+    ("ManyHands", (ManyHandsGenerator.genIntro, ManyHandsGenerator.genTestCase, ManyHandsGenerator.genEnd)),
+    ("SearchParty", (SearchPartyGenerator.genIntro, SearchPartyGenerator.genTestCase, SearchPartyGenerator.genEnd)),
+    ("OilCistern", (OilCisternGenerator.genIntro, OilCisternGenerator.genTestCase, OilCisternGenerator.genEnd)),
+    ("WaxTablets", (WaxTabletsGenerator.genIntro, WaxTabletsGenerator.genTestCase, WaxTabletsGenerator.genEnd)),
+    ("BoneDice", (BoneDiceGenerator.genIntro, BoneDiceGenerator.genTestCase, BoneDiceGenerator.genEnd)),
+    ("HoistManifest", (HoistManifestGenerator.genIntro, HoistManifestGenerator.genTestCase, HoistManifestGenerator.genEnd)),
+    ("FadedInscriptions", (FadedInscriptionsGenerator.genIntro, FadedInscriptionsGenerator.genTestCase, FadedInscriptionsGenerator.genEnd)),
+    ("ArchiveWardens", (ArchiveWardensGenerator.genIntro, ArchiveWardensGenerator.genTestCase, ArchiveWardensGenerator.genEnd)),
+    ("WhisperingWarren", (WhisperingWarrenGenerator.genIntro, WhisperingWarrenGenerator.genTestCase, WhisperingWarrenGenerator.genEnd)),
+    ("MarkerStones", (MarkerStonesGenerator.genIntro, MarkerStonesGenerator.genTestCase, MarkerStonesGenerator.genEnd)),
+    ("SignalBox", (SignalBoxGenerator.genIntro, SignalBoxGenerator.genTestCase, SignalBoxGenerator.genEnd)),
     ("SpellBook", (SpellBookGenerator.genIntro, SpellBookGenerator.genTestCase, SpellBookGenerator.genEnd)),
     ("BuildersNumerals", (BuildersNumeralsGenerator.genIntro, BuildersNumeralsGenerator.genTestCase, BuildersNumeralsGenerator.genEnd)),
     ("GuardiansScale", (GuardiansScaleGenerator.genIntro, GuardiansScaleGenerator.genTestCase, GuardiansScaleGenerator.genEnd)),

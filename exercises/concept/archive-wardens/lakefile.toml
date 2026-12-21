@@ -1,0 +1,19 @@
+name = "archive-wardens"
+version = "0.1.0"
+defaultTargets = ["ArchiveWardensTest"]
+testDriver = "ArchiveWardensTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ArchiveWardens"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ArchiveWardensTest"
+root = "ArchiveWardensTest"

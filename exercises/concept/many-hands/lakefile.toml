@@ -1,0 +1,19 @@
+name = "many-hands"
+version = "0.1.0"
+defaultTargets = ["ManyHandsTest"]
+testDriver = "ManyHandsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "ManyHands"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "ManyHandsTest"
+root = "ManyHandsTest"

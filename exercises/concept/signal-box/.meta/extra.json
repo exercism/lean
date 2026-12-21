@@ -1,0 +1,135 @@
+[
+  {
+    "property": "trainWeight",
+    "description": "two carts",
+    "input": { "carts": [10, 20] },
+    "expected": 70,
+    "task": 1
+  },
+  {
+    "property": "trainWeight",
+    "description": "the engine alone",
+    "input": { "carts": {"lean": "[] : List Nat"} },
+    "expected": 40,
+    "task": 1
+  },
+  {
+    "property": "trainWeight",
+    "description": "one cart",
+    "input": { "carts": [5] },
+    "expected": 45,
+    "task": 1
+  },
+  {
+    "property": "trainWeight",
+    "description": "four carts",
+    "input": { "carts": [10, 20, 30, 40] },
+    "expected": 140,
+    "task": 1
+  },
+  {
+    "property": "cartLabels",
+    "description": "labels for two carts",
+    "input": { "carts": [10, 20] },
+    "expected": ["cart 1: 10 stone", "cart 2: 20 stone"],
+    "task": 2
+  },
+  {
+    "property": "cartLabels",
+    "description": "no carts",
+    "input": { "carts": {"lean": "[] : List Nat"} },
+    "expected": {"lean": "[] : List String"},
+    "task": 2
+  },
+  {
+    "property": "cartLabels",
+    "description": "three carts of the same weight",
+    "input": { "carts": [7, 7, 7] },
+    "expected": ["cart 1: 7 stone", "cart 2: 7 stone", "cart 3: 7 stone"],
+    "task": 2
+  },
+  {
+    "property": "cartLabels",
+    "description": "an empty cart in the middle",
+    "input": { "carts": [3, 0, 12] },
+    "expected": ["cart 1: 3 stone", "cart 2: 0 stone", "cart 3: 12 stone"],
+    "task": 2
+  },
+  {
+    "property": "labelsFrom",
+    "description": "the helper starts at any number",
+    "input": { "number": 5, "carts": [8, 9] },
+    "expected": ["cart 5: 8 stone", "cart 6: 9 stone"],
+    "task": 2
+  },
+  {
+    "property": "lampWeight",
+    "description": "the lamp on the third cart",
+    "input": { "carts": [10, 20, 30] },
+    "expected": 30,
+    "task": 3
+  },
+  {
+    "property": "lampWeight",
+    "description": "the lamp on the engine",
+    "input": { "carts": {"lean": "[] : List Nat"} },
+    "expected": 40,
+    "task": 3
+  },
+  {
+    "property": "lampWeight",
+    "description": "the lamp on the only cart",
+    "input": { "carts": [12] },
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "lampWeight",
+    "description": "the heaviest cart is not the last",
+    "input": { "carts": [50, 6] },
+    "expected": 6,
+    "task": 3
+  },
+  {
+    "property": "signal",
+    "description": "a light train",
+    "input": { "limit": 100, "carts": [10, 20] },
+    "expected": "clear",
+    "task": 4
+  },
+  {
+    "property": "signal",
+    "description": "a train too heavy for the bridge",
+    "input": { "limit": 60, "carts": [10, 20] },
+    "expected": "halt",
+    "task": 4
+  },
+  {
+    "property": "signal",
+    "description": "a train exactly at the limit",
+    "input": { "limit": 70, "carts": [10, 20] },
+    "expected": "clear",
+    "task": 4
+  },
+  {
+    "property": "signal",
+    "description": "one stone over the limit",
+    "input": { "limit": 69, "carts": [10, 20] },
+    "expected": "halt",
+    "task": 4
+  },
+  {
+    "property": "signal",
+    "description": "the engine alone on a weak bridge",
+    "input": { "limit": 39, "carts": {"lean": "[] : List Nat"} },
+    "expected": "halt",
+    "task": 4
+  },
+  {
+    "property": "bears",
+    "description": "the helper bears a weight at its limit",
+    "input": { "limit": 50, "weight": 50 },
+    "expected": true,
+    "task": 4
+  }
+]

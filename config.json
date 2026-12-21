@@ -386,6 +386,18 @@
         "status": "wip"
       },
       {
+        "slug": "signal-box",
+        "name": "Signal Box",
+        "uuid": "f6af35f3-1c11-445a-beb7-653a9240fb9a",
+        "concepts": [
+          "interacting-with-lean"
+        ],
+        "prerequisites": [
+          "recursion"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "riddle-duels",
         "name": "Riddle Duels",
         "uuid": "495cd1ff-892a-4027-bbf6-acd9892a95f4",
@@ -436,6 +448,19 @@
         "status": "wip"
       },
       {
+        "slug": "punched-tape",
+        "name": "Punched Tape",
+        "uuid": "c0f7209b-a0a1-410f-8011-bceff1eafde8",
+        "concepts": [
+          "byte-arrays"
+        ],
+        "prerequisites": [
+          "bitwise-operations",
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "race-to-the-gate",
         "name": "Race to the Gate",
         "uuid": "3a4b6d28-845e-4aca-a060-52113c99a9bc",
@@ -469,6 +494,42 @@
         "prerequisites": [
           "except",
           "string-processing"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "whispering-warren",
+        "name": "Whispering Warren",
+        "uuid": "dcc2d06d-2e38-4bc9-b34c-bb6b22d01fd0",
+        "concepts": [
+          "mutual-recursion"
+        ],
+        "prerequisites": [
+          "recursive-types"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "archive-wardens",
+        "name": "Archive Wardens",
+        "uuid": "66f13e08-5998-483e-97b8-0c271cafc92f",
+        "concepts": [
+          "inheritance"
+        ],
+        "prerequisites": [
+          "type-classes"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "faded-inscriptions",
+        "name": "Faded Inscriptions",
+        "uuid": "9e414c43-9db9-4071-b7b4-92870216fd8d",
+        "concepts": [
+          "functors"
+        ],
+        "prerequisites": [
+          "type-classes"
         ],
         "status": "wip"
       },
@@ -510,11 +571,35 @@
         "status": "wip"
       },
       {
+        "slug": "marker-stones",
+        "name": "Marker Stones",
+        "uuid": "8826e5de-cd48-4537-9230-d5324c8821b4",
+        "concepts": [
+          "tree-maps"
+        ],
+        "prerequisites": [
+          "ordering"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "vault-door",
         "name": "Vault Door",
         "uuid": "d1914459-d650-412e-a0eb-1331edf5f13b",
         "concepts": [
           "io-errors"
+        ],
+        "prerequisites": [
+          "io"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "bone-dice",
+        "name": "Bone Dice",
+        "uuid": "e7283b16-4277-4453-9ac7-bba9bb8ae733",
+        "concepts": [
+          "randomness"
         ],
         "prerequisites": [
           "io"
@@ -530,6 +615,43 @@
         ],
         "prerequisites": [
           "type-classes",
+          "io-errors"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "wax-tablets",
+        "name": "Wax Tablets",
+        "uuid": "3191d9ba-cfef-4bf9-bba5-652f79d61121",
+        "concepts": [
+          "files"
+        ],
+        "prerequisites": [
+          "io-errors",
+          "arrays"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "oil-cistern",
+        "name": "Oil Cistern",
+        "uuid": "e9fd54e6-b83c-495d-9db8-80f64b639af4",
+        "concepts": [
+          "mutable-references"
+        ],
+        "prerequisites": [
+          "io-errors"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "search-party",
+        "name": "Search Party",
+        "uuid": "e3b93b52-0de7-4833-b061-6d3e905a41a6",
+        "concepts": [
+          "concurrency"
+        ],
+        "prerequisites": [
           "io-errors"
         ],
         "status": "wip"
@@ -555,6 +677,19 @@
           "state"
         ],
         "prerequisites": [
+          "monads"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "hoist-manifest",
+        "name": "Hoist Manifest",
+        "uuid": "d2507ded-ac15-43d9-8b87-a216219ea8bf",
+        "concepts": [
+          "applicatives"
+        ],
+        "prerequisites": [
+          "functors",
           "monads"
         ],
         "status": "wip"
@@ -597,6 +732,20 @@
         "status": "wip"
       },
       {
+        "slug": "many-hands",
+        "name": "Many Hands",
+        "uuid": "53641e99-11af-4827-888d-2efedeb4ba90",
+        "concepts": [
+          "atomics-and-locks"
+        ],
+        "prerequisites": [
+          "concurrency",
+          "mutable-references",
+          "state"
+        ],
+        "status": "wip"
+      },
+      {
         "slug": "guardians-scale",
         "name": "Guardian's Scale",
         "uuid": "7cfd4595-c7a2-4337-af11-ea2ff602baf9",
@@ -604,6 +753,19 @@
           "subtypes"
         ],
         "prerequisites": [
+          "dependent-types"
+        ],
+        "status": "wip"
+      },
+      {
+        "slug": "lantern-signals",
+        "name": "Lantern Signals",
+        "uuid": "d59ad623-46e8-44d1-9a2f-62e4c7fea746",
+        "concepts": [
+          "bit-vectors"
+        ],
+        "prerequisites": [
+          "bitwise-operations",
           "dependent-types"
         ],
         "status": "wip"
@@ -1613,6 +1775,12 @@
       "status": "wip"
     },
     {
+      "uuid": "3441e300-f97f-4c62-8c3b-95d6d5961079",
+      "slug": "interacting-with-lean",
+      "name": "Interacting with Lean",
+      "status": "wip"
+    },
+    {
       "uuid": "78fa9c98-e268-422a-9024-e529892f714d",
       "slug": "hash-maps",
       "name": "Hash Maps",
@@ -1637,6 +1805,12 @@
       "status": "wip"
     },
     {
+      "uuid": "c2cc3835-b108-4217-aa78-9a66212de917",
+      "slug": "byte-arrays",
+      "name": "Byte Arrays",
+      "status": "wip"
+    },
+    {
       "uuid": "270e60ba-8c87-4847-aa53-8140e0277408",
       "slug": "ordering",
       "name": "Ordering",
@@ -1652,6 +1826,24 @@
       "uuid": "eceb5f99-b3de-4481-9ddb-ec761e14c6a8",
       "slug": "do-notation",
       "name": "Do Notation",
+      "status": "wip"
+    },
+    {
+      "uuid": "46deaff6-6d48-4c5d-a02f-163839c20f11",
+      "slug": "mutual-recursion",
+      "name": "Mutual Recursion",
+      "status": "wip"
+    },
+    {
+      "uuid": "406bc1b3-78ab-499d-95f9-c12893be6355",
+      "slug": "inheritance",
+      "name": "Inheritance",
+      "status": "wip"
+    },
+    {
+      "uuid": "3ea2e0fb-6c5d-4a2c-b649-14034d43b430",
+      "slug": "functors",
+      "name": "Functors",
       "status": "wip"
     },
     {
@@ -1673,15 +1865,45 @@
       "status": "wip"
     },
     {
+      "uuid": "ab97b815-d1ae-4252-9d30-76c715f14e14",
+      "slug": "tree-maps",
+      "name": "Tree Maps",
+      "status": "wip"
+    },
+    {
       "uuid": "10ec365b-b83c-4b16-a571-c747ceff68af",
       "slug": "io-errors",
       "name": "Errors in IO",
       "status": "wip"
     },
     {
+      "uuid": "850c94f1-2285-4fdb-89fc-ed6cb5bf3fe3",
+      "slug": "randomness",
+      "name": "Randomness",
+      "status": "wip"
+    },
+    {
       "uuid": "64d39bb7-dcfa-4312-aff1-e4cad2e0844e",
       "slug": "monads",
       "name": "Monads",
+      "status": "wip"
+    },
+    {
+      "uuid": "a3501de3-53dd-42f5-82dc-9c57978b84e7",
+      "slug": "files",
+      "name": "Files",
+      "status": "wip"
+    },
+    {
+      "uuid": "a2ce4d6b-7b74-4a1d-b93c-a813d5387db5",
+      "slug": "mutable-references",
+      "name": "Mutable References",
+      "status": "wip"
+    },
+    {
+      "uuid": "626a69b1-a3e2-4977-a028-213564404895",
+      "slug": "concurrency",
+      "name": "Concurrency",
       "status": "wip"
     },
     {
@@ -1694,6 +1916,12 @@
       "uuid": "3b05e6f3-1a6b-4941-b3d8-87cd56c12ce5",
       "slug": "state",
       "name": "State",
+      "status": "wip"
+    },
+    {
+      "uuid": "47996011-236b-40f7-a16b-4add368481ef",
+      "slug": "applicatives",
+      "name": "Applicatives",
       "status": "wip"
     },
     {
@@ -1715,9 +1943,21 @@
       "status": "wip"
     },
     {
+      "uuid": "95789d33-7abb-4bc5-b68e-fb9ba67391db",
+      "slug": "atomics-and-locks",
+      "name": "Atomics and Locks",
+      "status": "wip"
+    },
+    {
       "uuid": "5fddd502-4524-491b-b1ad-44710319052b",
       "slug": "subtypes",
       "name": "Subtypes",
+      "status": "wip"
+    },
+    {
+      "uuid": "f50b988e-de4b-4ce6-a4a6-634c9ef723a7",
+      "slug": "bit-vectors",
+      "name": "Bit Vectors",
       "status": "wip"
     },
     {

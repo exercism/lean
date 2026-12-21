@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "LanternSignals.lean"
+    ],
+    "test": [
+      "LanternSignalsTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about bit vectors by recording which lanterns of a ring are lit, and finding the rule that drives them."
+}

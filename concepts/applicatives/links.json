@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/Functors___-Monads-and--do--Notation/",
+    "description": "The Lean Language Reference: Functors, Monads and do-Notation"
+  },
+  {
+    "url": "https://lean-lang.org/functional_programming_in_lean/Functors___-Applicative-Functors___-and-Monads/Applicative-Functors/",
+    "description": "Functional Programming in Lean: Applicative Functors"
+  }
+]

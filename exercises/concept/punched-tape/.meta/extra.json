@@ -1,0 +1,390 @@
+[
+  {
+    "property": "checksum",
+    "description": "a short tape",
+    "input": {},
+    "call": "PunchedTape.checksum (ByteArray.mk #[72, 105, 33])",
+    "expected": {
+      "lean": "(210 : UInt8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "checksum",
+    "description": "an empty tape",
+    "input": {},
+    "call": "PunchedTape.checksum ByteArray.empty",
+    "expected": {
+      "lean": "(0 : UInt8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "checksum",
+    "description": "a sum that passes 255",
+    "input": {},
+    "call": "PunchedTape.checksum (ByteArray.mk #[200, 100])",
+    "expected": {
+      "lean": "(44 : UInt8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "checksum",
+    "description": "a sum that passes 255 several times",
+    "input": {},
+    "call": "PunchedTape.checksum (ByteArray.mk #[255, 255, 255, 255, 255, 250, 7])",
+    "expected": {
+      "lean": "(252 : UInt8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "checksum",
+    "description": "a tape with one row",
+    "input": {},
+    "call": "PunchedTape.checksum (ByteArray.mk #[9])",
+    "expected": {
+      "lean": "(9 : UInt8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "readNumber",
+    "description": "a number at the start",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[1, 44, 7]) 0",
+    "expected": {
+      "lean": "some (300 : UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "a number in the middle",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[9, 1, 44, 7]) 1",
+    "expected": {
+      "lean": "some (300 : UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "a number below 256",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[0, 200]) 0",
+    "expected": {
+      "lean": "some (200 : UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "the largest number",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[255, 255]) 0",
+    "expected": {
+      "lean": "some (65535 : UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "the high byte comes first",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[18, 52]) 0",
+    "expected": {
+      "lean": "some (0x1234 : UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "a number that is cut off",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[9, 1, 44]) 2",
+    "expected": {
+      "lean": "(none : Option UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "a position after the tape",
+    "input": {},
+    "call": "PunchedTape.readNumber (ByteArray.mk #[9, 1, 44]) 5",
+    "expected": {
+      "lean": "(none : Option UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "readNumber",
+    "description": "an empty tape has no number",
+    "input": {},
+    "call": "PunchedTape.readNumber ByteArray.empty 0",
+    "expected": {
+      "lean": "(none : Option UInt16)"
+    },
+    "task": 2
+  },
+  {
+    "property": "punch",
+    "description": "a short text",
+    "input": {},
+    "call": "(PunchedTape.punch \"Hi!\").data",
+    "expected": {
+      "lean": "(#[0, 3, 72, 105, 33, 210] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "an empty text",
+    "input": {},
+    "call": "(PunchedTape.punch \"\").data",
+    "expected": {
+      "lean": "(#[0, 0, 0] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "a text with an accent",
+    "input": {},
+    "call": "(PunchedTape.punch \"né\").data",
+    "expected": {
+      "lean": "(#[0, 3, 110, 195, 169, 218] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "a checksum that passes 255",
+    "input": {},
+    "call": "(PunchedTape.punch \"wheel\").data",
+    "expected": {
+      "lean": "(#[0, 5, 119, 104, 101, 101, 108, 21] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "a text of 300 bytes",
+    "input": {},
+    "call": "(PunchedTape.punch (String.ofList (List.replicate 300 'a'))).extract 0 4 |>.data",
+    "expected": {
+      "lean": "(#[1, 44, 97, 97] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "the end of a text of 300 bytes",
+    "input": {},
+    "call": "(PunchedTape.punch (String.ofList (List.replicate 300 'a'))).extract 300 303 |>.data",
+    "expected": {
+      "lean": "(#[97, 97, 172] : Array UInt8)"
+    },
+    "task": 3
+  },
+  {
+    "property": "punch",
+    "description": "the size of a strip",
+    "input": {},
+    "call": "(PunchedTape.punch \"the third wheel\").size",
+    "expected": 18,
+    "task": 3
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip at the start",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 3, 72, 105, 33, 210]) 0",
+    "expected": {
+      "lean": "some (\"Hi!\", 6)"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip after another row",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[7, 0, 2, 110, 111, 221, 7]) 1",
+    "expected": {
+      "lean": "some (\"no\", 6)"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip with an empty text",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 0, 0, 5]) 0",
+    "expected": {
+      "lean": "some (\"\", 3)"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip with an accent",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 3, 110, 195, 169, 218]) 0",
+    "expected": {
+      "lean": "some (\"né\", 6)"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a wrong checksum",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 3, 72, 105, 33, 211]) 0",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip without its checksum",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 3, 72, 105, 33]) 0",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip that is cut off in the text",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 9, 72, 105]) 0",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip that is cut off in the number",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0]) 0",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "bytes that are not a text",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 2, 110, 195, 49]) 0",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a position at the end of the tape",
+    "input": {},
+    "call": "PunchedTape.readStrip (ByteArray.mk #[0, 3, 72, 105, 33, 210]) 6",
+    "expected": {
+      "lean": "(none : Option (String × Nat))"
+    },
+    "task": 4
+  },
+  {
+    "property": "readStrip",
+    "description": "a strip of 300 bytes",
+    "input": {},
+    "call": "(PunchedTape.readStrip (ByteArray.mk #[1, 44] ++ ByteArray.mk (Array.replicate 300 97) ++ ByteArray.mk #[172]) 0).map (fun (text, next) => (text.length, next))",
+    "expected": {
+      "lean": "some (300, 303)"
+    },
+    "task": 4
+  },
+  {
+    "property": "readTape",
+    "description": "two strips",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 3, 111, 105, 108, 68, 0, 15, 116, 104, 101, 32, 116, 104, 105, 114, 100, 32, 119, 104, 101, 101, 108, 177])",
+    "expected": {
+      "lean": "[\"oil\", \"the third wheel\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "an empty tape has no strips",
+    "input": {},
+    "call": "PunchedTape.readTape ByteArray.empty",
+    "expected": {
+      "lean": "([] : List String)"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "one strip",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 6, 103, 114, 101, 97, 115, 101, 119])",
+    "expected": {
+      "lean": "[\"grease\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "a tape that ends in a torn strip",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 3, 111, 105, 108, 68, 0, 9, 1])",
+    "expected": {
+      "lean": "[\"oil\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "a strip with a wrong checksum stops the reading",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 3, 111, 105, 108, 68, 0, 4, 115, 97, 110, 100, 169, 0, 5, 119, 104, 101, 101, 108, 21])",
+    "expected": {
+      "lean": "[\"oil\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "a tape that starts with a bad strip",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 4, 115, 97, 110, 100, 167, 0, 3, 111, 105, 108, 68])",
+    "expected": {
+      "lean": "([] : List String)"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "empty texts are strips too",
+    "input": {},
+    "call": "PunchedTape.readTape (ByteArray.mk #[0, 0, 0, 0, 4, 100, 105, 97, 108, 154, 0, 0, 0])",
+    "expected": {
+      "lean": "[\"\", \"dial\", \"\"]"
+    },
+    "task": 5
+  },
+  {
+    "property": "readTape",
+    "description": "a tape that was punched",
+    "input": {},
+    "call": "PunchedTape.readTape (PunchedTape.punch \"wind the spring\" ++ PunchedTape.punch \"né\" ++ PunchedTape.punch \"\")",
+    "expected": {
+      "lean": "[\"wind the spring\", \"né\", \"\"]"
+    },
+    "task": 5
+  }
+]

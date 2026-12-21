@@ -1,0 +1,192 @@
+[
+  {
+    "property": "Cistern.new",
+    "description": "a new cistern is full",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; cistern.level.get)",
+    "expected": 50,
+    "task": 1
+  },
+  {
+    "property": "Cistern.new",
+    "description": "a new cistern knows its capacity",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; pure cistern.capacity)",
+    "expected": 50,
+    "task": 1
+  },
+  {
+    "property": "Cistern.new",
+    "description": "two cisterns do not share their oil",
+    "input": {},
+    "call": "(← do let first ← OilCistern.Cistern.new 50; let second ← OilCistern.Cistern.new 8; first.level.set 3; pure (← first.level.get, ← second.level.get))",
+    "expected": {
+      "lean": "(3, 8)"
+    },
+    "task": 1
+  },
+  {
+    "property": "Cistern.draw",
+    "description": "drawing less than there is",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; cistern.draw 20)",
+    "expected": 20,
+    "task": 2
+  },
+  {
+    "property": "Cistern.draw",
+    "description": "the level after a draw",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; let _ ← cistern.draw 20; cistern.level.get)",
+    "expected": 30,
+    "task": 2
+  },
+  {
+    "property": "Cistern.draw",
+    "description": "drawing more than there is",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; let _ ← cistern.draw 20; let _ ← cistern.draw 20; cistern.draw 20)",
+    "expected": 10,
+    "task": 2
+  },
+  {
+    "property": "Cistern.draw",
+    "description": "drawing from a dry cistern",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 5; let _ ← cistern.draw 9; pure (← cistern.draw 1, ← cistern.level.get))",
+    "expected": {
+      "lean": "(0, 0)"
+    },
+    "task": 2
+  },
+  {
+    "property": "Cistern.draw",
+    "description": "drawing everything at once",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 7; pure (← cistern.draw 7, ← cistern.level.get))",
+    "expected": {
+      "lean": "(7, 0)"
+    },
+    "task": 2
+  },
+  {
+    "property": "Cistern.refill",
+    "description": "refilling after a draw",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; let _ ← cistern.draw 35; cistern.refill)",
+    "expected": 35,
+    "task": 3
+  },
+  {
+    "property": "Cistern.refill",
+    "description": "refilling a full cistern",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; cistern.refill)",
+    "expected": 0,
+    "task": 3
+  },
+  {
+    "property": "Cistern.refill",
+    "description": "the level after a refill",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 50; let _ ← cistern.draw 35; let _ ← cistern.refill; cistern.level.get)",
+    "expected": 50,
+    "task": 3
+  },
+  {
+    "property": "Cistern.refill",
+    "description": "refilling a dry cistern",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 12; let _ ← cistern.draw 40; cistern.refill)",
+    "expected": 12,
+    "task": 3
+  },
+  {
+    "property": "fillLamps",
+    "description": "the third lamp is skipped",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 10; OilCistern.fillLamps cistern [4, 4, 4, 2])",
+    "expected": 3,
+    "task": 4
+  },
+  {
+    "property": "fillLamps",
+    "description": "the level after filling lamps",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 10; let _ ← OilCistern.fillLamps cistern [4, 4, 4, 2]; cistern.level.get)",
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "fillLamps",
+    "description": "no lamps",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 10; OilCistern.fillLamps cistern [])",
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "fillLamps",
+    "description": "every lamp is too big",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 3; pure (← OilCistern.fillLamps cistern [4, 5, 6], ← cistern.level.get))",
+    "expected": {
+      "lean": "(0, 3)"
+    },
+    "task": 4
+  },
+  {
+    "property": "fillLamps",
+    "description": "enough oil for every lamp",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 30; pure (← OilCistern.fillLamps cistern [5, 5, 5], ← cistern.level.get))",
+    "expected": {
+      "lean": "(3, 15)"
+    },
+    "task": 4
+  },
+  {
+    "property": "fillLamps",
+    "description": "a lamp that takes the last measure",
+    "input": {},
+    "call": "(← do let cistern ← OilCistern.Cistern.new 6; pure (← OilCistern.fillLamps cistern [7, 6, 1], ← cistern.level.get))",
+    "expected": {
+      "lean": "(1, 0)"
+    },
+    "task": 4
+  },
+  {
+    "property": "newTally",
+    "description": "the third run of a tally",
+    "input": {},
+    "call": "(← do let tally ← OilCistern.newTally; let _ ← tally; let _ ← tally; tally)",
+    "expected": 3,
+    "task": 5
+  },
+  {
+    "property": "newTally",
+    "description": "the first run of a tally",
+    "input": {},
+    "call": "(← do let tally ← OilCistern.newTally; tally)",
+    "expected": 1,
+    "task": 5
+  },
+  {
+    "property": "newTally",
+    "description": "a second tally starts again",
+    "input": {},
+    "call": "(← do let tally ← OilCistern.newTally; let _ ← tally; let other ← OilCistern.newTally; other)",
+    "expected": 1,
+    "task": 5
+  },
+  {
+    "property": "newTally",
+    "description": "two tallies count on their own",
+    "input": {},
+    "call": "(← do let first ← OilCistern.newTally; let second ← OilCistern.newTally; let _ ← first; let _ ← first; let _ ← second; pure (← first, ← second))",
+    "expected": {
+      "lean": "(3, 2)"
+    },
+    "task": 5
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "property": "Chamber",
+    "description": "a chamber keeps its name",
+    "input": {},
+    "call": "match (.mk \"Nook\" [] : WhisperingWarren.Chamber) with | .mk name _ => name",
+    "expected": "Nook",
+    "task": 1
+  },
+  {
+    "property": "Chamber",
+    "description": "a chamber keeps its exits",
+    "input": {},
+    "call": "match (.mk \"Hub\" [.mk 30 (.mk \"Nook\" []), .mk 12 (.mk \"Vent\" [])] : WhisperingWarren.Chamber) with | .mk _ exits => exits.length",
+    "expected": 2,
+    "task": 1
+  },
+  {
+    "property": "Passage",
+    "description": "a passage keeps its length",
+    "input": {},
+    "call": "match (.mk 30 (.mk \"Nook\" []) : WhisperingWarren.Passage) with | .mk paces _ => paces",
+    "expected": 30,
+    "task": 1
+  },
+  {
+    "property": "call",
+    "description": "a call of strength three",
+    "input": {
+      "n": 3
+    },
+    "expected": [
+      "Ho!",
+      "ho",
+      "Ho!"
+    ],
+    "task": 2
+  },
+  {
+    "property": "echo",
+    "description": "an echo of strength two",
+    "input": {
+      "n": 2
+    },
+    "expected": [
+      "ho",
+      "Ho!"
+    ],
+    "task": 2
+  },
+  {
+    "property": "call",
+    "description": "a call that is not heard",
+    "input": {
+      "n": 0
+    },
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 2
+  },
+  {
+    "property": "echo",
+    "description": "an echo that is not heard",
+    "input": {
+      "n": 0
+    },
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 2
+  },
+  {
+    "property": "call",
+    "description": "a call of strength one",
+    "input": {
+      "n": 1
+    },
+    "expected": [
+      "Ho!"
+    ],
+    "task": 2
+  },
+  {
+    "property": "echo",
+    "description": "an echo of strength five",
+    "input": {
+      "n": 5
+    },
+    "expected": [
+      "ho",
+      "Ho!",
+      "ho",
+      "Ho!",
+      "ho"
+    ],
+    "task": 2
+  },
+  {
+    "property": "chamberCount",
+    "description": "the whole warren",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Hub\" [.mk 30 (.mk \"Nook\" []), .mk 12 (.mk \"Gallery\" [.mk 40 (.mk \"Sump\" []), .mk 5 (.mk \"Vent\" [])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 5,
+    "task": 3
+  },
+  {
+    "property": "chamberCount",
+    "description": "a single chamber",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Nook\" [] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 1,
+    "task": 3
+  },
+  {
+    "property": "chamberCount",
+    "description": "chambers in a row",
+    "input": {
+      "warren": {
+        "lean": ".mk \"A\" [.mk 1 (.mk \"B\" [.mk 2 (.mk \"C\" [.mk 3 (.mk \"D\" [])])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 4,
+    "task": 3
+  },
+  {
+    "property": "chamberCount",
+    "description": "a chamber with four exits",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Well\" [.mk 7 (.mk \"North\" []), .mk 9 (.mk \"East\" []), .mk 9 (.mk \"South\" []), .mk 2 (.mk \"West\" [])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 5,
+    "task": 3
+  },
+  {
+    "property": "farthest",
+    "description": "the farthest chamber of the warren",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Hub\" [.mk 30 (.mk \"Nook\" []), .mk 12 (.mk \"Gallery\" [.mk 40 (.mk \"Sump\" []), .mk 5 (.mk \"Vent\" [])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 52,
+    "task": 4
+  },
+  {
+    "property": "farthest",
+    "description": "a chamber without exits",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Nook\" [] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "farthest",
+    "description": "a way through a row of chambers",
+    "input": {
+      "warren": {
+        "lean": ".mk \"A\" [.mk 1 (.mk \"B\" [.mk 2 (.mk \"C\" [.mk 3 (.mk \"D\" [])])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 6,
+    "task": 4
+  },
+  {
+    "property": "farthest",
+    "description": "the longest of four exits",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Well\" [.mk 7 (.mk \"North\" []), .mk 9 (.mk \"East\" []), .mk 9 (.mk \"South\" []), .mk 2 (.mk \"West\" [])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 9,
+    "task": 4
+  },
+  {
+    "property": "farthest",
+    "description": "a short passage that leads far",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Top\" [.mk 50 (.mk \"Shelf\" []), .mk 10 (.mk \"Stair\" [.mk 10 (.mk \"Landing\" [.mk 45 (.mk \"Pool\" [])])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": 65,
+    "task": 4
+  },
+  {
+    "property": "deadEnds",
+    "description": "the dead ends of the warren",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Hub\" [.mk 30 (.mk \"Nook\" []), .mk 12 (.mk \"Gallery\" [.mk 40 (.mk \"Sump\" []), .mk 5 (.mk \"Vent\" [])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": [
+      "Nook",
+      "Sump",
+      "Vent"
+    ],
+    "task": 5
+  },
+  {
+    "property": "deadEnds",
+    "description": "a chamber that is a dead end",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Nook\" [] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": [
+      "Nook"
+    ],
+    "task": 5
+  },
+  {
+    "property": "deadEnds",
+    "description": "one dead end behind a row of chambers",
+    "input": {
+      "warren": {
+        "lean": ".mk \"A\" [.mk 1 (.mk \"B\" [.mk 2 (.mk \"C\" [.mk 3 (.mk \"D\" [])])])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": [
+      "D"
+    ],
+    "task": 5
+  },
+  {
+    "property": "deadEnds",
+    "description": "four dead ends in the order of the exits",
+    "input": {
+      "warren": {
+        "lean": ".mk \"Well\" [.mk 7 (.mk \"North\" []), .mk 9 (.mk \"East\" []), .mk 9 (.mk \"South\" []), .mk 2 (.mk \"West\" [])] : WhisperingWarren.Chamber"
+      }
+    },
+    "expected": [
+      "North",
+      "East",
+      "South",
+      "West"
+    ],
+    "task": 5
+  }
+]

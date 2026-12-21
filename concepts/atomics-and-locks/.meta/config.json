@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how tasks share a value that changes: with atomic operations on a ref, and with a mutex.",
+  "authors": [
+    "oxe-i"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "BoneDice.lean"
+    ],
+    "test": [
+      "BoneDiceTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about randomness by rolling Tobin's bone dice and drawing lots from his cup."
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "property": "addStone",
+    "description": "a new stone between two others",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 300,
+      "name": "Lamp"
+    },
+    "call": "(MarkerStones.addStone (Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")]) 300 \"Lamp\").toList",
+    "expected": {
+      "lean": "[(120, \"Anvil\"), (300, \"Lamp\"), (450, \"Well\"), (700, \"Fork\"), (980, \"Fork\")]"
+    },
+    "task": 1
+  },
+  {
+    "property": "addStone",
+    "description": "a stone that is read twice",
+    "input": {},
+    "call": "(MarkerStones.addStone (Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")]) 450 \"Wall\").toList",
+    "expected": {
+      "lean": "[(120, \"Anvil\"), (450, \"Well or Wall\"), (700, \"Fork\"), (980, \"Fork\")]"
+    },
+    "task": 1
+  },
+  {
+    "property": "addStone",
+    "description": "the first stone of a record",
+    "input": {},
+    "call": "(MarkerStones.addStone ({} : Std.TreeMap Nat String) 60 \"Gate\").toList",
+    "expected": {
+      "lean": "[(60, \"Gate\")]"
+    },
+    "task": 1
+  },
+  {
+    "property": "addStone",
+    "description": "a stone that is read three times",
+    "input": {},
+    "call": "(MarkerStones.addStone (MarkerStones.addStone (Std.TreeMap.ofList [(5, \"Ash\")]) 5 \"Ask\") 5 \"Asp\").toList",
+    "expected": {
+      "lean": "[(5, \"Ash or Ask or Asp\")]"
+    },
+    "task": 1
+  },
+  {
+    "property": "addStone",
+    "description": "a stone before all others",
+    "input": {},
+    "call": "(MarkerStones.addStone (Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")]) 0 \"Camp\").keys",
+    "expected": {
+      "lean": "[0, 120, 450, 700, 980]"
+    },
+    "task": 1
+  },
+  {
+    "property": "route",
+    "description": "four stones",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": "120: Anvil, 450: Well, 700: Fork, 980: Fork",
+    "task": 2
+  },
+  {
+    "property": "route",
+    "description": "no stones",
+    "input": {
+      "stones": {
+        "lean": "{} : Std.TreeMap Nat String"
+      }
+    },
+    "expected": "",
+    "task": 2
+  },
+  {
+    "property": "route",
+    "description": "one stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(7, \"Arch\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": "7: Arch",
+    "task": 2
+  },
+  {
+    "property": "route",
+    "description": "stones recorded from the gate back to the camp",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(30, \"Crack\"), (20, \"Bend\"), (10, \"Arch\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": "10: Arch, 20: Bend, 30: Crack",
+    "task": 2
+  },
+  {
+    "property": "lastPassed",
+    "description": "between two stones",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 500
+    },
+    "expected": "Well, 50 paces back",
+    "task": 3
+  },
+  {
+    "property": "lastPassed",
+    "description": "before the first stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 100
+    },
+    "expected": "no stone yet",
+    "task": 3
+  },
+  {
+    "property": "lastPassed",
+    "description": "at a stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 700
+    },
+    "expected": "Fork, 0 paces back",
+    "task": 3
+  },
+  {
+    "property": "lastPassed",
+    "description": "beyond the last stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 1000
+    },
+    "expected": "Fork, 20 paces back",
+    "task": 3
+  },
+  {
+    "property": "lastPassed",
+    "description": "one pace short of a stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      },
+      "paces": 449
+    },
+    "expected": "Anvil, 329 paces back",
+    "task": 3
+  },
+  {
+    "property": "lastPassed",
+    "description": "a tunnel without stones",
+    "input": {
+      "stones": {
+        "lean": "{} : Std.TreeMap Nat String"
+      },
+      "paces": 40
+    },
+    "expected": "no stone yet",
+    "task": 3
+  },
+  {
+    "property": "longestStretch",
+    "description": "the first stretch is the longest",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": 330,
+    "task": 4
+  },
+  {
+    "property": "longestStretch",
+    "description": "no stones at all",
+    "input": {
+      "stones": {
+        "lean": "{} : Std.TreeMap Nat String"
+      }
+    },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "longestStretch",
+    "description": "a single stone",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(800, \"Arch\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": 0,
+    "task": 4
+  },
+  {
+    "property": "longestStretch",
+    "description": "the last stretch is the longest",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(10, \"Arch\"), (900, \"Drop\"), (20, \"Bend\"), (40, \"Crack\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": 860,
+    "task": 4
+  },
+  {
+    "property": "longestStretch",
+    "description": "two stones",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(15, \"Arch\"), (4, \"Bend\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": 11,
+    "task": 4
+  },
+  {
+    "property": "carvedNames",
+    "description": "a name that is used twice",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(450, \"Well\"), (120, \"Anvil\"), (980, \"Fork\"), (700, \"Fork\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": [
+      "Anvil",
+      "Fork",
+      "Well"
+    ],
+    "task": 5
+  },
+  {
+    "property": "carvedNames",
+    "description": "no names",
+    "input": {
+      "stones": {
+        "lean": "{} : Std.TreeMap Nat String"
+      }
+    },
+    "expected": {
+      "lean": "[] : List String"
+    },
+    "task": 5
+  },
+  {
+    "property": "carvedNames",
+    "description": "names out of order along the tunnel",
+    "input": {
+      "stones": {
+        "lean": "Std.TreeMap.ofList [(1, \"Pit\"), (2, \"Ash\"), (3, \"Lode\"), (4, \"Ash\"), (5, \"Pit\")] : Std.TreeMap Nat String"
+      }
+    },
+    "expected": [
+      "Ash",
+      "Lode",
+      "Pit"
+    ],
+    "task": 5
+  }
+]

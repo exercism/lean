@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "SignalBox.lean"
+    ],
+    "test": [
+      "SignalBoxTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn how to interact with Lean by repairing the rules of a railway signal box."
+}

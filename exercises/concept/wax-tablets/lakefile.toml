@@ -1,0 +1,19 @@
+name = "wax-tablets"
+version = "0.1.0"
+defaultTargets = ["WaxTabletsTest"]
+testDriver = "WaxTabletsTest"
+moreLeanArgs = [ "-DwarningAsError=true" ]
+
+[[lean_lib]]
+name = "LeanTest"
+srcDir = "vendor/LeanTest"
+
+[[lean_lib]]
+name = "WaxTablets"
+
+[[lean_lib]]
+name = "Extra"
+
+[[lean_exe]]
+name = "WaxTabletsTest"
+root = "WaxTabletsTest"

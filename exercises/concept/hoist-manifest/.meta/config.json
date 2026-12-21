@@ -1,0 +1,17 @@
+{
+  "authors": [
+    "oxe-i"
+  ],
+  "files": {
+    "solution": [
+      "HoistManifest.lean"
+    ],
+    "test": [
+      "HoistManifestTest.lean"
+    ],
+    "exemplar": [
+      ".meta/Exemplar.lean"
+    ]
+  },
+  "blurb": "Learn about applicatives by teaching the tallyman of a hoist to name every fault in a manifest."
+}

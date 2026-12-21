@@ -1,0 +1,242 @@
+[
+  {
+    "property": "sharedLoad",
+    "description": "both loads are known",
+    "input": {},
+    "call": "HoistManifest.sharedLoad (some 120) (some 95)",
+    "expected": {
+      "lean": "some 215"
+    },
+    "task": 1
+  },
+  {
+    "property": "sharedLoad",
+    "description": "the second load is not known",
+    "input": {},
+    "call": "HoistManifest.sharedLoad (some 120) none",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "sharedLoad",
+    "description": "the first load is not known",
+    "input": {},
+    "call": "HoistManifest.sharedLoad none (some 95)",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "sharedLoad",
+    "description": "no load is known",
+    "input": {},
+    "call": "HoistManifest.sharedLoad none none",
+    "expected": {
+      "lean": "none : Option Nat"
+    },
+    "task": 1
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "a function and a value that passed",
+    "input": {},
+    "call": "(· + ·) <$> HoistManifest.Checked.ok 1 <*> HoistManifest.Checked.ok 2",
+    "expected": {
+      "lean": ".ok 3 : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "faults on both sides",
+    "input": {},
+    "call": "(· + ·) <$> (HoistManifest.Checked.faults [\"no rider\"] : HoistManifest.Checked Nat) <*> (HoistManifest.Checked.faults [\"no lamp\"] : HoistManifest.Checked Nat)",
+    "expected": {
+      "lean": ".faults [\"no rider\", \"no lamp\"] : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "faults on the left only",
+    "input": {},
+    "call": "(· + ·) <$> (HoistManifest.Checked.faults [\"a\", \"b\"] : HoistManifest.Checked Nat) <*> HoistManifest.Checked.ok 2",
+    "expected": {
+      "lean": ".faults [\"a\", \"b\"] : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "faults on the right only",
+    "input": {},
+    "call": "(· + ·) <$> HoistManifest.Checked.ok 1 <*> (HoistManifest.Checked.faults [\"c\"] : HoistManifest.Checked Nat)",
+    "expected": {
+      "lean": ".faults [\"c\"] : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "pure passes",
+    "input": {},
+    "call": "(pure 5 : HoistManifest.Checked Nat)",
+    "expected": {
+      "lean": ".ok 5 : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "mapping over a value that passed",
+    "input": {},
+    "call": "(· * 2) <$> HoistManifest.Checked.ok 21",
+    "expected": {
+      "lean": ".ok 42 : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "mapping over faults",
+    "input": {},
+    "call": "(· * 2) <$> (HoistManifest.Checked.faults [\"d\"] : HoistManifest.Checked Nat)",
+    "expected": {
+      "lean": ".faults [\"d\"] : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "Applicative Checked",
+    "description": "three parts with faults in the first and the last",
+    "input": {},
+    "call": "(fun a b c => a + b + c) <$> (HoistManifest.Checked.faults [\"x\"] : HoistManifest.Checked Nat) <*> HoistManifest.Checked.ok 1 <*> (HoistManifest.Checked.faults [\"y\", \"z\"] : HoistManifest.Checked Nat)",
+    "expected": {
+      "lean": ".faults [\"x\", \"y\", \"z\"] : HoistManifest.Checked Nat"
+    },
+    "task": 2
+  },
+  {
+    "property": "checkManifest",
+    "description": "a manifest without faults",
+    "input": {},
+    "call": "HoistManifest.checkManifest \"Sefa\" 110 2",
+    "expected": {
+      "lean": ".ok { rider := \"Sefa\", load := 110, lamps := 2 } : HoistManifest.Checked HoistManifest.Manifest"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkManifest",
+    "description": "a manifest with three faults",
+    "input": {},
+    "call": "HoistManifest.checkManifest \"\" 450 0",
+    "expected": {
+      "lean": ".faults [\"no rider\", \"450 stone is too heavy\", \"no lamp\"] : HoistManifest.Checked HoistManifest.Manifest"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkManifest",
+    "description": "a manifest with one fault",
+    "input": {},
+    "call": "HoistManifest.checkManifest \"Tobin\" 140 0",
+    "expected": {
+      "lean": ".faults [\"no lamp\"] : HoistManifest.Checked HoistManifest.Manifest"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkManifest",
+    "description": "the heaviest load that passes",
+    "input": {},
+    "call": "HoistManifest.checkManifest \"Brann\" 300 1",
+    "expected": {
+      "lean": ".ok { rider := \"Brann\", load := 300, lamps := 1 } : HoistManifest.Checked HoistManifest.Manifest"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkManifest",
+    "description": "a manifest with two faults",
+    "input": {},
+    "call": "HoistManifest.checkManifest \"\" 301 4",
+    "expected": {
+      "lean": ".faults [\"no rider\", \"301 stone is too heavy\"] : HoistManifest.Checked HoistManifest.Manifest"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkRider",
+    "description": "the given check of a rider",
+    "input": {},
+    "call": "HoistManifest.checkRider \"\"",
+    "expected": {
+      "lean": ".faults [\"no rider\"] : HoistManifest.Checked String"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkLoad",
+    "description": "the given check of a load",
+    "input": {},
+    "call": "HoistManifest.checkLoad 300",
+    "expected": {
+      "lean": ".ok 300 : HoistManifest.Checked Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkLamps",
+    "description": "the given check of the lamps",
+    "input": {},
+    "call": "HoistManifest.checkLamps 0",
+    "expected": {
+      "lean": ".faults [\"no lamp\"] : HoistManifest.Checked Nat"
+    },
+    "task": 3
+  },
+  {
+    "property": "checkCrew",
+    "description": "a crew without faults",
+    "input": {},
+    "call": "HoistManifest.checkCrew [(\"Sefa\", 110, 2), (\"Tobin\", 140, 1)]",
+    "expected": {
+      "lean": ".ok [{ rider := \"Sefa\", load := 110, lamps := 2 }, { rider := \"Tobin\", load := 140, lamps := 1 }] : HoistManifest.Checked (List HoistManifest.Manifest)"
+    },
+    "task": 4
+  },
+  {
+    "property": "checkCrew",
+    "description": "faults in every entry",
+    "input": {},
+    "call": "HoistManifest.checkCrew [(\"Sefa\", 110, 0), (\"\", 140, 1), (\"Brann\", 310, 0)]",
+    "expected": {
+      "lean": ".faults [\"no lamp\", \"no rider\", \"310 stone is too heavy\", \"no lamp\"] : HoistManifest.Checked (List HoistManifest.Manifest)"
+    },
+    "task": 4
+  },
+  {
+    "property": "checkCrew",
+    "description": "a crew of nobody",
+    "input": {},
+    "call": "HoistManifest.checkCrew []",
+    "expected": {
+      "lean": ".ok [] : HoistManifest.Checked (List HoistManifest.Manifest)"
+    },
+    "task": 4
+  },
+  {
+    "property": "checkCrew",
+    "description": "one faulty entry among good ones",
+    "input": {},
+    "call": "HoistManifest.checkCrew [(\"Sefa\", 110, 2), (\"Tobin\", 999, 1), (\"Brann\", 90, 3)]",
+    "expected": {
+      "lean": ".faults [\"999 stone is too heavy\"] : HoistManifest.Checked (List HoistManifest.Manifest)"
+    },
+    "task": 4
+  }
+]

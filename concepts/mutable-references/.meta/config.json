@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how to keep a value that changes, and that several parts of a program share, in an IO.Ref.",
+  "authors": [
+    "oxe-i"
+  ]
+}

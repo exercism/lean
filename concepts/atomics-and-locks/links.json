@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/IO/Mutable-References/",
+    "description": "The Lean Language Reference: Mutable References"
+  },
+  {
+    "url": "https://lean-lang.org/doc/reference/latest/IO/Tasks-and-Threads/",
+    "description": "The Lean Language Reference: Tasks and Threads"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "blurb": "Learn how the Applicative class applies a function of several arguments to values inside a functor, and how it can collect every error.",
+  "authors": [
+    "oxe-i"
+  ]
+}

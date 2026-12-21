@@ -70,3 +70,26 @@ def total (sale : Sale) : Nat :=
 
 #eval total (.bundle ⟨"pen", 3⟩ ⟨"pad", 5⟩ 2) -- 6
 ```
+
+## One idea behind many types
+
+`inductive` is the general way to define a type, and the kinds of types that you already know are special cases of it.
+An enumeration is an inductive type whose constructors carry no data: `Bool` itself is defined in the library with the two constructors `false` and `true`.
+A structure is an inductive type with a single constructor, which is called `mk` unless you name it.
+The fields are the data of that constructor, so a structure can be built and matched like any other inductive type.
+
+```lean
+structure Coord where
+  x : Int
+  y : Int
+
+def corner : Coord := Coord.mk 3 4
+
+def sumOf (coord : Coord) : Int :=
+  match coord with
+  | .mk x y => x + y
+
+#eval sumOf corner -- 7
+```
+
+A pair is such a structure too, with the fields `fst` and `snd`.

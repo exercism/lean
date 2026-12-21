@@ -57,6 +57,24 @@ def introduce [Describe α] (x : α) : String :=
 `[Describe α]` means: this works for any type `α`, as long as it has a `Describe` instance.
 Calling `introduce` with a type that has no instance is an error.
 
+## Instances and type names
+
+Lean finds an instance by the name of the type.
+It looks through a name that was made with `abbrev`, so the new name has every instance of the type behind it.
+It does not look through a name that was made with `def`: to Lean, that name is a type of its own, which has no instances yet.
+
+```lean
+abbrev Score := Nat
+def Points := Nat
+
+def best : Score := 5
+def spent : Points := (5 : Nat)
+
+#eval toString best -- "5"
+-- error: failed to synthesize instance of type class ToString Points
+#eval toString spent
+```
+
 ## Classes you already know
 
 Many operations you have already used are methods of classes from Lean's standard library.

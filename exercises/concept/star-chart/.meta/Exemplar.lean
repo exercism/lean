@@ -1,22 +1,25 @@
 namespace StarChart
 
-def moveBy (point : Int × Int) (dx dy : Int) : Int × Int :=
+abbrev Position := Int × Int
+abbrev Star := String × Position
+
+def moveBy (point : Position) (dx dy : Int) : Position :=
   let (x, y) := point
   (x + dx, y + dy)
 
-def distanceSquared (a b : Int × Int) : Int :=
+def distanceSquared (a b : Position) : Int :=
   let dx := a.1 - b.1
   let dy := a.2 - b.2
   dx * dx + dy * dy
 
-def axisName (point : Int × Int) : String :=
+def axisName (point : Position) : String :=
   match point with
   | (0, 0) => "origin"
   | (_, 0) => "x-axis"
   | (0, _) => "y-axis"
   | _ => "none"
 
-def closerStar (here : Int × Int) (a b : String × Int × Int) : String × Int :=
+def closerStar (here : Position) (a b : Star) : String × Int :=
   let (nameA, xA, yA) := a
   let (nameB, xB, yB) := b
   let distanceA := distanceSquared here (xA, yA)

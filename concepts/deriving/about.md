@@ -20,6 +20,7 @@ Each class gives the type something new:
 | -------------- | -------------------------------------------------------------------- |
 | `Repr`         | a way to show values, used by `#eval`                                |
 | `BEq`          | `==` and `!=`, comparing the values field by field                   |
+| `DecidableEq`  | `==` and `!=` as `BEq` does, and an equality that proofs can use     |
 | `Hashable`     | `hash`, needed to use the type as a key of a `HashMap`               |
 | `Ord`          | `compare`, comparing the first field, then the second, and so on     |
 | `Inhabited`    | a `default` value, built from the defaults of the fields             |
@@ -29,6 +30,9 @@ Each class gives the type something new:
 #eval compare ({ x := 1, y := 2 } : Point) { x := 1, y := 3 } -- Ordering.lt
 #eval (default : Point)                                       -- { x := 0, y := 0 }
 ```
+
+`BEq` and `DecidableEq` both give `==`, so a type needs only one of them.
+Some functions of the library ask for `DecidableEq`, and it is the one to derive when you mean to prove something about the type.
 
 For an enumeration, a derived `Ord` puts the constructors in the order in which they are written.
 

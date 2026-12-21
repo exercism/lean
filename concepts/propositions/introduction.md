@@ -118,3 +118,34 @@ A theorem, once proved, is a known fact as well, and can be used in the same way
 ```
 
 This is why `if x < 5 then …` works, although `x < 5` is a proposition: Lean decides it.
+
+## `=` and `==`
+
+`a == b` runs the `BEq` instance of the type, a function that somebody wrote or derived.
+`a = b` is the proposition that the two values are the same, and no instance has a say in it.
+Lean can decide `a = b` for the types that have a `DecidableEq` instance, which `deriving` can write.
+
+```lean
+structure Coin where
+  value : Nat
+  deriving DecidableEq
+
+#eval decide ((⟨5⟩ : Coin) = ⟨5⟩)                         -- true
+#eval if (⟨5⟩ : Coin) = ⟨2⟩ then "same" else "different" -- "different"
+#eval (⟨5⟩ : Coin) == ⟨5⟩                                 -- true
+```
+
+A type with `DecidableEq` has `==` as well, and there the two always agree.
+A `BEq` instance that is written by hand may compare in any way it likes, so its `==` can be `true` for two values that are not the same.
+
+```lean
+structure Name where
+  text : String
+
+instance : BEq Name where
+  beq a b := a.text.toLower == b.text.toLower
+
+#eval (⟨"Ada"⟩ : Name) == ⟨"ADA"⟩ -- true
+```
+
+Programs compare with `==`, and statements about programs are written with `=`.

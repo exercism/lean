@@ -18,7 +18,7 @@ def small : Tree Nat :=
   .node (.node .leaf 1 .leaf) 2 (.node .leaf 3 .leaf)
 ```
 
-In fact, `List α` is defined in the same way: a list is either empty, or an element followed by a smaller list.
+A list has the same shape: it is either empty, or an element followed by a smaller list.
 
 ## Recursion over trees
 
@@ -71,3 +71,32 @@ def Expr.eval : Expr → Int
 -- (2 + 3) * -4
 #eval (Expr.mul (.add (.num 2) (.num 3)) (.neg (.num 4))).eval -- -20
 ```
+
+## The types of the library
+
+The types that you use every day are recursive types of the library, and nothing more.
+Their definitions look like this:
+
+```lean
+namespace Sketch
+
+inductive Nat where
+  | zero
+  | succ (n : Nat)
+
+inductive List (α : Type) where
+  | nil
+  | cons (head : α) (tail : List α)
+
+end Sketch
+```
+
+The usual notations are other spellings of these constructors: `0` is `Nat.zero`, `n + 1` is `Nat.succ n`, `[]` is `List.nil`, and `x :: rest` is `List.cons x rest`.
+
+```lean
+#eval Nat.succ (Nat.succ Nat.zero)       -- 2
+#eval List.cons 1 (List.cons 2 List.nil) -- [1, 2]
+```
+
+This is why recursion on numbers and on lists has the shape it has: one case for each constructor, and a recursive call for the smaller value inside.
+A function on your own recursive type is written in the same way, and Lean accepts it for the same reason.

@@ -58,6 +58,24 @@ where
 #eval average [2, 4, 9] -- 5
 ```
 
+## A helper with `let rec`
+
+`let rec` defines the helper inside the function instead, before the line that uses it.
+A plain `let` would not do: without `rec`, a local function cannot call itself.
+
+```lean
+def product (xs : List Nat) : Nat :=
+  let rec go (acc : Nat) (xs : List Nat) : Nat :=
+    match xs with
+    | [] => acc
+    | x :: rest => go (acc * x) rest
+  go 1 xs
+
+#eval product [2, 3, 4] -- 24
+```
+
+`where` puts the main line of the function first, and `let rec` keeps the helper next to its use: which one to write is a matter of taste.
+
 ## Tail calls
 
 In `go`, the recursive call is the very last thing the function does.

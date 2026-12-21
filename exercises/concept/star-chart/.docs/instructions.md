@@ -6,6 +6,12 @@ Ilva stood here, and measured something.
 
 On the grid, every position is a pair of whole numbers `(x, y)`, which can be negative.
 In Lean, a position has the type `Int × Int`.
+The exercise file gives that type a name, and names the type of a star as well: a name with a position.
+
+```lean
+abbrev Position := Int × Int
+abbrev Star := String × Position
+```
 
 ## 1. Move a point
 
@@ -46,7 +52,7 @@ It returns `"origin"`, `"x-axis"` or `"y-axis"` when the position is on one of t
 
 ## 4. Find the closer star
 
-Each stud of the ceiling stands above one square of the grid, so a star is a name and a position, with the type `String × Int × Int`.
+Each stud of the ceiling stands above one square of the grid, so a star is a name and a position, with the type `String × Int × Int`, or `Star` for short.
 You want to know which star Ilva's cross is nearest to.
 
 Define `closerStar`, a function with three parameters: a position, and two stars.

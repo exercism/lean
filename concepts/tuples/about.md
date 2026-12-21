@@ -77,3 +77,20 @@ def scoreLine (score : Nat × Nat) : String :=
 #eval scoreLine (0, 2) -- "away team leads by 2"
 #eval scoreLine (3, 1) -- "3 to 1"
 ```
+
+## Naming a type
+
+A type such as `String × Int × Int` says little about what its values mean.
+`abbrev` gives a type a second name.
+
+```lean
+abbrev Position := Int × Int
+abbrev Landmark := String × Position
+
+def mill : Landmark := ("mill", 2, 9)
+
+#eval mill.2 -- (2, 9)
+```
+
+Both names stand for the same type: a `Position` works wherever an `Int × Int` does, and the other way around.
+A type can also be named with `def`, but Lean then treats the name as a new type in some places, which `abbrev` never does.

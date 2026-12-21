@@ -15,21 +15,21 @@ Lean still shows results in decimal.
 
 Three operators combine two numbers bit by bit: the bit at each position of the result depends only on the two bits at that position.
 
-| operator | name | a bit of the result is `1` when…          |
-| -------- | ---- | ----------------------------------------- |
-| `&&&`    | and  | it is `1` in both numbers                 |
-| `\|\|\|` | or   | it is `1` in at least one of the numbers  |
-| `^^^`    | xor  | it is `1` in exactly one of the numbers   |
+| operator | name | a bit of the result is `1` when…         |
+| -------- | ---- | ---------------------------------------- |
+| `&&&`    | and  | it is `1` in both numbers                |
+| `\|\|\|` | or   | it is `1` in at least one of the numbers |
+| `^^^`    | xor  | it is `1` in exactly one of the numbers  |
 
 Here are all three on the same two numbers:
 
-| expression          | bits   | value |
-| ------------------- | ------ | ----- |
-| `a`                 | `1100` | `12`  |
-| `b`                 | `1010` | `10`  |
-| `a &&& b`           | `1000` | `8`   |
-| `a \|\|\| b`        | `1110` | `14`  |
-| `a ^^^ b`           | `0110` | `6`   |
+| expression   | bits   | value |
+| ------------ | ------ | ----- |
+| `a`          | `1100` | `12`  |
+| `b`          | `1010` | `10`  |
+| `a &&& b`    | `1000` | `8`   |
+| `a \|\|\| b` | `1110` | `14`  |
+| `a ^^^ b`    | `0110` | `6`   |
 
 ```lean
 #eval (0b1100 : UInt8) &&& 0b1010 -- 8
@@ -53,12 +53,12 @@ The result is `0b11110000`, which is `240`.
 `<<<` moves all the bits to the left, and fills up with zeros on the right.
 `>>>` moves them to the right, and the bits that fall off the right end are gone.
 
-| expression         | bits       | value |
-| ------------------ | ---------- | ----- |
-| `0b0011`           | `00000011` | `3`   |
-| `0b0011 <<< 2`     | `00001100` | `12`  |
-| `0b1100 >>> 2`     | `00000011` | `3`   |
-| `0b0110 >>> 2`     | `00000001` | `1`   |
+| expression     | bits       | value |
+| -------------- | ---------- | ----- |
+| `0b0011`       | `00000011` | `3`   |
+| `0b0011 <<< 2` | `00001100` | `12`  |
+| `0b1100 >>> 2` | `00000011` | `3`   |
+| `0b0110 >>> 2` | `00000001` | `1`   |
 
 ```lean
 #eval (0b0011 : UInt8) <<< 2 -- 12
@@ -82,11 +82,11 @@ To keep them, convert to a wider type before the shift.
 A **mask** is a number whose `1` bits mark the part of another number that you care about.
 What happens to the marked bits depends on the operator.
 
-| operation      | effect on the bits that the mask marks | on the other bits |
-| -------------- | -------------------------------------- | ----------------- |
-| `x &&& mask`   | kept                                   | cleared to `0`    |
-| `x \|\|\| mask` | set to `1`                            | kept              |
-| `x ^^^ mask`   | flipped                                | kept              |
+| operation       | effect on the bits that the mask marks | on the other bits |
+| --------------- | -------------------------------------- | ----------------- |
+| `x &&& mask`    | kept                                   | cleared to `0`    |
+| `x \|\|\| mask` | set to `1`                             | kept              |
+| `x ^^^ mask`    | flipped                                | kept              |
 
 `&&&` with a mask cuts a piece out of a number.
 

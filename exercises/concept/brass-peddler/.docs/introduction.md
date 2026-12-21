@@ -30,11 +30,11 @@ And a pattern can do more than compare with a constant, as the next sections sho
 
 There are three basic kinds of patterns.
 
-| pattern  | example      | matches                         |
-| -------- | ------------ | ------------------------------- |
-| literal  | `3`, `'a'`   | only that value                 |
-| wildcard | `_`          | any value                       |
-| name     | `count`      | any value, and gives it a name  |
+| pattern  | example    | matches                        |
+| -------- | ---------- | ------------------------------ |
+| literal  | `3`, `'a'` | only that value                |
+| wildcard | `_`        | any value                      |
+| name     | `count`    | any value, and gives it a name |
 
 A literal can be a number, a character, a string, or `true` and `false`.
 

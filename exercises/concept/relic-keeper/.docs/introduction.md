@@ -82,11 +82,11 @@ It means: this works for any type `α`, as long as it has a `Describe` instance.
 It works for dogs and cats today, and for every type that gets an instance later, without a change.
 Calling it with a type that has no instance is an error.
 
-| a function of type…            | works for…                  | and may use…                   |
-| ------------------------------ | --------------------------- | ------------------------------ |
-| `Dog → String`                 | `Dog` only                  | everything about dogs          |
-| `α → String`, `[Describe α]`   | every type with an instance | `describe`, and nothing else   |
-| `α → String`                   | every type                  | nothing about the value        |
+| a function of type…          | works for…                  | and may use…                 |
+| ---------------------------- | --------------------------- | ---------------------------- |
+| `Dog → String`               | `Dog` only                  | everything about dogs        |
+| `α → String`, `[Describe α]` | every type with an instance | `describe`, and nothing else |
+| `α → String`                 | every type                  | nothing about the value      |
 
 ## Classes you already know
 

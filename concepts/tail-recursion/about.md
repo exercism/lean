@@ -12,14 +12,14 @@ def sum (xs : List Nat) : Nat :=
 To compute `sum [1, 2, 3]`, Lean computes `1 + (2 + (3 + 0))`.
 Each `+` has to wait until the recursive call below it is done, and Lean has to remember every waiting `+`.
 
-| step | expression                   |
-| ---- | ---------------------------- |
-| 1    | `sum [1, 2, 3]`              |
-| 2    | `1 + sum [2, 3]`             |
-| 3    | `1 + (2 + sum [3])`          |
-| 4    | `1 + (2 + (3 + sum []))`     |
-| 5    | `1 + (2 + (3 + 0))`          |
-| 6    | `6`                          |
+| step | expression               |
+| ---- | ------------------------ |
+| 1    | `sum [1, 2, 3]`          |
+| 2    | `1 + sum [2, 3]`         |
+| 3    | `1 + (2 + sum [3])`      |
+| 4    | `1 + (2 + (3 + sum []))` |
+| 5    | `1 + (2 + (3 + 0))`      |
+| 6    | `6`                      |
 
 The expression grows with the list.
 For a list of a million values, a million additions are waiting at step 5, and a program can run out of memory for them.

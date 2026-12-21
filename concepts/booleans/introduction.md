@@ -15,14 +15,14 @@ def doorIsOpen : Bool := true
 
 The operators on `Bool` are those of most programming languages.
 
-| operator | meaning                                         | example                   |
-| -------- | ----------------------------------------------- | ------------------------- |
-| `&&`     | and: `true` when both sides are `true`          | `true && false -- false`  |
-| `\|\|`   | or: `true` when at least one side is `true`     | `true \|\| false -- true` |
-| `!`      | not: `true` becomes `false`, and the other way  | `!true -- false`          |
-| `^^`     | xor: `true` when exactly one side is `true`     | `true ^^ true -- false`   |
-| `==`     | equal: `true` when both sides are the same      | `true == false -- false`  |
-| `!=`     | not equal: `true` when the sides differ         | `true != false -- true`   |
+| operator | meaning                                        | example                   |
+| -------- | ---------------------------------------------- | ------------------------- |
+| `&&`     | and: `true` when both sides are `true`         | `true && false -- false`  |
+| `\|\|`   | or: `true` when at least one side is `true`    | `true \|\| false -- true` |
+| `!`      | not: `true` becomes `false`, and the other way | `!true -- false`          |
+| `^^`     | xor: `true` when exactly one side is `true`    | `true ^^ true -- false`   |
+| `==`     | equal: `true` when both sides are the same     | `true == false -- false`  |
+| `!=`     | not equal: `true` when the sides differ        | `true != false -- true`   |
 
 ```lean
 #eval true && true   -- true

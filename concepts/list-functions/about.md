@@ -117,14 +117,14 @@ def sumOfOddSquares (xs : List Nat) : Nat :=
 
 ## Which one to use
 
-| you want…                             | function         |
-| ------------------------------------- | ---------------- |
-| the same number of elements, changed  | `map`            |
-| some of the elements, unchanged       | `filter`         |
-| some of the elements, changed         | `filterMap`      |
-| one value computed from all elements  | `foldl`          |
-| a yes or no about the elements        | `any`, `all`     |
-| the first element that passes a test  | `find?`          |
+| you want…                            | function     |
+| ------------------------------------ | ------------ |
+| the same number of elements, changed | `map`        |
+| some of the elements, unchanged      | `filter`     |
+| some of the elements, changed        | `filterMap`  |
+| one value computed from all elements | `foldl`      |
+| a yes or no about the elements       | `any`, `all` |
+| the first element that passes a test | `find?`      |
 
 ## `foldr`
 

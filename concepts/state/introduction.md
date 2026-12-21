@@ -27,11 +27,11 @@ A `StateM Nat String` works with a `Nat` state and produces a `String`.
 
 Inside its `do` blocks, three operations reach the state:
 
-| operation  | what it does to the state        | what it produces  |
-| ---------- | -------------------------------- | ----------------- |
-| `get`      | nothing                          | the current state |
-| `set s`    | replaces it with `s`             | `()`              |
-| `modify f` | replaces it with `f` of itself   | `()`              |
+| operation  | what it does to the state      | what it produces  |
+| ---------- | ------------------------------ | ----------------- |
+| `get`      | nothing                        | the current state |
+| `set s`    | replaces it with `s`           | `()`              |
+| `modify f` | replaces it with `f` of itself | `()`              |
 
 ```lean
 def counterLabel (name : String) : StateM Nat String := do

@@ -14,12 +14,12 @@ If you know Python or JavaScript, the surprise is what happens at the limit.
 An **unsigned** integer has no sign: it starts at `0`.
 With `n` bits, there are `2 ^ n` different values.
 
-| type     | bits | values                   |
-| -------- | ---- | ------------------------ |
-| `UInt8`  | 8    | `0` to `255`             |
-| `UInt16` | 16   | `0` to `65535`           |
-| `UInt32` | 32   | `0` to `4294967295`      |
-| `UInt64` | 64   | `0` to `2 ^ 64 - 1`      |
+| type     | bits | values              |
+| -------- | ---- | ------------------- |
+| `UInt8`  | 8    | `0` to `255`        |
+| `UInt16` | 16   | `0` to `65535`      |
+| `UInt32` | 32   | `0` to `4294967295` |
+| `UInt64` | 64   | `0` to `2 ^ 64 - 1` |
 
 A literal becomes one of these types when the type says so, as in `(200 : UInt8)`.
 
@@ -116,10 +116,10 @@ The eight bits of `200` are `11001000`.
 As an unsigned number, the leftmost bit counts for `128`.
 As a signed number, the same bit counts for `-128`, and all the others count as before.
 
-| bit value as `UInt8` | 128  | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-| -------------------- | ---- | -- | -- | -- | - | - | - | - |
-| bit value as `Int8`  | -128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
-| bits of `200`        | 1    | 1  | 0  | 0  | 1 | 0 | 0 | 0 |
+| bit value as `UInt8` | 128  | 64  | 32  | 16  | 8   | 4   | 2   | 1   |
+| -------------------- | ---- | --- | --- | --- | --- | --- | --- | --- |
+| bit value as `Int8`  | -128 | 64  | 32  | 16  | 8   | 4   | 2   | 1   |
+| bits of `200`        | 1    | 1   | 0   | 0   | 1   | 0   | 0   | 0   |
 
 So the unsigned reading is `128 + 64 + 8 = 200`, and the signed reading is `-128 + 64 + 8 = -56`.
 This way of storing negative numbers is called **two's complement**, and almost every computer uses it, because the same circuit then adds signed and unsigned numbers.

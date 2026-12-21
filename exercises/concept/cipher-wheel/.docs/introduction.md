@@ -91,11 +91,11 @@ A computer stores a character as a number, called its **code point**.
 
 The letters from `'a'` to `'z'` have consecutive code points, and so do the letters from `'A'` to `'Z'` and the digits from `'0'` to `'9'`.
 
-| characters   | code points   |
-| ------------ | ------------- |
-| `'0'`…`'9'`  | `48` to `57`  |
-| `'A'`…`'Z'`  | `65` to `90`  |
-| `'a'`…`'z'`  | `97` to `122` |
+| characters  | code points   |
+| ----------- | ------------- |
+| `'0'`…`'9'` | `48` to `57`  |
+| `'A'`…`'Z'` | `65` to `90`  |
+| `'a'`…`'z'` | `97` to `122` |
 
 This makes it possible to do arithmetic with characters.
 The distance of a character from the first one of its group is its position in the group.

@@ -98,7 +98,7 @@ def pinAdvice (pin : String) : String :=
 
 ## `Option` or `Except`?
 
-| use `Option` when…                                   | use `Except` when…                         |
-| ---------------------------------------------------- | ------------------------------------------ |
-| there is one obvious reason for a missing result     | there are several ways to fail             |
-| the caller only needs to know that nothing was found | the caller needs to know what went wrong   |
+| use `Option` when…                                   | use `Except` when…                       |
+| ---------------------------------------------------- | ---------------------------------------- |
+| there is one obvious reason for a missing result     | there are several ways to fail           |
+| the caller only needs to know that nothing was found | the caller needs to know what went wrong |

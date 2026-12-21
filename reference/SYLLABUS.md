@@ -929,12 +929,13 @@ Each brief says where in the story its chapter is set.
 - **Exercise:** `endless-scroll`. Set in a niche of the archive of `sealed-chests`: a drum of the Builders prints a strip of numbers that is only worked out as far as someone turns the crank.
   1. `showing scroll reckon`: read what shows.
   2. `lineAfter turns scroll`: turn the crank.
-  3. `pegged pegs`: set the pegs.
+  3. `pegged pegs`: set the pegs (the stub marks it `partial`).
   4. `summed first second`: couple two drums.
   5. `cranksUntil limit scroll`: wait for a large number.
 - **Left to later concepts:** —
 - **Not covered:** defining the lazy type (`Scroll` is given), a generic lazy list with `iterate`, `repeat`, `map` and `filter` (kept for a practice exercise), `Std.Iter`.
-- **Lean 4.36 notes:** `partial` needs `deriving Nonempty` (or `Inhabited`) on the type.
+- **Lean 4.36 notes:** `partial` comes from `termination`, a prerequisite, and the `deriving` clause is known since `enumerations`; `Nonempty` is new here, and the introduction explains it in two sentences, so the concept `deriving` is not a prerequisite.
+  `partial` needs `deriving Nonempty` (or `Inhabited`) on the type.
   Lean accepts recursion through `rest.get` as structural, so only the endless producer needs `partial`.
   The coercion to `Thunk` fails on an expression with an operator (`10 * 10`) unless its type is given.
   The compiler merges identical calls in one expression and extracts closed terms, so a trace only shows that a function runs again when the work depends on a parameter and the calls are in a loop.

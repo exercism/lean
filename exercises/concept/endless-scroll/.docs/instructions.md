@@ -59,6 +59,7 @@ The drum prints the numbers of its pegs in order, and when the wheel has gone ro
 Define `pegged`, a function that takes the numbers of the pegs, as a list.
 It returns the scroll that repeats these numbers for ever.
 A wheel without pegs prints nothing, so its scroll is blank.
+The exercise file marks this function `partial`, because a scroll without an end is built by a recursion without an end.
 
 ```lean
 #eval (pegged [3, 1, 2]).first 7        -- [3, 1, 2, 3, 1, 2, 3]

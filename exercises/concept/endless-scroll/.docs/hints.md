@@ -15,7 +15,7 @@
 
 ## 3. Set the pegs
 
-- This function never reaches an end, so Lean cannot be shown that it finishes: the `termination` concept has a keyword for that case, and it goes in front of `def` in the exercise file.
+- `partial` lets the function call itself without an end, and it still has to return: what keeps it from running for ever is where the recursive call is written.
 - When the wheel has gone round, the function needs the whole list of pegs again, and by then it has taken the list apart: a helper that still sees the parameter, for example after `where`, can start over.
 
 ## 4. Couple two drums

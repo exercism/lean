@@ -49,5 +49,6 @@ The exercise asks for other functions on a type of the same shape: an element at
 Task 1 asks that the thunk is not forced without need, which the tests cannot check: the technique is the concept.
 In tasks 3 and 4, laziness is checked by the tests: a function that forces the whole of an endless scroll does not return.
 Only `pegged` needs `partial`; Lean accepts `lineAfter`, `summed` and `cranksUntil` as structural recursion through `rest.get`.
-The stub declares `pegged` with `def`, and the student adds `partial`: deciding that is part of the task, and a hint points to it.
+The stub declares `pegged` as `partial def`, and the instructions say why.
+A helper of `pegged` that is written after `where` is covered by that `partial`.
 This is a side chapter of the story, set in the archive of `sealed-chests`, and no later chapter relies on it.

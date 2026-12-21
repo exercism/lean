@@ -140,7 +140,8 @@ The recursive call stands where a `Thunk Tickets` is expected, so Lean wraps it,
 Two keywords make the definition possible.
 
 - `partial`, from the `termination` concept, because this recursion has no base case, on purpose.
-- `deriving Nonempty` on the type, because `partial` only accepts a function whose result type is known to have a value.
+- `deriving Nonempty` on the type, because `partial` only accepts a function whose result type is known to have at least one value.
+  Like `deriving Repr`, it is a line below the type that asks Lean to work something out, and here Lean finds `soldOut`.
 
 A function that turns one such value into another does the same: it does one step, and leaves its recursive call in a thunk.
 It needs no `partial`, because each call is on a part of the argument.

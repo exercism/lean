@@ -36,7 +36,7 @@ def lineAfter (turns : Nat) (scroll : Scroll) : Option Nat :=
   sorry --remove this line and implement the function
 
 /-- Returns the scroll of a wheel with the pegs `pegs`, which repeats their numbers for ever. -/
-def pegged (pegs : List Nat) : Scroll :=
+partial def pegged (pegs : List Nat) : Scroll :=
   sorry --remove this line and implement the function
 
 /-- Returns the scroll whose lines are the sums of the lines of two scrolls.

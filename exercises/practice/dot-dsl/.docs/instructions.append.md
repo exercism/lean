@@ -11,7 +11,7 @@ You might want to check a [reference][macro-reference].
 In this exercise, edges are represented by a single `-` between nodes, in contrast with the `--` used in the actual DOT language.
 This avoids conflicts with Lean's single-line comment syntax.
 
-Also, every statemente ends in `;`, even graph-level comments.
+Also, every statement ends in `;`, even graph-level comments.
 ~~~~
 
 [macro-reference]: https://lean-lang.org/doc/reference/latest/Notations-and-Macros/#language-extension

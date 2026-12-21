@@ -22,11 +22,11 @@ Subtypes represent elements of a particular type that satisfy a predicate.
 
 Any element of a subtype can be thought of as a pair consisting of a value of the underlying type and a proof, in the mathematical sense, that this value satisfies the corresponding predicate.
 
-Subtypes enforce invariants at the type level,ensuring that ill-formed values cannot be constructed.
+Subtypes enforce invariants at the type level, ensuring that ill-formed values cannot be constructed.
 
 [inductive]: https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Datatypes-and-Patterns/#datatypes-and-patterns
 [beq]: https://lean-lang.org/doc/reference/latest/Type-Classes/Basic-Classes/#BEq___mk
-[repr]: https://lean-lang.org/doc/reference/4.26.0/Interacting-with-Lean/?terms=Repr#repr
+[repr]: https://lean-lang.org/doc/reference/latest/Interacting-with-Lean/#repr
 [instance]: https://lean-lang.org/doc/reference/latest/Type-Classes/Deriving-Instances/#deriving-instances
 [deriving]: https://lean-lang.org/doc/reference/latest/Type-Classes/Deriving-Instances/#deriving-instances
 [subtype]: https://lean-lang.org/doc/reference/latest/Basic-Types/Subtypes/#Subtype___mk

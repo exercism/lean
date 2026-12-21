@@ -1,7 +1,14 @@
 # Introduction
 
 Lean is a functional programming language.
-You give a name to a value or a function with the keyword `def`.
+A Lean program is a list of definitions: each one gives a name to a value or to a function.
+There are no statements that run one after the other, and nothing is ever reassigned.
+
+If you know a language such as Python, JavaScript or Java, three things will look unusual at first:
+
+- a definition is written with `def` and `:=`,
+- a function has no `return`: its body is one expression, and the value of that expression is the result,
+- a function is called without parentheses and commas, as in `add 2 3`.
 
 ## Defining values
 
@@ -11,22 +18,29 @@ A `def` has a name, a type, and a value.
 def applesInBasket : Nat := 12
 ```
 
-This defines `applesInBasket`, a constant of type `Nat` (a natural number), with value `12`.
+This defines `applesInBasket`, a constant of type `Nat` (a natural number: `0`, `1`, `2` and so on), with the value `12`.
+Read the colon as "has type", and `:=` as "is defined as".
 
 Lean uses `:=` for a `def`, not `=`.
 `=` is for equality between expressions that already exist.
+
+A name stands for the same value forever.
+There is no way to give `applesInBasket` another value later in the file.
 
 ## Defining functions
 
 A function is a `def` with parameters.
 Each parameter has a name and a type, written `(name : Type)`.
+The type after the last colon is the type of the result.
 
 ```lean
 def double (n : Nat) : Nat :=
   n * 2
 ```
 
-This defines `double`, a function that takes one `Nat` parameter and returns a `Nat`.
+This defines `double`, a function that takes one `Nat` and returns a `Nat`.
+The body is the expression `n * 2`, and its value is what the function returns.
+There is no `return` keyword to write.
 
 Parameters of the same type can share one pair of parentheses: `(a b : Nat)` is short for `(a : Nat) (b : Nat)`.
 
@@ -35,26 +49,40 @@ def total (a b : Nat) : Nat :=
   a + b
 ```
 
+On this track, always write out the type of every parameter, and the return type of every `def`.
+
+## Calling functions
+
 You call a function by writing its name, followed by its arguments, separated by spaces.
+Where other languages write `total(2, 3)`, Lean writes `total 2 3`.
+
+```lean
+#eval double 5  -- 10
+#eval total 2 3 -- 5
+```
+
+Parentheses are only for grouping, as in arithmetic.
+You need them when an argument is itself a function call or a calculation.
 
 ```lean
 def quadruple (n : Nat) : Nat :=
   double (double n)
+
+#eval quadruple 3    -- 12
+#eval double (3 + 1) -- 8
+#eval double 3 + 1   -- 7
 ```
 
-This defines `quadruple`, which calls `double` twice.
-A `def` can only use names defined earlier in the same file, so `double` has to come before `quadruple`.
+Compare the last two lines.
+A function call binds tighter than any operator, so `double 3 + 1` means `(double 3) + 1`.
 
-Lean can sometimes work out a `def`'s type on its own.
-For example, `applesInBasket` above could have been written without `: Nat`.
+~~~~exercism/caution
+`double double n` does not call `double` twice.
+Lean reads it as a call of `double` with two arguments, `double` and `n`, and reports an error.
+Write `double (double n)`.
+~~~~
 
-This guessing, however, is fragile.
-It breaks when there isn't enough information to pin down a type.
-For example, this happens in a function whose parameters are only used with `+` or `*`.
-
-On this track, always write out the type of every parameter.
-Also write out the return type of every `def`.
-This way, neither Lean nor your reader has to guess.
+A `def` can only use names that are defined earlier in the same file, so `double` has to come before `quadruple`.
 
 ## Trying out expressions with `#eval`
 
@@ -62,15 +90,14 @@ This way, neither Lean nor your reader has to guess.
 Use it while you write your solution, to try out an expression or a function call.
 
 ```lean
-#eval double 5 -- 10
+#eval applesInBasket * 2 -- 24
 ```
 
-Lines starting with `#eval` are a tool for exploring your code.
-They are not part of your solution, and are not graded.
+In the examples of this track, the comment after an `#eval` shows the result.
 
-The test runner on this track does not currently print `#eval` output.
-So use `#eval` to explore your code as you write it, not to check your final answer.
-Remove any leftover `#eval` lines before you submit.
+Lines that start with `#eval` are a tool for exploring your code.
+They are not part of your solution, and they are not graded.
+The online editor does not show their output, so they are most useful when you run Lean on your own computer.
 
 ## Comments
 
@@ -94,4 +121,4 @@ def triple (n : Nat) : Nat :=
 
 Every exercise file on this track starts with a line like `namespace SomeName` and ends with `end SomeName`.
 This groups your definitions under a name, so they don't clash with definitions from other files.
-You don't need to do anything with it, just write your own `def`s between those two lines.
+You don't need to do anything with it: write your own `def`s between those two lines.

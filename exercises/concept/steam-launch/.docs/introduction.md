@@ -3,6 +3,9 @@
 `Nat` and `Int` only hold whole numbers.
 For numbers with a fractional part, such as `2.5`, Lean has the type `Float`.
 
+Many languages have one number type, or convert between their number types without being asked.
+Lean does neither: a `Float` is its own type, and a whole number only becomes a `Float` when you say so.
+
 ## Float literals
 
 A number with a decimal point is a `Float`.
@@ -29,6 +32,9 @@ Unlike `Nat` division, `Float` division keeps the fractional part.
 #eval (7 : Float) / 2 -- 3.500000
 ```
 
+The first line divides two `Nat`s, because neither literal has a decimal point.
+In the last line, the note `(7 : Float)` makes the `7` a `Float`, and Lean then reads the `2` as a `Float` too.
+
 A `Float` can be negative, and subtraction does not stop at zero.
 
 ```lean
@@ -37,9 +43,9 @@ A `Float` can be negative, and subtraction does not stop at zero.
 
 ## From whole numbers to `Float`
 
-Lean does not mix `Nat` and `Float` on its own.
-`Nat.toFloat` and `Int.toFloat` turn a whole number into a `Float`.
-When a function's name starts with the name of a value's type, you can also call it with a dot after the value: `n.toFloat` means the same as `Nat.toFloat n`.
+A literal can be read as a `Float`, but a value that already is a `Nat` cannot be used as one.
+`Nat.toFloat` and `Int.toFloat` do the conversion.
+With dot notation, `n.toFloat` means the same as `Nat.toFloat n`.
 
 ```lean
 def halfOf (n : Nat) : Float :=
@@ -47,6 +53,8 @@ def halfOf (n : Nat) : Float :=
 
 #eval halfOf 5 -- 2.500000
 ```
+
+Without the `.toFloat`, Lean rejects `n / 2` here: it is a `Nat`, and the function promises a `Float`.
 
 ## Rounding
 
@@ -57,21 +65,21 @@ The result is still a `Float`.
 #eval (2.7 : Float).floor -- 2.000000
 #eval (2.1 : Float).ceil  -- 3.000000
 #eval (2.5 : Float).round -- 3.000000
-#eval Float.sqrt 16.0     -- 4.000000
 ```
 
 To get a `Nat` back, use `toUInt64` and then `toNat`.
 `toUInt64` gives a whole number of another type, `UInt64`, which a later concept covers.
-`toUInt64` drops the fractional part, and gives `0` for negative numbers.
+It drops the fractional part, and gives `0` for negative numbers.
 
 ```lean
 #eval (3.0 : Float).ceil.toUInt64.toNat -- 3
+#eval (2.7 : Float).toUInt64.toNat      -- 2
 ```
 
 ## Floats are approximate
 
 A `Float` stores numbers in binary, with a limited number of digits.
-Many decimal numbers, such as `0.1`, cannot be stored exactly.
+Many decimal numbers, such as `0.1`, cannot be stored exactly, in the same way that `1/3` cannot be written exactly with decimal digits.
 This leads to small rounding errors.
 
 ```lean

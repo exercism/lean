@@ -9,6 +9,10 @@ def digit : Char := '7'
 def space : Char := ' '
 ```
 
+In Lean, a character and a text are different types.
+`'a'` is a `Char`, and `"a"`, with double quotes, is a text of one character, which a later concept covers.
+The two cannot stand in for each other.
+
 Some characters are written with a backslash:
 
 - `'\n'` is a new line,
@@ -43,8 +47,13 @@ Each of them returns a `Bool`.
 
 These functions only know the letters `a` to `z` and `A` to `Z`: `'É'.isUpper` is `false`.
 
+## Dot notation
+
+The full name of each of these functions starts with `Char.`, the name of the type.
 When a function's name starts with the name of a value's type, you can also call it with a dot after the value.
 `c.isDigit` means the same as `Char.isDigit c`.
+
+This looks like a method call of an object-oriented language, but it is only a shorter way to write an ordinary function call.
 
 ```lean
 def isCodeSymbol (c : Char) : Bool :=
@@ -66,9 +75,12 @@ Any other character is returned unchanged, including letters with accents such a
 #eval '?'.toUpper -- '?'
 ```
 
+These functions return a new character.
+The character that they were given does not change, because no value in Lean ever does.
+
 ## Characters and numbers
 
-Every character has a number, called its code point.
+A computer stores a character as a number, called its **code point**.
 `toNat` gives the code point of a character, and `Char.ofNat` gives the character with a code point.
 
 ```lean
@@ -78,7 +90,15 @@ Every character has a number, called its code point.
 ```
 
 The letters from `'a'` to `'z'` have consecutive code points, and so do the letters from `'A'` to `'Z'` and the digits from `'0'` to `'9'`.
+
+| characters   | code points   |
+| ------------ | ------------- |
+| `'0'`…`'9'`  | `48` to `57`  |
+| `'A'`…`'Z'`  | `65` to `90`  |
+| `'a'`…`'z'`  | `97` to `122` |
+
 This makes it possible to do arithmetic with characters.
+The distance of a character from the first one of its group is its position in the group.
 
 ```lean
 def digitValue (c : Char) : Nat :=
@@ -86,3 +106,5 @@ def digitValue (c : Char) : Nat :=
 
 #eval digitValue '7' -- 7
 ```
+
+You do not have to remember the numbers: write `'0'.toNat` or `'a'.toNat`, as above, and let Lean look them up.

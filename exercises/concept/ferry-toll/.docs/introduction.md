@@ -1,5 +1,8 @@
 # Introduction
 
+A program has to make decisions: a child pays less than an adult, a heavy parcel costs more than a light one.
+A decision starts with a question whose answer is a `Bool`, and most of those questions are comparisons.
+
 ## Comparing numbers
 
 Lean compares numbers with the following operators.
@@ -13,7 +16,7 @@ Lean compares numbers with the following operators.
 | `>`      | greater than             | `3 > 5 -- false`  |
 | `>=`     | greater than or equal to | `3 >= 5 -- false` |
 
-A comparison can be used wherever a `Bool` is expected.
+A comparison can be used wherever a `Bool` is expected, and combined with `&&`, `||` and `!`.
 
 ```lean
 def isTeenager (age : Nat) : Bool :=
@@ -37,22 +40,27 @@ def ticketPrice (age : Nat) : Nat :=
 #eval ticketPrice 30 -- 10
 ```
 
-In Lean, `if` is an expression: it has a value, like `3 + 4` has a value.
-This is why `if` always needs an `else`.
-Without one, there would be no value when the condition is false.
+In many languages, `if` is a statement: it decides which commands run.
+In Lean, `if` is an **expression**: it has a value, as `3 + 4` has a value.
+If you know the conditional operator `condition ? a : b` of JavaScript or C, or `a if condition else b` of Python, this is the same idea.
 
-Both branches must have the same type.
-In `ticketPrice`, both `5` and `10` are a `Nat`.
+Two rules follow from that.
 
-The condition can be any comparison or `Bool` value, including one built with `&&`, `||` and `!`.
+- An `if` always needs an `else`.
+  Without one, the expression would have no value when the condition is false.
+- Both branches must have the same type.
+  In `ticketPrice`, both `5` and `10` are `Nat`s.
+
+Because an `if` is a value, it can stand anywhere a value can, for example in the middle of a calculation.
+It then needs parentheses around it.
 
 ```lean
 def busFare (age : Nat) (hasPass : Bool) : Nat :=
-  if age < 6 || hasPass then 0 else 2
+  2 + (if age < 6 || hasPass then 0 else 1)
 
-#eval busFare 4 false  -- 0
-#eval busFare 30 true  -- 0
-#eval busFare 30 false -- 2
+#eval busFare 4 false  -- 2
+#eval busFare 30 true  -- 2
+#eval busFare 30 false -- 3
 ```
 
 ## More than two cases

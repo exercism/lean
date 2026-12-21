@@ -1,7 +1,8 @@
 # Introduction
 
 A function body is a single expression.
-When that expression gets long, you can give names to its parts.
+When that expression gets long, it gets hard to read, and the same piece of it may appear more than once.
+The cure is to give names to its parts.
 
 ## `let`
 
@@ -17,8 +18,12 @@ def paintCans (width height : Nat) : Nat :=
 #eval paintCans 4 5 -- 3
 ```
 
-Each `let` goes on its own line, followed by the expression that gives the function its result.
+Each `let` goes on its own line.
+The last line has no `let`: it is the expression that gives the function its result.
 Here, `paintCans` returns `cansNeeded + 1`.
+
+A `let` looks like the assignment to a variable of other languages, but it is a definition.
+The name stands for one value, and there is no way to change it afterwards: Lean has no `area = area + 1`.
 
 You can add a type to a `let`, as with a `def`.
 
@@ -30,8 +35,11 @@ def secondsIn (hours : Nat) : Nat :=
 #eval secondsIn 2 -- 7200
 ```
 
-A local name can be reused: a new `let` with the same name hides the earlier one.
-This is called shadowing.
+### Shadowing
+
+A new `let` may use a name that already exists.
+It does not change the old value: it defines a new name that hides the old one from there on.
+This is called **shadowing**.
 
 ```lean
 def addTax (price : Nat) : Nat :=
@@ -41,17 +49,19 @@ def addTax (price : Nat) : Nat :=
 #eval addTax 50 -- 55
 ```
 
+On the right of the `:=`, `price` is still the parameter, `50`.
+After that line, `price` is the new value, `5500`.
+
 ## `let` and `def`
 
 A `def` at the top of a file defines a name that every later definition can use.
-A `let` defines a name that only exists inside one expression.
+A `let` defines a name that only exists inside one function.
 Use `def` for things that are useful on their own, and `let` for intermediate steps.
 
 ## `where`
 
 `where` defines helper functions after the body of a function.
-A `where` helper belongs to its function: elsewhere it is not available under its short name.
-Its full name is the function's name, a dot, and its own name, such as `boxesNeeded.roundUp`.
+It keeps the main idea of a function at the top, and the details below it.
 
 ```lean
 def boxesNeeded (books : Nat) : Nat :=
@@ -64,4 +74,6 @@ where
 #eval boxesNeeded 25 -- 3
 ```
 
-`where` keeps the main idea of a function at the top, and the details below it.
+A helper is written like a `def`, without the keyword.
+It belongs to its function: elsewhere it is not available under its short name.
+Its full name is the function's name, a dot, and its own name, such as `boxesNeeded.roundUp`.
